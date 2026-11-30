@@ -1,0 +1,6 @@
+{
+  "name": "healthcare-contract-tests",
+  "private": true,
+  "scripts": { "auth": "node auth/run.cjs" },
+  "devDependencies": { "newman": "6.2.3", "bcryptjs": "3.0.3", "mailparser": "3.15.1" }
+}
