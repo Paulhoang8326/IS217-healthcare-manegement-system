@@ -1,0 +1,9 @@
+{
+  "source": "live-database",
+  "target": "local",
+  "observedAt": "2026-12-02T17:54:48.041Z",
+  "fixtureAlias": "doctorInactive",
+  "initialFixtureActive": 0,
+  "afterGetByIdActive": 0,
+  "note": "Run after runtime-probes and before another seed; observes persistence, not just response."
+}

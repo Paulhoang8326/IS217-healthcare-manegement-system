@@ -1,0 +1,52 @@
+{
+  "source": "live-setup-and-database-query",
+  "setup": {
+    "project": "healthcare-contract18-clean-dec03c",
+    "runId": "45fd34fd-8b8c-4791-a020-5d71f05887c2",
+    "startedAt": "2026-12-02T17:47:06.000Z",
+    "source": "live-setup",
+    "volumeCheck": {
+      "source": "docker-volume-inspect",
+      "existingBefore": [],
+      "after": [
+        {
+          "name": "healthcare-contract18-clean-dec03c_mysql18",
+          "createdAt": "2026-12-02T17:47:18Z",
+          "project": "healthcare-contract18-clean-dec03c",
+          "key": "mysql18"
+        },
+        {
+          "name": "healthcare-contract18-clean-dec03c_oracle18",
+          "createdAt": "2026-12-02T17:47:18Z",
+          "project": "healthcare-contract18-clean-dec03c",
+          "key": "oracle18"
+        },
+        {
+          "name": "healthcare-contract18-clean-dec03c_phpvendor18",
+          "createdAt": "2026-12-02T17:49:00Z",
+          "project": "healthcare-contract18-clean-dec03c",
+          "key": "phpvendor18"
+        }
+      ]
+    },
+    "completedAt": "2026-12-02T17:52:47.290Z",
+    "scope": "Compose databases and vendor volumes, clean pinned Java build, migrations and HTTP readiness"
+  },
+  "oracle": {
+    "version": "32",
+    "migrations": 31
+  },
+  "mysql": {
+    "lastMigration": "2026_11_26_100001_use_binary_collation",
+    "isolation": "READ-COMMITTED"
+  },
+  "build": {
+    "commit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "archiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "jarSha256": "ef305686b92e83c98bab41bc12535c9d7aa77f1cdf5ba827d6b3b9aed628b75d",
+    "builtAt": "2026-12-02T17:51:58.536Z",
+    "jdk": "openjdk version \"21.0.9\" 2025-10-21 LTS\r\nOpenJDK Runtime Environment Temurin-21.0.9+10 (build 21.0.9+10-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.9+10 (build 21.0.9+10-LTS, mixed mode, sharing)",
+    "method": "clean Maven package from freshly extracted pinned git archive"
+  },
+  "pass": true
+}

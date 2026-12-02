@@ -1,0 +1,1952 @@
+{
+  "baseline": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+  "collections": [
+    {
+      "target": "java",
+      "collection": "bootstrap",
+      "status": "passed",
+      "responses": 31,
+      "assertions": 82,
+      "failedAssertions": 0
+    },
+    {
+      "target": "local",
+      "collection": "bootstrap",
+      "status": "failed",
+      "responses": 31,
+      "assertions": 82,
+      "failedAssertions": 14
+    },
+    {
+      "target": "java",
+      "collection": "runtime-probes",
+      "status": "passed",
+      "responses": 18,
+      "assertions": 45,
+      "failedAssertions": 0
+    },
+    {
+      "target": "local",
+      "collection": "runtime-probes",
+      "status": "failed",
+      "responses": 18,
+      "assertions": 45,
+      "failedAssertions": 31
+    },
+    {
+      "target": "java",
+      "collection": "controlled-smoke",
+      "status": "passed",
+      "responses": 6,
+      "assertions": 17,
+      "failedAssertions": 0
+    },
+    {
+      "target": "local",
+      "collection": "controlled-smoke",
+      "status": "failed",
+      "responses": 6,
+      "assertions": 17,
+      "failedAssertions": 9
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "EP-001",
+      "method": "GET",
+      "path": "/api/roles",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-002",
+      "method": "GET",
+      "path": "/api/roles/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-003",
+      "method": "POST",
+      "path": "/api/roles",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-004",
+      "method": "PUT",
+      "path": "/api/roles/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-005",
+      "method": "DELETE",
+      "path": "/api/roles/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-006",
+      "method": "GET",
+      "path": "/api/permissions",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-007",
+      "method": "GET",
+      "path": "/api/permissions/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-008",
+      "method": "POST",
+      "path": "/api/permissions",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-009",
+      "method": "PUT",
+      "path": "/api/permissions/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-010",
+      "method": "DELETE",
+      "path": "/api/permissions/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-011",
+      "method": "POST",
+      "path": "/api/role-permissions",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-012",
+      "method": "DELETE",
+      "path": "/api/role-permissions",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-013",
+      "method": "GET",
+      "path": "/api/role-permissions/role/{roleId}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-014",
+      "method": "POST",
+      "path": "/api/account-permissions",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-015",
+      "method": "DELETE",
+      "path": "/api/account-permissions",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-016",
+      "method": "GET",
+      "path": "/api/account-permissions/account/{accountId}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-017",
+      "method": "GET",
+      "path": "/api/branches",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-018",
+      "method": "GET",
+      "path": "/api/branches/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-019",
+      "method": "POST",
+      "path": "/api/branches",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-020",
+      "method": "PUT",
+      "path": "/api/branches/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-021",
+      "method": "DELETE",
+      "path": "/api/branches/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-022",
+      "method": "GET",
+      "path": "/api/room-types",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-023",
+      "method": "GET",
+      "path": "/api/room-types/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-024",
+      "method": "POST",
+      "path": "/api/room-types",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-025",
+      "method": "PUT",
+      "path": "/api/room-types/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-026",
+      "method": "DELETE",
+      "path": "/api/room-types/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-027",
+      "method": "GET",
+      "path": "/api/rooms",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-028",
+      "method": "GET",
+      "path": "/api/rooms/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-029",
+      "method": "POST",
+      "path": "/api/rooms",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-030",
+      "method": "PUT",
+      "path": "/api/rooms/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-031",
+      "method": "DELETE",
+      "path": "/api/rooms/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-032",
+      "method": "GET",
+      "path": "/api/rooms/{roomId}/beds",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-033",
+      "method": "POST",
+      "path": "/api/rooms/{roomId}/beds",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-034",
+      "method": "PUT",
+      "path": "/api/beds/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-035",
+      "method": "DELETE",
+      "path": "/api/beds/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-036",
+      "method": "POST",
+      "path": "/api/specialties",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-037",
+      "method": "GET",
+      "path": "/api/specialties",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-038",
+      "method": "GET",
+      "path": "/api/specialties/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-039",
+      "method": "PUT",
+      "path": "/api/specialties/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-040",
+      "method": "PATCH",
+      "path": "/api/specialties/{id}/deactivate",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-041",
+      "method": "GET",
+      "path": "/api/lab-tests",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-042",
+      "method": "GET",
+      "path": "/api/lab-tests/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-043",
+      "method": "POST",
+      "path": "/api/lab-tests",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-044",
+      "method": "PUT",
+      "path": "/api/lab-tests/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-045",
+      "method": "PATCH",
+      "path": "/api/lab-tests/{id}/deactivate",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-046",
+      "method": "GET",
+      "path": "/api/medical-services",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-047",
+      "method": "GET",
+      "path": "/api/medical-services/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-048",
+      "method": "POST",
+      "path": "/api/medical-services",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-049",
+      "method": "PUT",
+      "path": "/api/medical-services/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-050",
+      "method": "PATCH",
+      "path": "/api/medical-services/{id}/deactivate",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-051",
+      "method": "POST",
+      "path": "/api/consultation-fees",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-052",
+      "method": "GET",
+      "path": "/api/consultation-fees",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-053",
+      "method": "GET",
+      "path": "/api/consultation-fees/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-054",
+      "method": "PUT",
+      "path": "/api/consultation-fees/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-055",
+      "method": "PATCH",
+      "path": "/api/consultation-fees/{id}/deactivate",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-056",
+      "method": "GET",
+      "path": "/api/medicines",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-057",
+      "method": "GET",
+      "path": "/api/medicines/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-058",
+      "method": "POST",
+      "path": "/api/medicines",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-059",
+      "method": "PUT",
+      "path": "/api/medicines/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-060",
+      "method": "DELETE",
+      "path": "/api/medicines/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-061",
+      "method": "GET",
+      "path": "/api/medicine-lots",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-062",
+      "method": "GET",
+      "path": "/api/medicine-lots/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-063",
+      "method": "POST",
+      "path": "/api/medicine-lots",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-064",
+      "method": "PUT",
+      "path": "/api/medicine-lots/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-065",
+      "method": "DELETE",
+      "path": "/api/medicine-lots/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-066",
+      "method": "GET",
+      "path": "/api/prescriptions",
+      "executedCases": {
+        "java": [
+          {
+            "case": "PROBE-admin-pr",
+            "status": 404
+          }
+        ],
+        "local": [
+          {
+            "case": "PROBE-admin-pr",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-067",
+      "method": "GET",
+      "path": "/api/prescriptions/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-068",
+      "method": "GET",
+      "path": "/api/prescriptions/medical-record/{medicalRecordId}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-069",
+      "method": "POST",
+      "path": "/api/prescriptions",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-070",
+      "method": "PUT",
+      "path": "/api/prescriptions/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-071",
+      "method": "POST",
+      "path": "/api/prescriptions/{id}/dispense",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-072",
+      "method": "DELETE",
+      "path": "/api/prescriptions/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-073",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-074",
+      "method": "POST",
+      "path": "/api/auth/register/verification-email",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-075",
+      "method": "GET",
+      "path": "/api/auth/register/verification-email",
+      "executedCases": {
+        "java": [
+          {
+            "case": "PROBE-missing-query",
+            "status": 500
+          },
+          {
+            "case": "SMOKE-html",
+            "status": 200
+          }
+        ],
+        "local": [
+          {
+            "case": "PROBE-missing-query",
+            "status": 404
+          },
+          {
+            "case": "SMOKE-html",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-076",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "executedCases": {
+        "java": [
+          {
+            "case": "SMOKE-login",
+            "status": 200
+          }
+        ],
+        "local": [
+          {
+            "case": "SMOKE-login",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-077",
+      "method": "POST",
+      "path": "/api/auth/google",
+      "executedCases": {
+        "java": [
+          {
+            "case": "GOOGLE-empty",
+            "status": 400
+          },
+          {
+            "case": "GOOGLE-malformed",
+            "status": 400
+          }
+        ],
+        "local": [
+          {
+            "case": "GOOGLE-empty",
+            "status": 404
+          },
+          {
+            "case": "GOOGLE-malformed",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-078",
+      "method": "POST",
+      "path": "/api/auth/forgot-password",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-079",
+      "method": "POST",
+      "path": "/api/auth/reset-password",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-080",
+      "method": "POST",
+      "path": "/api/auth/change-password",
+      "executedCases": {
+        "java": [
+          {
+            "case": "PROBE-change-password",
+            "status": 403
+          },
+          {
+            "case": "PROBE-change-password-empty",
+            "status": 400
+          }
+        ],
+        "local": [
+          {
+            "case": "PROBE-change-password",
+            "status": 404
+          },
+          {
+            "case": "PROBE-change-password-empty",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-081",
+      "method": "GET",
+      "path": "/api/accounts",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-082",
+      "method": "GET",
+      "path": "/api/accounts/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-083",
+      "method": "POST",
+      "path": "/api/accounts",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-084",
+      "method": "PUT",
+      "path": "/api/accounts/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-085",
+      "method": "DELETE",
+      "path": "/api/accounts/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-086",
+      "method": "GET",
+      "path": "/api/accounts/me",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-087",
+      "method": "GET",
+      "path": "/api/doctors",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-088",
+      "method": "GET",
+      "path": "/api/doctors/{doctorId}",
+      "executedCases": {
+        "java": [
+          {
+            "case": "PROBE-doctor-boolean",
+            "status": 200
+          },
+          {
+            "case": "PROBE-doctor-reactivation",
+            "status": 200
+          }
+        ],
+        "local": [
+          {
+            "case": "PROBE-doctor-boolean",
+            "status": 404
+          },
+          {
+            "case": "PROBE-doctor-reactivation",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-089",
+      "method": "GET",
+      "path": "/api/doctors/me",
+      "executedCases": {
+        "java": [
+          {
+            "case": "ADMIN-doctor",
+            "status": 404
+          },
+          {
+            "case": "DENY-DOCTOR",
+            "status": 403
+          }
+        ],
+        "local": [
+          {
+            "case": "ADMIN-doctor",
+            "status": 404
+          },
+          {
+            "case": "DENY-DOCTOR",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-090",
+      "method": "PUT",
+      "path": "/api/doctors/me",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-091",
+      "method": "POST",
+      "path": "/api/doctors",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-092",
+      "method": "PUT",
+      "path": "/api/doctors/{doctorId}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-093",
+      "method": "DELETE",
+      "path": "/api/doctors/{doctorId}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-094",
+      "method": "GET",
+      "path": "/api/administrators",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-095",
+      "method": "GET",
+      "path": "/api/administrators/{adminId}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-096",
+      "method": "GET",
+      "path": "/api/administrators/me",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-097",
+      "method": "PUT",
+      "path": "/api/administrators/me",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-098",
+      "method": "POST",
+      "path": "/api/administrators",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-099",
+      "method": "PUT",
+      "path": "/api/administrators/{adminId}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-100",
+      "method": "DELETE",
+      "path": "/api/administrators/{adminId}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-101",
+      "method": "GET",
+      "path": "/api/receptionists",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-102",
+      "method": "GET",
+      "path": "/api/receptionists/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-103",
+      "method": "GET",
+      "path": "/api/receptionists/me",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-104",
+      "method": "PUT",
+      "path": "/api/receptionists/me",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-105",
+      "method": "POST",
+      "path": "/api/receptionists",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-106",
+      "method": "PUT",
+      "path": "/api/receptionists/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-107",
+      "method": "DELETE",
+      "path": "/api/receptionists/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-108",
+      "method": "GET",
+      "path": "/api/technicians",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-109",
+      "method": "GET",
+      "path": "/api/technicians/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-110",
+      "method": "GET",
+      "path": "/api/technicians/me",
+      "executedCases": {
+        "java": [
+          {
+            "case": "PROBE-admin-no-technician",
+            "status": 403
+          }
+        ],
+        "local": [
+          {
+            "case": "PROBE-admin-no-technician",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-111",
+      "method": "PUT",
+      "path": "/api/technicians/me",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-112",
+      "method": "POST",
+      "path": "/api/technicians",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-113",
+      "method": "PUT",
+      "path": "/api/technicians/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-114",
+      "method": "DELETE",
+      "path": "/api/technicians/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-115",
+      "method": "GET",
+      "path": "/api/pharmacists",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-116",
+      "method": "GET",
+      "path": "/api/pharmacists/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-117",
+      "method": "GET",
+      "path": "/api/pharmacists/me",
+      "executedCases": {
+        "java": [
+          {
+            "case": "PROBE-admin-no-pharmacist",
+            "status": 403
+          }
+        ],
+        "local": [
+          {
+            "case": "PROBE-admin-no-pharmacist",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-118",
+      "method": "PUT",
+      "path": "/api/pharmacists/me",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-119",
+      "method": "POST",
+      "path": "/api/pharmacists",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-120",
+      "method": "PUT",
+      "path": "/api/pharmacists/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-121",
+      "method": "DELETE",
+      "path": "/api/pharmacists/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-122",
+      "method": "GET",
+      "path": "/api/accountants",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-123",
+      "method": "GET",
+      "path": "/api/accountants/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-124",
+      "method": "GET",
+      "path": "/api/accountants/me",
+      "executedCases": {
+        "java": [
+          {
+            "case": "ADMIN-accountant",
+            "status": 500
+          },
+          {
+            "case": "DENY-ACCOUNTANT",
+            "status": 403
+          }
+        ],
+        "local": [
+          {
+            "case": "ADMIN-accountant",
+            "status": 404
+          },
+          {
+            "case": "DENY-ACCOUNTANT",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-125",
+      "method": "PUT",
+      "path": "/api/accountants/me",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-126",
+      "method": "PUT",
+      "path": "/api/accountants/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-127",
+      "method": "DELETE",
+      "path": "/api/accountants/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-128",
+      "method": "GET",
+      "path": "/api/patients",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-129",
+      "method": "GET",
+      "path": "/api/patients/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-130",
+      "method": "GET",
+      "path": "/api/patients/me",
+      "executedCases": {
+        "java": [
+          {
+            "case": "ADMIN-patient",
+            "status": 404
+          },
+          {
+            "case": "DENY-PATIENT",
+            "status": 403
+          }
+        ],
+        "local": [
+          {
+            "case": "ADMIN-patient",
+            "status": 404
+          },
+          {
+            "case": "DENY-PATIENT",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-131",
+      "method": "PUT",
+      "path": "/api/patients/me",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-132",
+      "method": "POST",
+      "path": "/api/patients",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-133",
+      "method": "PUT",
+      "path": "/api/patients/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-134",
+      "method": "DELETE",
+      "path": "/api/patients/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-135",
+      "method": "GET",
+      "path": "/api/patients/search",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-136",
+      "method": "GET",
+      "path": "/api/patient-insurances/patient/{patientId}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-137",
+      "method": "POST",
+      "path": "/api/patient-insurances",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-138",
+      "method": "PUT",
+      "path": "/api/patient-insurances/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-139",
+      "method": "DELETE",
+      "path": "/api/patient-insurances/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-140",
+      "method": "GET",
+      "path": "/api/payment-records",
+      "executedCases": {
+        "java": [
+          {
+            "case": "PROBE-admin-payment",
+            "status": 404
+          }
+        ],
+        "local": [
+          {
+            "case": "PROBE-admin-payment",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-141",
+      "method": "GET",
+      "path": "/api/payment-records/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-142",
+      "method": "POST",
+      "path": "/api/payment-records/medical-records/{medicalRecordId}/cash",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-143",
+      "method": "POST",
+      "path": "/api/payment-records/prescriptions/{prescriptionId}/cash",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-144",
+      "method": "POST",
+      "path": "/api/payment-records/medical-records/sepay/webhook",
+      "executedCases": {
+        "java": [
+          {
+            "case": "PROBE-public-medical-records",
+            "status": 400
+          }
+        ],
+        "local": [
+          {
+            "case": "PROBE-public-medical-records",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-145",
+      "method": "POST",
+      "path": "/api/payment-records/prescriptions/sepay/webhook",
+      "executedCases": {
+        "java": [
+          {
+            "case": "PROBE-public-prescriptions",
+            "status": 400
+          }
+        ],
+        "local": [
+          {
+            "case": "PROBE-public-prescriptions",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-146",
+      "method": "POST",
+      "path": "/api/doctor-schedules",
+      "executedCases": {
+        "java": [
+          {
+            "case": "CLAIM-tokenNoRoleDB",
+            "status": 403
+          },
+          {
+            "case": "CLAIM-tokenDBOverridesRole",
+            "status": 403
+          },
+          {
+            "case": "CLAIM-tokenClaimFallback",
+            "status": 403
+          },
+          {
+            "case": "BODY-01",
+            "status": 400
+          },
+          {
+            "case": "BODY-02",
+            "status": 400
+          },
+          {
+            "case": "BODY-03",
+            "status": 400
+          }
+        ],
+        "local": [
+          {
+            "case": "CLAIM-tokenNoRoleDB",
+            "status": 403
+          },
+          {
+            "case": "CLAIM-tokenDBOverridesRole",
+            "status": 403
+          },
+          {
+            "case": "CLAIM-tokenClaimFallback",
+            "status": 403
+          },
+          {
+            "case": "BODY-01",
+            "status": 400
+          },
+          {
+            "case": "BODY-02",
+            "status": 400
+          },
+          {
+            "case": "BODY-03",
+            "status": 400
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-147",
+      "method": "POST",
+      "path": "/api/doctor-schedules/import",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-148",
+      "method": "GET",
+      "path": "/api/doctor-schedules",
+      "executedCases": {
+        "java": [
+          {
+            "case": "AUTH-01",
+            "status": 401
+          },
+          {
+            "case": "AUTH-02",
+            "status": 401
+          },
+          {
+            "case": "AUTH-03",
+            "status": 401
+          },
+          {
+            "case": "AUTH-04",
+            "status": 401
+          },
+          {
+            "case": "ROLE-ADMIN",
+            "status": 200
+          },
+          {
+            "case": "ROLE-DOCTOR",
+            "status": 200
+          },
+          {
+            "case": "ROLE-PATIENT",
+            "status": 200
+          },
+          {
+            "case": "ROLE-RECEPTIONIST",
+            "status": 200
+          },
+          {
+            "case": "ROLE-TECHNICIAN",
+            "status": 403
+          },
+          {
+            "case": "ROLE-PHARMACIST",
+            "status": 403
+          },
+          {
+            "case": "ROLE-ACCOUNTANT",
+            "status": 403
+          },
+          {
+            "case": "READ-tokenNoRoleDB",
+            "status": 200
+          },
+          {
+            "case": "READ-tokenDBOverridesRole",
+            "status": 200
+          },
+          {
+            "case": "READ-tokenClaimFallback",
+            "status": 200
+          },
+          {
+            "case": "CLAIM-no-role-no-db",
+            "status": 403
+          },
+          {
+            "case": "PROBE-query-conversion",
+            "status": 500
+          }
+        ],
+        "local": [
+          {
+            "case": "AUTH-01",
+            "status": 401
+          },
+          {
+            "case": "AUTH-02",
+            "status": 401
+          },
+          {
+            "case": "AUTH-03",
+            "status": 401
+          },
+          {
+            "case": "AUTH-04",
+            "status": 401
+          },
+          {
+            "case": "ROLE-ADMIN",
+            "status": 200
+          },
+          {
+            "case": "ROLE-DOCTOR",
+            "status": 200
+          },
+          {
+            "case": "ROLE-PATIENT",
+            "status": 200
+          },
+          {
+            "case": "ROLE-RECEPTIONIST",
+            "status": 200
+          },
+          {
+            "case": "ROLE-TECHNICIAN",
+            "status": 403
+          },
+          {
+            "case": "ROLE-PHARMACIST",
+            "status": 403
+          },
+          {
+            "case": "ROLE-ACCOUNTANT",
+            "status": 403
+          },
+          {
+            "case": "READ-tokenNoRoleDB",
+            "status": 200
+          },
+          {
+            "case": "READ-tokenDBOverridesRole",
+            "status": 200
+          },
+          {
+            "case": "READ-tokenClaimFallback",
+            "status": 200
+          },
+          {
+            "case": "CLAIM-no-role-no-db",
+            "status": 403
+          },
+          {
+            "case": "PROBE-query-conversion",
+            "status": 500
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-149",
+      "method": "GET",
+      "path": "/api/doctor-schedules/{id}",
+      "executedCases": {
+        "java": [
+          {
+            "case": "BOOT-01",
+            "status": 200
+          },
+          {
+            "case": "PROBE-fraction",
+            "status": 200
+          }
+        ],
+        "local": [
+          {
+            "case": "BOOT-01",
+            "status": 200
+          },
+          {
+            "case": "PROBE-fraction",
+            "status": 200
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-150",
+      "method": "PUT",
+      "path": "/api/doctor-schedules/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-151",
+      "method": "DELETE",
+      "path": "/api/doctor-schedules/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-152",
+      "method": "POST",
+      "path": "/api/appointments",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-153",
+      "method": "POST",
+      "path": "/api/appointments/walk-in",
+      "executedCases": {
+        "java": [
+          {
+            "case": "ADMIN-receptionist",
+            "status": 404
+          }
+        ],
+        "local": [
+          {
+            "case": "ADMIN-receptionist",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-154",
+      "method": "GET",
+      "path": "/api/appointments/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-155",
+      "method": "GET",
+      "path": "/api/appointments",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-156",
+      "method": "POST",
+      "path": "/api/appointments/{id}/check-in",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-157",
+      "method": "POST",
+      "path": "/api/appointments/{id}/start",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-158",
+      "method": "POST",
+      "path": "/api/appointments/{id}/cancel",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-159",
+      "method": "POST",
+      "path": "/api/appointments/{id}/confirm-payment-manual",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-160",
+      "method": "POST",
+      "path": "/api/appointments/sepay/webhook",
+      "executedCases": {
+        "java": [
+          {
+            "case": "PUBLIC-webhook",
+            "status": 400
+          },
+          {
+            "case": "SMOKE-sepay",
+            "status": 200
+          },
+          {
+            "case": "SMOKE-sepay-duplicate",
+            "status": 200
+          }
+        ],
+        "local": [
+          {
+            "case": "PUBLIC-webhook",
+            "status": 400
+          },
+          {
+            "case": "SMOKE-sepay",
+            "status": 200
+          },
+          {
+            "case": "SMOKE-sepay-duplicate",
+            "status": 200
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-161",
+      "method": "POST",
+      "path": "/api/medical-records/from-appointment/{appointmentId}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-162",
+      "method": "GET",
+      "path": "/api/medical-records/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-163",
+      "method": "GET",
+      "path": "/api/medical-records",
+      "executedCases": {
+        "java": [
+          {
+            "case": "PROBE-admin-mr",
+            "status": 404
+          }
+        ],
+        "local": [
+          {
+            "case": "PROBE-admin-mr",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-164",
+      "method": "PUT",
+      "path": "/api/medical-records/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-165",
+      "method": "POST",
+      "path": "/api/medical-records/{id}/complete",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-166",
+      "method": "POST",
+      "path": "/api/medical-records/{id}/lock",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-167",
+      "method": "POST",
+      "path": "/api/lab-test-requests",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-168",
+      "method": "GET",
+      "path": "/api/lab-test-requests",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-169",
+      "method": "GET",
+      "path": "/api/lab-test-requests/{id}",
+      "executedCases": {
+        "java": [
+          {
+            "case": "PROBE-nested",
+            "status": 200
+          }
+        ],
+        "local": [
+          {
+            "case": "PROBE-nested",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-170",
+      "method": "PUT",
+      "path": "/api/lab-test-requests/{id}/status",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-171",
+      "method": "GET",
+      "path": "/api/lab-test-requests/medical-record/{medRecordId}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-172",
+      "method": "POST",
+      "path": "/api/lab-test-requests/{requestId}/results",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-173",
+      "method": "GET",
+      "path": "/api/lab-test-requests/{requestId}/results",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-174",
+      "method": "POST",
+      "path": "/api/lab-test-requests/{requestId}/upload-pdf",
+      "executedCases": {
+        "java": [
+          {
+            "case": "SMOKE-pdf-upload",
+            "status": 200
+          }
+        ],
+        "local": [
+          {
+            "case": "SMOKE-pdf-upload",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-175",
+      "method": "GET",
+      "path": "/api/lab-test-requests/{requestId}/download-pdf",
+      "executedCases": {
+        "java": [
+          {
+            "case": "SMOKE-pdf-download",
+            "status": 200
+          }
+        ],
+        "local": [
+          {
+            "case": "SMOKE-pdf-download",
+            "status": 404
+          }
+        ]
+      },
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-176",
+      "method": "PUT",
+      "path": "/api/lab-test-results/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-177",
+      "method": "POST",
+      "path": "/api/medical-service-requests",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-178",
+      "method": "GET",
+      "path": "/api/medical-service-requests",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-179",
+      "method": "GET",
+      "path": "/api/medical-service-requests/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-180",
+      "method": "PUT",
+      "path": "/api/medical-service-requests/{id}/status",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-181",
+      "method": "POST",
+      "path": "/api/medical-service-requests/{requestId}/results",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-182",
+      "method": "GET",
+      "path": "/api/medical-service-requests/{requestId}/results",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-183",
+      "method": "POST",
+      "path": "/api/medical-service-requests/{requestId}/upload-pdf",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-184",
+      "method": "GET",
+      "path": "/api/medical-service-requests/{requestId}/download-pdf",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-185",
+      "method": "PUT",
+      "path": "/api/medical-service-results/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-186",
+      "method": "GET",
+      "path": "/api/admission-requests",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-187",
+      "method": "GET",
+      "path": "/api/admission-requests/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-188",
+      "method": "GET",
+      "path": "/api/patients/{patientId}/admissions",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-189",
+      "method": "POST",
+      "path": "/api/admission-requests",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-190",
+      "method": "PUT",
+      "path": "/api/admission-requests/{id}/status",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-191",
+      "method": "GET",
+      "path": "/api/admission-requests/{admissionId}/records",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-192",
+      "method": "POST",
+      "path": "/api/admission-requests/{admissionId}/records",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-193",
+      "method": "PUT",
+      "path": "/api/admission-records/{id}",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    },
+    {
+      "id": "EP-194",
+      "method": "GET",
+      "path": "/api/reports/revenue",
+      "executedCases": {},
+      "note": "Execution of listed cases only; not full endpoint acceptance. Unlisted cases remain #19/#20."
+    }
+  ]
+}

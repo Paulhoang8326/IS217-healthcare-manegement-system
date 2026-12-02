@@ -1,0 +1,457 @@
+{
+  "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+  "description": "Only enumerated numeric fixture IDs are replaced by aliases. Status, headers, nulls, keys, array order, business numbers and timestamp precision remain exact.",
+  "cases": {
+    "BOOT-01": [
+      {
+        "path": "/body/doctorScheduleId",
+        "kind": "fixtureId",
+        "aliases": [
+          "schedule",
+          "scheduleLastSlot"
+        ]
+      },
+      {
+        "path": "/body/doctorId",
+        "kind": "fixtureId",
+        "aliases": [
+          "doctor"
+        ]
+      },
+      {
+        "path": "/body/specialtyId",
+        "kind": "fixtureId",
+        "aliases": [
+          "specialtyActive"
+        ]
+      },
+      {
+        "path": "/body/roomId",
+        "kind": "fixtureId",
+        "aliases": [
+          "room"
+        ]
+      },
+      {
+        "path": "/body/branchId",
+        "kind": "fixtureId",
+        "aliases": [
+          "branch"
+        ]
+      }
+    ],
+    "PROBE-fraction": [
+      {
+        "path": "/body/doctorScheduleId",
+        "kind": "fixtureId",
+        "aliases": [
+          "schedule",
+          "scheduleLastSlot"
+        ]
+      },
+      {
+        "path": "/body/doctorId",
+        "kind": "fixtureId",
+        "aliases": [
+          "doctor"
+        ]
+      },
+      {
+        "path": "/body/specialtyId",
+        "kind": "fixtureId",
+        "aliases": [
+          "specialtyActive"
+        ]
+      },
+      {
+        "path": "/body/roomId",
+        "kind": "fixtureId",
+        "aliases": [
+          "room"
+        ]
+      },
+      {
+        "path": "/body/branchId",
+        "kind": "fixtureId",
+        "aliases": [
+          "branch"
+        ]
+      }
+    ],
+    "SMOKE-login": [
+      {
+        "path": "/body/accessToken",
+        "kind": "jwt",
+        "ttlSeconds": 3600,
+        "clockSkewSeconds": 30,
+        "claims": {
+          "sub": "doctor@contract18.test",
+          "roleName": "DOCTOR"
+        },
+        "accountAlias": "accountDOCTOR"
+      }
+    ],
+    "PROBE-nested": [
+      {
+        "path": "/body/data/labTestRequestId",
+        "kind": "fixtureId",
+        "aliases": [
+          "labRequest2"
+        ]
+      },
+      {
+        "path": "/body/data/medRecordId",
+        "kind": "fixtureId",
+        "aliases": [
+          "recordcompleted"
+        ]
+      },
+      {
+        "path": "/body/data/items/*/labTestId",
+        "kind": "fixtureId",
+        "aliases": [
+          "lab"
+        ]
+      }
+    ],
+    "SMOKE-sepay": [
+      {
+        "path": "/body/appointmentId",
+        "kind": "fixtureId",
+        "aliases": [
+          "appointmentonline"
+        ]
+      }
+    ],
+    "SMOKE-sepay-duplicate": [
+      {
+        "path": "/body/appointmentId",
+        "kind": "fixtureId",
+        "aliases": [
+          "appointmentonline"
+        ]
+      }
+    ],
+    "SMOKE-pdf-download": [
+      {
+        "path": "/headers/content-disposition",
+        "kind": "fixtureFilename",
+        "aliases": [
+          "labRequest2"
+        ]
+      }
+    ],
+    "PROBE-doctor-boolean": [
+      {
+        "path": "/body/doctorId",
+        "kind": "fixtureId",
+        "aliases": [
+          "doctor"
+        ]
+      },
+      {
+        "path": "/body/accountId",
+        "kind": "fixtureId",
+        "aliases": [
+          "accountDOCTOR"
+        ]
+      },
+      {
+        "path": "/body/specialtyId",
+        "kind": "fixtureId",
+        "aliases": [
+          "specialtyActive"
+        ]
+      }
+    ],
+    "PROBE-doctor-reactivation": [
+      {
+        "path": "/body/doctorId",
+        "kind": "fixtureId",
+        "aliases": [
+          "doctorInactive"
+        ]
+      },
+      {
+        "path": "/body/accountId",
+        "kind": "fixtureId",
+        "aliases": [
+          "inactiveAccount"
+        ]
+      },
+      {
+        "path": "/body/specialtyId",
+        "kind": "fixtureId",
+        "aliases": [
+          "specialtyActive"
+        ]
+      }
+    ],
+    "ROLE-ADMIN": [
+      {
+        "path": "/body/*/doctorScheduleId",
+        "kind": "fixtureId",
+        "aliases": [
+          "schedule",
+          "scheduleLastSlot"
+        ]
+      },
+      {
+        "path": "/body/*/doctorId",
+        "kind": "fixtureId",
+        "aliases": [
+          "doctor"
+        ]
+      },
+      {
+        "path": "/body/*/specialtyId",
+        "kind": "fixtureId",
+        "aliases": [
+          "specialtyActive"
+        ]
+      },
+      {
+        "path": "/body/*/roomId",
+        "kind": "fixtureId",
+        "aliases": [
+          "room"
+        ]
+      },
+      {
+        "path": "/body/*/branchId",
+        "kind": "fixtureId",
+        "aliases": [
+          "branch"
+        ]
+      }
+    ],
+    "ROLE-DOCTOR": [
+      {
+        "path": "/body/*/doctorScheduleId",
+        "kind": "fixtureId",
+        "aliases": [
+          "schedule",
+          "scheduleLastSlot"
+        ]
+      },
+      {
+        "path": "/body/*/doctorId",
+        "kind": "fixtureId",
+        "aliases": [
+          "doctor"
+        ]
+      },
+      {
+        "path": "/body/*/specialtyId",
+        "kind": "fixtureId",
+        "aliases": [
+          "specialtyActive"
+        ]
+      },
+      {
+        "path": "/body/*/roomId",
+        "kind": "fixtureId",
+        "aliases": [
+          "room"
+        ]
+      },
+      {
+        "path": "/body/*/branchId",
+        "kind": "fixtureId",
+        "aliases": [
+          "branch"
+        ]
+      }
+    ],
+    "ROLE-PATIENT": [
+      {
+        "path": "/body/*/doctorScheduleId",
+        "kind": "fixtureId",
+        "aliases": [
+          "schedule",
+          "scheduleLastSlot"
+        ]
+      },
+      {
+        "path": "/body/*/doctorId",
+        "kind": "fixtureId",
+        "aliases": [
+          "doctor"
+        ]
+      },
+      {
+        "path": "/body/*/specialtyId",
+        "kind": "fixtureId",
+        "aliases": [
+          "specialtyActive"
+        ]
+      },
+      {
+        "path": "/body/*/roomId",
+        "kind": "fixtureId",
+        "aliases": [
+          "room"
+        ]
+      },
+      {
+        "path": "/body/*/branchId",
+        "kind": "fixtureId",
+        "aliases": [
+          "branch"
+        ]
+      }
+    ],
+    "ROLE-RECEPTIONIST": [
+      {
+        "path": "/body/*/doctorScheduleId",
+        "kind": "fixtureId",
+        "aliases": [
+          "schedule",
+          "scheduleLastSlot"
+        ]
+      },
+      {
+        "path": "/body/*/doctorId",
+        "kind": "fixtureId",
+        "aliases": [
+          "doctor"
+        ]
+      },
+      {
+        "path": "/body/*/specialtyId",
+        "kind": "fixtureId",
+        "aliases": [
+          "specialtyActive"
+        ]
+      },
+      {
+        "path": "/body/*/roomId",
+        "kind": "fixtureId",
+        "aliases": [
+          "room"
+        ]
+      },
+      {
+        "path": "/body/*/branchId",
+        "kind": "fixtureId",
+        "aliases": [
+          "branch"
+        ]
+      }
+    ],
+    "READ-tokenNoRoleDB": [
+      {
+        "path": "/body/*/doctorScheduleId",
+        "kind": "fixtureId",
+        "aliases": [
+          "schedule",
+          "scheduleLastSlot"
+        ]
+      },
+      {
+        "path": "/body/*/doctorId",
+        "kind": "fixtureId",
+        "aliases": [
+          "doctor"
+        ]
+      },
+      {
+        "path": "/body/*/specialtyId",
+        "kind": "fixtureId",
+        "aliases": [
+          "specialtyActive"
+        ]
+      },
+      {
+        "path": "/body/*/roomId",
+        "kind": "fixtureId",
+        "aliases": [
+          "room"
+        ]
+      },
+      {
+        "path": "/body/*/branchId",
+        "kind": "fixtureId",
+        "aliases": [
+          "branch"
+        ]
+      }
+    ],
+    "READ-tokenDBOverridesRole": [
+      {
+        "path": "/body/*/doctorScheduleId",
+        "kind": "fixtureId",
+        "aliases": [
+          "schedule",
+          "scheduleLastSlot"
+        ]
+      },
+      {
+        "path": "/body/*/doctorId",
+        "kind": "fixtureId",
+        "aliases": [
+          "doctor"
+        ]
+      },
+      {
+        "path": "/body/*/specialtyId",
+        "kind": "fixtureId",
+        "aliases": [
+          "specialtyActive"
+        ]
+      },
+      {
+        "path": "/body/*/roomId",
+        "kind": "fixtureId",
+        "aliases": [
+          "room"
+        ]
+      },
+      {
+        "path": "/body/*/branchId",
+        "kind": "fixtureId",
+        "aliases": [
+          "branch"
+        ]
+      }
+    ],
+    "READ-tokenClaimFallback": [
+      {
+        "path": "/body/*/doctorScheduleId",
+        "kind": "fixtureId",
+        "aliases": [
+          "schedule",
+          "scheduleLastSlot"
+        ]
+      },
+      {
+        "path": "/body/*/doctorId",
+        "kind": "fixtureId",
+        "aliases": [
+          "doctor"
+        ]
+      },
+      {
+        "path": "/body/*/specialtyId",
+        "kind": "fixtureId",
+        "aliases": [
+          "specialtyActive"
+        ]
+      },
+      {
+        "path": "/body/*/roomId",
+        "kind": "fixtureId",
+        "aliases": [
+          "room"
+        ]
+      },
+      {
+        "path": "/body/*/branchId",
+        "kind": "fixtureId",
+        "aliases": [
+          "branch"
+        ]
+      }
+    ]
+  }
+}

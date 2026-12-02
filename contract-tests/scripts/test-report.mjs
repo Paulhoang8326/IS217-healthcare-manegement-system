@@ -1,0 +1,11 @@
+import {spawnSync} from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import {root,writeJson} from './common.mjs';
+const files=fs.readdirSync(path.join(root,'tests')).filter(name=>name.endsWith('.test.mjs')).map(name=>path.join('tests',name));
+const result=spawnSync(process.execPath,['--test','--test-reporter=tap',...files],{cwd:root,encoding:'utf8',timeout:120000});
+const tap=(result.stdout??'')+(result.stderr??'');fs.mkdirSync(path.join(root,'reports'),{recursive:true});fs.writeFileSync(path.join(root,'reports','framework-tests.tap'),tap);
+const tests=Number(/^# tests (\d+)/m.exec(tap)?.[1]??0),failed=Number(/^# fail (\d+)/m.exec(tap)?.[1]??-1);
+const pass=result.status===0&&tests>0&&failed===0;
+writeJson(path.join(root,'reports','framework-tests.json'),{source:'node-test-runner',capturedAt:new Date().toISOString(),node:process.version,tests,failed,exitCode:result.status,pass,scope:'Framework/unit harness only; not Java/PHP parity'});
+console.log(`Framework ${tests} tests, ${failed} failed; ${pass?'PASS':'FAIL'}`);process.exitCode=pass?0:1;

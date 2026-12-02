@@ -1,0 +1,83 @@
+{
+  "provenance": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "11c1ddc3a665848d2c2ab1b8f65be93be776bb2cca3c747de91bb1b1a5ad88e9",
+    "startedAt": "2026-12-02T17:54:39.006Z",
+    "finishedAt": "2026-12-02T17:54:41.290Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ef305686b92e83c98bab41bc12535c9d7aa77f1cdf5ba827d6b3b9aed628b75d",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-02T17:53:31.253Z",
+    "assertions": 45,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "PROBE-doctor-boolean",
+      "PROBE-doctor-reactivation",
+      "PROBE-fraction",
+      "PROBE-nested",
+      "GOOGLE-empty",
+      "GOOGLE-malformed",
+      "PROBE-change-password",
+      "PROBE-change-password-empty",
+      "PROBE-query-conversion",
+      "PROBE-path-conversion",
+      "PROBE-missing-query",
+      "PROBE-admin-mr",
+      "PROBE-admin-pr",
+      "PROBE-admin-payment",
+      "PROBE-admin-no-technician",
+      "PROBE-admin-no-pharmacist",
+      "PROBE-public-medical-records",
+      "PROBE-public-prescriptions"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "doctorBoolean": {
+    "status": "observed",
+    "key": "active",
+    "value": true
+  },
+  "localDateTime": {
+    "status": "observed",
+    "value": "2026-12-01T10:20:30.123456",
+    "fractionDigits": 6
+  },
+  "statuses": {
+    "PROBE-doctor-boolean": 200,
+    "PROBE-doctor-reactivation": 200,
+    "PROBE-fraction": 200,
+    "PROBE-nested": 200,
+    "GOOGLE-empty": 400,
+    "GOOGLE-malformed": 400,
+    "PROBE-change-password": 403,
+    "PROBE-change-password-empty": 400,
+    "PROBE-query-conversion": 500,
+    "PROBE-path-conversion": 500,
+    "PROBE-missing-query": 500,
+    "PROBE-admin-mr": 404,
+    "PROBE-admin-pr": 404,
+    "PROBE-admin-payment": 404,
+    "PROBE-admin-no-technician": 403,
+    "PROBE-admin-no-pharmacist": 403,
+    "PROBE-public-medical-records": 400,
+    "PROBE-public-prescriptions": 400
+  },
+  "doctorReadOnlyPersistence": {
+    "source": "live-database",
+    "target": "java",
+    "observedAt": "2026-12-02T17:54:41.659Z",
+    "fixtureAlias": "doctorInactive",
+    "initialFixtureActive": 0,
+    "afterGetByIdActive": 0,
+    "note": "Run after runtime-probes and before another seed; observes persistence, not just response."
+  },
+  "note": "Observed Java output only. Whole-second contract differences must remain visible in comparison."
+}
