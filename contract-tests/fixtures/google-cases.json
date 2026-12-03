@@ -1,0 +1,5 @@
+{
+  "empty": {"idToken":"", "expectedStatus":400,"expectedFormat":"json","scope":"DTO rejection, verifier is not reached"},
+  "malformed": {"idToken":"contract18-malformed-not-a-jwt","expectedStatus":400,"expectedFormat":"text","scope":"Local parser rejects malformed input; no valid Google credential"},
+  "validGoogleToken": {"status":"blocked","requires":["OAuth web client ID with test audience","Dedicated Google test account and consent","Unexpired ID token in a private ignored file","Application restarted with the same audience","PII-safe capture policy"],"scope":"Signature/audience/expiry and existing/link/new-account successful paths are NOT verified by the negative fixtures"}
+}

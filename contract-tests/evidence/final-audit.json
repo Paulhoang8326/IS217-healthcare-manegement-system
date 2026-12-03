@@ -1,0 +1,88 @@
+{
+  "auditedAt": "2026-12-02T17:54:59.297Z",
+  "source": "evidence-consistency-audit",
+  "technicalChecksPassed": true,
+  "scope": "Framework/evidence verification, not full module or provider acceptance",
+  "items": [
+    {
+      "item": 1,
+      "status": "regression-tested",
+      "evidence": "charset/raw bytes + invalid UTF-8 tests"
+    },
+    {
+      "item": 2,
+      "status": "verified",
+      "evidence": "coherent billing/invoices + full DB readback"
+    },
+    {
+      "item": 3,
+      "status": "verified",
+      "evidence": "two complete resets on each DB, cross-DB equality and rejected price mutation"
+    },
+    {
+      "item": 4,
+      "status": "live-java-verified",
+      "evidence": "valid DTO guards, ADMIN inheritance and unrelated-role rejection"
+    },
+    {
+      "item": 5,
+      "status": "implemented-and-tested",
+      "evidence": "JWT live signature/claims/TTL projection; timestamp/order/UUID/code rules regression-tested"
+    },
+    {
+      "item": 6,
+      "status": "live-java-verified",
+      "evidence": "nested request/items/null/keys/numbers probe"
+    },
+    {
+      "item": 7,
+      "status": "blocked",
+      "evidence": "Google negative fixtures executed; positive OAuth NOT verified",
+      "missingInputs": [
+        "OAuth web client ID/audience in .runtime/google-test.json",
+        "Dedicated test account and consent confirmation",
+        "Unexpired matching-audience Google ID token in private config (structural check only)",
+        "PII-safe positive-smoke capture policy"
+      ]
+    },
+    {
+      "item": 8,
+      "status": "verified",
+      "evidence": "before/after Docker inspection proves new volumes; pinned source/JAR chain, schema and readiness",
+      "volumeFreshness": {
+        "status": "verified-new",
+        "volumes": [
+          "healthcare-contract18-clean-dec03c_mysql18",
+          "healthcare-contract18-clean-dec03c_oracle18",
+          "healthcare-contract18-clean-dec03c_phpvendor18"
+        ],
+        "runId": "45fd34fd-8b8c-4791-a020-5d71f05887c2"
+      }
+    }
+  ],
+  "phpFailures": [
+    {
+      "collection": "bootstrap",
+      "assertionFailures": 14,
+      "parity": false
+    },
+    {
+      "collection": "runtime-probes",
+      "assertionFailures": 31,
+      "parity": false
+    },
+    {
+      "collection": "controlled-smoke",
+      "assertionFailures": 9,
+      "parity": false
+    }
+  ],
+  "readyForFullAcceptance": false,
+  "blockers": [
+    "Google: OAuth web client ID/audience in .runtime/google-test.json",
+    "Google: Dedicated test account and consent confirmation",
+    "Google: Unexpired matching-audience Google ID token in private config (structural check only)",
+    "Google: PII-safe positive-smoke capture policy",
+    "PHP parity remains failed; do not fix outside #18 or normalize away differences"
+  ]
+}

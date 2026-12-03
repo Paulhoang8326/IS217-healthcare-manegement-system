@@ -1,0 +1,75 @@
+{
+  "source": "local-cli-exit-codes",
+  "checkedAt": "2026-12-02T17:54:59.310Z",
+  "results": [
+    {
+      "command": "node scripts/run.mjs java bootstrap",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/run.mjs local bootstrap",
+      "exitCode": 1
+    },
+    {
+      "command": "node scripts/run.mjs java runtime-probes",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/doctor-state.mjs java",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/run.mjs local runtime-probes",
+      "exitCode": 1
+    },
+    {
+      "command": "node scripts/doctor-state.mjs local",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/observations.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/run.mjs java controlled-smoke",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/run.mjs local controlled-smoke",
+      "exitCode": 1
+    },
+    {
+      "command": "node scripts/mail-smoke.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/google-readiness.mjs",
+      "exitCode": 2
+    },
+    {
+      "command": "node scripts/compare.mjs bootstrap",
+      "exitCode": 1
+    },
+    {
+      "command": "node scripts/compare.mjs runtime-probes",
+      "exitCode": 1
+    },
+    {
+      "command": "node scripts/compare.mjs controlled-smoke",
+      "exitCode": 1
+    },
+    {
+      "command": "node scripts/test-report.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/status.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/final-audit.mjs",
+      "exitCode": 0
+    }
+  ],
+  "scope": "Exit codes recorded individually; failed PHP comparisons and Google blockers remain failures/blockers."
+}

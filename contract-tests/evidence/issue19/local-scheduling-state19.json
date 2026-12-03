@@ -1,0 +1,129 @@
+{
+  "target": "local",
+  "suite": "scheduling",
+  "source": "live-database-readback",
+  "collectionHash": "627d46846e69e7cc9e337032703d669fbce484b72c2531e6f9c023a3347d1b3b",
+  "manifestHash": "1d232f68d64fec9d409a9858902b3287b84c959e3a7b24796b9915011d930d01",
+  "checkedAt": "2026-12-03T08:55:32.398Z",
+  "checks": [
+    {
+      "name": "import CHECK and duplicate failures rollback every data row",
+      "pass": true,
+      "expected": [
+        [
+          11
+        ]
+      ],
+      "actual": [
+        [
+          11
+        ]
+      ]
+    },
+    {
+      "name": "doctor/account activation persists: doctorInactive",
+      "pass": false,
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      1,\n-     1\n    ]\n  ]\n",
+      "expected": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "doctor/account activation persists: s19DoctorFallback",
+      "pass": false,
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      1,\n-     1\n    ]\n  ]\n",
+      "expected": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "account lookup is not an accidental doctor-ID match",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "account fallback create/update preserves counters and versions",
+      "pass": true,
+      "expected": [
+        [
+          45,
+          0,
+          0,
+          1,
+          "CT19-fallback-updated"
+        ]
+      ],
+      "actual": [
+        [
+          45,
+          0,
+          0,
+          1,
+          "CT19-fallback-updated"
+        ]
+      ]
+    },
+    {
+      "name": "failed update/delete preserve booked schedule",
+      "pass": true,
+      "expected": [
+        [
+          50,
+          17,
+          17,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          50,
+          17,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "create then update preserve identity and commit note=null",
+      "pass": true,
+      "expected": [
+        [
+          60,
+          0,
+          0,
+          null,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          60,
+          0,
+          0,
+          null,
+          1
+        ]
+      ]
+    }
+  ],
+  "passed": 5,
+  "failed": 2,
+  "pass": false
+}

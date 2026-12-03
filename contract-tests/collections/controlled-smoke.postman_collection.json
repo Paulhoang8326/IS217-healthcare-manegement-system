@@ -1,0 +1,218 @@
+{
+  "info": {
+    "name": "Issue 18 controlled smoke",
+    "description": "Baseline b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8; synthetic fixture issue18-v2. Full collections: #19/#20.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!/^https?:\\/\\/(127\\.0\\.0\\.1|localhost|\\[::1\\])(?::\\d+)?$/.test(pm.environment.get('baseUrl') || '')) throw new Error('Loopback test origin required');",
+          "if (pm.environment.get('fixtureVersion') !== 'issue18-v2' || pm.environment.get('fixtureReady') !== 'true') throw new Error('Seed fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "SMOKE-login BCrypt and JWT semantic fixture smoke",
+      "id": "SMOKE-login",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"doctor@contract18.test\",\"password\":\"{{fixturePassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });",
+              "pm.test('Auth response shape',()=>{pm.expect(pm.response.json()).to.have.all.keys('accessToken','role');pm.expect(pm.response.json().role).to.eql('DOCTOR');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "SMOKE-html synthetic email verification HTML",
+      "id": "SMOKE-html",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/register/verification-email?token={{tokenVerification}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/html(?:;|$)/i); });",
+              "pm.test('HTML document',()=>pm.expect(pm.response.text()).to.include('<!DOCTYPE html>'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "SMOKE-pdf-upload synthetic PDF upload",
+      "id": "SMOKE-pdf-upload",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{labRequest2}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/probe.pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "SMOKE-pdf-download PDF bytes and headers",
+      "id": "SMOKE-pdf-download",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{labRequest2}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/pdf(?:;|$)/i); });",
+              "pm.test('PDF signature',()=>pm.expect(pm.response.text().slice(0,5)).to.eql('%PDF-'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "SMOKE-sepay synthetic SePay callback (no bank transfer)",
+      "id": "SMOKE-sepay",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/appointments/sepay/webhook",
+        "header": [
+          {
+            "key": "X-Secret-Key",
+            "value": "{{webhookSecret}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"id\":180018,\"gateway\":\"SEPAY\",\"content\":\"APT-CT180001\",\"transferType\":\"in\",\"accountNumber\":\"001800180018\",\"transferAmount\":150000,\"transactionDate\":\"2026-12-01T10:20:30+07:00\" }"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });",
+              "pm.test('fixture appointment',()=>pm.expect(pm.response.json().appointmentId).to.eql(Number(pm.environment.get('appointmentonline'))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "SMOKE-sepay-duplicate synthetic SePay callback (no bank transfer)",
+      "id": "SMOKE-sepay-duplicate",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/appointments/sepay/webhook",
+        "header": [
+          {
+            "key": "X-Secret-Key",
+            "value": "{{webhookSecret}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"id\":180018,\"gateway\":\"SEPAY\",\"content\":\"APT-CT180001\",\"transferType\":\"in\",\"accountNumber\":\"001800180018\",\"transferAmount\":150000,\"transactionDate\":\"2026-12-01T10:20:30+07:00\" }"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });",
+              "pm.test('fixture appointment',()=>pm.expect(pm.response.json().appointmentId).to.eql(Number(pm.environment.get('appointmentonline'))));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

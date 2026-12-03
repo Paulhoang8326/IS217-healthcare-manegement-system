@@ -1,0 +1,12 @@
+{
+  "source": "actual-node-child-process",
+  "runs": [
+    {
+      "target": "local",
+      "suite": "admission",
+      "exitCode": 1,
+      "signal": null,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+name: healthcare-contract18
+services:
+  mysql:
+    image: mysql:8.0
+    command: [--transaction-isolation=READ-COMMITTED, --character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${CONTRACT_DB_PASSWORD:?Run prepare fixtures first}
+      MYSQL_DATABASE: healthcare_contract18
+      MYSQL_USER: contract18
+      MYSQL_PASSWORD: ${CONTRACT_DB_PASSWORD}
+    ports: ['127.0.0.1:13318:3306']
+    volumes: [mysql18:/var/lib/mysql]
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysqladmin ping -h localhost -u root --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 40
+  oracle:
+    profiles: [java]
+    image: container-registry.oracle.com/database/express:21.3.0-xe
+    environment:
+      ORACLE_PWD: ${CONTRACT_DB_PASSWORD}
+      ORACLE_CHARACTERSET: AL32UTF8
+    ports: ['127.0.0.1:15218:1521']
+    volumes: [oracle18:/opt/oracle/oradata]
+    shm_size: 1gb
+  php:
+    image: healthcare-contract18-php:local
+    build:
+      context: ${CONTRACT_REPO_ROOT:?Run prepare fixtures}/backend
+    working_dir: /app/backend
+    command: [php, artisan, serve, --no-reload, --host=0.0.0.0, --port=8000]
+    ports: ['127.0.0.1:18018:8000']
+    volumes:
+      - ${CONTRACT_REPO_ROOT}:/app:ro
+      - ./.runtime/php/storage:/app/backend/storage
+      - ./.runtime/php/cache:/app/backend/bootstrap/cache
+      - phpvendor18:/app/backend/vendor
+    environment:
+      APP_NAME: Contract18
+      APP_ENV: testing
+      APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      APP_DEBUG: 'false'
+      APP_URL: http://127.0.0.1:18018
+      APP_LOCALE: en
+      APP_FALLBACK_LOCALE: en
+      APP_MAINTENANCE_DRIVER: file
+      LOG_CHANNEL: single
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: '3306'
+      DB_DATABASE: healthcare_contract18
+      DB_USERNAME: contract18
+      DB_PASSWORD: ${CONTRACT_DB_PASSWORD}
+      DB_URL: ''
+      CACHE_STORE: file
+      SESSION_DRIVER: file
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: log
+      FILESYSTEM_DISK: local
+      JWT_SECRET: ${CONTRACT_JWT_SECRET}
+      JWT_ACCESS_TOKEN_EXPIRATION_MS: '3600000'
+      JWT_VERIFICATION_TOKEN_EXPIRATION_MS: '3600000'
+      SEPAY_WEBHOOK_SECRET: ${CONTRACT_SEPAY_SECRET}
+      SEPAY_ACCOUNT_NUMBER: '001800180018'
+      GOOGLE_CLIENT_ID: ${CONTRACT_GOOGLE_CLIENT_ID:-contract18.invalid}
+      COMPOSER_PROCESS_TIMEOUT: '900'
+    depends_on:
+      mysql:
+        condition: service_healthy
+volumes:
+  mysql18:
+  oracle18:
+  phpvendor18:

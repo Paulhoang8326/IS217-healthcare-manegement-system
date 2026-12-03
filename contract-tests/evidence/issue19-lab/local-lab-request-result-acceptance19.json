@@ -1,0 +1,15 @@
+{
+  "target": "local",
+  "suite": "lab-request-result",
+  "source": "live-http-db-and-controlled-files",
+  "responses": 147,
+  "assertions": 513,
+  "assertionFailures": 431,
+  "httpPassed": false,
+  "statePassed": false,
+  "files": {
+    "inspected": false,
+    "pass": null
+  },
+  "pass": false
+}

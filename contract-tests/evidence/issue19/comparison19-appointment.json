@@ -1,0 +1,1911 @@
+{
+  "compared": 171,
+  "differences": [
+    {
+      "id": "SA19-152-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-154-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-154-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-154-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-154-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-154-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-154-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-154-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-154-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-155-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        appointmentCode: 'APT-CT180001',\n        appointmentId: {\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientWalkIn',\n          type: 'number'\n        },\n        patientName: 'Contract Walk In',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientdraft',\n          type: 'number'\n        },\n        patientName: 'Contract draft',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientinProgress',\n          type: 'number'\n        },\n        patientName: 'Contract inProgress',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientcompleted',\n          type: 'number'\n        },\n        patientName: 'Contract completed',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientlocked',\n          type: 'number'\n        },\n        patientName: 'Contract locked',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientadmission',\n          type: 'number'\n        },\n        patientName: 'Contract admission',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/appointmentId': 'fixture:appointmentonline',\n      '/0/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/0/createdAt",
+        "/body/1/createdAt",
+        "/body/1/paidAt",
+        "/body/2/createdAt",
+        "/body/2/paidAt",
+        "/body/3/createdAt",
+        "/body/3/paidAt",
+        "/body/4/createdAt",
+        "/body/4/paidAt",
+        "/body/5/createdAt",
+        "/body/5/paidAt",
+        "/body/6/createdAt",
+        "/body/6/paidAt"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-155-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        appointmentCode: 'APT-CT180001',\n        appointmentId: {\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientWalkIn',\n          type: 'number'\n        },\n        patientName: 'Contract Walk In',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientdraft',\n          type: 'number'\n        },\n        patientName: 'Contract draft',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientinProgress',\n          type: 'number'\n        },\n        patientName: 'Contract inProgress',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientcompleted',\n          type: 'number'\n        },\n        patientName: 'Contract completed',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientlocked',\n          type: 'number'\n        },\n        patientName: 'Contract locked',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientadmission',\n          type: 'number'\n        },\n        patientName: 'Contract admission',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/appointmentId': 'fixture:appointmentonline',\n      '/0/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/0/createdAt",
+        "/body/1/createdAt",
+        "/body/1/paidAt",
+        "/body/2/createdAt",
+        "/body/2/paidAt",
+        "/body/3/createdAt",
+        "/body/3/paidAt",
+        "/body/4/createdAt",
+        "/body/4/paidAt",
+        "/body/5/createdAt",
+        "/body/5/paidAt",
+        "/body/6/createdAt",
+        "/body/6/paidAt"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-155-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        appointmentCode: 'APT-CT180001',\n        appointmentId: {\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientWalkIn',\n          type: 'number'\n        },\n        patientName: 'Contract Walk In',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientdraft',\n          type: 'number'\n        },\n        patientName: 'Contract draft',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientinProgress',\n          type: 'number'\n        },\n        patientName: 'Contract inProgress',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientcompleted',\n          type: 'number'\n        },\n        patientName: 'Contract completed',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientlocked',\n          type: 'number'\n        },\n        patientName: 'Contract locked',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientadmission',\n          type: 'number'\n        },\n        patientName: 'Contract admission',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/appointmentId': 'fixture:appointmentonline',\n      '/0/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/0/createdAt",
+        "/body/1/createdAt",
+        "/body/1/paidAt",
+        "/body/2/createdAt",
+        "/body/2/paidAt",
+        "/body/3/createdAt",
+        "/body/3/paidAt",
+        "/body/4/createdAt",
+        "/body/4/paidAt",
+        "/body/5/createdAt",
+        "/body/5/paidAt",
+        "/body/6/createdAt",
+        "/body/6/paidAt"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-155-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        appointmentCode: 'APT-CT180001',\n        appointmentId: {\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientWalkIn',\n          type: 'number'\n        },\n        patientName: 'Contract Walk In',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientdraft',\n          type: 'number'\n        },\n        patientName: 'Contract draft',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientinProgress',\n          type: 'number'\n        },\n        patientName: 'Contract inProgress',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientcompleted',\n          type: 'number'\n        },\n        patientName: 'Contract completed',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientlocked',\n          type: 'number'\n        },\n        patientName: 'Contract locked',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientadmission',\n          type: 'number'\n        },\n        patientName: 'Contract admission',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/appointmentId': 'fixture:appointmentonline',\n      '/0/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/0/createdAt",
+        "/body/1/createdAt",
+        "/body/1/paidAt",
+        "/body/2/createdAt",
+        "/body/2/paidAt",
+        "/body/3/createdAt",
+        "/body/3/paidAt",
+        "/body/4/createdAt",
+        "/body/4/paidAt",
+        "/body/5/createdAt",
+        "/body/5/paidAt",
+        "/body/6/createdAt",
+        "/body/6/paidAt"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-155-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        appointmentCode: 'APT-CT180001',\n        appointmentId: {\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientWalkIn',\n          type: 'number'\n        },\n        patientName: 'Contract Walk In',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientdraft',\n          type: 'number'\n        },\n        patientName: 'Contract draft',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientinProgress',\n          type: 'number'\n        },\n        patientName: 'Contract inProgress',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientcompleted',\n          type: 'number'\n        },\n        patientName: 'Contract completed',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientlocked',\n          type: 'number'\n        },\n        patientName: 'Contract locked',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientadmission',\n          type: 'number'\n        },\n        patientName: 'Contract admission',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/appointmentId': 'fixture:appointmentonline',\n      '/0/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/0/createdAt",
+        "/body/1/createdAt",
+        "/body/1/paidAt",
+        "/body/2/createdAt",
+        "/body/2/paidAt",
+        "/body/3/createdAt",
+        "/body/3/paidAt",
+        "/body/4/createdAt",
+        "/body/4/paidAt",
+        "/body/5/createdAt",
+        "/body/5/paidAt",
+        "/body/6/createdAt",
+        "/body/6/paidAt"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-155-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        appointmentCode: 'APT-CT180001',\n        appointmentId: {\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientWalkIn',\n          type: 'number'\n        },\n        patientName: 'Contract Walk In',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientdraft',\n          type: 'number'\n        },\n        patientName: 'Contract draft',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientinProgress',\n          type: 'number'\n        },\n        patientName: 'Contract inProgress',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientcompleted',\n          type: 'number'\n        },\n        patientName: 'Contract completed',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientlocked',\n          type: 'number'\n        },\n        patientName: 'Contract locked',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientadmission',\n          type: 'number'\n        },\n        patientName: 'Contract admission',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/appointmentId': 'fixture:appointmentonline',\n      '/0/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/0/createdAt",
+        "/body/1/createdAt",
+        "/body/1/paidAt",
+        "/body/2/createdAt",
+        "/body/2/paidAt",
+        "/body/3/createdAt",
+        "/body/3/paidAt",
+        "/body/4/createdAt",
+        "/body/4/paidAt",
+        "/body/5/createdAt",
+        "/body/5/paidAt",
+        "/body/6/createdAt",
+        "/body/6/paidAt"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-155-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        appointmentCode: 'APT-CT180001',\n        appointmentId: {\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientWalkIn',\n          type: 'number'\n        },\n        patientName: 'Contract Walk In',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientdraft',\n          type: 'number'\n        },\n        patientName: 'Contract draft',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientinProgress',\n          type: 'number'\n        },\n        patientName: 'Contract inProgress',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientcompleted',\n          type: 'number'\n        },\n        patientName: 'Contract completed',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientlocked',\n          type: 'number'\n        },\n        patientName: 'Contract locked',\n...\n        checkedInAt: null,\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        doctorId: {\n          '$fixture': 'doctor',\n          type: 'number'\n        },\n        doctorName: 'Contract Doctor',\n...\n        initialSymptoms: 'Synthetic symptoms',\n+       paidAt: '2026-12-01T10:20:30.123456',\n-       paidAt: '2026-12-01T10:20:30',\n        patientId: {\n          '$fixture': 'patientadmission',\n          type: 'number'\n        },\n        patientName: 'Contract admission',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/appointmentId': 'fixture:appointmentonline',\n      '/0/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/0/createdAt",
+        "/body/1/createdAt",
+        "/body/1/paidAt",
+        "/body/2/createdAt",
+        "/body/2/paidAt",
+        "/body/3/createdAt",
+        "/body/3/paidAt",
+        "/body/4/createdAt",
+        "/body/4/paidAt",
+        "/body/5/createdAt",
+        "/body/5/paidAt",
+        "/body/6/createdAt",
+        "/body/6/paidAt"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-155-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-156-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-156-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-156-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-156-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-156-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-156-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-156-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-156-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-157-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-157-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-157-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-157-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-157-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-157-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-157-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-157-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-155-parameter-parse",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: \"An unexpected error occurred: Method parameter 'status': Failed to convert value of type 'java.lang.String' to required type 'com.healthcare.backend.entity.enums.AppointmentStatus'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam com.healthcare.backend.entity.enums.AppointmentStatus] for value [pending]\",\n-   body: \"An unexpected error occurred: Method parameter 'status': Failed to convert value of type 'java.lang.String' to required type 'com.healthcare.backend.entity.enums.AppointmentStatus'; Failed to convert from type [java.lang.String] to type [com.healthcare.backend.entity.enums.AppointmentStatus] for value [pending]\",\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnc3RhdHVzJzogRmFpbGVkIHRvIGNvbnZlcnQgdmFsdWUgb2YgdHlwZSAnamF2YS5sYW5nLlN0cmluZycgdG8gcmVxdWlyZWQgdHlwZSAnY29tLmhlYWx0aGNhcmUuYmFja2VuZC5lbnRpdHkuZW51bXMuQXBwb2ludG1lbnRTdGF0dXMnOyBGYWlsZWQgdG8gY29udmVydCBmcm9tIHR5cGUgW2phdmEubGFuZy5TdHJpbmddIHRvIHR5cGUgW0Bvcmcuc3ByaW5nZnJhbWV3b3JrLndlYi5iaW5kLmFubm90YXRpb24uUmVxdWVzdFBhcmFtIGNvbS5oZWFsdGhjYXJlLmJhY2tlbmQuZW50aXR5LmVudW1zLkFwcG9pbnRtZW50U3RhdHVzXSBmb3IgdmFsdWUgW3BlbmRpbmdd',\n-   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnc3RhdHVzJzogRmFpbGVkIHRvIGNvbnZlcnQgdmFsdWUgb2YgdHlwZSAnamF2YS5sYW5nLlN0cmluZycgdG8gcmVxdWlyZWQgdHlwZSAnY29tLmhlYWx0aGNhcmUuYmFja2VuZC5lbnRpdHkuZW51bXMuQXBwb2ludG1lbnRTdGF0dXMnOyBGYWlsZWQgdG8gY29udmVydCBmcm9tIHR5cGUgW2phdmEubGFuZy5TdHJpbmddIHRvIHR5cGUgW2NvbS5oZWFsdGhjYXJlLmJhY2tlbmQuZW50aXR5LmVudW1zLkFwcG9pbnRtZW50U3RhdHVzXSBmb3IgdmFsdWUgW3BlbmRpbmdd',\n    status: 500\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-154-parameter-parse",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: `An unexpected error occurred: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"not-a-number\"`,\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnaWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJub3QtYS1udW1iZXIi',\n    status: 500\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      doctorScheduleId: 'Doctor schedule id must not be null',\n      initialSymptoms: 'Initial symptoms must not be blank',\n      patientId: 'Patient id must not be null',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-wrong-date-body",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-validation-initialSymptoms-4001",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      initialSymptoms: 'Initial symptoms must not exceed 4000 characters'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-validation-visitReason-501",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      visitReason: 'Visit reason must not exceed 500 characters'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-validation-initialSymptoms-3",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      initialSymptoms: 'Initial symptoms must not be blank'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-inactive",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient not found with id: {{patientInactive}}',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDoge3twYXRpZW50SW5hY3RpdmV9fQ==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-missing-schedule",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Doctor schedule not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'RG9jdG9yIHNjaGVkdWxlIG5vdCBmb3VuZCB3aXRoIGlkOiAyMTQwMDAwMDAy',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-missing-fee",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Consultation fee not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'Q29uc3VsdGF0aW9uIGZlZSBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-inactive-fee",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Consultation fee is inactive',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'Q29uc3VsdGF0aW9uIGZlZSBpcyBpbmFjdGl2ZQ==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-active-appointment",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient already has an active appointment',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBhbHJlYWR5IGhhcyBhbiBhY3RpdmUgYXBwb2ludG1lbnQ=',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-full",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Doctor schedule is full',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'RG9jdG9yIHNjaGVkdWxlIGlzIGZ1bGw=',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-past",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Doctor schedule has expired',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'RG9jdG9yIHNjaGVkdWxlIGhhcyBleHBpcmVk',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      doctorScheduleId: 'Doctor schedule id must not be null',\n      initialSymptoms: 'Initial symptoms must not be blank',\n      patientId: 'Patient id must not be null',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-wrong-date-body",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-validation-initialSymptoms-4001",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      initialSymptoms: 'Initial symptoms must not exceed 4000 characters'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-validation-visitReason-501",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      visitReason: 'Visit reason must not exceed 500 characters'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-validation-initialSymptoms-3",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      initialSymptoms: 'Initial symptoms must not be blank'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-inactive",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient not found with id: {{patientInactive}}',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDoge3twYXRpZW50SW5hY3RpdmV9fQ==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-missing-schedule",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Doctor schedule not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'RG9jdG9yIHNjaGVkdWxlIG5vdCBmb3VuZCB3aXRoIGlkOiAyMTQwMDAwMDAy',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-missing-fee",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Consultation fee not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'Q29uc3VsdGF0aW9uIGZlZSBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-inactive-fee",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Consultation fee is inactive',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'Q29uc3VsdGF0aW9uIGZlZSBpcyBpbmFjdGl2ZQ==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-active-appointment",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient already has an active appointment',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBhbHJlYWR5IGhhcyBhbiBhY3RpdmUgYXBwb2ludG1lbnQ=',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-full",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Doctor schedule is full',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'RG9jdG9yIHNjaGVkdWxlIGlzIGZ1bGw=',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-past",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Doctor schedule has expired',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'RG9jdG9yIHNjaGVkdWxlIGhhcyBleHBpcmVk',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      receivedAmount: 'Received amount must be greater than zero'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-negative",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      receivedAmount: 'Received amount must be greater than zero'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-receipt-long",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      receiptNumber: 'Receipt number must not exceed 100 characters'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-note-long",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      note: 'Note must not exceed 1000 characters'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-amount-149999",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Received amount must match consultation fee amount',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UmVjZWl2ZWQgYW1vdW50IG11c3QgbWF0Y2ggY29uc3VsdGF0aW9uIGZlZSBhbW91bnQ=',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-153-amount-150001",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Received amount must match consultation fee amount',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UmVjZWl2ZWQgYW1vdW50IG11c3QgbWF0Y2ggY29uc3VsdGF0aW9uIGZlZSBhbW91bnQ=',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-154-snapshot",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900001',\n      appointmentId: {\n        '$fixture': 's19Apt_manual',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_manual',\n      '/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-155-filter-patient",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        appointmentCode: 'APT-C1900001',\n        appointmentId: {\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/appointmentId': 'fixture:s19Apt_manual',\n      '/0/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-155-filter-doctor",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        appointmentCode: 'APT-C1900001',\n        appointmentId: {\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/appointmentId': 'fixture:s19Apt_manual',\n      '/0/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-155-filter-schedule",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        appointmentCode: 'APT-C1900001',\n        appointmentId: {\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/appointmentId': 'fixture:s19Apt_manual',\n      '/0/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-155-filter-status",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        appointmentCode: 'APT-C1900001',\n        appointmentId: {\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/appointmentId': 'fixture:s19Apt_manual',\n      '/0/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-155-filter-and",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: [],\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 200\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-155-descending",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        appointmentCode: 'APT-C1900017',\n        appointmentId: {\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/appointmentId': 'fixture:s19Apt_noInvoice',\n      '/0/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-156-state-pending",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Only confirmed appointments can be checked in',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'T25seSBjb25maXJtZWQgYXBwb2ludG1lbnRzIGNhbiBiZSBjaGVja2VkIGlu',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-157-state-pending",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Only checked-in appointments can be started',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'T25seSBjaGVja2VkLWluIGFwcG9pbnRtZW50cyBjYW4gYmUgc3RhcnRlZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-state-confirmed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Paid appointments cannot be cancelled',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGFpZCBhcHBvaW50bWVudHMgY2Fubm90IGJlIGNhbmNlbGxlZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-state-checked",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Paid appointments cannot be cancelled',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGFpZCBhcHBvaW50bWVudHMgY2Fubm90IGJlIGNhbmNlbGxlZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-state-progress",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Paid appointments cannot be cancelled',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGFpZCBhcHBvaW50bWVudHMgY2Fubm90IGJlIGNhbmNlbGxlZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-state-completed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Paid appointments cannot be cancelled',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGFpZCBhcHBvaW50bWVudHMgY2Fubm90IGJlIGNhbmNlbGxlZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-state-cancelled",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment is already cancelled',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgaXMgYWxyZWFkeSBjYW5jZWxsZWQ=',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-158-state-expired",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Only pending appointments can be cancelled',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'T25seSBwZW5kaW5nIGFwcG9pbnRtZW50cyBjYW4gYmUgY2FuY2VsbGVk',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-152-online",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: {\n        '$generated': {\n          binding: 's19CreatedOnline',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      doctorId: {\n        '$fixture': 'doctor',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      paymentReferenceCode: null,\n      paymentStatus: 'UNPAID',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19CreatedOnline',\n      '/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits",
+        "/body/paymentExpiresAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-158-cancel-online",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: {\n        '$generated': {\n          binding: 's19CreatedOnline',\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      checkedInAt: null,\n      createdAt: {\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      doctorId: {\n        '$fixture': 'doctor',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      paymentReferenceCode: null,\n      paymentStatus: 'UNPAID',\n...\n      status: 'CANCELLED',\n+     updatedAt: null,\n-     updatedAt: {\n-       '$now': {\n-         fractionDigits: 0,\n-         zone: 'local'\n-       }\n-     },\n      visitReason: 'Contract19 booking'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19CreatedOnline',\n      '/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits",
+        "/body/updatedAt",
+        "/body/paymentExpiresAt/$now/fractionDigits",
+        "/body/cancelledAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-158-cancel-repeat",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment is already cancelled',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgaXMgYWxyZWFkeSBjYW5jZWxsZWQ=',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-149-cancel-releases-slot",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      }\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/branchId': 'fixture:branch',\n      '/currentBookingCount': '17e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/updatedAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-152-foreign-specialty-fee",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: {\n        '$generated': {\n          binding: 's19CreatedForeignFee',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      doctorId: {\n        '$fixture': 'doctor',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      paymentReferenceCode: null,\n      paymentStatus: 'UNPAID',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19CreatedForeignFee',\n      '/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits",
+        "/body/paymentExpiresAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-153-walk-in",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: {\n        '$generated': {\n          binding: 's19CreatedWalk',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      createdAt: {\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      doctorId: {\n        '$fixture': 'doctor',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      patientId: {\n        '$fixture': 's19Patient_walk',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19CreatedWalk',\n      '/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits",
+        "/body/paidAt/$now/fractionDigits",
+        "/body/checkedInAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-157-walk-start",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: {\n        '$generated': {\n          binding: 's19CreatedWalk',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      createdAt: {\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      doctorId: {\n        '$fixture': 'doctor',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      patientId: {\n        '$fixture': 's19Patient_walk',\n...\n      status: 'IN_PROGRESS',\n+     updatedAt: null,\n-     updatedAt: {\n-       '$now': {\n-         fractionDigits: 0,\n-         zone: 'local'\n-       }\n-     },\n      visitReason: 'Contract19 booking'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19CreatedWalk',\n      '/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits",
+        "/body/updatedAt",
+        "/body/paidAt/$now/fractionDigits",
+        "/body/checkedInAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-159-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      receiptNumber: 'Receipt number is required'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-validation-receiptNumber-101",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      receiptNumber: 'Receipt number must not exceed 100 characters'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-validation-receiptNumber-3",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      receiptNumber: 'Receipt number is required'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-validation-note-501",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      note: 'Note must not exceed 500 characters'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-confirmed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment is already confirmed',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgaXMgYWxyZWFkeSBjb25maXJtZWQ=',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-checked",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Only pending appointments can be confirmed for payment',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'T25seSBwZW5kaW5nIGFwcG9pbnRtZW50cyBjYW4gYmUgY29uZmlybWVkIGZvciBwYXltZW50',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-past",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Doctor schedule has expired',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'RG9jdG9yIHNjaGVkdWxlIGhhcyBleHBpcmVk',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-no-invoice",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment payment record not found for appointment id: {{s19Apt_noInvoice}}',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgcGF5bWVudCByZWNvcmQgbm90IGZvdW5kIGZvciBhcHBvaW50bWVudCBpZDoge3tzMTlBcHRfbm9JbnZvaWNlfX0=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-159-pay-manual",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900001',\n      appointmentId: {\n        '$fixture': 's19Apt_manual',\n...\n        '$now': {\n+         fractionDigits: 5,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      patientId: {\n        '$fixture': 's19Patient_manual',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      visitReason: 'Contract19 baseline'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_manual',\n      '/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/updatedAt/$now/fractionDigits",
+        "/body/paidAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-159-pay-manualExpired",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900002',\n      appointmentId: {\n        '$fixture': 's19Apt_manualExpired',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      patientId: {\n        '$fixture': 's19Patient_manualExpired',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      visitReason: 'Contract19 baseline'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_manualExpired',\n      '/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/updatedAt/$now/fractionDigits",
+        "/body/paidAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-156-check-in",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900001',\n      appointmentId: {\n        '$fixture': 's19Apt_manual',\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      createdAt: '2026-12-01T10:00:00',\n      doctorId: {\n...\n        '$now': {\n+         fractionDigits: 5,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      patientId: {\n        '$fixture': 's19Patient_manual',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      visitReason: 'Contract19 baseline'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_manual',\n      '/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/updatedAt/$now/fractionDigits",
+        "/body/paidAt/$now/fractionDigits",
+        "/body/checkedInAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-157-start",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900001',\n      appointmentId: {\n        '$fixture': 's19Apt_manual',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      createdAt: '2026-12-01T10:00:00',\n      doctorId: {\n...\n        '$now': {\n+         fractionDigits: 5,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      patientId: {\n        '$fixture': 's19Patient_manual',\n...\n        '$now': {\n+         fractionDigits: 5,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      visitReason: 'Contract19 baseline'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_manual',\n      '/doctorId': 'fixture:doctor',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/updatedAt/$now/fractionDigits",
+        "/body/paidAt/$now/fractionDigits",
+        "/body/checkedInAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-160-anonymous-missing-secret",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid SePay webhook secret',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCBTZVBheSB3ZWJob29rIHNlY3JldA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-bad-secret",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid SePay webhook secret',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCBTZVBheSB3ZWJob29rIHNlY3JldA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-header-precedence",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid SePay webhook secret',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCBTZVBheSB3ZWJob29rIHNlY3JldA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-lowercase-apikey",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid SePay webhook secret',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCBTZVBheSB3ZWJob29rIHNlY3JldA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-outgoing",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Only incoming transfers can confirm appointments',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'T25seSBpbmNvbWluZyB0cmFuc2ZlcnMgY2FuIGNvbmZpcm0gYXBwb2ludG1lbnRz',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-missing-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Only incoming transfers can confirm appointments',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'T25seSBpbmNvbWluZyB0cmFuc2ZlcnMgY2FuIGNvbmZpcm0gYXBwb2ludG1lbnRz',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-wrong-account",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Webhook account number does not match configured SePay account',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'V2ViaG9vayBhY2NvdW50IG51bWJlciBkb2VzIG5vdCBtYXRjaCBjb25maWd1cmVkIFNlUGF5IGFjY291bnQ=',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Webhook transfer amount must be greater than zero',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'V2ViaG9vayB0cmFuc2ZlciBhbW91bnQgbXVzdCBiZSBncmVhdGVyIHRoYW4gemVybw==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-negative",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Webhook transfer amount must be greater than zero',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'V2ViaG9vayB0cmFuc2ZlciBhbW91bnQgbXVzdCBiZSBncmVhdGVyIHRoYW4gemVybw==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-null-amount",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Webhook transfer amount must be greater than zero',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'V2ViaG9vayB0cmFuc2ZlciBhbW91bnQgbXVzdCBiZSBncmVhdGVyIHRoYW4gemVybw==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-no-code",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment code was not found in SePay webhook payload',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgY29kZSB3YXMgbm90IGZvdW5kIGluIFNlUGF5IHdlYmhvb2sgcGF5bG9hZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-short-code",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment code was not found in SePay webhook payload',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgY29kZSB3YXMgbm90IGZvdW5kIGluIFNlUGF5IHdlYmhvb2sgcGF5bG9hZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-expired",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment payment reservation has expired',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgcGF5bWVudCByZXNlcnZhdGlvbiBoYXMgZXhwaXJlZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-wrong-amount-149999",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Transfer amount does not match expected appointment amount: 150000',\n-   body: 'Transfer amount does not match expected appointment amount: 150000.00',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'VHJhbnNmZXIgYW1vdW50IGRvZXMgbm90IG1hdGNoIGV4cGVjdGVkIGFwcG9pbnRtZW50IGFtb3VudDogMTUwMDAw',\n-   rawTextBase64: 'VHJhbnNmZXIgYW1vdW50IGRvZXMgbm90IG1hdGNoIGV4cGVjdGVkIGFwcG9pbnRtZW50IGFtb3VudDogMTUwMDAwLjAw',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-160-wrong-amount-150001",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Transfer amount does not match expected appointment amount: 150000',\n-   body: 'Transfer amount does not match expected appointment amount: 150000.00',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'VHJhbnNmZXIgYW1vdW50IGRvZXMgbm90IG1hdGNoIGV4cGVjdGVkIGFwcG9pbnRtZW50IGFtb3VudDogMTUwMDAw',\n-   rawTextBase64: 'VHJhbnNmZXIgYW1vdW50IGRvZXMgbm90IG1hdGNoIGV4cGVjdGVkIGFwcG9pbnRtZW50IGFtb3VudDogMTUwMDAwLjAw',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-160-missing-apt",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with code: APT-ZZZZZZZZ',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggY29kZTogQVBULVpaWlpaWlpa',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-missing-dk",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Appointment not found with ID: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggSUQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-invalid-body",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-pay-apt",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900004',\n      appointmentId: {\n        '$fixture': 's19Apt_webApt',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_webApt'\n    },\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-pay-dk",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900005',\n      appointmentId: {\n        '$fixture': 's19Apt_webDk',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_webDk'\n    },\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-pay-description",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900006',\n      appointmentId: {\n        '$fixture': 's19Apt_webDescription',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_webDescription'\n    },\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-pay-code",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900007',\n      appointmentId: {\n        '$fixture': 's19Apt_webCode',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_webCode'\n    },\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-pay-raw-header",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900008',\n      appointmentId: {\n        '$fixture': 's19Apt_webRawHeader',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_webRawHeader'\n    },\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-pay-blank-header",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900009',\n      appointmentId: {\n        '$fixture': 's19Apt_webBlankHeader',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_webBlankHeader'\n    },\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-pay-null-id",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900010',\n      appointmentId: {\n        '$fixture': 's19Apt_webNullId',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_webNullId'\n    },\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-replay",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900004',\n      appointmentId: {\n        '$fixture': 's19Apt_webApt',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_webApt'\n    },\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-replay-invalid-transfer",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Only incoming transfers can confirm appointments',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'T25seSBpbmNvbWluZyB0cmFuc2ZlcnMgY2FuIGNvbmZpcm0gYXBwb2ludG1lbnRz',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-160-dispatch-MR",
+      "reason": "Normalization path traverses non-object",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": true,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Normalization path traverses non-object",
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-160-dispatch-PR",
+      "reason": "Normalization path traverses non-object",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": true,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Normalization path traverses non-object",
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-160-dispatch-priority",
+      "reason": "Normalization path traverses non-object",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": true,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Normalization path traverses non-object",
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-160-cross-owner-duplicate",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: {\n+     medicalRecordId: {\n+       '$number': '0e0'\n+     },\n+     requestCode: 'APT-C1900004',\n+     success: true\n+   },\n+   format: 'json',\n-   body: 'An unexpected error occurred: Target class [App\\\\Modules\\\\Payment\\\\Services\\\\PaymentRecordService] does not exist.',\n-   format: 'text',\n    headers: {\n+     'content-type': 'application/json'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n+   numbers: {\n+     '/medicalRecordId': '0e0'\n+   },\n+   status: 200\n-   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogVGFyZ2V0IGNsYXNzIFtBcHBcTW9kdWxlc1xQYXltZW50XFNlcnZpY2VzXFBheW1lbnRSZWNvcmRTZXJ2aWNlXSBkb2VzIG5vdCBleGlzdC4=',\n-   status: 500\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": true,
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/format",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-160-dispatch-pay-MR",
+      "reason": "Normalization path traverses non-object",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": true,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Normalization path traverses non-object",
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-160-dispatch-pay-MR-replay",
+      "reason": "Normalization path traverses non-object",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": true,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Normalization path traverses non-object",
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-160-dispatch-pay-PR",
+      "reason": "Normalization path traverses non-object",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": true,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Normalization path traverses non-object",
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-160-dispatch-pay-PR-replay",
+      "reason": "Normalization path traverses non-object",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": true,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Normalization path traverses non-object",
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-160-content-before-description",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900004',\n      appointmentId: {\n        '$fixture': 's19Apt_webApt',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:s19Apt_webApt'\n    },\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    }
+  ],
+  "assertionFailures": {
+    "java": 0,
+    "local": 28
+  },
+  "pass": false,
+  "headerOnlyMismatches": 143,
+  "payloadOrStatusMismatches": 28,
+  "databasePassed": {
+    "java": true,
+    "local": false
+  }
+}

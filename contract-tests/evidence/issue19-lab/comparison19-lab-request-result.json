@@ -1,0 +1,2381 @@
+{
+  "compared": 147,
+  "differences": [
+    {
+      "id": "LAB19-167-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical Record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCBSZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical Record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCBSZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "LAB19-168-role-ADMIN",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-role-DOCTOR",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-role-TECHNICIAN",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "LAB19-169-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test Request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3QgUmVxdWVzdCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-169-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test Request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3QgUmVxdWVzdCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-169-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test Request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3QgUmVxdWVzdCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-169-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-169-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test Request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3QgUmVxdWVzdCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-169-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-169-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-169-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "LAB19-170-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test Request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3QgUmVxdWVzdCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test Request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3QgUmVxdWVzdCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "LAB19-171-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: [],\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests/medical-record/2140000002 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-171-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: [],\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests/medical-record/2140000002 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-171-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: [],\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests/medical-record/2140000002 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-171-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/medical-record/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-171-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: [],\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests/medical-record/2140000002 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-171-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/medical-record/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-171-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/medical-record/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-171-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "LAB19-172-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test Request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3QgUmVxdWVzdCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "LAB19-173-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test Result not found for request id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3QgUmVzdWx0IG5vdCBmb3VuZCBmb3IgcmVxdWVzdCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-173-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test Result not found for request id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3QgUmVzdWx0IG5vdCBmb3VuZCBmb3IgcmVxdWVzdCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-173-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test Result not found for request id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3QgUmVzdWx0IG5vdCBmb3VuZCBmb3IgcmVxdWVzdCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-173-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-173-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test Result not found for request id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3QgUmVzdWx0IG5vdCBmb3VuZCBmb3IgcmVxdWVzdCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-173-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-173-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140000002/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-173-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "LAB19-176-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test Result not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3QgUmVzdWx0IG5vdCBmb3VuZCB3aXRoIGlkOiAyMTQwMDAwMDAy',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "LAB19-167-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     labTestIds: 'At least one Lab Test must be selected',\n+     medRecordId: 'Medical Record ID is required'\n-     message: 'The route api/lab-test-requests could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/medRecordId",
+        "/body/labTestIds",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-array-body",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     status: 'Status is required'\n-     message: 'The route api/lab-test-requests/341/status could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/status",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/341/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/341/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-array-body",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/341/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     resultData: 'Result data is required'\n-     message: 'The route api/lab-test-requests/341/results could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/resultData",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/341/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/341/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-array-body",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/341/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-blank",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     resultData: 'Result data is required'\n-     message: 'The route api/lab-test-requests/341/results could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/resultData",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     resultData: 'Result data is required'\n-     message: 'The route api/lab-test-results/97 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/resultData",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/97 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/97 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-array-body",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/97 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-blank",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     resultData: 'Result data is required'\n-     message: 'The route api/lab-test-results/97 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/resultData",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-empty-items",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     labTestIds: 'At least one Lab Test must be selected'\n-     message: 'The route api/lab-test-requests could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/labTestIds",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-invalid-item-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-invalid-enum",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/341/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-parse--api-lab-test-requests-status-wrong",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: \"An unexpected error occurred: Method parameter 'status': Failed to convert value of type 'java.lang.String' to required type 'com.healthcare.backend.entity.enums.LabTestRequestStatus'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam com.healthcare.backend.entity.enums.LabTestRequestStatus] for value [wrong]\",\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnc3RhdHVzJzogRmFpbGVkIHRvIGNvbnZlcnQgdmFsdWUgb2YgdHlwZSAnamF2YS5sYW5nLlN0cmluZycgdG8gcmVxdWlyZWQgdHlwZSAnY29tLmhlYWx0aGNhcmUuYmFja2VuZC5lbnRpdHkuZW51bXMuTGFiVGVzdFJlcXVlc3RTdGF0dXMnOyBGYWlsZWQgdG8gY29udmVydCBmcm9tIHR5cGUgW2phdmEubGFuZy5TdHJpbmddIHRvIHR5cGUgW0Bvcmcuc3ByaW5nZnJhbWV3b3JrLndlYi5iaW5kLmFubm90YXRpb24uUmVxdWVzdFBhcmFtIGNvbS5oZWFsdGhjYXJlLmJhY2tlbmQuZW50aXR5LmVudW1zLkxhYlRlc3RSZXF1ZXN0U3RhdHVzXSBmb3IgdmFsdWUgW3dyb25nXQ==',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-parse--api-lab-test-requests-medRecordId-no-id",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'medRecordId': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"no-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnbWVkUmVjb3JkSWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJuby1pZCI=',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-169-parse--api-lab-test-requests-no-id",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"no-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/no-id could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnaWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJuby1pZCI=',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-171-parse--api-lab-test-requests-medical-record-no-id",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'medRecordId': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"no-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/medical-record/no-id could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnbWVkUmVjb3JkSWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJuby1pZCI=',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-state-IN_PROGRESS",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be created while medical record is DRAFT',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgY3JlYXRlZCB3aGlsZSBtZWRpY2FsIHJlY29yZCBpcyBEUkFGVA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-state-COMPLETED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be created while medical record is DRAFT',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgY3JlYXRlZCB3aGlsZSBtZWRpY2FsIHJlY29yZCBpcyBEUkFGVA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-state-LOCKED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be created while medical record is DRAFT',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgY3JlYXRlZCB3aGlsZSBtZWRpY2FsIHJlY29yZCBpcyBEUkFGVA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-169-snapshot",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-filter-global",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-filter-global-status",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-filter-mr",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-filter-mr-status",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-page-first",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-page-second",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-page-last",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-page-beyond",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: {\n+       content: [],\n+       empty: true,\n+       first: false,\n+       last: true,\n+       number: {\n+         '$number': '3e0'\n+       },\n+       numberOfElements: {\n+         '$number': '0e0'\n+       },\n+       pageable: {\n+         offset: {\n+           '$number': '6e0'\n+         },\n+         pageNumber: {\n+           '$number': '3e0'\n+         },\n+         pageSize: {\n+           '$number': '2e0'\n+         },\n+         paged: true,\n+         sort: {\n+           empty: false,\n+           sorted: true,\n+           unsorted: false\n+         },\n+         unpaged: false\n+       },\n+       size: {\n+         '$number': '2e0'\n+       },\n+       sort: {\n+         empty: false,\n+         sorted: true,\n+         unsorted: false\n+       },\n+       totalElements: {\n+         '$number': '6e0'\n+       },\n+       totalPages: {\n+         '$number': '3e0'\n+       }\n+     },\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n+   numbers: {\n+     '/data/number': '3e0',\n+     '/data/numberOfElements': '0e0',\n+     '/data/pageable/offset': '6e0',\n+     '/data/pageable/pageNumber': '3e0',\n+     '/data/pageable/pageSize': '2e0',\n+     '/data/size': '2e0',\n+     '/data/totalElements': '6e0',\n+     '/data/totalPages': '3e0'\n+   },\n+   status: 200\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data",
+        "/numbers//data/number",
+        "/numbers//data/numberOfElements",
+        "/numbers//data/pageable/offset",
+        "/numbers//data/pageable/pageNumber",
+        "/numbers//data/pageable/pageSize",
+        "/numbers//data/size",
+        "/numbers//data/totalElements",
+        "/numbers//data/totalPages"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-page-negative-page",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-page-descending",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-repeated-sort",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-empty-page",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: {\n+       content: [],\n+       empty: true,\n+       first: true,\n+       last: true,\n+       number: {\n+         '$number': '0e0'\n+       },\n+       numberOfElements: {\n+         '$number': '0e0'\n+       },\n+       pageable: {\n+         offset: {\n+           '$number': '0e0'\n+         },\n+         pageNumber: {\n+           '$number': '0e0'\n+         },\n+         pageSize: {\n+           '$number': '2e1'\n+         },\n+         paged: true,\n+         sort: {\n+           empty: true,\n+           sorted: false,\n+           unsorted: true\n+         },\n+         unpaged: false\n+       },\n+       size: {\n+         '$number': '2e1'\n+       },\n+       sort: {\n+         empty: true,\n+         sorted: false,\n+         unsorted: true\n+       },\n+       totalElements: {\n+         '$number': '0e0'\n+       },\n+       totalPages: {\n+         '$number': '0e0'\n+       }\n+     },\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n+   numbers: {\n+     '/data/number': '0e0',\n+     '/data/numberOfElements': '0e0',\n+     '/data/pageable/offset': '0e0',\n+     '/data/pageable/pageNumber': '0e0',\n+     '/data/pageable/pageSize': '2e1',\n+     '/data/size': '2e1',\n+     '/data/totalElements': '0e0',\n+     '/data/totalPages': '0e0'\n+   },\n+   status: 200\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data",
+        "/numbers//data/number",
+        "/numbers//data/numberOfElements",
+        "/numbers//data/pageable/offset",
+        "/numbers//data/pageable/pageNumber",
+        "/numbers//data/pageable/pageSize",
+        "/numbers//data/size",
+        "/numbers//data/totalElements",
+        "/numbers//data/totalPages"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-168-default-page",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-171-mr-list-unpaid",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-missing-item",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-duplicate-items",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Request violates database constraints. Please check unique fields, enum values and data types',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdCB2aW9sYXRlcyBkYXRhYmFzZSBjb25zdHJhaW50cy4gUGxlYXNlIGNoZWNrIHVuaXF1ZSBmaWVsZHMsIGVudW0gdmFsdWVzIGFuZCBkYXRhIHR5cGVz',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-note-db-limit",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'An unexpected error occurred: could not execute statement [ORA-12899: value too large for column \"CONTRACT18\".\"LAB_TEST_REQUEST\".\"NOTE\" (actual: 501, maximum: 500)\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-12899/] [insert into lab_test_request (created_at,med_record_id,note,paid_at,payment_status,request_code,status,total_price,updated_at,lab_test_request_id) values (?,?,?,?,?,?,?,?,?,default)]',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogY291bGQgbm90IGV4ZWN1dGUgc3RhdGVtZW50IFtPUkEtMTI4OTk6IHZhbHVlIHRvbyBsYXJnZSBmb3IgY29sdW1uICJDT05UUkFDVDE4Ii4iTEFCX1RFU1RfUkVRVUVTVCIuIk5PVEUiIChhY3R1YWw6IDUwMSwgbWF4aW11bTogNTAwKQoNCmh0dHBzOi8vZG9jcy5vcmFjbGUuY29tL2Vycm9yLWhlbHAvZGIvb3JhLTEyODk5L10gW2luc2VydCBpbnRvIGxhYl90ZXN0X3JlcXVlc3QgKGNyZWF0ZWRfYXQsbWVkX3JlY29yZF9pZCxub3RlLHBhaWRfYXQscGF5bWVudF9zdGF0dXMscmVxdWVzdF9jb2RlLHN0YXR1cyx0b3RhbF9wcmljZSx1cGRhdGVkX2F0LGxhYl90ZXN0X3JlcXVlc3RfaWQpIHZhbHVlcyAoPyw/LD8sPyw/LD8sPyw/LD8sZGVmYXVsdCld',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-null-list-item",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'An unexpected error occurred: The given id must not be null',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogVGhlIGdpdmVuIGlkIG11c3Qgbm90IGJlIG51bGw=',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-167-create-inactive-zero-decimal",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-169-created-read",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-workflow-Draft",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/324/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-workflow-Unpaid",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record must be fully paid before updating requests',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/325/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbXVzdCBiZSBmdWxseSBwYWlkIGJlZm9yZSB1cGRhdGluZyByZXF1ZXN0cw==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-workflow-Partial",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record must be fully paid before updating requests',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/326/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbXVzdCBiZSBmdWxseSBwYWlkIGJlZm9yZSB1cGRhdGluZyByZXF1ZXN0cw==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-workflow-Missing",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record payment record not found for id: {{mMR_statusMissing}}',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/328/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgcGF5bWVudCByZWNvcmQgbm90IGZvdW5kIGZvciBpZDoge3ttTVJfc3RhdHVzTWlzc2luZ319',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-workflow-Completed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/329/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-workflow-Locked",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/330/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-workflow-Draft",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/324/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-workflow-Unpaid",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record must be fully paid before updating requests',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/325/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbXVzdCBiZSBmdWxseSBwYWlkIGJlZm9yZSB1cGRhdGluZyByZXF1ZXN0cw==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-workflow-Partial",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record must be fully paid before updating requests',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/326/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbXVzdCBiZSBmdWxseSBwYWlkIGJlZm9yZSB1cGRhdGluZyByZXF1ZXN0cw==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-workflow-Missing",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record payment record not found for id: {{mMR_statusMissing}}',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/328/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgcGF5bWVudCByZWNvcmQgbm90IGZvdW5kIGZvciBpZDoge3ttTVJfc3RhdHVzTWlzc2luZ319',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-workflow-Completed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/329/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-workflow-Locked",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/330/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-sample-not-collected",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Sample must be collected before adding lab test result',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/341/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'U2FtcGxlIG11c3QgYmUgY29sbGVjdGVkIGJlZm9yZSBhZGRpbmcgbGFiIHRlc3QgcmVzdWx0',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-manual-NOT_COLLECTED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab test request status can only be updated to SAMPLE_COLLECTED manually',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/341/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIHRlc3QgcmVxdWVzdCBzdGF0dXMgY2FuIG9ubHkgYmUgdXBkYXRlZCB0byBTQU1QTEVfQ09MTEVDVEVEIG1hbnVhbGx5',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-manual-RESULT_AVAILABLE",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab test request status can only be updated to SAMPLE_COLLECTED manually',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/341/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIHRlc3QgcmVxdWVzdCBzdGF0dXMgY2FuIG9ubHkgYmUgdXBkYXRlZCB0byBTQU1QTEVfQ09MTEVDVEVEIG1hbnVhbGx5',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-collect",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-collect-noop",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-duplicate-409",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Result already exists for this request',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/343/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVzdWx0IGFscmVhZHkgZXhpc3RzIGZvciB0aGlzIHJlcXVlc3Q=',\n+   status: 409\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-result-with-service-pending",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-173-read-result",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-duplicate-after-result",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Result already exists for this request',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/341/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVzdWx0IGFscmVhZHkgZXhpc3RzIGZvciB0aGlzIHJlcXVlc3Q=',\n+   status: 409\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-170-cannot-change-result-available",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot update status of a RESULT_AVAILABLE request',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/341/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHVwZGF0ZSBzdGF0dXMgb2YgYSBSRVNVTFRfQVZBSUxBQkxFIHJlcXVlc3Q=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-edit-result",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-173-read-edited-result",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-173-request-exists-result-missing",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test Result not found for request id: {{lReq_missingResult_0}}',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/344/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3QgUmVzdWx0IG5vdCBmb3VuZCBmb3IgcmVxdWVzdCBpZDoge3tsUmVxX21pc3NpbmdSZXN1bHRfMH19',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-existing-draft-result-blocked",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/91 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-editUnpaid",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record must be fully paid before updating requests',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/98 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbXVzdCBiZSBmdWxseSBwYWlkIGJlZm9yZSB1cGRhdGluZyByZXF1ZXN0cw==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-editPartial",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record must be fully paid before updating requests',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/99 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbXVzdCBiZSBmdWxseSBwYWlkIGJlZm9yZSB1cGRhdGluZyByZXF1ZXN0cw==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-editMissing",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record payment record not found for id: {{lMR_editMissing}}',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/100 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgcGF5bWVudCByZWNvcmQgbm90IGZvdW5kIGZvciBpZDoge3tsTVJfZWRpdE1pc3Npbmd9fQ==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-editLocked",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/101 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-auto-complete",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-176-edit-after-auto",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/%7B%7BlAutoResult%7D%7D could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-172-replay-after-auto-state-before-duplicate",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/342/results could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-173-read-after-auto",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    }
+  ],
+  "assertionFailures": {
+    "java": 0,
+    "local": 431
+  },
+  "pass": false,
+  "headerOnlyMismatches": 8,
+  "pendingImplementationCases": 139,
+  "statePassed": {
+    "java": true,
+    "local": false
+  }
+}

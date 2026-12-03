@@ -1,0 +1,172 @@
+{
+  "target": "java",
+  "suite": "service-pdf",
+  "source": "live-database-and-http-bytes",
+  "checkedAt": "2026-12-03T09:03:25.553Z",
+  "collectionHash": "66840cb91e8d637a508fde29876583296828517ed83d4dfb04f0fb749c80dd6d",
+  "manifestHash": "7ed14071e09d29ab8dc0beabc1dab065a78bd9c88d9f5657b10aef37356a89d2",
+  "checks": [
+    {
+      "name": "PDF endpoints do not mutate medical_service_request",
+      "expected": [
+        [
+          33
+        ]
+      ],
+      "actual": [
+        [
+          33
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "PDF endpoints do not mutate medical_service_result",
+      "expected": [
+        [
+          12
+        ]
+      ],
+      "actual": [
+        [
+          12
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "PDF endpoints do not mutate medical_service_request_item",
+      "expected": [
+        [
+          34
+        ]
+      ],
+      "actual": [
+        [
+          34
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "PDF endpoints do not mutate medical_record",
+      "expected": [
+        [
+          78
+        ]
+      ],
+      "actual": [
+        [
+          78
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "PDF endpoints do not mutate payment_record",
+      "expected": [
+        [
+          81
+        ]
+      ],
+      "actual": [
+        [
+          81
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "nonexistent request PDF upload does not create DB record",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "pass": true
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "databasePassed": true,
+  "pdf": {
+    "source": "real-http-response-bytes-and-headers",
+    "checks": [
+      {
+        "id": "SVC19-184-download-existing",
+        "expectedBytes": 329,
+        "expectedSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "expectedFilename": "attachment; filename=\"service_514.pdf\"",
+        "actualStatus": 200,
+        "actualFormat": "binary",
+        "actualBytes": 329,
+        "actualSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "pass": true
+      },
+      {
+        "id": "SVC19-184-denied-upload-preserves-bytes",
+        "expectedBytes": 329,
+        "expectedSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "expectedFilename": "attachment; filename=\"service_514.pdf\"",
+        "actualStatus": 200,
+        "actualFormat": "binary",
+        "actualBytes": 329,
+        "actualSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "pass": true
+      },
+      {
+        "id": "SVC19-184-download-unknown",
+        "expectedBytes": 329,
+        "expectedSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "expectedFilename": "attachment; filename=\"service_2140021001.pdf\"",
+        "actualStatus": 200,
+        "actualFormat": "binary",
+        "actualBytes": 329,
+        "actualSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "pass": true
+      },
+      {
+        "id": "SVC19-184-download-overwritten",
+        "expectedBytes": 329,
+        "expectedSha256": "b552ef7e88b05f6f24dbb9e83078a51ec2961b922d64dde6a83ae692cd0a8fdc",
+        "expectedFilename": "attachment; filename=\"service_2140021001.pdf\"",
+        "actualStatus": 200,
+        "actualFormat": "binary",
+        "actualBytes": 329,
+        "actualSha256": "b552ef7e88b05f6f24dbb9e83078a51ec2961b922d64dde6a83ae692cd0a8fdc",
+        "pass": true
+      },
+      {
+        "id": "SVC19-184-download-non-pdf-as-pdf",
+        "expectedBytes": 11,
+        "expectedSha256": "02476d05f73e38b43465266d0595e9117a1a785c23811bb9c685d079db09d786",
+        "expectedFilename": "attachment; filename=\"service_2140021005.pdf\"",
+        "actualStatus": 200,
+        "actualFormat": "binary",
+        "actualBytes": 11,
+        "actualSha256": "02476d05f73e38b43465266d0595e9117a1a785c23811bb9c685d079db09d786",
+        "pass": true
+      },
+      {
+        "id": "SVC19-184-download-empty-file",
+        "expectedBytes": 0,
+        "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expectedFilename": "attachment; filename=\"service_2140021003.pdf\"",
+        "actualStatus": 200,
+        "actualFormat": "binary",
+        "actualBytes": 0,
+        "actualSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pass": true
+      }
+    ],
+    "passed": 6,
+    "total": 6,
+    "pass": true
+  },
+  "pass": true
+}

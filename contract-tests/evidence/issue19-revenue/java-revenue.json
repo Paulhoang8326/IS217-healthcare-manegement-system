@@ -1,0 +1,4053 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6d7822ef1981c2e7467bb9cc2afe79406103320123166a2970723c1bf7025416",
+    "collectionHash": "9bc6998f83c987229a94dc71e2b74c16b97033e15bed49e0284d8b2396113892",
+    "startedAt": "2026-12-03T09:05:39.004Z",
+    "finishedAt": "2026-12-03T09:05:47.450Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-03T09:05:38.043Z",
+    "assertions": 175,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "REV19-194-role-ADMIN",
+      "REV19-194-role-DOCTOR",
+      "REV19-194-role-PATIENT",
+      "REV19-194-role-RECEPTIONIST",
+      "REV19-194-role-TECHNICIAN",
+      "REV19-194-role-PHARMACIST",
+      "REV19-194-role-ACCOUNTANT",
+      "REV19-194-anonymous",
+      "REV19-194-reversed-interval",
+      "REV19-194-bad-from",
+      "REV19-194-bad-to",
+      "REV19-194-wrong-date-format",
+      "REV19-194-bad-owner",
+      "REV19-194-lower-owner",
+      "REV19-194-month",
+      "REV19-194-default-from-with-explicit-to",
+      "REV19-194-default-to-with-explicit-from",
+      "REV19-194-all-defaults",
+      "REV19-194-empty-dates-default",
+      "REV19-194-empty-owner",
+      "REV19-194-empty-gateway",
+      "REV19-194-blank-gateway",
+      "REV19-194-gateway-case",
+      "REV19-194-gateway-trim",
+      "REV19-194-gateway-zeta",
+      "REV19-194-gateway-no-match-expense-retained",
+      "REV19-194-owner-APPOINTMENT",
+      "REV19-194-owner-MEDICAL_RECORD",
+      "REV19-194-owner-PRESCRIPTION",
+      "REV19-194-gateway-owner-appointment",
+      "REV19-194-gateway-owner-medical",
+      "REV19-194-gateway-owner-prescription",
+      "REV19-194-gateway-owner-no-match",
+      "REV19-194-first-day",
+      "REV19-194-last-day",
+      "REV19-194-two-days",
+      "REV19-194-lower-bound-before-and-first",
+      "REV19-194-upper-bound-next-day-included",
+      "REV19-194-expense-only",
+      "REV19-194-null-import-price-only",
+      "REV19-194-zero-quantity-no-revenue",
+      "REV19-194-revenue-zero-cost-lot",
+      "REV19-194-no-data",
+      "REV19-194-unknown-query-ignored",
+      "REV19-064-reduce-current-quantity",
+      "REV19-194-after-quantity-change",
+      "REV19-194-after-quantity-change-filtered"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 362,
+    "accountADMIN": 542,
+    "roleDOCTOR": 363,
+    "accountDOCTOR": 543,
+    "rolePATIENT": 364,
+    "accountPATIENT": 544,
+    "roleRECEPTIONIST": 365,
+    "accountRECEPTIONIST": 545,
+    "roleTECHNICIAN": 366,
+    "accountTECHNICIAN": 546,
+    "rolePHARMACIST": 367,
+    "accountPHARMACIST": 547,
+    "roleACCOUNTANT": 368,
+    "accountACCOUNTANT": 548,
+    "accountVerify": 549,
+    "profileADMIN": 129,
+    "profileRECEPTIONIST": 129,
+    "profileTECHNICIAN": 129,
+    "profilePHARMACIST": 129,
+    "profileACCOUNTANT": 129,
+    "specialtyActive": 157,
+    "specialtyInactive": 158,
+    "doctor": 205,
+    "inactiveAccount": 550,
+    "doctorInactive": 206,
+    "patient": 718,
+    "patientWalkIn": 719,
+    "patientInactive": 720,
+    "insurance": 129,
+    "branch": 129,
+    "roomType": 129,
+    "room": 137,
+    "bed": 289,
+    "fee": 178,
+    "feeInactive": 179,
+    "schedule": 288,
+    "scheduleLastSlot": 289,
+    "appointmentonline": 2140,
+    "appointmentwalkIn": 2141,
+    "patientdraft": 721,
+    "appointmentdraft": 2142,
+    "recorddraft": 1748,
+    "patientinProgress": 722,
+    "appointmentinProgress": 2143,
+    "recordinProgress": 1749,
+    "patientcompleted": 723,
+    "appointmentcompleted": 2144,
+    "recordcompleted": 1750,
+    "patientlocked": 724,
+    "appointmentlocked": 2145,
+    "recordlocked": 1751,
+    "patientadmission": 725,
+    "appointmentadmission": 2146,
+    "recordadmission": 1752,
+    "lab": 153,
+    "service": 147,
+    "labRequest0": 700,
+    "serviceRequest0": 539,
+    "labRequest1": 701,
+    "serviceRequest1": 540,
+    "labRequest2": 702,
+    "serviceRequest2": 541,
+    "labResult": 266,
+    "serviceResult": 232,
+    "medicine": 148,
+    "lot0": 229,
+    "lot1": 230,
+    "lot2": 231,
+    "prescription0": 175,
+    "prescriptionDetail0": 175,
+    "prescription1": 176,
+    "prescriptionDetail1": 176,
+    "admission": 303,
+    "vitals": 188,
+    "invoiceAppointment": 2135,
+    "transactioninvoiceAppointment": 636,
+    "invoiceMR": 2136,
+    "transactioninvoiceMR": 637,
+    "invoicePR": 2137,
+    "transactioninvoicePR": 638,
+    "reportAfterBoundary": 639,
+    "reportFailed": 640,
+    "invoiceOnline": 2138,
+    "invoicePRUnpaid": 2139,
+    "invoiceMRdraft": 2140,
+    "invoiceMRinProgress": 2141,
+    "invoiceMRlocked": 2142,
+    "invoiceMRadmission": 2143,
+    "transactionMRPartial": 641,
+    "invoiceAPTdraft": 2144,
+    "transactionAPTdraft": 642,
+    "invoiceAPTinProgress": 2145,
+    "transactionAPTinProgress": 643,
+    "invoiceAPTcompleted": 2146,
+    "transactionAPTcompleted": 644,
+    "invoiceAPTlocked": 2147,
+    "transactionAPTlocked": 645,
+    "invoiceAPTadmission": 2148,
+    "transactionAPTadmission": 646,
+    "rTxn_last": 647,
+    "rTxn_first": 648,
+    "rTxn_before": 649,
+    "rTxn_cashCase": 650,
+    "rTxn_blank": 651,
+    "rTxn_storedPadded": 652,
+    "rTxn_out": 653,
+    "rTxn_cashAgain": 654,
+    "rTxn_lastDayStart": 655,
+    "rTxn_nextDay": 656,
+    "rTxn_failed": 657,
+    "rTxn_pending": 658,
+    "rLot_first": 232,
+    "rLot_expiredInactive": 233,
+    "rLot_reduced": 234,
+    "rLot_nullPrice": 235,
+    "rLot_zeroPrice": 236,
+    "rLot_zeroQuantity": 237,
+    "rLot_expenseOnly": 238,
+    "rLot_before": 239,
+    "rLot_after": 240
+  },
+  "cases": [
+    {
+      "id": "REV19-194-role-ADMIN",
+      "name": "REV19-194-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-946e-1"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1031e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "2030-05-02",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "378e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "3023e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": " CASH ",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "6026e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "11273e-2"
+          },
+          "transactionCount": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-946e-1",
+          "/revenueByDate/0/totalAmount": "1031e-2",
+          "/revenueByDate/0/transactionCount": "3e0",
+          "/revenueByDate/1/totalAmount": "2002e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByDate/2/totalAmount": "378e-1",
+          "/revenueByDate/2/transactionCount": "2e0",
+          "/revenueByDate/3/totalAmount": "446e-1",
+          "/revenueByDate/3/transactionCount": "2e0",
+          "/revenueByGateway/0/totalAmount": "787e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByGateway/1/totalAmount": "3023e-2",
+          "/revenueByGateway/1/transactionCount": "2e0",
+          "/revenueByGateway/2/totalAmount": "1001e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByGateway/3/totalAmount": "2002e-2",
+          "/revenueByGateway/3/transactionCount": "1e0",
+          "/revenueByGateway/4/totalAmount": "446e-1",
+          "/revenueByGateway/4/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "787e-2",
+          "/revenueByOwnerType/0/transactionCount": "2e0",
+          "/revenueByOwnerType/1/totalAmount": "6026e-2",
+          "/revenueByOwnerType/1/transactionCount": "3e0",
+          "/revenueByOwnerType/2/totalAmount": "446e-1",
+          "/revenueByOwnerType/2/transactionCount": "3e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "11273e-2",
+          "/transactionCount": "8e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-role-DOCTOR",
+      "name": "REV19-194-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "REV19-194-role-PATIENT",
+      "name": "REV19-194-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "REV19-194-role-RECEPTIONIST",
+      "name": "REV19-194-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "REV19-194-role-TECHNICIAN",
+      "name": "REV19-194-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "REV19-194-role-PHARMACIST",
+      "name": "REV19-194-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "REV19-194-role-ACCOUNTANT",
+      "name": "REV19-194-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-946e-1"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1031e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "2030-05-02",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "378e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "3023e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": " CASH ",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "6026e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "11273e-2"
+          },
+          "transactionCount": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-946e-1",
+          "/revenueByDate/0/totalAmount": "1031e-2",
+          "/revenueByDate/0/transactionCount": "3e0",
+          "/revenueByDate/1/totalAmount": "2002e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByDate/2/totalAmount": "378e-1",
+          "/revenueByDate/2/transactionCount": "2e0",
+          "/revenueByDate/3/totalAmount": "446e-1",
+          "/revenueByDate/3/transactionCount": "2e0",
+          "/revenueByGateway/0/totalAmount": "787e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByGateway/1/totalAmount": "3023e-2",
+          "/revenueByGateway/1/transactionCount": "2e0",
+          "/revenueByGateway/2/totalAmount": "1001e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByGateway/3/totalAmount": "2002e-2",
+          "/revenueByGateway/3/transactionCount": "1e0",
+          "/revenueByGateway/4/totalAmount": "446e-1",
+          "/revenueByGateway/4/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "787e-2",
+          "/revenueByOwnerType/0/transactionCount": "2e0",
+          "/revenueByOwnerType/1/totalAmount": "6026e-2",
+          "/revenueByOwnerType/1/transactionCount": "3e0",
+          "/revenueByOwnerType/2/totalAmount": "446e-1",
+          "/revenueByOwnerType/2/transactionCount": "3e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "11273e-2",
+          "/transactionCount": "8e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-anonymous",
+      "name": "REV19-194-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "REV19-194-reversed-interval",
+      "name": "REV19-194-reversed-interval reversed-interval",
+      "method": "GET",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "fromDate must be before or equal to toDate",
+        "rawTextBase64": "ZnJvbURhdGUgbXVzdCBiZSBiZWZvcmUgb3IgZXF1YWwgdG8gdG9EYXRl"
+      }
+    },
+    {
+      "id": "REV19-194-bad-from",
+      "name": "REV19-194-bad-from bad-from",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Method parameter 'fromDate': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [wrong]",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnZnJvbURhdGUnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLnRpbWUuTG9jYWxEYXRlJzsgRmFpbGVkIHRvIGNvbnZlcnQgZnJvbSB0eXBlIFtqYXZhLmxhbmcuU3RyaW5nXSB0byB0eXBlIFtAb3JnLnNwcmluZ2ZyYW1ld29yay53ZWIuYmluZC5hbm5vdGF0aW9uLlJlcXVlc3RQYXJhbSBAb3JnLnNwcmluZ2ZyYW1ld29yay5mb3JtYXQuYW5ub3RhdGlvbi5EYXRlVGltZUZvcm1hdCBqYXZhLnRpbWUuTG9jYWxEYXRlXSBmb3IgdmFsdWUgW3dyb25nXQ=="
+      }
+    },
+    {
+      "id": "REV19-194-bad-to",
+      "name": "REV19-194-bad-to bad-to",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Method parameter 'toDate': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [2030-13-01]",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAndG9EYXRlJzogRmFpbGVkIHRvIGNvbnZlcnQgdmFsdWUgb2YgdHlwZSAnamF2YS5sYW5nLlN0cmluZycgdG8gcmVxdWlyZWQgdHlwZSAnamF2YS50aW1lLkxvY2FsRGF0ZSc7IEZhaWxlZCB0byBjb252ZXJ0IGZyb20gdHlwZSBbamF2YS5sYW5nLlN0cmluZ10gdG8gdHlwZSBbQG9yZy5zcHJpbmdmcmFtZXdvcmsud2ViLmJpbmQuYW5ub3RhdGlvbi5SZXF1ZXN0UGFyYW0gQG9yZy5zcHJpbmdmcmFtZXdvcmsuZm9ybWF0LmFubm90YXRpb24uRGF0ZVRpbWVGb3JtYXQgamF2YS50aW1lLkxvY2FsRGF0ZV0gZm9yIHZhbHVlIFsyMDMwLTEzLTAxXQ=="
+      }
+    },
+    {
+      "id": "REV19-194-wrong-date-format",
+      "name": "REV19-194-wrong-date-format wrong-date-format",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Method parameter 'fromDate': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [01/05/2030]",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnZnJvbURhdGUnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLnRpbWUuTG9jYWxEYXRlJzsgRmFpbGVkIHRvIGNvbnZlcnQgZnJvbSB0eXBlIFtqYXZhLmxhbmcuU3RyaW5nXSB0byB0eXBlIFtAb3JnLnNwcmluZ2ZyYW1ld29yay53ZWIuYmluZC5hbm5vdGF0aW9uLlJlcXVlc3RQYXJhbSBAb3JnLnNwcmluZ2ZyYW1ld29yay5mb3JtYXQuYW5ub3RhdGlvbi5EYXRlVGltZUZvcm1hdCBqYXZhLnRpbWUuTG9jYWxEYXRlXSBmb3IgdmFsdWUgWzAxLzA1LzIwMzBd"
+      }
+    },
+    {
+      "id": "REV19-194-bad-owner",
+      "name": "REV19-194-bad-owner bad-owner",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Method parameter 'ownerType': Failed to convert value of type 'java.lang.String' to required type 'com.healthcare.backend.entity.enums.RevenueOwnerType'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam com.healthcare.backend.entity.enums.RevenueOwnerType] for value [wrong]",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnb3duZXJUeXBlJzogRmFpbGVkIHRvIGNvbnZlcnQgdmFsdWUgb2YgdHlwZSAnamF2YS5sYW5nLlN0cmluZycgdG8gcmVxdWlyZWQgdHlwZSAnY29tLmhlYWx0aGNhcmUuYmFja2VuZC5lbnRpdHkuZW51bXMuUmV2ZW51ZU93bmVyVHlwZSc7IEZhaWxlZCB0byBjb252ZXJ0IGZyb20gdHlwZSBbamF2YS5sYW5nLlN0cmluZ10gdG8gdHlwZSBbQG9yZy5zcHJpbmdmcmFtZXdvcmsud2ViLmJpbmQuYW5ub3RhdGlvbi5SZXF1ZXN0UGFyYW0gY29tLmhlYWx0aGNhcmUuYmFja2VuZC5lbnRpdHkuZW51bXMuUmV2ZW51ZU93bmVyVHlwZV0gZm9yIHZhbHVlIFt3cm9uZ10="
+      }
+    },
+    {
+      "id": "REV19-194-lower-owner",
+      "name": "REV19-194-lower-owner lower-owner",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Method parameter 'ownerType': Failed to convert value of type 'java.lang.String' to required type 'com.healthcare.backend.entity.enums.RevenueOwnerType'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam com.healthcare.backend.entity.enums.RevenueOwnerType] for value [appointment]",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnb3duZXJUeXBlJzogRmFpbGVkIHRvIGNvbnZlcnQgdmFsdWUgb2YgdHlwZSAnamF2YS5sYW5nLlN0cmluZycgdG8gcmVxdWlyZWQgdHlwZSAnY29tLmhlYWx0aGNhcmUuYmFja2VuZC5lbnRpdHkuZW51bXMuUmV2ZW51ZU93bmVyVHlwZSc7IEZhaWxlZCB0byBjb252ZXJ0IGZyb20gdHlwZSBbamF2YS5sYW5nLlN0cmluZ10gdG8gdHlwZSBbQG9yZy5zcHJpbmdmcmFtZXdvcmsud2ViLmJpbmQuYW5ub3RhdGlvbi5SZXF1ZXN0UGFyYW0gY29tLmhlYWx0aGNhcmUuYmFja2VuZC5lbnRpdHkuZW51bXMuUmV2ZW51ZU93bmVyVHlwZV0gZm9yIHZhbHVlIFthcHBvaW50bWVudF0="
+      }
+    },
+    {
+      "id": "REV19-194-month",
+      "name": "REV19-194-month month",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-946e-1"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1031e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "2030-05-02",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "378e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "3023e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": " CASH ",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "6026e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "11273e-2"
+          },
+          "transactionCount": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-946e-1",
+          "/revenueByDate/0/totalAmount": "1031e-2",
+          "/revenueByDate/0/transactionCount": "3e0",
+          "/revenueByDate/1/totalAmount": "2002e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByDate/2/totalAmount": "378e-1",
+          "/revenueByDate/2/transactionCount": "2e0",
+          "/revenueByDate/3/totalAmount": "446e-1",
+          "/revenueByDate/3/transactionCount": "2e0",
+          "/revenueByGateway/0/totalAmount": "787e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByGateway/1/totalAmount": "3023e-2",
+          "/revenueByGateway/1/transactionCount": "2e0",
+          "/revenueByGateway/2/totalAmount": "1001e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByGateway/3/totalAmount": "2002e-2",
+          "/revenueByGateway/3/transactionCount": "1e0",
+          "/revenueByGateway/4/totalAmount": "446e-1",
+          "/revenueByGateway/4/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "787e-2",
+          "/revenueByOwnerType/0/transactionCount": "2e0",
+          "/revenueByOwnerType/1/totalAmount": "6026e-2",
+          "/revenueByOwnerType/1/transactionCount": "3e0",
+          "/revenueByOwnerType/2/totalAmount": "446e-1",
+          "/revenueByOwnerType/2/transactionCount": "3e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "11273e-2",
+          "/transactionCount": "8e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-default-from-with-explicit-to",
+      "name": "REV19-194-default-from-with-explicit-to default-from-with-explicit-to",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-946e-1"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1031e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "2030-05-02",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "378e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "3023e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": " CASH ",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "6026e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "11273e-2"
+          },
+          "transactionCount": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-946e-1",
+          "/revenueByDate/0/totalAmount": "1031e-2",
+          "/revenueByDate/0/transactionCount": "3e0",
+          "/revenueByDate/1/totalAmount": "2002e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByDate/2/totalAmount": "378e-1",
+          "/revenueByDate/2/transactionCount": "2e0",
+          "/revenueByDate/3/totalAmount": "446e-1",
+          "/revenueByDate/3/transactionCount": "2e0",
+          "/revenueByGateway/0/totalAmount": "787e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByGateway/1/totalAmount": "3023e-2",
+          "/revenueByGateway/1/transactionCount": "2e0",
+          "/revenueByGateway/2/totalAmount": "1001e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByGateway/3/totalAmount": "2002e-2",
+          "/revenueByGateway/3/transactionCount": "1e0",
+          "/revenueByGateway/4/totalAmount": "446e-1",
+          "/revenueByGateway/4/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "787e-2",
+          "/revenueByOwnerType/0/transactionCount": "2e0",
+          "/revenueByOwnerType/1/totalAmount": "6026e-2",
+          "/revenueByOwnerType/1/transactionCount": "3e0",
+          "/revenueByOwnerType/2/totalAmount": "446e-1",
+          "/revenueByOwnerType/2/transactionCount": "3e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "11273e-2",
+          "/transactionCount": "8e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-default-to-with-explicit-from",
+      "name": "REV19-194-default-to-with-explicit-from default-to-with-explicit-from",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2026-12-01",
+          "netProfit": {
+            "$number": "29501e0"
+          },
+          "revenueByDate": [
+            {
+              "key": "2026-12-01",
+              "totalAmount": {
+                "$number": "525e2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2026-12-02",
+              "totalAmount": {
+                "$number": "1e0"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "SEPAY",
+              "totalAmount": {
+                "$number": "52501e0"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "5e4"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "2501e0"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "toDate": "2026-12-03",
+          "totalExpense": {
+            "$number": "23e3"
+          },
+          "totalRevenue": {
+            "$number": "52501e0"
+          },
+          "transactionCount": {
+            "$number": "3e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "29501e0",
+          "/revenueByDate/0/totalAmount": "525e2",
+          "/revenueByDate/0/transactionCount": "2e0",
+          "/revenueByDate/1/totalAmount": "1e0",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "52501e0",
+          "/revenueByGateway/0/transactionCount": "3e0",
+          "/revenueByOwnerType/0/totalAmount": "5e4",
+          "/revenueByOwnerType/0/transactionCount": "1e0",
+          "/revenueByOwnerType/1/totalAmount": "2501e0",
+          "/revenueByOwnerType/1/transactionCount": "2e0",
+          "/totalExpense": "23e3",
+          "/totalRevenue": "52501e0",
+          "/transactionCount": "3e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-all-defaults",
+      "name": "REV19-194-all-defaults all-defaults",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2026-12-01",
+          "netProfit": {
+            "$number": "29501e0"
+          },
+          "revenueByDate": [
+            {
+              "key": "2026-12-01",
+              "totalAmount": {
+                "$number": "525e2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2026-12-02",
+              "totalAmount": {
+                "$number": "1e0"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "SEPAY",
+              "totalAmount": {
+                "$number": "52501e0"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "5e4"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "2501e0"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "toDate": "2026-12-03",
+          "totalExpense": {
+            "$number": "23e3"
+          },
+          "totalRevenue": {
+            "$number": "52501e0"
+          },
+          "transactionCount": {
+            "$number": "3e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "29501e0",
+          "/revenueByDate/0/totalAmount": "525e2",
+          "/revenueByDate/0/transactionCount": "2e0",
+          "/revenueByDate/1/totalAmount": "1e0",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "52501e0",
+          "/revenueByGateway/0/transactionCount": "3e0",
+          "/revenueByOwnerType/0/totalAmount": "5e4",
+          "/revenueByOwnerType/0/transactionCount": "1e0",
+          "/revenueByOwnerType/1/totalAmount": "2501e0",
+          "/revenueByOwnerType/1/transactionCount": "2e0",
+          "/totalExpense": "23e3",
+          "/totalRevenue": "52501e0",
+          "/transactionCount": "3e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-empty-dates-default",
+      "name": "REV19-194-empty-dates-default empty-dates-default",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2026-12-01",
+          "netProfit": {
+            "$number": "29501e0"
+          },
+          "revenueByDate": [
+            {
+              "key": "2026-12-01",
+              "totalAmount": {
+                "$number": "525e2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2026-12-02",
+              "totalAmount": {
+                "$number": "1e0"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "SEPAY",
+              "totalAmount": {
+                "$number": "52501e0"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "5e4"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "2501e0"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "toDate": "2026-12-03",
+          "totalExpense": {
+            "$number": "23e3"
+          },
+          "totalRevenue": {
+            "$number": "52501e0"
+          },
+          "transactionCount": {
+            "$number": "3e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "29501e0",
+          "/revenueByDate/0/totalAmount": "525e2",
+          "/revenueByDate/0/transactionCount": "2e0",
+          "/revenueByDate/1/totalAmount": "1e0",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "52501e0",
+          "/revenueByGateway/0/transactionCount": "3e0",
+          "/revenueByOwnerType/0/totalAmount": "5e4",
+          "/revenueByOwnerType/0/transactionCount": "1e0",
+          "/revenueByOwnerType/1/totalAmount": "2501e0",
+          "/revenueByOwnerType/1/transactionCount": "2e0",
+          "/totalExpense": "23e3",
+          "/totalRevenue": "52501e0",
+          "/transactionCount": "3e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-empty-owner",
+      "name": "REV19-194-empty-owner empty-owner",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-946e-1"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1031e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "2030-05-02",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "378e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "3023e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": " CASH ",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "6026e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "11273e-2"
+          },
+          "transactionCount": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-946e-1",
+          "/revenueByDate/0/totalAmount": "1031e-2",
+          "/revenueByDate/0/transactionCount": "3e0",
+          "/revenueByDate/1/totalAmount": "2002e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByDate/2/totalAmount": "378e-1",
+          "/revenueByDate/2/transactionCount": "2e0",
+          "/revenueByDate/3/totalAmount": "446e-1",
+          "/revenueByDate/3/transactionCount": "2e0",
+          "/revenueByGateway/0/totalAmount": "787e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByGateway/1/totalAmount": "3023e-2",
+          "/revenueByGateway/1/transactionCount": "2e0",
+          "/revenueByGateway/2/totalAmount": "1001e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByGateway/3/totalAmount": "2002e-2",
+          "/revenueByGateway/3/transactionCount": "1e0",
+          "/revenueByGateway/4/totalAmount": "446e-1",
+          "/revenueByGateway/4/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "787e-2",
+          "/revenueByOwnerType/0/transactionCount": "2e0",
+          "/revenueByOwnerType/1/totalAmount": "6026e-2",
+          "/revenueByOwnerType/1/transactionCount": "3e0",
+          "/revenueByOwnerType/2/totalAmount": "446e-1",
+          "/revenueByOwnerType/2/transactionCount": "3e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "11273e-2",
+          "/transactionCount": "8e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-empty-gateway",
+      "name": "REV19-194-empty-gateway empty-gateway",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-946e-1"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1031e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "2030-05-02",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "378e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "3023e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": " CASH ",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "6026e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "11273e-2"
+          },
+          "transactionCount": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-946e-1",
+          "/revenueByDate/0/totalAmount": "1031e-2",
+          "/revenueByDate/0/transactionCount": "3e0",
+          "/revenueByDate/1/totalAmount": "2002e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByDate/2/totalAmount": "378e-1",
+          "/revenueByDate/2/transactionCount": "2e0",
+          "/revenueByDate/3/totalAmount": "446e-1",
+          "/revenueByDate/3/transactionCount": "2e0",
+          "/revenueByGateway/0/totalAmount": "787e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByGateway/1/totalAmount": "3023e-2",
+          "/revenueByGateway/1/transactionCount": "2e0",
+          "/revenueByGateway/2/totalAmount": "1001e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByGateway/3/totalAmount": "2002e-2",
+          "/revenueByGateway/3/transactionCount": "1e0",
+          "/revenueByGateway/4/totalAmount": "446e-1",
+          "/revenueByGateway/4/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "787e-2",
+          "/revenueByOwnerType/0/transactionCount": "2e0",
+          "/revenueByOwnerType/1/totalAmount": "6026e-2",
+          "/revenueByOwnerType/1/transactionCount": "3e0",
+          "/revenueByOwnerType/2/totalAmount": "446e-1",
+          "/revenueByOwnerType/2/transactionCount": "3e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "11273e-2",
+          "/transactionCount": "8e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-blank-gateway",
+      "name": "REV19-194-blank-gateway blank-gateway",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-946e-1"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1031e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "2030-05-02",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "378e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "3023e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": " CASH ",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "6026e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "11273e-2"
+          },
+          "transactionCount": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-946e-1",
+          "/revenueByDate/0/totalAmount": "1031e-2",
+          "/revenueByDate/0/transactionCount": "3e0",
+          "/revenueByDate/1/totalAmount": "2002e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByDate/2/totalAmount": "378e-1",
+          "/revenueByDate/2/transactionCount": "2e0",
+          "/revenueByDate/3/totalAmount": "446e-1",
+          "/revenueByDate/3/transactionCount": "2e0",
+          "/revenueByGateway/0/totalAmount": "787e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByGateway/1/totalAmount": "3023e-2",
+          "/revenueByGateway/1/transactionCount": "2e0",
+          "/revenueByGateway/2/totalAmount": "1001e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByGateway/3/totalAmount": "2002e-2",
+          "/revenueByGateway/3/transactionCount": "1e0",
+          "/revenueByGateway/4/totalAmount": "446e-1",
+          "/revenueByGateway/4/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "787e-2",
+          "/revenueByOwnerType/0/transactionCount": "2e0",
+          "/revenueByOwnerType/1/totalAmount": "6026e-2",
+          "/revenueByOwnerType/1/transactionCount": "3e0",
+          "/revenueByOwnerType/2/totalAmount": "446e-1",
+          "/revenueByOwnerType/2/transactionCount": "3e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "11273e-2",
+          "/transactionCount": "8e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-gateway-case",
+      "name": "REV19-194-gateway-case gateway-case",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-1771e-1"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "2e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "3003e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "3023e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "2e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "3003e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "3023e-2"
+          },
+          "transactionCount": {
+            "$number": "2e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-1771e-1",
+          "/revenueByDate/0/totalAmount": "2e-1",
+          "/revenueByDate/0/transactionCount": "1e0",
+          "/revenueByDate/1/totalAmount": "3003e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "3023e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "2e-1",
+          "/revenueByOwnerType/0/transactionCount": "1e0",
+          "/revenueByOwnerType/1/totalAmount": "3003e-2",
+          "/revenueByOwnerType/1/transactionCount": "1e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "3023e-2",
+          "/transactionCount": "2e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-gateway-trim",
+      "name": "REV19-194-gateway-trim gateway-trim",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-1771e-1"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "2e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "3003e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "3023e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "2e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "3003e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "3023e-2"
+          },
+          "transactionCount": {
+            "$number": "2e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-1771e-1",
+          "/revenueByDate/0/totalAmount": "2e-1",
+          "/revenueByDate/0/transactionCount": "1e0",
+          "/revenueByDate/1/totalAmount": "3003e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "3023e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "2e-1",
+          "/revenueByOwnerType/0/transactionCount": "1e0",
+          "/revenueByOwnerType/1/totalAmount": "3003e-2",
+          "/revenueByOwnerType/1/transactionCount": "1e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "3023e-2",
+          "/transactionCount": "2e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-gateway-zeta",
+      "name": "REV19-194-gateway-zeta gateway-zeta",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-19946e-2"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "777e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "787e-2"
+          },
+          "transactionCount": {
+            "$number": "2e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-19946e-2",
+          "/revenueByDate/0/totalAmount": "1e-1",
+          "/revenueByDate/0/transactionCount": "1e0",
+          "/revenueByDate/1/totalAmount": "777e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "787e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "787e-2",
+          "/revenueByOwnerType/0/transactionCount": "2e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "787e-2",
+          "/transactionCount": "2e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-gateway-no-match-expense-retained",
+      "name": "REV19-194-gateway-no-match-expense-retained gateway-no-match-expense-retained",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-20733e-2"
+          },
+          "revenueByDate": [],
+          "revenueByGateway": [],
+          "revenueByOwnerType": [],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "0e0"
+          },
+          "transactionCount": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-20733e-2",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "0e0",
+          "/transactionCount": "0e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-owner-APPOINTMENT",
+      "name": "REV19-194-owner-APPOINTMENT owner-APPOINTMENT",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-14707e-2"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "2e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-02",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "4004e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "2e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": " CASH ",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "4004e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "6026e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "6026e-2"
+          },
+          "transactionCount": {
+            "$number": "3e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-14707e-2",
+          "/revenueByDate/0/totalAmount": "2e-1",
+          "/revenueByDate/0/transactionCount": "1e0",
+          "/revenueByDate/1/totalAmount": "2002e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByDate/2/totalAmount": "4004e-2",
+          "/revenueByDate/2/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "2e-1",
+          "/revenueByGateway/0/transactionCount": "1e0",
+          "/revenueByGateway/1/totalAmount": "2002e-2",
+          "/revenueByGateway/1/transactionCount": "1e0",
+          "/revenueByGateway/2/totalAmount": "4004e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByOwnerType/0/totalAmount": "6026e-2",
+          "/revenueByOwnerType/0/transactionCount": "3e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "6026e-2",
+          "/transactionCount": "3e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-owner-MEDICAL_RECORD",
+      "name": "REV19-194-owner-MEDICAL_RECORD owner-MEDICAL_RECORD",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-16273e-2"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "3003e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "456e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "3003e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "456e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "446e-1"
+          },
+          "transactionCount": {
+            "$number": "3e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-16273e-2",
+          "/revenueByDate/0/totalAmount": "1001e-2",
+          "/revenueByDate/0/transactionCount": "1e0",
+          "/revenueByDate/1/totalAmount": "3003e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByDate/2/totalAmount": "456e-2",
+          "/revenueByDate/2/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "1001e-2",
+          "/revenueByGateway/0/transactionCount": "1e0",
+          "/revenueByGateway/1/totalAmount": "3003e-2",
+          "/revenueByGateway/1/transactionCount": "1e0",
+          "/revenueByGateway/2/totalAmount": "456e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByOwnerType/0/totalAmount": "446e-1",
+          "/revenueByOwnerType/0/transactionCount": "3e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "446e-1",
+          "/transactionCount": "3e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-owner-PRESCRIPTION",
+      "name": "REV19-194-owner-PRESCRIPTION owner-PRESCRIPTION",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-19946e-2"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "777e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "787e-2"
+          },
+          "transactionCount": {
+            "$number": "2e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-19946e-2",
+          "/revenueByDate/0/totalAmount": "1e-1",
+          "/revenueByDate/0/transactionCount": "1e0",
+          "/revenueByDate/1/totalAmount": "777e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "787e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "787e-2",
+          "/revenueByOwnerType/0/transactionCount": "2e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "787e-2",
+          "/transactionCount": "2e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-gateway-owner-appointment",
+      "name": "REV19-194-gateway-owner-appointment gateway-owner-appointment",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-20713e-2"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "2e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "2e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "2e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "2e-1"
+          },
+          "transactionCount": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-20713e-2",
+          "/revenueByDate/0/totalAmount": "2e-1",
+          "/revenueByDate/0/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "2e-1",
+          "/revenueByGateway/0/transactionCount": "1e0",
+          "/revenueByOwnerType/0/totalAmount": "2e-1",
+          "/revenueByOwnerType/0/transactionCount": "1e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "2e-1",
+          "/transactionCount": "1e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-gateway-owner-medical",
+      "name": "REV19-194-gateway-owner-medical gateway-owner-medical",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-20277e-2"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "456e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "456e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "456e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "456e-2"
+          },
+          "transactionCount": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-20277e-2",
+          "/revenueByDate/0/totalAmount": "456e-2",
+          "/revenueByDate/0/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "456e-2",
+          "/revenueByGateway/0/transactionCount": "1e0",
+          "/revenueByOwnerType/0/totalAmount": "456e-2",
+          "/revenueByOwnerType/0/transactionCount": "1e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "456e-2",
+          "/transactionCount": "1e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-gateway-owner-prescription",
+      "name": "REV19-194-gateway-owner-prescription gateway-owner-prescription",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-19946e-2"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "777e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "787e-2"
+          },
+          "transactionCount": {
+            "$number": "2e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-19946e-2",
+          "/revenueByDate/0/totalAmount": "1e-1",
+          "/revenueByDate/0/transactionCount": "1e0",
+          "/revenueByDate/1/totalAmount": "777e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "787e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "787e-2",
+          "/revenueByOwnerType/0/transactionCount": "2e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "787e-2",
+          "/transactionCount": "2e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-gateway-owner-no-match",
+      "name": "REV19-194-gateway-owner-no-match gateway-owner-no-match",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-20733e-2"
+          },
+          "revenueByDate": [],
+          "revenueByGateway": [],
+          "revenueByOwnerType": [],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "0e0"
+          },
+          "transactionCount": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-20733e-2",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "0e0",
+          "/transactionCount": "0e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-first-day",
+      "name": "REV19-194-first-day first-day",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-971e-2"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1031e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "1e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "2e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "1e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "2e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-01",
+          "totalExpense": {
+            "$number": "2002e-2"
+          },
+          "totalRevenue": {
+            "$number": "1031e-2"
+          },
+          "transactionCount": {
+            "$number": "3e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-971e-2",
+          "/revenueByDate/0/totalAmount": "1031e-2",
+          "/revenueByDate/0/transactionCount": "3e0",
+          "/revenueByGateway/0/totalAmount": "1e-1",
+          "/revenueByGateway/0/transactionCount": "1e0",
+          "/revenueByGateway/1/totalAmount": "2e-1",
+          "/revenueByGateway/1/transactionCount": "1e0",
+          "/revenueByGateway/2/totalAmount": "1001e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByOwnerType/0/totalAmount": "1e-1",
+          "/revenueByOwnerType/0/transactionCount": "1e0",
+          "/revenueByOwnerType/1/totalAmount": "2e-1",
+          "/revenueByOwnerType/1/transactionCount": "1e0",
+          "/revenueByOwnerType/2/totalAmount": "1001e-2",
+          "/revenueByOwnerType/2/transactionCount": "1e0",
+          "/totalExpense": "2002e-2",
+          "/totalRevenue": "1031e-2",
+          "/transactionCount": "3e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-last-day",
+      "name": "REV19-194-last-day last-day",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-31",
+          "netProfit": {
+            "$number": "-1546e-2"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "4004e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "456e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "6006e-2"
+          },
+          "totalRevenue": {
+            "$number": "446e-1"
+          },
+          "transactionCount": {
+            "$number": "2e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-1546e-2",
+          "/revenueByDate/0/totalAmount": "446e-1",
+          "/revenueByDate/0/transactionCount": "2e0",
+          "/revenueByGateway/0/totalAmount": "446e-1",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "4004e-2",
+          "/revenueByOwnerType/0/transactionCount": "1e0",
+          "/revenueByOwnerType/1/totalAmount": "456e-2",
+          "/revenueByOwnerType/1/transactionCount": "1e0",
+          "/totalExpense": "6006e-2",
+          "/totalRevenue": "446e-1",
+          "/transactionCount": "2e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-two-days",
+      "name": "REV19-194-two-days two-days",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "1031e-2"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1031e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "2030-05-02",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "1e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "2e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": " CASH ",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "1e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "2022e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-02",
+          "totalExpense": {
+            "$number": "2002e-2"
+          },
+          "totalRevenue": {
+            "$number": "3033e-2"
+          },
+          "transactionCount": {
+            "$number": "4e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "1031e-2",
+          "/revenueByDate/0/totalAmount": "1031e-2",
+          "/revenueByDate/0/transactionCount": "3e0",
+          "/revenueByDate/1/totalAmount": "2002e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "1e-1",
+          "/revenueByGateway/0/transactionCount": "1e0",
+          "/revenueByGateway/1/totalAmount": "2e-1",
+          "/revenueByGateway/1/transactionCount": "1e0",
+          "/revenueByGateway/2/totalAmount": "1001e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByGateway/3/totalAmount": "2002e-2",
+          "/revenueByGateway/3/transactionCount": "1e0",
+          "/revenueByOwnerType/0/totalAmount": "1e-1",
+          "/revenueByOwnerType/0/transactionCount": "1e0",
+          "/revenueByOwnerType/1/totalAmount": "2022e-2",
+          "/revenueByOwnerType/1/transactionCount": "2e0",
+          "/revenueByOwnerType/2/totalAmount": "1001e-2",
+          "/revenueByOwnerType/2/transactionCount": "1e0",
+          "/totalExpense": "2002e-2",
+          "/totalRevenue": "3033e-2",
+          "/transactionCount": "4e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-lower-bound-before-and-first",
+      "name": "REV19-194-lower-bound-before-and-first lower-bound-before-and-first",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-04-30",
+          "netProfit": {
+            "$number": "887117e-2"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-04-30",
+              "totalAmount": {
+                "$number": "888888e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1031e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "888888e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "1e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "2e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "888908e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "1e-1"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-01",
+          "totalExpense": {
+            "$number": "2802e-2"
+          },
+          "totalRevenue": {
+            "$number": "889919e-2"
+          },
+          "transactionCount": {
+            "$number": "4e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "887117e-2",
+          "/revenueByDate/0/totalAmount": "888888e-2",
+          "/revenueByDate/0/transactionCount": "1e0",
+          "/revenueByDate/1/totalAmount": "1031e-2",
+          "/revenueByDate/1/transactionCount": "3e0",
+          "/revenueByGateway/0/totalAmount": "888888e-2",
+          "/revenueByGateway/0/transactionCount": "1e0",
+          "/revenueByGateway/1/totalAmount": "1e-1",
+          "/revenueByGateway/1/transactionCount": "1e0",
+          "/revenueByGateway/2/totalAmount": "2e-1",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByGateway/3/totalAmount": "1001e-2",
+          "/revenueByGateway/3/transactionCount": "1e0",
+          "/revenueByOwnerType/0/totalAmount": "888908e-2",
+          "/revenueByOwnerType/0/transactionCount": "2e0",
+          "/revenueByOwnerType/1/totalAmount": "1e-1",
+          "/revenueByOwnerType/1/transactionCount": "1e0",
+          "/revenueByOwnerType/2/totalAmount": "1001e-2",
+          "/revenueByOwnerType/2/transactionCount": "1e0",
+          "/totalExpense": "2802e-2",
+          "/totalRevenue": "889919e-2",
+          "/transactionCount": "4e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-upper-bound-next-day-included",
+      "name": "REV19-194-upper-bound-next-day-included upper-bound-next-day-included",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "89639e-2"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1031e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "2030-05-02",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "378e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2030-06-01",
+              "totalAmount": {
+                "$number": "99999e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "3023e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": " CASH ",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "104459e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "100786e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "6026e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "toDate": "2030-06-01",
+          "totalExpense": {
+            "$number": "21633e-2"
+          },
+          "totalRevenue": {
+            "$number": "111272e-2"
+          },
+          "transactionCount": {
+            "$number": "9e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "89639e-2",
+          "/revenueByDate/0/totalAmount": "1031e-2",
+          "/revenueByDate/0/transactionCount": "3e0",
+          "/revenueByDate/1/totalAmount": "2002e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByDate/2/totalAmount": "378e-1",
+          "/revenueByDate/2/transactionCount": "2e0",
+          "/revenueByDate/3/totalAmount": "446e-1",
+          "/revenueByDate/3/transactionCount": "2e0",
+          "/revenueByDate/4/totalAmount": "99999e-2",
+          "/revenueByDate/4/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "787e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByGateway/1/totalAmount": "3023e-2",
+          "/revenueByGateway/1/transactionCount": "2e0",
+          "/revenueByGateway/2/totalAmount": "1001e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByGateway/3/totalAmount": "2002e-2",
+          "/revenueByGateway/3/transactionCount": "1e0",
+          "/revenueByGateway/4/totalAmount": "104459e-2",
+          "/revenueByGateway/4/transactionCount": "3e0",
+          "/revenueByOwnerType/0/totalAmount": "100786e-2",
+          "/revenueByOwnerType/0/transactionCount": "3e0",
+          "/revenueByOwnerType/1/totalAmount": "6026e-2",
+          "/revenueByOwnerType/1/transactionCount": "3e0",
+          "/revenueByOwnerType/2/totalAmount": "446e-1",
+          "/revenueByOwnerType/2/transactionCount": "3e0",
+          "/totalExpense": "21633e-2",
+          "/totalRevenue": "111272e-2",
+          "/transactionCount": "9e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-expense-only",
+      "name": "REV19-194-expense-only expense-only",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-14",
+          "netProfit": {
+            "$number": "-225e-2"
+          },
+          "revenueByDate": [],
+          "revenueByGateway": [],
+          "revenueByOwnerType": [],
+          "toDate": "2030-05-14",
+          "totalExpense": {
+            "$number": "225e-2"
+          },
+          "totalRevenue": {
+            "$number": "0e0"
+          },
+          "transactionCount": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-225e-2",
+          "/totalExpense": "225e-2",
+          "/totalRevenue": "0e0",
+          "/transactionCount": "0e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-null-import-price-only",
+      "name": "REV19-194-null-import-price-only null-import-price-only",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-10",
+          "netProfit": {
+            "$number": "0e0"
+          },
+          "revenueByDate": [],
+          "revenueByGateway": [],
+          "revenueByOwnerType": [],
+          "toDate": "2030-05-10",
+          "totalExpense": {
+            "$number": "0e0"
+          },
+          "totalRevenue": {
+            "$number": "0e0"
+          },
+          "transactionCount": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "0e0",
+          "/totalExpense": "0e0",
+          "/totalRevenue": "0e0",
+          "/transactionCount": "0e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-zero-quantity-no-revenue",
+      "name": "REV19-194-zero-quantity-no-revenue zero-quantity-no-revenue",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-20",
+          "netProfit": {
+            "$number": "0e0"
+          },
+          "revenueByDate": [],
+          "revenueByGateway": [],
+          "revenueByOwnerType": [],
+          "toDate": "2030-05-20",
+          "totalExpense": {
+            "$number": "0e0"
+          },
+          "totalRevenue": {
+            "$number": "0e0"
+          },
+          "transactionCount": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "0e0",
+          "/totalExpense": "0e0",
+          "/totalRevenue": "0e0",
+          "/transactionCount": "0e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-revenue-zero-cost-lot",
+      "name": "REV19-194-revenue-zero-cost-lot revenue-zero-cost-lot",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-02",
+          "netProfit": {
+            "$number": "2002e-2"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-02",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": " CASH ",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-02",
+          "totalExpense": {
+            "$number": "0e0"
+          },
+          "totalRevenue": {
+            "$number": "2002e-2"
+          },
+          "transactionCount": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "2002e-2",
+          "/revenueByDate/0/totalAmount": "2002e-2",
+          "/revenueByDate/0/transactionCount": "1e0",
+          "/revenueByGateway/0/totalAmount": "2002e-2",
+          "/revenueByGateway/0/transactionCount": "1e0",
+          "/revenueByOwnerType/0/totalAmount": "2002e-2",
+          "/revenueByOwnerType/0/transactionCount": "1e0",
+          "/totalExpense": "0e0",
+          "/totalRevenue": "2002e-2",
+          "/transactionCount": "1e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-no-data",
+      "name": "REV19-194-no-data no-data",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2000-01-01",
+          "netProfit": {
+            "$number": "0e0"
+          },
+          "revenueByDate": [],
+          "revenueByGateway": [],
+          "revenueByOwnerType": [],
+          "toDate": "2000-01-31",
+          "totalExpense": {
+            "$number": "0e0"
+          },
+          "totalRevenue": {
+            "$number": "0e0"
+          },
+          "transactionCount": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "0e0",
+          "/totalExpense": "0e0",
+          "/totalRevenue": "0e0",
+          "/transactionCount": "0e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-unknown-query-ignored",
+      "name": "REV19-194-unknown-query-ignored unknown-query-ignored",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-946e-1"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1031e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "2030-05-02",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "378e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "3023e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": " CASH ",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "6026e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "20733e-2"
+          },
+          "totalRevenue": {
+            "$number": "11273e-2"
+          },
+          "transactionCount": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-946e-1",
+          "/revenueByDate/0/totalAmount": "1031e-2",
+          "/revenueByDate/0/transactionCount": "3e0",
+          "/revenueByDate/1/totalAmount": "2002e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByDate/2/totalAmount": "378e-1",
+          "/revenueByDate/2/transactionCount": "2e0",
+          "/revenueByDate/3/totalAmount": "446e-1",
+          "/revenueByDate/3/transactionCount": "2e0",
+          "/revenueByGateway/0/totalAmount": "787e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByGateway/1/totalAmount": "3023e-2",
+          "/revenueByGateway/1/transactionCount": "2e0",
+          "/revenueByGateway/2/totalAmount": "1001e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByGateway/3/totalAmount": "2002e-2",
+          "/revenueByGateway/3/transactionCount": "1e0",
+          "/revenueByGateway/4/totalAmount": "446e-1",
+          "/revenueByGateway/4/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "787e-2",
+          "/revenueByOwnerType/0/transactionCount": "2e0",
+          "/revenueByOwnerType/1/totalAmount": "6026e-2",
+          "/revenueByOwnerType/1/transactionCount": "3e0",
+          "/revenueByOwnerType/2/totalAmount": "446e-1",
+          "/revenueByOwnerType/2/transactionCount": "3e0",
+          "/totalExpense": "20733e-2",
+          "/totalRevenue": "11273e-2",
+          "/transactionCount": "8e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-064-reduce-current-quantity",
+      "name": "REV19-064-reduce-current-quantity",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "expiryDate": "2040-01-01",
+          "importDate": "2030-05-15",
+          "importPrice": {
+            "$number": "125e-1"
+          },
+          "lotNumber": "CT19-REPORT-reduced",
+          "manufacturingDate": "2019-01-01",
+          "medicineId": {
+            "$number": "148e0"
+          },
+          "medicineLotId": {
+            "$number": "234e0"
+          },
+          "medicineName": "Contract medicine",
+          "quantity": {
+            "$number": "3e0"
+          }
+        },
+        "numbers": {
+          "/importPrice": "125e-1",
+          "/medicineId": "148e0",
+          "/medicineLotId": "234e0",
+          "/quantity": "3e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-after-quantity-change",
+      "name": "REV19-194-after-quantity-change after-quantity-change",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-71e-1"
+          },
+          "revenueByDate": [
+            {
+              "key": "2030-05-01",
+              "totalAmount": {
+                "$number": "1031e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "2030-05-02",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "2030-05-15",
+              "totalAmount": {
+                "$number": "378e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "2030-05-31",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByGateway": [
+            {
+              "key": "ZETA",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "CASH",
+              "totalAmount": {
+                "$number": "3023e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "UNKNOWN",
+              "totalAmount": {
+                "$number": "1001e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": " CASH ",
+              "totalAmount": {
+                "$number": "2002e-2"
+              },
+              "transactionCount": {
+                "$number": "1e0"
+              }
+            },
+            {
+              "key": "ALPHA",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "revenueByOwnerType": [
+            {
+              "key": "PRESCRIPTION",
+              "totalAmount": {
+                "$number": "787e-2"
+              },
+              "transactionCount": {
+                "$number": "2e0"
+              }
+            },
+            {
+              "key": "APPOINTMENT",
+              "totalAmount": {
+                "$number": "6026e-2"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            },
+            {
+              "key": "MEDICAL_RECORD",
+              "totalAmount": {
+                "$number": "446e-1"
+              },
+              "transactionCount": {
+                "$number": "3e0"
+              }
+            }
+          ],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "11983e-2"
+          },
+          "totalRevenue": {
+            "$number": "11273e-2"
+          },
+          "transactionCount": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-71e-1",
+          "/revenueByDate/0/totalAmount": "1031e-2",
+          "/revenueByDate/0/transactionCount": "3e0",
+          "/revenueByDate/1/totalAmount": "2002e-2",
+          "/revenueByDate/1/transactionCount": "1e0",
+          "/revenueByDate/2/totalAmount": "378e-1",
+          "/revenueByDate/2/transactionCount": "2e0",
+          "/revenueByDate/3/totalAmount": "446e-1",
+          "/revenueByDate/3/transactionCount": "2e0",
+          "/revenueByGateway/0/totalAmount": "787e-2",
+          "/revenueByGateway/0/transactionCount": "2e0",
+          "/revenueByGateway/1/totalAmount": "3023e-2",
+          "/revenueByGateway/1/transactionCount": "2e0",
+          "/revenueByGateway/2/totalAmount": "1001e-2",
+          "/revenueByGateway/2/transactionCount": "1e0",
+          "/revenueByGateway/3/totalAmount": "2002e-2",
+          "/revenueByGateway/3/transactionCount": "1e0",
+          "/revenueByGateway/4/totalAmount": "446e-1",
+          "/revenueByGateway/4/transactionCount": "2e0",
+          "/revenueByOwnerType/0/totalAmount": "787e-2",
+          "/revenueByOwnerType/0/transactionCount": "2e0",
+          "/revenueByOwnerType/1/totalAmount": "6026e-2",
+          "/revenueByOwnerType/1/transactionCount": "3e0",
+          "/revenueByOwnerType/2/totalAmount": "446e-1",
+          "/revenueByOwnerType/2/transactionCount": "3e0",
+          "/totalExpense": "11983e-2",
+          "/totalRevenue": "11273e-2",
+          "/transactionCount": "8e0"
+        }
+      }
+    },
+    {
+      "id": "REV19-194-after-quantity-change-filtered",
+      "name": "REV19-194-after-quantity-change-filtered after-quantity-change-filtered",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fromDate": "2030-05-01",
+          "netProfit": {
+            "$number": "-11983e-2"
+          },
+          "revenueByDate": [],
+          "revenueByGateway": [],
+          "revenueByOwnerType": [],
+          "toDate": "2030-05-31",
+          "totalExpense": {
+            "$number": "11983e-2"
+          },
+          "totalRevenue": {
+            "$number": "0e0"
+          },
+          "transactionCount": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/netProfit": "-11983e-2",
+          "/totalExpense": "11983e-2",
+          "/totalRevenue": "0e0",
+          "/transactionCount": "0e0"
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}

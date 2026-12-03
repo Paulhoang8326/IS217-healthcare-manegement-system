@@ -1,0 +1,937 @@
+{
+  "info": {
+    "name": "Issue 18 bootstrap",
+    "description": "Baseline b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8; synthetic fixture issue18-v2. Full collections: #19/#20.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!/^https?:\\/\\/(127\\.0\\.0\\.1|localhost|\\[::1\\])(?::\\d+)?$/.test(pm.environment.get('baseUrl') || '')) throw new Error('Loopback test origin required');",
+          "if (pm.environment.get('fixtureVersion') !== 'issue18-v2' || pm.environment.get('fixtureReady') !== 'true') throw new Error('Seed fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "BOOT-01 fixture identity",
+      "id": "BOOT-01",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });",
+              "pm.test('seeded fixture identity', function () { const b=pm.response.json(); pm.expect(b.note).to.eql('contract18-v2'); pm.expect(b.doctorId).to.eql(Number(pm.environment.get('doctor'))); pm.expect(b.scheduleDate).to.eql(pm.environment.get('fixtureDate')); });",
+              "pm.test('null keys and numeric types', function () { const b=pm.response.json(); pm.expect(b).to.have.property('updatedAt', null); pm.expect(b.currentBookingCount).to.be.a('number'); pm.expect(b.doctorScheduleId).to.be.a('number'); pm.expect(b.createdAt).to.match(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?$/); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AUTH-01 missing token",
+      "id": "AUTH-01",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(401); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"Missing Authorization Bearer token\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AUTH-02 wrong authorization scheme",
+      "id": "AUTH-02",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic contract18"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(401); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"Authorization header must start with Bearer\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AUTH-03 expired token",
+      "id": "AUTH-03",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenExpired}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(401); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"Invalid or expired token\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "AUTH-04 missing accountId claim",
+      "id": "AUTH-04",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenMissingAccountId}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(401); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('claim failure', function () { pm.expect(pm.response.text()).to.include('Cannot read authentication data from token: '); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ROLE-ADMIN seven-role matrix: ADMIN",
+      "id": "ROLE-ADMIN",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?doctorId={{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ROLE-DOCTOR seven-role matrix: DOCTOR",
+      "id": "ROLE-DOCTOR",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?doctorId={{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ROLE-PATIENT seven-role matrix: PATIENT",
+      "id": "ROLE-PATIENT",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?doctorId={{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ROLE-RECEPTIONIST seven-role matrix: RECEPTIONIST",
+      "id": "ROLE-RECEPTIONIST",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?doctorId={{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ROLE-TECHNICIAN seven-role matrix: TECHNICIAN",
+      "id": "ROLE-TECHNICIAN",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?doctorId={{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(403); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ROLE-PHARMACIST seven-role matrix: PHARMACIST",
+      "id": "ROLE-PHARMACIST",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?doctorId={{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(403); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ROLE-ACCOUNTANT seven-role matrix: ACCOUNTANT",
+      "id": "ROLE-ACCOUNTANT",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?doctorId={{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(403); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CLAIM-tokenNoRoleDB DB role / claim fallback",
+      "id": "CLAIM-tokenNoRoleDB",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenNoRoleDB}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{fixtureDate}}\",\"shift\":\"MORNING\",\"maxCapacity\":20}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(403); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CLAIM-tokenDBOverridesRole DB role / claim fallback",
+      "id": "CLAIM-tokenDBOverridesRole",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDBOverridesRole}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{fixtureDate}}\",\"shift\":\"MORNING\",\"maxCapacity\":20}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(403); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CLAIM-tokenClaimFallback DB role / claim fallback",
+      "id": "CLAIM-tokenClaimFallback",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenClaimFallback}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{fixtureDate}}\",\"shift\":\"MORNING\",\"maxCapacity\":20}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(403); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "READ-tokenNoRoleDB DB role / claim fallback can read",
+      "id": "READ-tokenNoRoleDB",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?doctorId={{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenNoRoleDB}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "READ-tokenDBOverridesRole DB role / claim fallback can read",
+      "id": "READ-tokenDBOverridesRole",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?doctorId={{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDBOverridesRole}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "READ-tokenClaimFallback DB role / claim fallback can read",
+      "id": "READ-tokenClaimFallback",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?doctorId={{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenClaimFallback}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CLAIM-no-role-no-db no role fallback",
+      "id": "CLAIM-no-role-no-db",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenNoRoleNoDB}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(403); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "BODY-01 malformed body precedes validation",
+      "id": "BODY-01",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(400); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "BODY-02 wrong numeric body type",
+      "id": "BODY-02",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":\"wrong\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(400); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "BODY-03 Bean Validation field map",
+      "id": "BODY-03",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(400); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });",
+              "pm.test('validation fields and messages', function () { pm.expect(pm.response.json()).to.eql({ doctorId:'Bác sĩ không được để trống', roomId:'Phòng không được để trống', scheduleDate:'Ngày làm việc không được để trống', shift:'Ca làm việc không được để trống', maxCapacity:'Sức chứa tối đa không được để trống' }); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ADMIN-receptionist ADMIN inherits RECEPTIONIST after valid DTO",
+      "id": "ADMIN-receptionist",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/appointments/walk-in",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"patientId\":2140000002,\"doctorScheduleId\":{{schedule}},\"receivedAmount\":150000,\"initialSymptoms\":\"Synthetic\",\"visitReason\":\"Guard probe\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(404); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"Patient not found with id: 2140000002\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ADMIN-doctor ADMIN inherits DOCTOR",
+      "id": "ADMIN-doctor",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctors/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(404); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('business lookup reached',()=>pm.expect(pm.response.text()).to.include('admin@contract18.test'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ADMIN-accountant ADMIN inherits ACCOUNTANT",
+      "id": "ADMIN-accountant",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accountants/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(500); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"An unexpected error occurred: Accountant not found with email: admin@contract18.test\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ADMIN-patient ADMIN inherits PATIENT",
+      "id": "ADMIN-patient",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/patients/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(404); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('business lookup reached',()=>pm.expect(pm.response.text()).to.include('admin@contract18.test'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DENY-DOCTOR unrelated role cannot cross guard",
+      "id": "DENY-DOCTOR",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctors/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(403); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DENY-ACCOUNTANT unrelated role cannot cross guard",
+      "id": "DENY-ACCOUNTANT",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accountants/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(403); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DENY-PATIENT unrelated role cannot cross guard",
+      "id": "DENY-PATIENT",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/patients/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(403); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUBLIC-webhook public webhook reaches secret validation",
+      "id": "PUBLIC-webhook",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/appointments/sepay/webhook",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(400); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"Invalid SePay webhook secret\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUBLIC-options CORS preflight",
+      "id": "PUBLIC-options",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "OPTIONS",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Access-Control-Request-Method",
+            "value": "GET"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

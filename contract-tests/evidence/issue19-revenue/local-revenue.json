@@ -1,0 +1,1681 @@
+{
+  "metadata": {
+    "target": "local",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6d7822ef1981c2e7467bb9cc2afe79406103320123166a2970723c1bf7025416",
+    "collectionHash": "9bc6998f83c987229a94dc71e2b74c16b97033e15bed49e0284d8b2396113892",
+    "startedAt": "2026-12-03T09:05:52.990Z",
+    "finishedAt": "2026-12-03T09:06:09.483Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-03T09:05:51.936Z",
+    "assertions": 175,
+    "assertionFailures": 137,
+    "transportErrors": 0,
+    "runtimeFailures": 137,
+    "expectedCaseIds": [
+      "REV19-194-role-ADMIN",
+      "REV19-194-role-DOCTOR",
+      "REV19-194-role-PATIENT",
+      "REV19-194-role-RECEPTIONIST",
+      "REV19-194-role-TECHNICIAN",
+      "REV19-194-role-PHARMACIST",
+      "REV19-194-role-ACCOUNTANT",
+      "REV19-194-anonymous",
+      "REV19-194-reversed-interval",
+      "REV19-194-bad-from",
+      "REV19-194-bad-to",
+      "REV19-194-wrong-date-format",
+      "REV19-194-bad-owner",
+      "REV19-194-lower-owner",
+      "REV19-194-month",
+      "REV19-194-default-from-with-explicit-to",
+      "REV19-194-default-to-with-explicit-from",
+      "REV19-194-all-defaults",
+      "REV19-194-empty-dates-default",
+      "REV19-194-empty-owner",
+      "REV19-194-empty-gateway",
+      "REV19-194-blank-gateway",
+      "REV19-194-gateway-case",
+      "REV19-194-gateway-trim",
+      "REV19-194-gateway-zeta",
+      "REV19-194-gateway-no-match-expense-retained",
+      "REV19-194-owner-APPOINTMENT",
+      "REV19-194-owner-MEDICAL_RECORD",
+      "REV19-194-owner-PRESCRIPTION",
+      "REV19-194-gateway-owner-appointment",
+      "REV19-194-gateway-owner-medical",
+      "REV19-194-gateway-owner-prescription",
+      "REV19-194-gateway-owner-no-match",
+      "REV19-194-first-day",
+      "REV19-194-last-day",
+      "REV19-194-two-days",
+      "REV19-194-lower-bound-before-and-first",
+      "REV19-194-upper-bound-next-day-included",
+      "REV19-194-expense-only",
+      "REV19-194-null-import-price-only",
+      "REV19-194-zero-quantity-no-revenue",
+      "REV19-194-revenue-zero-cost-lot",
+      "REV19-194-no-data",
+      "REV19-194-unknown-query-ignored",
+      "REV19-064-reduce-current-quantity",
+      "REV19-194-after-quantity-change",
+      "REV19-194-after-quantity-change-filtered"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 185,
+    "accountADMIN": 291,
+    "roleDOCTOR": 186,
+    "accountDOCTOR": 292,
+    "rolePATIENT": 187,
+    "accountPATIENT": 293,
+    "roleRECEPTIONIST": 188,
+    "accountRECEPTIONIST": 294,
+    "roleTECHNICIAN": 189,
+    "accountTECHNICIAN": 295,
+    "rolePHARMACIST": 190,
+    "accountPHARMACIST": 296,
+    "roleACCOUNTANT": 191,
+    "accountACCOUNTANT": 297,
+    "accountVerify": 298,
+    "profileADMIN": 27,
+    "profileRECEPTIONIST": 27,
+    "profileTECHNICIAN": 27,
+    "profilePHARMACIST": 27,
+    "profileACCOUNTANT": 27,
+    "specialtyActive": 53,
+    "specialtyInactive": 54,
+    "doctor": 93,
+    "inactiveAccount": 299,
+    "doctorInactive": 94,
+    "patient": 417,
+    "patientWalkIn": 418,
+    "patientInactive": 419,
+    "insurance": 27,
+    "branch": 27,
+    "roomType": 27,
+    "room": 37,
+    "bed": 91,
+    "fee": 61,
+    "feeInactive": 62,
+    "schedule": 114,
+    "scheduleLastSlot": 115,
+    "appointmentonline": 1360,
+    "appointmentwalkIn": 1361,
+    "patientdraft": 420,
+    "appointmentdraft": 1362,
+    "recorddraft": 1107,
+    "patientinProgress": 421,
+    "appointmentinProgress": 1363,
+    "recordinProgress": 1108,
+    "patientcompleted": 422,
+    "appointmentcompleted": 1364,
+    "recordcompleted": 1109,
+    "patientlocked": 423,
+    "appointmentlocked": 1365,
+    "recordlocked": 1110,
+    "patientadmission": 424,
+    "appointmentadmission": 1366,
+    "recordadmission": 1111,
+    "lab": 45,
+    "service": 39,
+    "labRequest0": 439,
+    "serviceRequest0": 309,
+    "labRequest1": 440,
+    "serviceRequest1": 310,
+    "labRequest2": 441,
+    "serviceRequest2": 311,
+    "labResult": 125,
+    "serviceResult": 101,
+    "medicine": 27,
+    "lot0": 97,
+    "lot1": 98,
+    "lot2": 99,
+    "prescription0": 53,
+    "prescriptionDetail0": 53,
+    "prescription1": 54,
+    "prescriptionDetail1": 54,
+    "admission": 81,
+    "vitals": 35,
+    "invoiceAppointment": 1352,
+    "transactioninvoiceAppointment": 341,
+    "invoiceMR": 1353,
+    "transactioninvoiceMR": 342,
+    "invoicePR": 1354,
+    "transactioninvoicePR": 343,
+    "reportAfterBoundary": 344,
+    "reportFailed": 345,
+    "invoiceOnline": 1355,
+    "invoicePRUnpaid": 1356,
+    "invoiceMRdraft": 1357,
+    "invoiceMRinProgress": 1358,
+    "invoiceMRlocked": 1359,
+    "invoiceMRadmission": 1360,
+    "transactionMRPartial": 346,
+    "invoiceAPTdraft": 1361,
+    "transactionAPTdraft": 347,
+    "invoiceAPTinProgress": 1362,
+    "transactionAPTinProgress": 348,
+    "invoiceAPTcompleted": 1363,
+    "transactionAPTcompleted": 349,
+    "invoiceAPTlocked": 1364,
+    "transactionAPTlocked": 350,
+    "invoiceAPTadmission": 1365,
+    "transactionAPTadmission": 351,
+    "rTxn_last": 352,
+    "rTxn_first": 353,
+    "rTxn_before": 354,
+    "rTxn_cashCase": 355,
+    "rTxn_blank": 356,
+    "rTxn_storedPadded": 357,
+    "rTxn_out": 358,
+    "rTxn_cashAgain": 359,
+    "rTxn_lastDayStart": 360,
+    "rTxn_nextDay": 361,
+    "rTxn_failed": 362,
+    "rTxn_pending": 363,
+    "rLot_first": 100,
+    "rLot_expiredInactive": 101,
+    "rLot_reduced": 102,
+    "rLot_nullPrice": 103,
+    "rLot_zeroPrice": 104,
+    "rLot_zeroQuantity": 105,
+    "rLot_expenseOnly": 106,
+    "rLot_before": 107,
+    "rLot_after": 108
+  },
+  "cases": [
+    {
+      "id": "REV19-194-role-ADMIN",
+      "name": "REV19-194-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-role-DOCTOR",
+      "name": "REV19-194-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-role-PATIENT",
+      "name": "REV19-194-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-role-RECEPTIONIST",
+      "name": "REV19-194-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-role-TECHNICIAN",
+      "name": "REV19-194-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-role-PHARMACIST",
+      "name": "REV19-194-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-role-ACCOUNTANT",
+      "name": "REV19-194-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-anonymous",
+      "name": "REV19-194-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "REV19-194-reversed-interval",
+      "name": "REV19-194-reversed-interval reversed-interval",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-bad-from",
+      "name": "REV19-194-bad-from bad-from",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-bad-to",
+      "name": "REV19-194-bad-to bad-to",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-wrong-date-format",
+      "name": "REV19-194-wrong-date-format wrong-date-format",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-bad-owner",
+      "name": "REV19-194-bad-owner bad-owner",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-lower-owner",
+      "name": "REV19-194-lower-owner lower-owner",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-month",
+      "name": "REV19-194-month month",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-default-from-with-explicit-to",
+      "name": "REV19-194-default-from-with-explicit-to default-from-with-explicit-to",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-default-to-with-explicit-from",
+      "name": "REV19-194-default-to-with-explicit-from default-to-with-explicit-from",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-all-defaults",
+      "name": "REV19-194-all-defaults all-defaults",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-empty-dates-default",
+      "name": "REV19-194-empty-dates-default empty-dates-default",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-empty-owner",
+      "name": "REV19-194-empty-owner empty-owner",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-empty-gateway",
+      "name": "REV19-194-empty-gateway empty-gateway",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-blank-gateway",
+      "name": "REV19-194-blank-gateway blank-gateway",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-gateway-case",
+      "name": "REV19-194-gateway-case gateway-case",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-gateway-trim",
+      "name": "REV19-194-gateway-trim gateway-trim",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-gateway-zeta",
+      "name": "REV19-194-gateway-zeta gateway-zeta",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-gateway-no-match-expense-retained",
+      "name": "REV19-194-gateway-no-match-expense-retained gateway-no-match-expense-retained",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-owner-APPOINTMENT",
+      "name": "REV19-194-owner-APPOINTMENT owner-APPOINTMENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-owner-MEDICAL_RECORD",
+      "name": "REV19-194-owner-MEDICAL_RECORD owner-MEDICAL_RECORD",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-owner-PRESCRIPTION",
+      "name": "REV19-194-owner-PRESCRIPTION owner-PRESCRIPTION",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-gateway-owner-appointment",
+      "name": "REV19-194-gateway-owner-appointment gateway-owner-appointment",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-gateway-owner-medical",
+      "name": "REV19-194-gateway-owner-medical gateway-owner-medical",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-gateway-owner-prescription",
+      "name": "REV19-194-gateway-owner-prescription gateway-owner-prescription",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-gateway-owner-no-match",
+      "name": "REV19-194-gateway-owner-no-match gateway-owner-no-match",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-first-day",
+      "name": "REV19-194-first-day first-day",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-last-day",
+      "name": "REV19-194-last-day last-day",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-two-days",
+      "name": "REV19-194-two-days two-days",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-lower-bound-before-and-first",
+      "name": "REV19-194-lower-bound-before-and-first lower-bound-before-and-first",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-upper-bound-next-day-included",
+      "name": "REV19-194-upper-bound-next-day-included upper-bound-next-day-included",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-expense-only",
+      "name": "REV19-194-expense-only expense-only",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-null-import-price-only",
+      "name": "REV19-194-null-import-price-only null-import-price-only",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-zero-quantity-no-revenue",
+      "name": "REV19-194-zero-quantity-no-revenue zero-quantity-no-revenue",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-revenue-zero-cost-lot",
+      "name": "REV19-194-revenue-zero-cost-lot revenue-zero-cost-lot",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-no-data",
+      "name": "REV19-194-no-data no-data",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-unknown-query-ignored",
+      "name": "REV19-194-unknown-query-ignored unknown-query-ignored",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-064-reduce-current-quantity",
+      "name": "REV19-064-reduce-current-quantity",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medicine-lots/102 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-after-quantity-change",
+      "name": "REV19-194-after-quantity-change after-quantity-change",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "REV19-194-after-quantity-change-filtered",
+      "name": "REV19-194-after-quantity-change-filtered after-quantity-change-filtered",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/reports/revenue could not be found."
+        },
+        "numbers": {}
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "REV19-194-role-ADMIN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-role-ADMIN",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-role-ADMIN",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-role-DOCTOR",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "REV19-194-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "REV19-194-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/repo…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "REV19-194-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "REV19-194-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "REV19-194-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/repo…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "REV19-194-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "REV19-194-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "REV19-194-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/repo…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "REV19-194-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "REV19-194-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "REV19-194-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/repo…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "REV19-194-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "REV19-194-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "REV19-194-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/repo…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "REV19-194-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-role-ACCOUNTANT",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-role-ACCOUNTANT",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-reversed-interval",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "REV19-194-reversed-interval",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "REV19-194-reversed-interval",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/repo…' to deeply equal 'fromDate must be before or equal to t…'"
+    },
+    {
+      "id": "REV19-194-bad-from",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "REV19-194-bad-from",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "REV19-194-bad-from",
+      "assertion": "Java query conversion handler",
+      "message": "expected '{\\n    \"message\": \"The route api/repo…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "REV19-194-bad-to",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "REV19-194-bad-to",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "REV19-194-bad-to",
+      "assertion": "Java query conversion handler",
+      "message": "expected '{\\n    \"message\": \"The route api/repo…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "REV19-194-wrong-date-format",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "REV19-194-wrong-date-format",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "REV19-194-wrong-date-format",
+      "assertion": "Java query conversion handler",
+      "message": "expected '{\\n    \"message\": \"The route api/repo…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "REV19-194-bad-owner",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "REV19-194-bad-owner",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "REV19-194-bad-owner",
+      "assertion": "Java query conversion handler",
+      "message": "expected '{\\n    \"message\": \"The route api/repo…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "REV19-194-lower-owner",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "REV19-194-lower-owner",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "REV19-194-lower-owner",
+      "assertion": "Java query conversion handler",
+      "message": "expected '{\\n    \"message\": \"The route api/repo…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "REV19-194-month",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-month",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-month",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-default-from-with-explicit-to",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-default-from-with-explicit-to",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-default-from-with-explicit-to",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-default-to-with-explicit-from",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-default-to-with-explicit-from",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2026-12-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-default-to-with-explicit-from",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-all-defaults",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-all-defaults",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2026-12-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-all-defaults",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-empty-dates-default",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-empty-dates-default",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2026-12-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-empty-dates-default",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-empty-owner",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-empty-owner",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-empty-owner",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-empty-gateway",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-empty-gateway",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-empty-gateway",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-blank-gateway",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-blank-gateway",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-blank-gateway",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-gateway-case",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-gateway-case",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-gateway-case",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-gateway-trim",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-gateway-trim",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-gateway-trim",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-gateway-zeta",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-gateway-zeta",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-gateway-zeta",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-gateway-no-match-expense-retained",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-gateway-no-match-expense-retained",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-gateway-no-match-expense-retained",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-owner-APPOINTMENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-owner-APPOINTMENT",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-owner-APPOINTMENT",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-owner-MEDICAL_RECORD",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-owner-MEDICAL_RECORD",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-owner-MEDICAL_RECORD",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-owner-PRESCRIPTION",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-owner-PRESCRIPTION",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-owner-PRESCRIPTION",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-gateway-owner-appointment",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-gateway-owner-appointment",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-gateway-owner-appointment",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-gateway-owner-medical",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-gateway-owner-medical",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-gateway-owner-medical",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-gateway-owner-prescription",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-gateway-owner-prescription",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-gateway-owner-prescription",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-gateway-owner-no-match",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-gateway-owner-no-match",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-gateway-owner-no-match",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-first-day",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-first-day",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-first-day",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-last-day",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-last-day",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-31', …(8) }"
+    },
+    {
+      "id": "REV19-194-last-day",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-two-days",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-two-days",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-two-days",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-lower-bound-before-and-first",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-lower-bound-before-and-first",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-04-30', …(8) }"
+    },
+    {
+      "id": "REV19-194-lower-bound-before-and-first",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-upper-bound-next-day-included",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-upper-bound-next-day-included",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-upper-bound-next-day-included",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-expense-only",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-expense-only",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-14', …(8) }"
+    },
+    {
+      "id": "REV19-194-expense-only",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-null-import-price-only",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-null-import-price-only",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-10', …(8) }"
+    },
+    {
+      "id": "REV19-194-null-import-price-only",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-zero-quantity-no-revenue",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-zero-quantity-no-revenue",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-20', …(8) }"
+    },
+    {
+      "id": "REV19-194-zero-quantity-no-revenue",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-revenue-zero-cost-lot",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-revenue-zero-cost-lot",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-02', …(8) }"
+    },
+    {
+      "id": "REV19-194-revenue-zero-cost-lot",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-no-data",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-no-data",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2000-01-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-no-data",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-unknown-query-ignored",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-unknown-query-ignored",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-unknown-query-ignored",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-064-reduce-current-quantity",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-064-reduce-current-quantity",
+      "assertion": "exact supporting lot response and unchanged price/date",
+      "message": "expected { Object (message) } to deeply equal { medicineLotId: 102, …(9) }"
+    },
+    {
+      "id": "REV19-194-after-quantity-change",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-after-quantity-change",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-after-quantity-change",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    },
+    {
+      "id": "REV19-194-after-quantity-change-filtered",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "REV19-194-after-quantity-change-filtered",
+      "assertion": "exact unwrapped report, amounts/counts, dates, keys and group order",
+      "message": "expected { Object (message) } to deeply equal { fromDate: '2030-05-01', …(8) }"
+    },
+    {
+      "id": "REV19-194-after-quantity-change-filtered",
+      "assertion": "numeric amounts/counts including breakdowns",
+      "message": "totalRevenue: expected undefined to be a number"
+    }
+  ],
+  "transportErrors": []
+}

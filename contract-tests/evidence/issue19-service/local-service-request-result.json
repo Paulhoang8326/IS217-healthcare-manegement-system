@@ -1,0 +1,5015 @@
+{
+  "metadata": {
+    "target": "local",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "7ed14071e09d29ab8dc0beabc1dab065a78bd9c88d9f5657b10aef37356a89d2",
+    "collectionHash": "2e0a852ce33fc6ac3753bcf8efd702b88d95e87ed060afadc893fcb55cd36a34",
+    "startedAt": "2026-12-03T09:02:17.469Z",
+    "finishedAt": "2026-12-03T09:03:12.077Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-03T09:02:14.761Z",
+    "assertions": 493,
+    "assertionFailures": 416,
+    "transportErrors": 0,
+    "runtimeFailures": 416,
+    "expectedCaseIds": [
+      "SVC19-177-role-ADMIN",
+      "SVC19-177-role-DOCTOR",
+      "SVC19-177-role-PATIENT",
+      "SVC19-177-role-RECEPTIONIST",
+      "SVC19-177-role-TECHNICIAN",
+      "SVC19-177-role-PHARMACIST",
+      "SVC19-177-role-ACCOUNTANT",
+      "SVC19-177-anonymous",
+      "SVC19-178-role-ADMIN",
+      "SVC19-178-role-DOCTOR",
+      "SVC19-178-role-PATIENT",
+      "SVC19-178-role-RECEPTIONIST",
+      "SVC19-178-role-TECHNICIAN",
+      "SVC19-178-role-PHARMACIST",
+      "SVC19-178-role-ACCOUNTANT",
+      "SVC19-178-anonymous",
+      "SVC19-179-role-ADMIN",
+      "SVC19-179-role-DOCTOR",
+      "SVC19-179-role-PATIENT",
+      "SVC19-179-role-RECEPTIONIST",
+      "SVC19-179-role-TECHNICIAN",
+      "SVC19-179-role-PHARMACIST",
+      "SVC19-179-role-ACCOUNTANT",
+      "SVC19-179-anonymous",
+      "SVC19-180-role-ADMIN",
+      "SVC19-180-role-DOCTOR",
+      "SVC19-180-role-PATIENT",
+      "SVC19-180-role-RECEPTIONIST",
+      "SVC19-180-role-TECHNICIAN",
+      "SVC19-180-role-PHARMACIST",
+      "SVC19-180-role-ACCOUNTANT",
+      "SVC19-180-anonymous",
+      "SVC19-181-role-ADMIN",
+      "SVC19-181-role-DOCTOR",
+      "SVC19-181-role-PATIENT",
+      "SVC19-181-role-RECEPTIONIST",
+      "SVC19-181-role-TECHNICIAN",
+      "SVC19-181-role-PHARMACIST",
+      "SVC19-181-role-ACCOUNTANT",
+      "SVC19-181-anonymous",
+      "SVC19-182-role-ADMIN",
+      "SVC19-182-role-DOCTOR",
+      "SVC19-182-role-PATIENT",
+      "SVC19-182-role-RECEPTIONIST",
+      "SVC19-182-role-TECHNICIAN",
+      "SVC19-182-role-PHARMACIST",
+      "SVC19-182-role-ACCOUNTANT",
+      "SVC19-182-anonymous",
+      "SVC19-185-role-ADMIN",
+      "SVC19-185-role-DOCTOR",
+      "SVC19-185-role-PATIENT",
+      "SVC19-185-role-RECEPTIONIST",
+      "SVC19-185-role-TECHNICIAN",
+      "SVC19-185-role-PHARMACIST",
+      "SVC19-185-role-ACCOUNTANT",
+      "SVC19-185-anonymous",
+      "SVC19-177-required",
+      "SVC19-177-malformed",
+      "SVC19-177-wrong-type",
+      "SVC19-177-array-body",
+      "SVC19-180-required",
+      "SVC19-180-malformed",
+      "SVC19-180-wrong-type",
+      "SVC19-180-array-body",
+      "SVC19-181-required",
+      "SVC19-181-malformed",
+      "SVC19-181-wrong-type",
+      "SVC19-181-array-body",
+      "SVC19-181-blank",
+      "SVC19-185-required",
+      "SVC19-185-malformed",
+      "SVC19-185-wrong-type",
+      "SVC19-185-array-body",
+      "SVC19-185-blank",
+      "SVC19-177-empty-items",
+      "SVC19-177-invalid-item-type",
+      "SVC19-180-invalid-enum",
+      "SVC19-178-parse--api-medical-service-requests-status-wrong",
+      "SVC19-178-parse--api-medical-service-requests-medRecordId-no-id",
+      "SVC19-179-parse--api-medical-service-requests-no-id",
+      "SVC19-177-state-IN_PROGRESS",
+      "SVC19-177-state-COMPLETED",
+      "SVC19-177-state-LOCKED",
+      "SVC19-177-inactive-service-rejected",
+      "SVC19-179-snapshot",
+      "SVC19-178-filter-global",
+      "SVC19-178-filter-global-status",
+      "SVC19-178-filter-mr",
+      "SVC19-178-filter-mr-status",
+      "SVC19-178-page-first",
+      "SVC19-178-page-second",
+      "SVC19-178-page-last",
+      "SVC19-178-page-beyond",
+      "SVC19-178-page-negative-page",
+      "SVC19-178-page-descending",
+      "SVC19-178-repeated-sort",
+      "SVC19-178-empty-page",
+      "SVC19-178-default-page",
+      "SVC19-177-missing-item",
+      "SVC19-177-duplicate-items",
+      "SVC19-177-note-db-limit",
+      "SVC19-177-null-list-item",
+      "SVC19-177-create-active-zero-decimal",
+      "SVC19-179-created-read",
+      "SVC19-180-workflow-Draft",
+      "SVC19-180-workflow-Unpaid",
+      "SVC19-180-workflow-Partial",
+      "SVC19-180-workflow-Missing",
+      "SVC19-180-workflow-Completed",
+      "SVC19-180-workflow-Locked",
+      "SVC19-181-workflow-Draft",
+      "SVC19-181-workflow-Unpaid",
+      "SVC19-181-workflow-Partial",
+      "SVC19-181-workflow-Missing",
+      "SVC19-181-workflow-Completed",
+      "SVC19-181-workflow-Locked",
+      "SVC19-181-sample-not-collected",
+      "SVC19-180-manual-NOT_COLLECTED",
+      "SVC19-180-manual-RESULT_AVAILABLE",
+      "SVC19-180-collect",
+      "SVC19-180-collect-noop",
+      "SVC19-181-duplicate-400",
+      "SVC19-181-result-with-lab-pending",
+      "SVC19-182-read-result",
+      "SVC19-181-duplicate-after-result",
+      "SVC19-180-cannot-change-result-available",
+      "SVC19-185-edit-result",
+      "SVC19-182-read-edited-result",
+      "SVC19-182-technician-denied-existing-result",
+      "SVC19-185-technician-edits-existing-result",
+      "SVC19-182-request-exists-result-missing",
+      "SVC19-185-existing-draft-result-blocked",
+      "SVC19-185-editUnpaid",
+      "SVC19-185-editPartial",
+      "SVC19-185-editMissing",
+      "SVC19-185-editLocked",
+      "SVC19-181-auto-complete",
+      "SVC19-185-edit-after-auto",
+      "SVC19-181-replay-after-auto-state-before-duplicate",
+      "SVC19-182-read-after-auto"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 163,
+    "accountADMIN": 259,
+    "roleDOCTOR": 164,
+    "accountDOCTOR": 260,
+    "rolePATIENT": 165,
+    "accountPATIENT": 261,
+    "roleRECEPTIONIST": 166,
+    "accountRECEPTIONIST": 262,
+    "roleTECHNICIAN": 167,
+    "accountTECHNICIAN": 263,
+    "rolePHARMACIST": 168,
+    "accountPHARMACIST": 264,
+    "roleACCOUNTANT": 169,
+    "accountACCOUNTANT": 265,
+    "accountVerify": 266,
+    "profileADMIN": 24,
+    "profileRECEPTIONIST": 24,
+    "profileTECHNICIAN": 24,
+    "profilePHARMACIST": 24,
+    "profileACCOUNTANT": 24,
+    "specialtyActive": 47,
+    "specialtyInactive": 48,
+    "doctor": 85,
+    "inactiveAccount": 267,
+    "doctorInactive": 86,
+    "patient": 390,
+    "patientWalkIn": 391,
+    "patientInactive": 392,
+    "insurance": 24,
+    "branch": 24,
+    "roomType": 24,
+    "room": 33,
+    "bed": 56,
+    "fee": 55,
+    "feeInactive": 56,
+    "schedule": 106,
+    "scheduleLastSlot": 107,
+    "appointmentonline": 1153,
+    "appointmentwalkIn": 1154,
+    "patientdraft": 393,
+    "appointmentdraft": 1155,
+    "recorddraft": 914,
+    "patientinProgress": 394,
+    "appointmentinProgress": 1156,
+    "recordinProgress": 915,
+    "patientcompleted": 395,
+    "appointmentcompleted": 1157,
+    "recordcompleted": 916,
+    "patientlocked": 396,
+    "appointmentlocked": 1158,
+    "recordlocked": 917,
+    "patientadmission": 397,
+    "appointmentadmission": 1159,
+    "recordadmission": 918,
+    "lab": 42,
+    "service": 30,
+    "labRequest0": 384,
+    "serviceRequest0": 240,
+    "labRequest1": 385,
+    "serviceRequest1": 241,
+    "labRequest2": 386,
+    "serviceRequest2": 242,
+    "labResult": 114,
+    "serviceResult": 76,
+    "medicine": 24,
+    "lot0": 88,
+    "lot1": 89,
+    "lot2": 90,
+    "prescription0": 47,
+    "prescriptionDetail0": 47,
+    "prescription1": 48,
+    "prescriptionDetail1": 48,
+    "admission": 51,
+    "vitals": 28,
+    "invoiceAppointment": 1176,
+    "transactioninvoiceAppointment": 308,
+    "invoiceMR": 1177,
+    "transactioninvoiceMR": 309,
+    "invoicePR": 1178,
+    "transactioninvoicePR": 310,
+    "reportAfterBoundary": 311,
+    "reportFailed": 312,
+    "invoiceOnline": 1179,
+    "invoicePRUnpaid": 1180,
+    "invoiceMRdraft": 1181,
+    "invoiceMRinProgress": 1182,
+    "invoiceMRlocked": 1183,
+    "invoiceMRadmission": 1184,
+    "transactionMRPartial": 313,
+    "invoiceAPTdraft": 1185,
+    "transactionAPTdraft": 314,
+    "invoiceAPTinProgress": 1186,
+    "transactionAPTinProgress": 315,
+    "invoiceAPTcompleted": 1187,
+    "transactionAPTcompleted": 316,
+    "invoiceAPTlocked": 1188,
+    "transactionAPTlocked": 317,
+    "invoiceAPTadmission": 1189,
+    "transactionAPTadmission": 318,
+    "mAccountDoctor2": 268,
+    "mDoctor2": 87,
+    "mAccountPatient2": 269,
+    "mPatient2": 398,
+    "mSchedule2": 108,
+    "mApt_detailDraft": 1160,
+    "mMR_detailDraft": 919,
+    "mInvoice_detailDraft": 1190,
+    "mApt_updateDraftEmpty": 1161,
+    "mMR_updateDraftEmpty": 920,
+    "mInvoice_updateDraftEmpty": 1191,
+    "mApt_completeDraftEmpty": 1162,
+    "mMR_completeDraftEmpty": 921,
+    "mInvoice_completeDraftEmpty": 1192,
+    "mApt_completeAptAlreadyDone": 1163,
+    "mMR_completeAptAlreadyDone": 922,
+    "mInvoice_completeAptAlreadyDone": 1193,
+    "mApt_lockDraft": 1164,
+    "mMR_lockDraft": 923,
+    "mInvoice_lockDraft": 1194,
+    "mApt_patientOwned": 1165,
+    "mMR_patientOwned": 924,
+    "mInvoice_patientOwned": 1195,
+    "mApt_patientOther": 1166,
+    "mMR_patientOther": 925,
+    "mInvoice_patientOther": 1196,
+    "mApt_autoNoInvoice": 1167,
+    "mMR_autoNoInvoice": 926,
+    "mApt_detailCompleted": 1168,
+    "mMR_detailCompleted": 927,
+    "mInvoice_detailCompleted": 1197,
+    "mApt_detailLocked": 1169,
+    "mMR_detailLocked": 928,
+    "mInvoice_detailLocked": 1198,
+    "mApt_updateProgressEmpty": 1170,
+    "mMR_updateProgressEmpty": 929,
+    "mInvoice_updateProgressEmpty": 1199,
+    "mApt_updateCompleted": 1171,
+    "mMR_updateCompleted": 930,
+    "mInvoice_updateCompleted": 1200,
+    "mApt_updateLocked": 1172,
+    "mMR_updateLocked": 931,
+    "mInvoice_updateLocked": 1201,
+    "mApt_updateOtherDoctor": 1173,
+    "mMR_updateOtherDoctor": 932,
+    "mInvoice_updateOtherDoctor": 1202,
+    "mApt_updateNotes": 1174,
+    "mMR_updateNotes": 933,
+    "mInvoice_updateNotes": 1203,
+    "mReq_updateNotes_lab": 387,
+    "mApt_completeProgressEmpty": 1175,
+    "mMR_completeProgressEmpty": 934,
+    "mInvoice_completeProgressEmpty": 1204,
+    "mApt_completeCompleted": 1176,
+    "mMR_completeCompleted": 935,
+    "mInvoice_completeCompleted": 1205,
+    "mApt_completeLocked": 1177,
+    "mMR_completeLocked": 936,
+    "mInvoice_completeLocked": 1206,
+    "mApt_completeLabPending": 1178,
+    "mMR_completeLabPending": 937,
+    "mInvoice_completeLabPending": 1207,
+    "mReq_completeLabPending_lab": 388,
+    "mApt_completeServicePending": 1179,
+    "mMR_completeServicePending": 938,
+    "mInvoice_completeServicePending": 1208,
+    "mReq_completeServicePending_service": 243,
+    "mApt_completeMixed": 1180,
+    "mMR_completeMixed": 939,
+    "mInvoice_completeMixed": 1209,
+    "mReq_completeMixed_lab": 389,
+    "mResult_completeMixed_lab": 115,
+    "mReq_completeMixed_service": 244,
+    "mApt_completeLabDone": 1181,
+    "mMR_completeLabDone": 940,
+    "mInvoice_completeLabDone": 1210,
+    "mReq_completeLabDone_lab": 390,
+    "mResult_completeLabDone_lab": 116,
+    "mApt_completeServiceDone": 1182,
+    "mMR_completeServiceDone": 941,
+    "mInvoice_completeServiceDone": 1211,
+    "mReq_completeServiceDone_service": 245,
+    "mResult_completeServiceDone_service": 77,
+    "mApt_completeBothDone": 1183,
+    "mMR_completeBothDone": 942,
+    "mInvoice_completeBothDone": 1212,
+    "mReq_completeBothDone_lab": 391,
+    "mResult_completeBothDone_lab": 117,
+    "mReq_completeBothDone_service": 246,
+    "mResult_completeBothDone_service": 78,
+    "mApt_lockProgress": 1184,
+    "mMR_lockProgress": 943,
+    "mInvoice_lockProgress": 1213,
+    "mApt_lockCompleted": 1185,
+    "mMR_lockCompleted": 944,
+    "mInvoice_lockCompleted": 1214,
+    "mApt_lockLocked": 1186,
+    "mMR_lockLocked": 945,
+    "mInvoice_lockLocked": 1215,
+    "mApt_dateLower": 1187,
+    "mMR_dateLower": 946,
+    "mInvoice_dateLower": 1216,
+    "mApt_dateLast": 1188,
+    "mMR_dateLast": 947,
+    "mInvoice_dateLast": 1217,
+    "mApt_dateUpper": 1189,
+    "mMR_dateUpper": 948,
+    "mInvoice_dateUpper": 1218,
+    "mApt_billingZero": 1190,
+    "mMR_billingZero": 949,
+    "mInvoice_billingZero": 1219,
+    "mApt_billingPartial": 1191,
+    "mMR_billingPartial": 950,
+    "mInvoice_billingPartial": 1220,
+    "mApt_billingExact": 1192,
+    "mMR_billingExact": 951,
+    "mInvoice_billingExact": 1221,
+    "mApt_billingOver": 1193,
+    "mMR_billingOver": 952,
+    "mInvoice_billingOver": 1222,
+    "mApt_billingMissingInvoice": 1194,
+    "mMR_billingMissingInvoice": 953,
+    "mApt_billingMixed": 1195,
+    "mMR_billingMixed": 954,
+    "mInvoice_billingMixed": 1223,
+    "mReq_billingMixed_lab": 392,
+    "mResult_billingMixed_lab": 118,
+    "mReq_billingMixed_service": 247,
+    "mApt_billingRollback": 1196,
+    "mMR_billingRollback": 955,
+    "mInvoice_billingRollback": 1224,
+    "mApt_billingZeroTotal": 1197,
+    "mMR_billingZeroTotal": 956,
+    "mInvoice_billingZeroTotal": 1225,
+    "mReq_billingZeroTotal_lab": 393,
+    "mApt_billingZeroMissing": 1198,
+    "mMR_billingZeroMissing": 957,
+    "mApt_requestDRAFT": 1199,
+    "mMR_requestDRAFT": 958,
+    "mInvoice_requestDRAFT": 1226,
+    "mApt_requestIN_PROGRESS": 1200,
+    "mMR_requestIN_PROGRESS": 959,
+    "mInvoice_requestIN_PROGRESS": 1227,
+    "mApt_requestCOMPLETED": 1201,
+    "mMR_requestCOMPLETED": 960,
+    "mInvoice_requestCOMPLETED": 1228,
+    "mApt_requestLOCKED": 1202,
+    "mMR_requestLOCKED": 961,
+    "mInvoice_requestLOCKED": 1229,
+    "mApt_statusDraft": 1203,
+    "mMR_statusDraft": 962,
+    "mInvoice_statusDraft": 1230,
+    "mReq_statusDraft_lab": 394,
+    "mApt_statusUnpaid": 1204,
+    "mMR_statusUnpaid": 963,
+    "mInvoice_statusUnpaid": 1231,
+    "mReq_statusUnpaid_lab": 395,
+    "mApt_statusPartial": 1205,
+    "mMR_statusPartial": 964,
+    "mInvoice_statusPartial": 1232,
+    "mReq_statusPartial_lab": 396,
+    "mApt_statusPaid": 1206,
+    "mMR_statusPaid": 965,
+    "mInvoice_statusPaid": 1233,
+    "mReq_statusPaid_lab": 397,
+    "mApt_statusMissing": 1207,
+    "mMR_statusMissing": 966,
+    "mReq_statusMissing_lab": 398,
+    "mApt_statusCompleted": 1208,
+    "mMR_statusCompleted": 967,
+    "mInvoice_statusCompleted": 1234,
+    "mReq_statusCompleted_lab": 399,
+    "mApt_statusLocked": 1209,
+    "mMR_statusLocked": 968,
+    "mInvoice_statusLocked": 1235,
+    "mReq_statusLocked_lab": 400,
+    "mApt_resultAutoLab": 1210,
+    "mMR_resultAutoLab": 969,
+    "mInvoice_resultAutoLab": 1236,
+    "mReq_resultAutoLab_lab": 401,
+    "mApt_resultAutoMixed": 1211,
+    "mMR_resultAutoMixed": 970,
+    "mInvoice_resultAutoMixed": 1237,
+    "mReq_resultAutoMixed_lab": 402,
+    "mReq_resultAutoMixed_service": 248,
+    "mResult_resultAutoMixed_service": 79,
+    "mApt_resultStillPending": 1212,
+    "mMR_resultStillPending": 971,
+    "mInvoice_resultStillPending": 1238,
+    "mReq_resultStillPending_lab": 403,
+    "mReq_resultStillPending_service": 249,
+    "mApt_resultAutoService": 1213,
+    "mMR_resultAutoService": 972,
+    "mInvoice_resultAutoService": 1239,
+    "mReq_resultAutoService_service": 250,
+    "mApt_createDoctor": 1214,
+    "mApt_createAdmin": 1215,
+    "mApt_createOther": 1216,
+    "mApt_createConfirmed": 1217,
+    "sServiceInactive": 31,
+    "sServiceZero": 32,
+    "sServiceSecond": 33,
+    "sApt_page": 1218,
+    "sMR_page": 973,
+    "sInvoice_page": 1240,
+    "sReq_page_0": 251,
+    "sReq_page_1": 252,
+    "sReq_page_2": 253,
+    "sReq_page_3": 254,
+    "sReq_page_4": 255,
+    "sResult_page_4": 80,
+    "sReq_page_5": 256,
+    "sResult_page_5": 81,
+    "sApt_snapshot": 1219,
+    "sMR_snapshot": 974,
+    "sInvoice_snapshot": 1241,
+    "sReq_snapshot_0": 257,
+    "sApt_create": 1220,
+    "sMR_create": 975,
+    "sInvoice_create": 1242,
+    "sApt_rollback": 1221,
+    "sMR_rollback": 976,
+    "sInvoice_rollback": 1243,
+    "sApt_flow": 1222,
+    "sMR_flow": 977,
+    "sInvoice_flow": 1244,
+    "sReq_flow_0": 258,
+    "sLab_flow": 404,
+    "sApt_auto": 1223,
+    "sMR_auto": 978,
+    "sInvoice_auto": 1245,
+    "sReq_auto_0": 259,
+    "sApt_duplicate": 1224,
+    "sMR_duplicate": 979,
+    "sInvoice_duplicate": 1246,
+    "sReq_duplicate_0": 260,
+    "sResult_duplicate_0": 82,
+    "sLab_duplicate": 405,
+    "sApt_missingResult": 1225,
+    "sMR_missingResult": 980,
+    "sInvoice_missingResult": 1247,
+    "sReq_missingResult_0": 261,
+    "sApt_editDraft": 1226,
+    "sMR_editDraft": 981,
+    "sInvoice_editDraft": 1248,
+    "sReq_editDraft_0": 262,
+    "sResult_editDraft_0": 83,
+    "sLab_editDraft": 406,
+    "sApt_editUnpaid": 1227,
+    "sMR_editUnpaid": 982,
+    "sInvoice_editUnpaid": 1249,
+    "sReq_editUnpaid_0": 263,
+    "sResult_editUnpaid_0": 84,
+    "sLab_editUnpaid": 407,
+    "sApt_editPartial": 1228,
+    "sMR_editPartial": 983,
+    "sInvoice_editPartial": 1250,
+    "sReq_editPartial_0": 264,
+    "sResult_editPartial_0": 85,
+    "sLab_editPartial": 408,
+    "sApt_editMissing": 1229,
+    "sMR_editMissing": 984,
+    "sReq_editMissing_0": 265,
+    "sResult_editMissing_0": 86,
+    "sLab_editMissing": 409,
+    "sApt_editLocked": 1230,
+    "sMR_editLocked": 985,
+    "sInvoice_editLocked": 1251,
+    "sReq_editLocked_0": 266,
+    "sResult_editLocked_0": 87,
+    "sApt_guardDraft": 1231,
+    "sMR_guardDraft": 986,
+    "sInvoice_guardDraft": 1252,
+    "sReq_guardDraft_0": 267,
+    "sApt_guardUnpaid": 1232,
+    "sMR_guardUnpaid": 987,
+    "sInvoice_guardUnpaid": 1253,
+    "sReq_guardUnpaid_0": 268,
+    "sApt_guardPartial": 1233,
+    "sMR_guardPartial": 988,
+    "sInvoice_guardPartial": 1254,
+    "sReq_guardPartial_0": 269,
+    "sApt_guardMissing": 1234,
+    "sMR_guardMissing": 989,
+    "sReq_guardMissing_0": 270,
+    "sApt_guardCompleted": 1235,
+    "sMR_guardCompleted": 990,
+    "sInvoice_guardCompleted": 1255,
+    "sReq_guardCompleted_0": 271,
+    "sApt_guardLocked": 1236,
+    "sMR_guardLocked": 991,
+    "sInvoice_guardLocked": 1256,
+    "sReq_guardLocked_0": 272,
+    "sPdfUnknown": 2140021001,
+    "sPdfMissing": 2140021002,
+    "sPdfEmpty": 2140021003,
+    "sPdfRole": 2140021004,
+    "sPdfBinary": 2140021005
+  },
+  "cases": [
+    {
+      "id": "SVC19-177-role-ADMIN",
+      "name": "SVC19-177-role-ADMIN role-ADMIN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-role-DOCTOR",
+      "name": "SVC19-177-role-DOCTOR role-DOCTOR",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-role-PATIENT",
+      "name": "SVC19-177-role-PATIENT role-PATIENT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-role-RECEPTIONIST",
+      "name": "SVC19-177-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-role-TECHNICIAN",
+      "name": "SVC19-177-role-TECHNICIAN role-TECHNICIAN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-role-PHARMACIST",
+      "name": "SVC19-177-role-PHARMACIST role-PHARMACIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-role-ACCOUNTANT",
+      "name": "SVC19-177-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-anonymous",
+      "name": "SVC19-177-anonymous anonymous",
+      "method": "POST",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SVC19-178-role-ADMIN",
+      "name": "SVC19-178-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-role-DOCTOR",
+      "name": "SVC19-178-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-role-PATIENT",
+      "name": "SVC19-178-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-role-RECEPTIONIST",
+      "name": "SVC19-178-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-role-TECHNICIAN",
+      "name": "SVC19-178-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-role-PHARMACIST",
+      "name": "SVC19-178-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-role-ACCOUNTANT",
+      "name": "SVC19-178-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-anonymous",
+      "name": "SVC19-178-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SVC19-179-role-ADMIN",
+      "name": "SVC19-179-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-179-role-DOCTOR",
+      "name": "SVC19-179-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-179-role-PATIENT",
+      "name": "SVC19-179-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-179-role-RECEPTIONIST",
+      "name": "SVC19-179-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-179-role-TECHNICIAN",
+      "name": "SVC19-179-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-179-role-PHARMACIST",
+      "name": "SVC19-179-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-179-role-ACCOUNTANT",
+      "name": "SVC19-179-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-179-anonymous",
+      "name": "SVC19-179-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SVC19-180-role-ADMIN",
+      "name": "SVC19-180-role-ADMIN role-ADMIN",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-role-DOCTOR",
+      "name": "SVC19-180-role-DOCTOR role-DOCTOR",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-role-PATIENT",
+      "name": "SVC19-180-role-PATIENT role-PATIENT",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-role-RECEPTIONIST",
+      "name": "SVC19-180-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-role-TECHNICIAN",
+      "name": "SVC19-180-role-TECHNICIAN role-TECHNICIAN",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-role-PHARMACIST",
+      "name": "SVC19-180-role-PHARMACIST role-PHARMACIST",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-role-ACCOUNTANT",
+      "name": "SVC19-180-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-anonymous",
+      "name": "SVC19-180-anonymous anonymous",
+      "method": "PUT",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SVC19-181-role-ADMIN",
+      "name": "SVC19-181-role-ADMIN role-ADMIN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-role-DOCTOR",
+      "name": "SVC19-181-role-DOCTOR role-DOCTOR",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-role-PATIENT",
+      "name": "SVC19-181-role-PATIENT role-PATIENT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-role-RECEPTIONIST",
+      "name": "SVC19-181-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-role-TECHNICIAN",
+      "name": "SVC19-181-role-TECHNICIAN role-TECHNICIAN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-role-PHARMACIST",
+      "name": "SVC19-181-role-PHARMACIST role-PHARMACIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-role-ACCOUNTANT",
+      "name": "SVC19-181-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-anonymous",
+      "name": "SVC19-181-anonymous anonymous",
+      "method": "POST",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SVC19-182-role-ADMIN",
+      "name": "SVC19-182-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-182-role-DOCTOR",
+      "name": "SVC19-182-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-182-role-PATIENT",
+      "name": "SVC19-182-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-182-role-RECEPTIONIST",
+      "name": "SVC19-182-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-182-role-TECHNICIAN",
+      "name": "SVC19-182-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-182-role-PHARMACIST",
+      "name": "SVC19-182-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-182-role-ACCOUNTANT",
+      "name": "SVC19-182-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-182-anonymous",
+      "name": "SVC19-182-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SVC19-185-role-ADMIN",
+      "name": "SVC19-185-role-ADMIN role-ADMIN",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-role-DOCTOR",
+      "name": "SVC19-185-role-DOCTOR role-DOCTOR",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-role-PATIENT",
+      "name": "SVC19-185-role-PATIENT role-PATIENT",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-role-RECEPTIONIST",
+      "name": "SVC19-185-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-role-TECHNICIAN",
+      "name": "SVC19-185-role-TECHNICIAN role-TECHNICIAN",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-role-PHARMACIST",
+      "name": "SVC19-185-role-PHARMACIST role-PHARMACIST",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-role-ACCOUNTANT",
+      "name": "SVC19-185-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-anonymous",
+      "name": "SVC19-185-anonymous anonymous",
+      "method": "PUT",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SVC19-177-required",
+      "name": "SVC19-177-required required",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-malformed",
+      "name": "SVC19-177-malformed malformed",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-wrong-type",
+      "name": "SVC19-177-wrong-type wrong-type",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-array-body",
+      "name": "SVC19-177-array-body array-body",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-required",
+      "name": "SVC19-180-required required",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-malformed",
+      "name": "SVC19-180-malformed malformed",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-wrong-type",
+      "name": "SVC19-180-wrong-type wrong-type",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-array-body",
+      "name": "SVC19-180-array-body array-body",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-required",
+      "name": "SVC19-181-required required",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-malformed",
+      "name": "SVC19-181-malformed malformed",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-wrong-type",
+      "name": "SVC19-181-wrong-type wrong-type",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-array-body",
+      "name": "SVC19-181-array-body array-body",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-blank",
+      "name": "SVC19-181-blank blank",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-required",
+      "name": "SVC19-185-required required",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/82 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-malformed",
+      "name": "SVC19-185-malformed malformed",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/82 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-wrong-type",
+      "name": "SVC19-185-wrong-type wrong-type",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/82 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-array-body",
+      "name": "SVC19-185-array-body array-body",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/82 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-blank",
+      "name": "SVC19-185-blank blank",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/82 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-empty-items",
+      "name": "SVC19-177-empty-items empty-items",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-invalid-item-type",
+      "name": "SVC19-177-invalid-item-type invalid-item-type",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-invalid-enum",
+      "name": "SVC19-180-invalid-enum invalid-enum",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-parse--api-medical-service-requests-status-wrong",
+      "name": "SVC19-178-parse--api-medical-service-requests-status-wrong parse--api-medical-service-requests-status-wrong",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-parse--api-medical-service-requests-medRecordId-no-id",
+      "name": "SVC19-178-parse--api-medical-service-requests-medRecordId-no-id parse--api-medical-service-requests-medRecordId-no-id",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-179-parse--api-medical-service-requests-no-id",
+      "name": "SVC19-179-parse--api-medical-service-requests-no-id parse--api-medical-service-requests-no-id",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/no-id could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-state-IN_PROGRESS",
+      "name": "SVC19-177-state-IN_PROGRESS state-IN_PROGRESS",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-state-COMPLETED",
+      "name": "SVC19-177-state-COMPLETED state-COMPLETED",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-state-LOCKED",
+      "name": "SVC19-177-state-LOCKED state-LOCKED",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-inactive-service-rejected",
+      "name": "SVC19-177-inactive-service-rejected inactive-service-rejected",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-179-snapshot",
+      "name": "SVC19-179-snapshot snapshot",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/257 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-filter-global",
+      "name": "SVC19-178-filter-global filter-global",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-filter-global-status",
+      "name": "SVC19-178-filter-global-status filter-global-status",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-filter-mr",
+      "name": "SVC19-178-filter-mr filter-mr",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-filter-mr-status",
+      "name": "SVC19-178-filter-mr-status filter-mr-status",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-page-first",
+      "name": "SVC19-178-page-first page-first",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-page-second",
+      "name": "SVC19-178-page-second page-second",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-page-last",
+      "name": "SVC19-178-page-last page-last",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-page-beyond",
+      "name": "SVC19-178-page-beyond page-beyond",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-page-negative-page",
+      "name": "SVC19-178-page-negative-page page-negative-page",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-page-descending",
+      "name": "SVC19-178-page-descending page-descending",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-repeated-sort",
+      "name": "SVC19-178-repeated-sort repeated-sort",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-empty-page",
+      "name": "SVC19-178-empty-page empty-page",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-178-default-page",
+      "name": "SVC19-178-default-page default-page",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-missing-item",
+      "name": "SVC19-177-missing-item missing-item",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-duplicate-items",
+      "name": "SVC19-177-duplicate-items duplicate-items",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-note-db-limit",
+      "name": "SVC19-177-note-db-limit note-db-limit",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-null-list-item",
+      "name": "SVC19-177-null-list-item null-list-item",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "name": "SVC19-177-create-active-zero-decimal create-active-zero-decimal",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-179-created-read",
+      "name": "SVC19-179-created-read created-read",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/%7B%7BsCreatedRequest%7D%7D could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-workflow-Draft",
+      "name": "SVC19-180-workflow-Draft workflow-Draft",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/267/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-workflow-Unpaid",
+      "name": "SVC19-180-workflow-Unpaid workflow-Unpaid",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/268/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-workflow-Partial",
+      "name": "SVC19-180-workflow-Partial workflow-Partial",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/269/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-workflow-Missing",
+      "name": "SVC19-180-workflow-Missing workflow-Missing",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/270/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-workflow-Completed",
+      "name": "SVC19-180-workflow-Completed workflow-Completed",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/271/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-workflow-Locked",
+      "name": "SVC19-180-workflow-Locked workflow-Locked",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/272/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-workflow-Draft",
+      "name": "SVC19-181-workflow-Draft workflow-Draft",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/267/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-workflow-Unpaid",
+      "name": "SVC19-181-workflow-Unpaid workflow-Unpaid",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/268/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-workflow-Partial",
+      "name": "SVC19-181-workflow-Partial workflow-Partial",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/269/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-workflow-Missing",
+      "name": "SVC19-181-workflow-Missing workflow-Missing",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/270/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-workflow-Completed",
+      "name": "SVC19-181-workflow-Completed workflow-Completed",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/271/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-workflow-Locked",
+      "name": "SVC19-181-workflow-Locked workflow-Locked",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/272/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-sample-not-collected",
+      "name": "SVC19-181-sample-not-collected sample-not-collected",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-manual-NOT_COLLECTED",
+      "name": "SVC19-180-manual-NOT_COLLECTED manual-NOT_COLLECTED",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-manual-RESULT_AVAILABLE",
+      "name": "SVC19-180-manual-RESULT_AVAILABLE manual-RESULT_AVAILABLE",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-collect",
+      "name": "SVC19-180-collect collect",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-collect-noop",
+      "name": "SVC19-180-collect-noop collect-noop",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-duplicate-400",
+      "name": "SVC19-181-duplicate-400 duplicate-400",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/260/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-result-with-lab-pending",
+      "name": "SVC19-181-result-with-lab-pending result-with-lab-pending",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-182-read-result",
+      "name": "SVC19-182-read-result read-result",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-duplicate-after-result",
+      "name": "SVC19-181-duplicate-after-result duplicate-after-result",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-180-cannot-change-result-available",
+      "name": "SVC19-180-cannot-change-result-available cannot-change-result-available",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-edit-result",
+      "name": "SVC19-185-edit-result edit-result",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/%7B%7BsCreatedResult%7D%7D could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-182-read-edited-result",
+      "name": "SVC19-182-read-edited-result read-edited-result",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-182-technician-denied-existing-result",
+      "name": "SVC19-182-technician-denied-existing-result technician-denied-existing-result",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/258/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-technician-edits-existing-result",
+      "name": "SVC19-185-technician-edits-existing-result technician-edits-existing-result",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/%7B%7BsCreatedResult%7D%7D could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-182-request-exists-result-missing",
+      "name": "SVC19-182-request-exists-result-missing request-exists-result-missing",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/261/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-existing-draft-result-blocked",
+      "name": "SVC19-185-existing-draft-result-blocked existing-draft-result-blocked",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/83 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-editUnpaid",
+      "name": "SVC19-185-editUnpaid editUnpaid",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/84 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-editPartial",
+      "name": "SVC19-185-editPartial editPartial",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/85 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-editMissing",
+      "name": "SVC19-185-editMissing editMissing",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/86 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-editLocked",
+      "name": "SVC19-185-editLocked editLocked",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/87 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-auto-complete",
+      "name": "SVC19-181-auto-complete auto-complete",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/259/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-185-edit-after-auto",
+      "name": "SVC19-185-edit-after-auto edit-after-auto",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-results/%7B%7BsAutoResult%7D%7D could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-181-replay-after-auto-state-before-duplicate",
+      "name": "SVC19-181-replay-after-auto-state-before-duplicate replay-after-auto-state-before-duplicate",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/259/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-182-read-after-auto",
+      "name": "SVC19-182-read-after-auto read-after-auto",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/259/results could not be found."
+        },
+        "numbers": {}
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "SVC19-177-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Record not found with id: 214…'"
+    },
+    {
+      "id": "SVC19-177-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Record not found with id: 214…'"
+    },
+    {
+      "id": "SVC19-177-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-177-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-177-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-177-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-177-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-177-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-177-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-177-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-177-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-177-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-178-role-ADMIN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-role-ADMIN",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-role-ADMIN",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-role-DOCTOR",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-role-DOCTOR",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-role-DOCTOR",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-role-PATIENT",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-role-PATIENT",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-178-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-178-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-178-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-role-TECHNICIAN",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-role-TECHNICIAN",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-178-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-178-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-178-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-178-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-178-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-179-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-179-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Request not found wit…'"
+    },
+    {
+      "id": "SVC19-179-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-179-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Request not found wit…'"
+    },
+    {
+      "id": "SVC19-179-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-179-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Request not found wit…'"
+    },
+    {
+      "id": "SVC19-179-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-179-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-179-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-179-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-179-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Request not found wit…'"
+    },
+    {
+      "id": "SVC19-179-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-179-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-179-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-179-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-179-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-179-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-180-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Request not found wit…'"
+    },
+    {
+      "id": "SVC19-180-role-DOCTOR",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-180-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-180-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-180-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-180-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-180-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-180-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Request not found wit…'"
+    },
+    {
+      "id": "SVC19-180-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-180-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-180-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-180-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-181-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Request not found wit…'"
+    },
+    {
+      "id": "SVC19-181-role-DOCTOR",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-181-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-181-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-181-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-181-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-181-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-181-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Request not found wit…'"
+    },
+    {
+      "id": "SVC19-181-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-181-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-181-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-181-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-182-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-182-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Result not found for …'"
+    },
+    {
+      "id": "SVC19-182-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-182-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Result not found for …'"
+    },
+    {
+      "id": "SVC19-182-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-182-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Result not found for …'"
+    },
+    {
+      "id": "SVC19-182-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-182-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-182-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-182-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-182-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-182-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-182-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-182-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-182-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-182-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-182-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-182-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-185-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Result not found with…'"
+    },
+    {
+      "id": "SVC19-185-role-DOCTOR",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-185-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-185-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-185-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-185-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-185-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-185-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Result not found with…'"
+    },
+    {
+      "id": "SVC19-185-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-185-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-185-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-185-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-177-required",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-177-required",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { …(2) }"
+    },
+    {
+      "id": "SVC19-177-malformed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-177-malformed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-malformed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-177-wrong-type",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-177-wrong-type",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-wrong-type",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-177-array-body",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-177-array-body",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-array-body",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-180-required",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-180-required",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { status: 'Status is required' }"
+    },
+    {
+      "id": "SVC19-180-malformed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-180-malformed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-malformed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-180-wrong-type",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-180-wrong-type",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-wrong-type",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-180-array-body",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-180-array-body",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-array-body",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-181-required",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-required",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (resultData) }"
+    },
+    {
+      "id": "SVC19-181-malformed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-malformed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-malformed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-181-wrong-type",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-wrong-type",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-wrong-type",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-181-array-body",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-array-body",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-array-body",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-181-blank",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-blank",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (resultData) }"
+    },
+    {
+      "id": "SVC19-185-required",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-185-required",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (resultData) }"
+    },
+    {
+      "id": "SVC19-185-malformed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-185-malformed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-malformed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-185-wrong-type",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-185-wrong-type",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-wrong-type",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-185-array-body",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-185-array-body",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-array-body",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-185-blank",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-185-blank",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (resultData) }"
+    },
+    {
+      "id": "SVC19-177-empty-items",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-177-empty-items",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (medServiceIds) }"
+    },
+    {
+      "id": "SVC19-177-invalid-item-type",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-177-invalid-item-type",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-invalid-item-type",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-180-invalid-enum",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-180-invalid-enum",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-invalid-enum",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "SVC19-178-parse--api-medical-service-requests-status-wrong",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "SVC19-178-parse--api-medical-service-requests-status-wrong",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-178-parse--api-medical-service-requests-status-wrong",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "SVC19-178-parse--api-medical-service-requests-medRecordId-no-id",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "SVC19-178-parse--api-medical-service-requests-medRecordId-no-id",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-178-parse--api-medical-service-requests-medRecordId-no-id",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "SVC19-179-parse--api-medical-service-requests-no-id",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "SVC19-179-parse--api-medical-service-requests-no-id",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-179-parse--api-medical-service-requests-no-id",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "SVC19-177-state-IN_PROGRESS",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-177-state-IN_PROGRESS",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-state-IN_PROGRESS",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Requests can only be created while me…'"
+    },
+    {
+      "id": "SVC19-177-state-COMPLETED",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-177-state-COMPLETED",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-state-COMPLETED",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Requests can only be created while me…'"
+    },
+    {
+      "id": "SVC19-177-state-LOCKED",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-177-state-LOCKED",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-state-LOCKED",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Requests can only be created while me…'"
+    },
+    {
+      "id": "SVC19-177-inactive-service-rejected",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-177-inactive-service-rejected",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-inactive-service-rejected",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical service Service19 inactive is…'"
+    },
+    {
+      "id": "SVC19-179-snapshot",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-179-snapshot",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-179-snapshot",
+      "assertion": "exact request/items/null/numeric DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-179-snapshot",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "SVC19-179-snapshot",
+      "assertion": "note",
+      "message": "Cannot read properties of undefined (reading 'note')"
+    },
+    {
+      "id": "SVC19-179-snapshot",
+      "assertion": "updatedAt",
+      "message": "Cannot read properties of undefined (reading 'updatedAt')"
+    },
+    {
+      "id": "SVC19-179-snapshot",
+      "assertion": "paidAt",
+      "message": "Cannot read properties of undefined (reading 'paidAt')"
+    },
+    {
+      "id": "SVC19-179-snapshot",
+      "assertion": "snapshot is not current catalog price",
+      "message": "Cannot read properties of undefined (reading 'items')"
+    },
+    {
+      "id": "SVC19-178-filter-global",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-filter-global",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-filter-global",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-filter-global",
+      "assertion": "exact filtered IDs/count/order",
+      "message": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "id": "SVC19-178-filter-global-status",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-filter-global-status",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-filter-global-status",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-filter-global-status",
+      "assertion": "exact filtered IDs/count/order",
+      "message": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "id": "SVC19-178-filter-mr",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-filter-mr",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-filter-mr",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-filter-mr",
+      "assertion": "exact filtered IDs/count/order",
+      "message": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "id": "SVC19-178-filter-mr-status",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-filter-mr-status",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-filter-mr-status",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-filter-mr-status",
+      "assertion": "exact filtered IDs/count/order",
+      "message": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "id": "SVC19-178-page-first",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-page-first",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-page-first",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-page-first",
+      "assertion": "page number/size/offset/total and deterministic content",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "SVC19-178-page-second",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-page-second",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-page-second",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-page-second",
+      "assertion": "page number/size/offset/total and deterministic content",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "SVC19-178-page-last",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-page-last",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-page-last",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-page-last",
+      "assertion": "page number/size/offset/total and deterministic content",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "SVC19-178-page-beyond",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-page-beyond",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-page-beyond",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-page-beyond",
+      "assertion": "page number/size/offset/total and deterministic content",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "SVC19-178-page-negative-page",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-page-negative-page",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-page-negative-page",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-page-negative-page",
+      "assertion": "page number/size/offset/total and deterministic content",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "SVC19-178-page-descending",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-page-descending",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-page-descending",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-page-descending",
+      "assertion": "page number/size/offset/total and deterministic content",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "SVC19-178-repeated-sort",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-repeated-sort",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-repeated-sort",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-repeated-sort",
+      "assertion": "repeated sort parameters retained",
+      "message": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "id": "SVC19-178-empty-page",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-empty-page",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-empty-page",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-empty-page",
+      "assertion": "empty Page",
+      "message": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "id": "SVC19-178-default-page",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-178-default-page",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-178-default-page",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-178-default-page",
+      "assertion": "Spring default page and unsorted metadata",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "SVC19-177-missing-item",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-missing-item",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service not found with id: 21…'"
+    },
+    {
+      "id": "SVC19-177-duplicate-items",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "SVC19-177-duplicate-items",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-duplicate-items",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "SVC19-177-note-db-limit",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "SVC19-177-note-db-limit",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-note-db-limit",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "SVC19-177-null-list-item",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "SVC19-177-null-list-item",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-177-null-list-item",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "assertion": "exact request/items/null/numeric DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "assertion": "status",
+      "message": "Cannot read properties of undefined (reading 'status')"
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "assertion": "paymentStatus",
+      "message": "Cannot read properties of undefined (reading 'paymentStatus')"
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "assertion": "note",
+      "message": "Cannot read properties of undefined (reading 'note')"
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "assertion": "currency",
+      "message": "Cannot read properties of undefined (reading 'currency')"
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "assertion": "confirmedAt",
+      "message": "Cannot read properties of undefined (reading 'confirmedAt')"
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "assertion": "cancelledAt",
+      "message": "Cannot read properties of undefined (reading 'cancelledAt')"
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "assertion": "paidAt",
+      "message": "Cannot read properties of undefined (reading 'paidAt')"
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "assertion": "active catalog and exact decimal/zero snapshots",
+      "message": "Cannot read properties of undefined (reading 'requestCode')"
+    },
+    {
+      "id": "SVC19-177-create-active-zero-decimal",
+      "assertion": "bind generated identifier",
+      "message": "Cannot read properties of undefined (reading 'medServiceRequestId')"
+    },
+    {
+      "id": "SVC19-179-created-read",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-179-created-read",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-179-created-read",
+      "assertion": "exact request/items/null/numeric DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-179-created-read",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "SVC19-180-workflow-Draft",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-180-workflow-Draft",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-workflow-Draft",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "SVC19-180-workflow-Unpaid",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-180-workflow-Unpaid",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-workflow-Unpaid",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "SVC19-180-workflow-Partial",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-180-workflow-Partial",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-workflow-Partial",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "SVC19-180-workflow-Missing",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-workflow-Missing",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record payment record not fou…'"
+    },
+    {
+      "id": "SVC19-180-workflow-Completed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-180-workflow-Completed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-workflow-Completed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "SVC19-180-workflow-Locked",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-180-workflow-Locked",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-workflow-Locked",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "SVC19-181-workflow-Draft",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-workflow-Draft",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-workflow-Draft",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "SVC19-181-workflow-Unpaid",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-workflow-Unpaid",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-workflow-Unpaid",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "SVC19-181-workflow-Partial",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-workflow-Partial",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-workflow-Partial",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "SVC19-181-workflow-Missing",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-workflow-Missing",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record payment record not fou…'"
+    },
+    {
+      "id": "SVC19-181-workflow-Completed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-workflow-Completed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-workflow-Completed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "SVC19-181-workflow-Locked",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-workflow-Locked",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-workflow-Locked",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "SVC19-181-sample-not-collected",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-sample-not-collected",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-sample-not-collected",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Request must be marked SAMPLE_COLLECT…'"
+    },
+    {
+      "id": "SVC19-180-manual-NOT_COLLECTED",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-180-manual-NOT_COLLECTED",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-manual-NOT_COLLECTED",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical service request status can on…'"
+    },
+    {
+      "id": "SVC19-180-manual-RESULT_AVAILABLE",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-180-manual-RESULT_AVAILABLE",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-manual-RESULT_AVAILABLE",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical service request status can on…'"
+    },
+    {
+      "id": "SVC19-180-collect",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-180-collect",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-180-collect",
+      "assertion": "exact request/items/null/numeric DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-180-collect",
+      "assertion": "status",
+      "message": "Cannot read properties of undefined (reading 'status')"
+    },
+    {
+      "id": "SVC19-180-collect-noop",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-180-collect-noop",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-180-collect-noop",
+      "assertion": "exact request/items/null/numeric DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-180-collect-noop",
+      "assertion": "status",
+      "message": "Cannot read properties of undefined (reading 'status')"
+    },
+    {
+      "id": "SVC19-181-duplicate-400",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-duplicate-400",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-duplicate-400",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Result already exists for this request'"
+    },
+    {
+      "id": "SVC19-181-result-with-lab-pending",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-181-result-with-lab-pending",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-181-result-with-lab-pending",
+      "assertion": "exact result DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-181-result-with-lab-pending",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "SVC19-181-result-with-lab-pending",
+      "assertion": "bind generated identifier",
+      "message": "Cannot read properties of undefined (reading 'medServiceResultId')"
+    },
+    {
+      "id": "SVC19-182-read-result",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-182-read-result",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-182-read-result",
+      "assertion": "exact result DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-182-read-result",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "SVC19-182-read-result",
+      "assertion": "remember persisted createdAt",
+      "message": "Cannot read properties of undefined (reading 'createdAt')"
+    },
+    {
+      "id": "SVC19-181-duplicate-after-result",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-duplicate-after-result",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-duplicate-after-result",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Result already exists for this request'"
+    },
+    {
+      "id": "SVC19-180-cannot-change-result-available",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-180-cannot-change-result-available",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-180-cannot-change-result-available",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Cannot update status from RESULT_AVAI…'"
+    },
+    {
+      "id": "SVC19-185-edit-result",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-185-edit-result",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-185-edit-result",
+      "assertion": "exact result DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-185-edit-result",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "SVC19-185-edit-result",
+      "assertion": "createdAt unchanged",
+      "message": "Cannot read properties of undefined (reading 'createdAt')"
+    },
+    {
+      "id": "SVC19-182-read-edited-result",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-182-read-edited-result",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-182-read-edited-result",
+      "assertion": "exact result DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-182-read-edited-result",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "SVC19-182-read-edited-result",
+      "assertion": "createdAt remains unchanged",
+      "message": "Cannot read properties of undefined (reading 'createdAt')"
+    },
+    {
+      "id": "SVC19-182-technician-denied-existing-result",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-182-technician-denied-existing-result",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-182-technician-denied-existing-result",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-185-technician-edits-existing-result",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-185-technician-edits-existing-result",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-185-technician-edits-existing-result",
+      "assertion": "exact result DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-185-technician-edits-existing-result",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "SVC19-185-technician-edits-existing-result",
+      "assertion": "createdAt retained across result edit",
+      "message": "Cannot read properties of undefined (reading 'createdAt')"
+    },
+    {
+      "id": "SVC19-182-request-exists-result-missing",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-182-request-exists-result-missing",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical Service Result not found for …'"
+    },
+    {
+      "id": "SVC19-185-existing-draft-result-blocked",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-185-existing-draft-result-blocked",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-existing-draft-result-blocked",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "SVC19-185-editUnpaid",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-185-editUnpaid",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-editUnpaid",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "SVC19-185-editPartial",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-185-editPartial",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-editPartial",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "SVC19-185-editMissing",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-editMissing",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record payment record not fou…'"
+    },
+    {
+      "id": "SVC19-185-editLocked",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-185-editLocked",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-editLocked",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "SVC19-181-auto-complete",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-181-auto-complete",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-181-auto-complete",
+      "assertion": "exact result DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-181-auto-complete",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "SVC19-181-auto-complete",
+      "assertion": "bind generated identifier",
+      "message": "Cannot read properties of undefined (reading 'medServiceResultId')"
+    },
+    {
+      "id": "SVC19-185-edit-after-auto",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-185-edit-after-auto",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-185-edit-after-auto",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "SVC19-181-replay-after-auto-state-before-duplicate",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "SVC19-181-replay-after-auto-state-before-duplicate",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-181-replay-after-auto-state-before-duplicate",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "SVC19-182-read-after-auto",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-182-read-after-auto",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-182-read-after-auto",
+      "assertion": "exact result DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "SVC19-182-read-after-auto",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    }
+  ],
+  "transportErrors": []
+}

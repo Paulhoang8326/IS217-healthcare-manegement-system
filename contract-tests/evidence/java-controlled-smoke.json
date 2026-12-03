@@ -1,0 +1,267 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "0d4172a4a7b0d73e9157ad421e45a57e913140f5b7f20769ee8c7762baef62eb",
+    "startedAt": "2026-12-02T17:54:50.031Z",
+    "finishedAt": "2026-12-02T17:54:51.604Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ef305686b92e83c98bab41bc12535c9d7aa77f1cdf5ba827d6b3b9aed628b75d",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-02T17:53:31.253Z",
+    "assertions": 17,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "SMOKE-login",
+      "SMOKE-html",
+      "SMOKE-pdf-upload",
+      "SMOKE-pdf-download",
+      "SMOKE-sepay",
+      "SMOKE-sepay-duplicate"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 15,
+    "accountADMIN": 11,
+    "roleDOCTOR": 16,
+    "accountDOCTOR": 12,
+    "rolePATIENT": 17,
+    "accountPATIENT": 13,
+    "roleRECEPTIONIST": 18,
+    "accountRECEPTIONIST": 14,
+    "roleTECHNICIAN": 19,
+    "accountTECHNICIAN": 15,
+    "rolePHARMACIST": 20,
+    "accountPHARMACIST": 16,
+    "roleACCOUNTANT": 21,
+    "accountACCOUNTANT": 17,
+    "accountVerify": 18,
+    "profileADMIN": 2,
+    "profileRECEPTIONIST": 2,
+    "profileTECHNICIAN": 2,
+    "profilePHARMACIST": 2,
+    "profileACCOUNTANT": 2,
+    "specialtyActive": 3,
+    "specialtyInactive": 4,
+    "doctor": 3,
+    "inactiveAccount": 19,
+    "doctorInactive": 4,
+    "patient": 9,
+    "patientWalkIn": 10,
+    "patientInactive": 11,
+    "insurance": 2,
+    "branch": 2,
+    "roomType": 2,
+    "room": 2,
+    "bed": 2,
+    "fee": 3,
+    "feeInactive": 4,
+    "schedule": 3,
+    "scheduleLastSlot": 4,
+    "appointmentonline": 8,
+    "appointmentwalkIn": 9,
+    "patientdraft": 12,
+    "appointmentdraft": 10,
+    "recorddraft": 6,
+    "patientinProgress": 13,
+    "appointmentinProgress": 11,
+    "recordinProgress": 7,
+    "patientcompleted": 14,
+    "appointmentcompleted": 12,
+    "recordcompleted": 8,
+    "patientlocked": 15,
+    "appointmentlocked": 13,
+    "recordlocked": 9,
+    "patientadmission": 16,
+    "appointmentadmission": 14,
+    "recordadmission": 10,
+    "lab": 2,
+    "service": 2,
+    "labRequest0": 4,
+    "serviceRequest0": 4,
+    "labRequest1": 5,
+    "serviceRequest1": 5,
+    "labRequest2": 6,
+    "serviceRequest2": 6,
+    "labResult": 2,
+    "serviceResult": 2,
+    "medicine": 10,
+    "lot0": 4,
+    "lot1": 5,
+    "lot2": 6,
+    "prescription0": 3,
+    "prescriptionDetail0": 3,
+    "prescription1": 4,
+    "prescriptionDetail1": 4,
+    "admission": 2,
+    "vitals": 2,
+    "invoiceAppointment": 15,
+    "transactioninvoiceAppointment": 12,
+    "invoiceMR": 16,
+    "transactioninvoiceMR": 13,
+    "invoicePR": 17,
+    "transactioninvoicePR": 14,
+    "reportAfterBoundary": 15,
+    "reportFailed": 16,
+    "invoiceOnline": 18,
+    "invoicePRUnpaid": 19,
+    "invoiceMRdraft": 20,
+    "invoiceMRinProgress": 21,
+    "invoiceMRlocked": 22,
+    "invoiceMRadmission": 23,
+    "transactionMRPartial": 17,
+    "invoiceAPTdraft": 24,
+    "transactionAPTdraft": 18,
+    "invoiceAPTinProgress": 25,
+    "transactionAPTinProgress": 19,
+    "invoiceAPTcompleted": 26,
+    "transactionAPTcompleted": 20,
+    "invoiceAPTlocked": 27,
+    "transactionAPTlocked": 21,
+    "invoiceAPTadmission": 28,
+    "transactionAPTadmission": 22
+  },
+  "cases": [
+    {
+      "id": "SMOKE-login",
+      "name": "SMOKE-login BCrypt and JWT semantic fixture smoke",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accessToken": {
+            "$verifiedJwt": {
+              "header": {
+                "alg": "HS256"
+              },
+              "claims": {
+                "sub": "doctor@contract18.test",
+                "accountId": {
+                  "$fixture": "accountDOCTOR",
+                  "type": "number"
+                },
+                "roleName": "DOCTOR",
+                "iat": {
+                  "$time": "within-capture-window"
+                },
+                "exp": {
+                  "$ttlSeconds": 3600
+                }
+              }
+            }
+          },
+          "role": "DOCTOR"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SMOKE-html",
+      "name": "SMOKE-html synthetic email verification HTML",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "<!DOCTYPE html><html><head><meta charset='utf-8'><title>Xác thực tài khoản thành công</title><style>body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f3f4f6; }.card { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); text-align: center; max-width: 450px; border-top: 5px solid #10B981; }h2 { color: #10B981; margin-top: 0; margin-bottom: 12px; font-size: 24px; }p { color: #4B5563; margin-bottom: 24px; font-size: 16px; line-height: 1.6; }.btn { display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, #0D6EFD 0%, #0043A8 100%); color: white !important; text-decoration: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2); transition: all 0.3s ease; }</style></head><body><div class='card'><h2>Xác thực thành công!</h2><p>Tài khoản của bạn đã được kích hoạt thành công. Giờ đây bạn đã có thể đăng nhập vào hệ thống The Clinical Curator.</p><a href='http://161.35.109.58/login' class='btn'>Đến trang Đăng nhập</a></div></body></html>",
+        "rawTextBase64": "PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PG1ldGEgY2hhcnNldD0ndXRmLTgnPjx0aXRsZT5Yw6FjIHRo4buxYyB0w6BpIGtob+G6o24gdGjDoG5oIGPDtG5nPC90aXRsZT48c3R5bGU+Ym9keSB7IGZvbnQtZmFtaWx5OiAnU2Vnb2UgVUknLCBUYWhvbWEsIEdlbmV2YSwgVmVyZGFuYSwgc2Fucy1zZXJpZjsgZGlzcGxheTogZmxleDsganVzdGlmeS1jb250ZW50OiBjZW50ZXI7IGFsaWduLWl0ZW1zOiBjZW50ZXI7IGhlaWdodDogMTAwdmg7IG1hcmdpbjogMDsgYmFja2dyb3VuZC1jb2xvcjogI2YzZjRmNjsgfS5jYXJkIHsgYmFja2dyb3VuZDogd2hpdGU7IHBhZGRpbmc6IDQwcHg7IGJvcmRlci1yYWRpdXM6IDE2cHg7IGJveC1zaGFkb3c6IDAgMTBweCAyNXB4IC01cHggcmdiYSgwLCAwLCAwLCAwLjEpOyB0ZXh0LWFsaWduOiBjZW50ZXI7IG1heC13aWR0aDogNDUwcHg7IGJvcmRlci10b3A6IDVweCBzb2xpZCAjMTBCOTgxOyB9aDIgeyBjb2xvcjogIzEwQjk4MTsgbWFyZ2luLXRvcDogMDsgbWFyZ2luLWJvdHRvbTogMTJweDsgZm9udC1zaXplOiAyNHB4OyB9cCB7IGNvbG9yOiAjNEI1NTYzOyBtYXJnaW4tYm90dG9tOiAyNHB4OyBmb250LXNpemU6IDE2cHg7IGxpbmUtaGVpZ2h0OiAxLjY7IH0uYnRuIHsgZGlzcGxheTogaW5saW5lLWJsb2NrOyBwYWRkaW5nOiAxMnB4IDI4cHg7IGJhY2tncm91bmQ6IGxpbmVhci1ncmFkaWVudCgxMzVkZWcsICMwRDZFRkQgMCUsICMwMDQzQTggMTAwJSk7IGNvbG9yOiB3aGl0ZSAhaW1wb3J0YW50OyB0ZXh0LWRlY29yYXRpb246IG5vbmU7IGJvcmRlci1yYWRpdXM6IDhweDsgZm9udC13ZWlnaHQ6IDYwMDsgYm94LXNoYWRvdzogMCA0cHggMTVweCByZ2JhKDEzLCAxMTAsIDI1MywgMC4yKTsgdHJhbnNpdGlvbjogYWxsIDAuM3MgZWFzZTsgfTwvc3R5bGU+PC9oZWFkPjxib2R5PjxkaXYgY2xhc3M9J2NhcmQnPjxoMj5Yw6FjIHRo4buxYyB0aMOgbmggY8O0bmchPC9oMj48cD5Uw6BpIGtob+G6o24gY+G7p2EgYuG6oW4gxJHDoyDEkcaw4bujYyBrw61jaCBob+G6oXQgdGjDoG5oIGPDtG5nLiBHaeG7nSDEkcOieSBi4bqhbiDEkcOjIGPDsyB0aOG7gyDEkcSDbmcgbmjhuq1wIHbDoG8gaOG7hyB0aOG7kW5nIFRoZSBDbGluaWNhbCBDdXJhdG9yLjwvcD48YSBocmVmPSdodHRwOi8vMTYxLjM1LjEwOS41OC9sb2dpbicgY2xhc3M9J2J0bic+xJDhur9uIHRyYW5nIMSQxINuZyBuaOG6rXA8L2E+PC9kaXY+PC9ib2R5PjwvaHRtbD4="
+      }
+    },
+    {
+      "id": "SMOKE-pdf-upload",
+      "name": "SMOKE-pdf-upload synthetic PDF upload",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": "Upload PDF thành công"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SMOKE-pdf-download",
+      "name": "SMOKE-pdf-download PDF bytes and headers",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-disposition": "attachment; filename=\"lab_6.pdf\"",
+          "content-type": "application/pdf"
+        },
+        "format": "binary",
+        "body": {
+          "base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAxMDAgMTAwXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "bytes": 329,
+          "sha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b"
+        }
+      }
+    },
+    {
+      "id": "SMOKE-sepay",
+      "name": "SMOKE-sepay synthetic SePay callback (no bank transfer)",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentCode": "APT-CT180001",
+          "appointmentId": {
+            "$number": "8e0"
+          },
+          "success": true
+        },
+        "numbers": {
+          "/appointmentId": "8e0"
+        }
+      }
+    },
+    {
+      "id": "SMOKE-sepay-duplicate",
+      "name": "SMOKE-sepay-duplicate synthetic SePay callback (no bank transfer)",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentCode": "APT-CT180001",
+          "appointmentId": {
+            "$number": "8e0"
+          },
+          "success": true
+        },
+        "numbers": {
+          "/appointmentId": "8e0"
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}

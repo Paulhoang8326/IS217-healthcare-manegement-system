@@ -1,0 +1,14 @@
+{
+  "initialAttempt": {
+    "lab-request-result": -1073740791,
+    "lab-pdf": 1
+  },
+  "finalResults": {
+    "lab-request-result": 1,
+    "lab-pdf": 1
+  },
+  "replayed": [
+    "lab-request-result"
+  ],
+  "note": "Initial JSON process ended before capture; final replay produced complete live report. Exit 1 is retained for assertion/parity failures."
+}

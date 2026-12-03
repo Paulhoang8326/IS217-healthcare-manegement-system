@@ -1,0 +1,17 @@
+{
+  "target": "local",
+  "suite": "lab-pdf",
+  "source": "live-http-db-and-controlled-files",
+  "responses": 31,
+  "assertions": 95,
+  "assertionFailures": 77,
+  "httpPassed": false,
+  "statePassed": false,
+  "files": {
+    "target": "local",
+    "inspected": false,
+    "pass": null,
+    "reason": "PHP storage not inspected; download bytes asserted from real HTTP captures, routes may be pending."
+  },
+  "pass": false
+}

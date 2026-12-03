@@ -1,0 +1,1766 @@
+{
+  "compared": 111,
+  "differences": [
+    {
+      "id": "MR19-161-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Appointment not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Appointment not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QXBwb2ludG1lbnQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "MR19-162-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-162-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-162-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-162-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-162-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-162-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-162-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-162-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "MR19-163-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Patient profile not found for account: admin@contract18.test',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UGF0aWVudCBwcm9maWxlIG5vdCBmb3VuZCBmb3IgYWNjb3VudDogYWRtaW5AY29udHJhY3QxOC50ZXN0',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-role-DOCTOR",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-role-PATIENT",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-role-RECEPTIONIST",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-role-TECHNICIAN",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-role-PHARMACIST",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "MR19-164-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "MR19-165-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/complete could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/complete could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/complete could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/complete could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/complete could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/complete could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/complete could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "MR19-166-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/lock could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-166-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/lock could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-166-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/lock could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-166-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/lock could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-166-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/lock could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-166-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/lock could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-166-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/2140000002/lock could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-166-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "MR19-161-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     initialDiagnosis: 'Initial diagnosis must not be blank'\n-     message: 'The route api/medical-records/from-appointment/1428 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/initialDiagnosis",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/1428 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/1428 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-array-body",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/1428 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-diagnosis-long",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     initialDiagnosis: 'Initial diagnosis must not exceed 1000 characters'\n-     message: 'The route api/medical-records/from-appointment/1428 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/initialDiagnosis",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     version: 'Version must not be null'\n-     message: 'The route api/medical-records/1131 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/version",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1131 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1131 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-array-body",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1131 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-diagnosis-long",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     initialDiagnosis: 'Initial diagnosis must not exceed 1000 characters'\n-     message: 'The route api/medical-records/1131 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/initialDiagnosis",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-blank",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     initialDiagnosis: 'Initial diagnosis must not be blank'\n-     message: 'The route api/medical-records/from-appointment/1428 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/initialDiagnosis",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-enum-invalid",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1131 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-parse--api-medical-records-from-appointment-not-id",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'appointmentId': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"not-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/not-id could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnYXBwb2ludG1lbnRJZCc6IEZhaWxlZCB0byBjb252ZXJ0IHZhbHVlIG9mIHR5cGUgJ2phdmEubGFuZy5TdHJpbmcnIHRvIHJlcXVpcmVkIHR5cGUgJ2phdmEubGFuZy5Mb25nJzsgRm9yIGlucHV0IHN0cmluZzogIm5vdC1pZCI=',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-162-parse--api-medical-records-not-id",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"not-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/not-id could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnaWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJub3QtaWQi',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-date",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: \"An unexpected error occurred: Method parameter 'date': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [bad-date]\",\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnZGF0ZSc6IEZhaWxlZCB0byBjb252ZXJ0IHZhbHVlIG9mIHR5cGUgJ2phdmEubGFuZy5TdHJpbmcnIHRvIHJlcXVpcmVkIHR5cGUgJ2phdmEudGltZS5Mb2NhbERhdGUnOyBGYWlsZWQgdG8gY29udmVydCBmcm9tIHR5cGUgW2phdmEubGFuZy5TdHJpbmddIHRvIHR5cGUgW0Bvcmcuc3ByaW5nZnJhbWV3b3JrLndlYi5iaW5kLmFubm90YXRpb24uUmVxdWVzdFBhcmFtIEBvcmcuc3ByaW5nZnJhbWV3b3JrLmZvcm1hdC5hbm5vdGF0aW9uLkRhdGVUaW1lRm9ybWF0IGphdmEudGltZS5Mb2NhbERhdGVdIGZvciB2YWx1ZSBbYmFkLWRhdGVd',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-status",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: \"An unexpected error occurred: Method parameter 'status': Failed to convert value of type 'java.lang.String' to required type 'com.healthcare.backend.entity.enums.MedicalRecordStatus'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam com.healthcare.backend.entity.enums.MedicalRecordStatus] for value [draft]\",\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnc3RhdHVzJzogRmFpbGVkIHRvIGNvbnZlcnQgdmFsdWUgb2YgdHlwZSAnamF2YS5sYW5nLlN0cmluZycgdG8gcmVxdWlyZWQgdHlwZSAnY29tLmhlYWx0aGNhcmUuYmFja2VuZC5lbnRpdHkuZW51bXMuTWVkaWNhbFJlY29yZFN0YXR1cyc7IEZhaWxlZCB0byBjb252ZXJ0IGZyb20gdHlwZSBbamF2YS5sYW5nLlN0cmluZ10gdG8gdHlwZSBbQG9yZy5zcHJpbmdmcmFtZXdvcmsud2ViLmJpbmQuYW5ub3RhdGlvbi5SZXF1ZXN0UGFyYW0gY29tLmhlYWx0aGNhcmUuYmFja2VuZC5lbnRpdHkuZW51bXMuTWVkaWNhbFJlY29yZFN0YXR1c10gZm9yIHZhbHVlIFtkcmFmdF0=',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-doctorId",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'doctorId': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"not-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnZG9jdG9ySWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJub3QtaWQi',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-state",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record can only be created for appointments in progress',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/1431 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgY2FuIG9ubHkgYmUgY3JlYXRlZCBmb3IgYXBwb2ludG1lbnRzIGluIHByb2dyZXNz',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-duplicate",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record already exists for appointment id: {{appointmentdraft}}',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/1369 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgYWxyZWFkeSBleGlzdHMgZm9yIGFwcG9pbnRtZW50IGlkOiB7e2FwcG9pbnRtZW50ZHJhZnR9fQ==',\n+   status: 409\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-other-doctor",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Doctor is not allowed to access this appointment',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/1430 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'RG9jdG9yIGlzIG5vdCBhbGxvd2VkIHRvIGFjY2VzcyB0aGlzIGFwcG9pbnRtZW50',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-162-patient-cross-owner",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-162-doctor-cross-owner",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-patient-scoped",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-patient-filter-denied",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: \"Patient is not allowed to access other patients' medical records\",\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UGF0aWVudCBpcyBub3QgYWxsb3dlZCB0byBhY2Nlc3Mgb3RoZXIgcGF0aWVudHMnIG1lZGljYWwgcmVjb3Jkcw==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-filter-date-boundaries",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-filter-doctor",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-filter-AND",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: [],\n-   body: {\n-     message: 'The route api/medical-records could not be found.'\n-   },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-filter-empty",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: [],\n-   body: {\n-     message: 'The route api/medical-records could not be found.'\n-   },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-combined",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-163-doctor-can-list-other-doctor",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-161-create-repeat",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record already exists for appointment id: {{mApt_createDoctor}}',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/from-appointment/1428 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgYWxyZWFkeSBleGlzdHMgZm9yIGFwcG9pbnRtZW50IGlkOiB7e21BcHRfY3JlYXRlRG9jdG9yfX0=',\n+   status: 409\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-other-owner-before-version",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Doctor is not allowed to access this medical record',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1130 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'RG9jdG9yIGlzIG5vdCBhbGxvd2VkIHRvIGFjY2VzcyB0aGlzIG1lZGljYWwgcmVjb3Jk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-locked-before-version",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record is not editable',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1129 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgaXMgbm90IGVkaXRhYmxl',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-stale--1",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Data was changed by another transaction, please try again',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1131 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'RGF0YSB3YXMgY2hhbmdlZCBieSBhbm90aGVyIHRyYW5zYWN0aW9uLCBwbGVhc2UgdHJ5IGFnYWlu',\n+   status: 409\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-stale-1",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Data was changed by another transaction, please try again',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1131 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'RGF0YSB3YXMgY2hhbmdlZCBieSBhbm90aGVyIHRyYW5zYWN0aW9uLCBwbGVhc2UgdHJ5IGFnYWlu',\n+   status: 409\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-stale-99",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Data was changed by another transaction, please try again',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1131 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'RGF0YSB3YXMgY2hhbmdlZCBieSBhbm90aGVyIHRyYW5zYWN0aW9uLCBwbGVhc2UgdHJ5IGFnYWlu',\n+   status: 409\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-edit-with-pending-request",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-stale-after-success",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Data was changed by another transaction, please try again',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1131 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'RGF0YSB3YXMgY2hhbmdlZCBieSBhbm90aGVyIHRyYW5zYWN0aW9uLCBwbGVhc2UgdHJ5IGFnYWlu',\n+   status: 409\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-162-version-read-after-update",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-null-noop",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-auto-complete-draft",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-auto-complete-inprogress",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-auto-complete-missing-invoice",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-completed-editable",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-state-completeCompleted",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Only in-progress or draft medical records can be completed',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1133/complete could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'T25seSBpbi1wcm9ncmVzcyBvciBkcmFmdCBtZWRpY2FsIHJlY29yZHMgY2FuIGJlIGNvbXBsZXRlZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-state-completeLocked",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record is not editable',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1134/complete could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgaXMgbm90IGVkaXRhYmxl',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-state-completeLabPending",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'All lab test and medical service requests must have results before completion',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1135/complete could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWxsIGxhYiB0ZXN0IGFuZCBtZWRpY2FsIHNlcnZpY2UgcmVxdWVzdHMgbXVzdCBoYXZlIHJlc3VsdHMgYmVmb3JlIGNvbXBsZXRpb24=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-state-completeServicePending",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'All lab test and medical service requests must have results before completion',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1136/complete could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWxsIGxhYiB0ZXN0IGFuZCBtZWRpY2FsIHNlcnZpY2UgcmVxdWVzdHMgbXVzdCBoYXZlIHJlc3VsdHMgYmVmb3JlIGNvbXBsZXRpb24=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-state-completeMixed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'All lab test and medical service requests must have results before completion',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1137/complete could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWxsIGxhYiB0ZXN0IGFuZCBtZWRpY2FsIHNlcnZpY2UgcmVxdWVzdHMgbXVzdCBoYXZlIHJlc3VsdHMgYmVmb3JlIGNvbXBsZXRpb24=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-complete-completeDraftEmpty",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-complete-completeProgressEmpty",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-complete-completeAptAlreadyDone",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-complete-completeLabDone",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-complete-completeServiceDone",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-165-complete-completeBothDone",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-166-state-lockDraft",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Only completed medical records can be locked',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1121/lock could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'T25seSBjb21wbGV0ZWQgbWVkaWNhbCByZWNvcmRzIGNhbiBiZSBsb2NrZWQ=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-166-state-lockProgress",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Only completed medical records can be locked',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1141/lock could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'T25seSBjb21wbGV0ZWQgbWVkaWNhbCByZWNvcmRzIGNhbiBiZSBsb2NrZWQ=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-166-state-lockLocked",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Only completed medical records can be locked',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1143/lock could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'T25seSBjb21wbGV0ZWQgbWVkaWNhbCByZWNvcmRzIGNhbiBiZSBsb2NrZWQ=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-166-lock-completed",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-166-lock-repeat",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Only completed medical records can be locked',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1142/lock could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'T25seSBjb21wbGV0ZWQgbWVkaWNhbCByZWNvcmRzIGNhbiBiZSBsb2NrZWQ=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-164-edit-after-lock",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record is not editable',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records/1142 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgaXMgbm90IGVkaXRhYmxl',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    }
+  ],
+  "assertionFailures": {
+    "java": 0,
+    "local": 328
+  },
+  "pass": false,
+  "headerOnlyMismatches": 6,
+  "pendingImplementationCases": 105,
+  "databasePassed": {
+    "java": true,
+    "local": false
+  }
+}

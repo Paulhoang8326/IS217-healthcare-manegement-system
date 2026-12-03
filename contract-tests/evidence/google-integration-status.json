@@ -1,0 +1,17 @@
+{
+  "source": "configuration-audit",
+  "checkedAt": "2026-12-02T17:54:55.885Z",
+  "status": "blocked",
+  "verified": false,
+  "negativeFixtures": [
+    "empty",
+    "malformed"
+  ],
+  "missingInputs": [
+    "OAuth web client ID/audience in .runtime/google-test.json",
+    "Dedicated test account and consent confirmation",
+    "Unexpired matching-audience Google ID token in private config (structural check only)",
+    "PII-safe positive-smoke capture policy"
+  ],
+  "nextAction": "Restart test backend with configured audience, then explicitly run positive provider smoke. Input readiness never verifies Google signature/login. Do not commit private config or tokens."
+}

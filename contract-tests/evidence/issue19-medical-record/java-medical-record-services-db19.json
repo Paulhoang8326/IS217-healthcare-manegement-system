@@ -1,0 +1,561 @@
+{
+  "target": "java",
+  "suite": "medical-record-services",
+  "source": "live-database-readback",
+  "collectionHash": "cbe4fbee4221dee139deec1f95dca96d3216950500ae88198f1ada929b78d55b",
+  "manifestHash": "458dfd194ec28e682e4bbd9cb45376d863ed2a9debe88eec7bc0b25718867b5b",
+  "checkedAt": "2026-12-03T09:08:24.549Z",
+  "checks": [
+    {
+      "name": "sync sums lab + service and state, does not auto-complete: billingPartial",
+      "pass": true,
+      "expected": [
+        [
+          50000,
+          "DRAFT",
+          2,
+          50000,
+          10000,
+          "PARTIAL",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          50000,
+          "DRAFT",
+          2,
+          50000,
+          10000,
+          "PARTIAL",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "sync leaves paidAt untouched: billingPartial",
+      "pass": true,
+      "expected": [
+        [
+          "2026-11-02T10:00:00"
+        ]
+      ],
+      "actual": [
+        [
+          "2026-11-02T10:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "sync sums lab + service and state, does not auto-complete: billingExact",
+      "pass": true,
+      "expected": [
+        [
+          50000,
+          "DRAFT",
+          2,
+          50000,
+          50000,
+          "PAID",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          50000,
+          "DRAFT",
+          2,
+          50000,
+          50000,
+          "PAID",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "sync leaves paidAt untouched: billingExact",
+      "pass": true,
+      "expected": [
+        [
+          "2026-11-02T10:00:00"
+        ]
+      ],
+      "actual": [
+        [
+          "2026-11-02T10:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "sync sums lab + service and state, does not auto-complete: billingOver",
+      "pass": true,
+      "expected": [
+        [
+          50000,
+          "DRAFT",
+          2,
+          50000,
+          60000,
+          "PAID",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          50000,
+          "DRAFT",
+          2,
+          50000,
+          60000,
+          "PAID",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "sync leaves paidAt untouched: billingOver",
+      "pass": true,
+      "expected": [
+        [
+          "2026-11-02T10:00:00"
+        ]
+      ],
+      "actual": [
+        [
+          "2026-11-02T10:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "sync sums lab + service and state, does not auto-complete: billingMissingInvoice",
+      "pass": true,
+      "expected": [
+        [
+          50000,
+          "DRAFT",
+          2,
+          50000,
+          0,
+          "UNPAID",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          50000,
+          "DRAFT",
+          2,
+          50000,
+          0,
+          "UNPAID",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "sync leaves paidAt untouched: billingMissingInvoice",
+      "pass": true,
+      "expected": [
+        [
+          null
+        ]
+      ],
+      "actual": [
+        [
+          null
+        ]
+      ]
+    },
+    {
+      "name": "snapshot totals include RESULT_AVAILABLE and SAMPLE_COLLECTED, exclude consultation fee",
+      "pass": true,
+      "expected": [
+        [
+          63000,
+          1,
+          63000
+        ]
+      ],
+      "actual": [
+        [
+          63000,
+          1,
+          63000
+        ]
+      ]
+    },
+    {
+      "name": "snapshot prices not repriced from current catalog",
+      "pass": true,
+      "expected": [
+        [
+          11000
+        ]
+      ],
+      "actual": [
+        [
+          11000
+        ]
+      ]
+    },
+    {
+      "name": "failed nested sync/payment rollback total/version/invoice together",
+      "pass": true,
+      "expected": [
+        [
+          999,
+          0,
+          999,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          999,
+          0,
+          999,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "new invoice rolled back with caller failure",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "zero expected amount is UNPAID even with received > 0; no dirty MR update",
+      "pass": true,
+      "expected": [
+        [
+          0,
+          0,
+          50000,
+          "UNPAID"
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          0,
+          50000,
+          "UNPAID"
+        ]
+      ]
+    },
+    {
+      "name": "status update with unchanged sums does not dirty MR",
+      "pass": true,
+      "expected": [
+        [
+          "IN_PROGRESS",
+          0,
+          30000
+        ]
+      ],
+      "actual": [
+        [
+          "IN_PROGRESS",
+          0,
+          30000
+        ]
+      ]
+    },
+    {
+      "name": "workflow rejects update before item mutation: statusDraft",
+      "pass": true,
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ]
+    },
+    {
+      "name": "workflow rejects update before item mutation: statusUnpaid",
+      "pass": true,
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ]
+    },
+    {
+      "name": "workflow rejects update before item mutation: statusPartial",
+      "pass": true,
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ]
+    },
+    {
+      "name": "workflow rejects update before item mutation: statusMissing",
+      "pass": true,
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ]
+    },
+    {
+      "name": "workflow rejects update before item mutation: statusCompleted",
+      "pass": true,
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ]
+    },
+    {
+      "name": "workflow rejects update before item mutation: statusLocked",
+      "pass": true,
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ]
+    },
+    {
+      "name": "non-DRAFT request creation rolls back: requestIN_PROGRESS",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "non-DRAFT request creation rolls back: requestCOMPLETED",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "non-DRAFT request creation rolls back: requestLOCKED",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "cash caller syncs billing and propagates PAID after real payment",
+      "pass": true,
+      "expected": [
+        [
+          "IN_PROGRESS",
+          3,
+          "PAID",
+          50000,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "IN_PROGRESS",
+          3,
+          "PAID",
+          50000,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "cash marks both internal request invoices paid",
+      "pass": true,
+      "expected": [
+        [
+          "PAID"
+        ]
+      ],
+      "actual": [
+        [
+          "PAID"
+        ]
+      ]
+    },
+    {
+      "name": "cash marks service paid",
+      "pass": true,
+      "expected": [
+        [
+          "PAID"
+        ]
+      ],
+      "actual": [
+        [
+          "PAID"
+        ]
+      ]
+    },
+    {
+      "name": "real result caller auto-completes MR and appointment: resultAutoLab",
+      "pass": true,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "real result caller auto-completes MR and appointment: resultAutoMixed",
+      "pass": true,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "real result caller auto-completes MR and appointment: resultAutoService",
+      "pass": true,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "unfinished service prevents automatic completion",
+      "pass": true,
+      "expected": [
+        [
+          "IN_PROGRESS",
+          0,
+          "IN_PROGRESS",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "IN_PROGRESS",
+          0,
+          "IN_PROGRESS",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "result rewrite after auto-completion cannot change data: resultAutoLab",
+      "pass": true,
+      "expected": [
+        [
+          "Synthetic completed lab result"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic completed lab result"
+        ]
+      ]
+    },
+    {
+      "name": "result rewrite after auto-completion cannot change data: resultAutoMixed",
+      "pass": true,
+      "expected": [
+        [
+          "Synthetic completed lab result"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic completed lab result"
+        ]
+      ]
+    }
+  ],
+  "passed": 32,
+  "failed": 0,
+  "pass": true
+}

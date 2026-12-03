@@ -1,0 +1,9 @@
+{
+  "source": "live-http-and-local-smtp",
+  "observedAt": "2026-12-02T17:54:55.704Z",
+  "status": 200,
+  "body": "Mail sent successfully. Please check your email.",
+  "smtpMessagesAccepted": 1,
+  "pass": true,
+  "scope": "Java SMTP delivered one synthetic message to disposable loopback sink; content/tokens discarded. External provider not verified."
+}

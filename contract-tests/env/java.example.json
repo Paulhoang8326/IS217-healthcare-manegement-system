@@ -1,0 +1,732 @@
+{
+  "name": "Contract18 java TEMPLATE (seed before running)",
+  "_postman_variable_scope": "environment",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:18019",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "target",
+      "value": "java",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "baselineCommit",
+      "value": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "fixtureVersion",
+      "value": "issue18-v2",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "fixtureReady",
+      "value": "false",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "fixtureDate",
+      "value": "2032-01-15",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "roleADMIN",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "accountADMIN",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "roleDOCTOR",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "accountDOCTOR",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "rolePATIENT",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "accountPATIENT",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "roleRECEPTIONIST",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "accountRECEPTIONIST",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "roleTECHNICIAN",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "accountTECHNICIAN",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "rolePHARMACIST",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "accountPHARMACIST",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "roleACCOUNTANT",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "accountACCOUNTANT",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "accountVerify",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "profileADMIN",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "profileRECEPTIONIST",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "profileTECHNICIAN",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "profilePHARMACIST",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "profileACCOUNTANT",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "specialtyActive",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "specialtyInactive",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "doctor",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "inactiveAccount",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "doctorInactive",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "patient",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "patientWalkIn",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "patientInactive",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "insurance",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "branch",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "roomType",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "room",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "bed",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "fee",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "feeInactive",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "schedule",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "scheduleLastSlot",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "appointmentonline",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "appointmentwalkIn",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "patientdraft",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "appointmentdraft",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "recorddraft",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "patientinProgress",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "appointmentinProgress",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "recordinProgress",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "patientcompleted",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "appointmentcompleted",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "recordcompleted",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "patientlocked",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "appointmentlocked",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "recordlocked",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "patientadmission",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "appointmentadmission",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "recordadmission",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "lab",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "service",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "labRequest0",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "serviceRequest0",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "labRequest1",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "serviceRequest1",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "labRequest2",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "serviceRequest2",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "labResult",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "serviceResult",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "medicine",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "lot0",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "lot1",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "lot2",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "prescription0",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "prescriptionDetail0",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "prescription1",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "prescriptionDetail1",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "admission",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "vitals",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoiceAppointment",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "transactioninvoiceAppointment",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoiceMR",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "transactioninvoiceMR",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoicePR",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "transactioninvoicePR",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "reportAfterBoundary",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "reportFailed",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoiceOnline",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoicePRUnpaid",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoiceMRdraft",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoiceMRinProgress",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoiceMRlocked",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoiceMRadmission",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "transactionMRPartial",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoiceAPTdraft",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "transactionAPTdraft",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoiceAPTinProgress",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "transactionAPTinProgress",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoiceAPTcompleted",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "transactionAPTcompleted",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoiceAPTlocked",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "transactionAPTlocked",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "invoiceAPTadmission",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "transactionAPTadmission",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "tokenADMIN",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "tokenDOCTOR",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "tokenPATIENT",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "tokenRECEPTIONIST",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "tokenTECHNICIAN",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "tokenPHARMACIST",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "tokenACCOUNTANT",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "tokenNoRoleDB",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "tokenDBOverridesRole",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "tokenClaimFallback",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "tokenNoRoleNoDB",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "tokenMissingAccountId",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "tokenExpired",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "tokenVerification",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "fixturePassword",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "webhookSecret",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    }
+  ]
+}
