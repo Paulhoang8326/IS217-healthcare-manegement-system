@@ -1,0 +1,9 @@
+{
+  "source": "live-docker-and-cli",
+  "checkedAt": "2026-12-02T17:53:26.528Z",
+  "project": "healthcare-contract18-clean-dec03c",
+  "requireFreshRejectedExistingVolumes": true,
+  "existingProvenancePreserved": true,
+  "pass": true,
+  "scope": "Freshness guard only; not backend/provider parity"
+}

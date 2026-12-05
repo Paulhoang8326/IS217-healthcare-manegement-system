@@ -1,0 +1,11 @@
+{
+  "target": "java",
+  "suite": "medical-record-services",
+  "source": "live-http-and-database",
+  "responses": 45,
+  "assertions": 195,
+  "assertionFailures": 0,
+  "httpPassed": true,
+  "databasePassed": true,
+  "pass": true
+}

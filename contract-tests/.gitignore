@@ -1,0 +1,7 @@
+node_modules/
+.runtime/
+env/java.json
+env/local.json
+reports/
+uploads/
+*.log

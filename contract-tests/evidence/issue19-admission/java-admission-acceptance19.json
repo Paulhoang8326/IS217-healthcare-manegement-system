@@ -1,0 +1,11 @@
+{
+  "target": "java",
+  "suite": "admission",
+  "source": "live-http-and-database",
+  "responses": 187,
+  "assertions": 672,
+  "assertionFailures": 0,
+  "httpPassed": true,
+  "databasePassed": true,
+  "pass": true
+}

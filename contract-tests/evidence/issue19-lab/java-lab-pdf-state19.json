@@ -1,0 +1,172 @@
+{
+  "target": "java",
+  "suite": "lab-pdf",
+  "source": "live-database-and-http-bytes",
+  "checkedAt": "2026-12-03T09:01:17.509Z",
+  "collectionHash": "a2f76c84a3b20235a7d99f38ef87af1fa43a406d2158a02f2d5928411f78ab25",
+  "manifestHash": "9244715740fa26bef95d0be8cc753913da9cb19d8203e44b41421426a9f3e8b4",
+  "checks": [
+    {
+      "name": "PDF endpoints never mutate lab_test_request",
+      "expected": [
+        [
+          35
+        ]
+      ],
+      "actual": [
+        [
+          35
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "PDF endpoints never mutate lab_test_result",
+      "expected": [
+        [
+          12
+        ]
+      ],
+      "actual": [
+        [
+          12
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "PDF endpoints never mutate lab_test_request_item",
+      "expected": [
+        [
+          36
+        ]
+      ],
+      "actual": [
+        [
+          36
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "PDF endpoints never mutate medical_record",
+      "expected": [
+        [
+          71
+        ]
+      ],
+      "actual": [
+        [
+          71
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "PDF endpoints never mutate payment_record",
+      "expected": [
+        [
+          75
+        ]
+      ],
+      "actual": [
+        [
+          75
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "upload for nonexistent request does not create a DB record",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "pass": true
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "databasePassed": true,
+  "pdf": {
+    "source": "real-http-response-bytes-and-headers",
+    "checks": [
+      {
+        "id": "LAB19-175-download-existing",
+        "expectedBytes": 329,
+        "expectedSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "expectedFilename": "attachment; filename=\"lab_630.pdf\"",
+        "actualStatus": 200,
+        "actualFormat": "binary",
+        "actualBytes": 329,
+        "actualSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "pass": true
+      },
+      {
+        "id": "LAB19-175-denied-upload-preserves-bytes",
+        "expectedBytes": 329,
+        "expectedSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "expectedFilename": "attachment; filename=\"lab_630.pdf\"",
+        "actualStatus": 200,
+        "actualFormat": "binary",
+        "actualBytes": 329,
+        "actualSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "pass": true
+      },
+      {
+        "id": "LAB19-175-download-unknown",
+        "expectedBytes": 329,
+        "expectedSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "expectedFilename": "attachment; filename=\"lab_2140019001.pdf\"",
+        "actualStatus": 200,
+        "actualFormat": "binary",
+        "actualBytes": 329,
+        "actualSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "pass": true
+      },
+      {
+        "id": "LAB19-175-download-overwritten",
+        "expectedBytes": 329,
+        "expectedSha256": "b552ef7e88b05f6f24dbb9e83078a51ec2961b922d64dde6a83ae692cd0a8fdc",
+        "expectedFilename": "attachment; filename=\"lab_2140019001.pdf\"",
+        "actualStatus": 200,
+        "actualFormat": "binary",
+        "actualBytes": 329,
+        "actualSha256": "b552ef7e88b05f6f24dbb9e83078a51ec2961b922d64dde6a83ae692cd0a8fdc",
+        "pass": true
+      },
+      {
+        "id": "LAB19-175-download-non-pdf-as-pdf",
+        "expectedBytes": 11,
+        "expectedSha256": "02476d05f73e38b43465266d0595e9117a1a785c23811bb9c685d079db09d786",
+        "expectedFilename": "attachment; filename=\"lab_2140019005.pdf\"",
+        "actualStatus": 200,
+        "actualFormat": "binary",
+        "actualBytes": 11,
+        "actualSha256": "02476d05f73e38b43465266d0595e9117a1a785c23811bb9c685d079db09d786",
+        "pass": true
+      },
+      {
+        "id": "LAB19-175-download-empty-file",
+        "expectedBytes": 0,
+        "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expectedFilename": "attachment; filename=\"lab_2140019003.pdf\"",
+        "actualStatus": 200,
+        "actualFormat": "binary",
+        "actualBytes": 0,
+        "actualSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pass": true
+      }
+    ],
+    "passed": 6,
+    "total": 6,
+    "pass": true
+  },
+  "pass": true
+}

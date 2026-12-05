@@ -1,0 +1,11 @@
+{
+  "target": "local",
+  "suite": "medical-record",
+  "source": "live-http-and-database",
+  "responses": 111,
+  "assertions": 396,
+  "assertionFailures": 328,
+  "httpPassed": false,
+  "databasePassed": false,
+  "pass": false
+}

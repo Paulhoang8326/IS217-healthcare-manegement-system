@@ -1,0 +1,768 @@
+{
+  "target": "local",
+  "suite": "admission",
+  "source": "live-database-readback",
+  "checkedAt": "2026-12-03T09:05:34.558Z",
+  "collectionHash": "e159b5a17deedebeed6fee87e35e4c1d86160c3a00b2d6f2a687764796e55b27",
+  "manifestHash": "5da7c641fd312f00d1499b3a051e5a7e417eadcb9fe434acdc5da03b1074ce30",
+  "checks": [
+    {
+      "name": "admission_request: only successful creates persist; failed writes roll back",
+      "expected": [
+        [
+          32
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     28\n-     32\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "admission_record: only successful creates persist; failed writes roll back",
+      "expected": [
+        [
+          8
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     5\n-     8\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "all rejected creates leave rollback MR without admission",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rejected create does not occupy available bed",
+      "expected": [
+        [
+          "AVAILABLE",
+          1250.5
+        ]
+      ],
+      "actual": [
+        [
+          "AVAILABLE",
+          1250.5
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition PENDING -> PENDING: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "PENDING",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'AVAILABLE',\n-     'PENDING',\n      null,\n      null,\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition PENDING -> ADMITTED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'AVAILABLE',\n-     'ADMITTED',\n      null,\n      null,\n-     'OCCUPIED'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition PENDING -> DISCHARGED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "PENDING",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'AVAILABLE',\n-     'PENDING',\n      null,\n      null,\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition PENDING -> CANCELLED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'AVAILABLE',\n-     'CANCELLED',\n      null,\n      null,\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition ADMITTED -> PENDING: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'OCCUPIED',\n-     'ADMITTED',\n      null,\n      null,\n-     'OCCUPIED'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition ADMITTED -> ADMITTED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'OCCUPIED',\n-     'ADMITTED',\n      null,\n      null,\n-     'OCCUPIED'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition ADMITTED -> DISCHARGED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'OCCUPIED',\n+     null,\n+     null\n-     'DISCHARGED',\n-     2501,\n-     '2028-03-01',\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition ADMITTED -> CANCELLED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'OCCUPIED',\n-     'ADMITTED',\n      null,\n      null,\n-     'OCCUPIED'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition DISCHARGED -> PENDING: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'AVAILABLE',\n-     'DISCHARGED',\n      2501,\n      '2028-03-01',\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition DISCHARGED -> ADMITTED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'AVAILABLE',\n-     'DISCHARGED',\n      2501,\n      '2028-03-01',\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition DISCHARGED -> DISCHARGED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'AVAILABLE',\n-     'DISCHARGED',\n      2501,\n      '2028-03-01',\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition DISCHARGED -> CANCELLED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'AVAILABLE',\n-     'DISCHARGED',\n      2501,\n      '2028-03-01',\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition CANCELLED -> PENDING: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'AVAILABLE',\n-     'CANCELLED',\n      null,\n      null,\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition CANCELLED -> ADMITTED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'AVAILABLE',\n-     'CANCELLED',\n      null,\n      null,\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition CANCELLED -> DISCHARGED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'AVAILABLE',\n-     'CANCELLED',\n      null,\n      null,\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "transition CANCELLED -> CANCELLED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'AVAILABLE',\n-     'CANCELLED',\n      null,\n      null,\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "flow: created request final state/current-price amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          4000.5,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'DISCHARGED',\n-     4000.5,\n-     '2028-03-01',\n-     'AVAILABLE'\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "flow: at most one request per MR despite duplicate/guard calls",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     0\n-     1\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "shared: created request final state/current-price amount/date/bed",
+      "expected": [
+        [
+          "PENDING",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'PENDING',\n-     null,\n-     null,\n-     'AVAILABLE'\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "shared: at most one request per MR despite duplicate/guard calls",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     0\n-     1\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "provided: created request final state/current-price amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'DISCHARGED',\n-     2501,\n-     '2028-03-01',\n-     'AVAILABLE'\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "provided: at most one request per MR despite duplicate/guard calls",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     0\n-     1\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "zero: created request final state/current-price amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          0,
+          "2020-01-02",
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'DISCHARGED',\n-     0,\n-     '2020-01-02',\n-     'AVAILABLE'\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "zero: at most one request per MR despite duplicate/guard calls",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     0\n-     1\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "flow admits mismatched patient with null conclusion; MR/APT stay completed/version0",
+      "expected": [
+        [
+          408,
+          416,
+          null,
+          "COMPLETED",
+          0,
+          "COMPLETED",
+          0
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     408,\n-     416,\n-     null,\n-     'COMPLETED',\n-     0,\n-     'COMPLETED',\n-     0\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "future admission date accepted on shared PENDING request",
+      "expected": [
+        [
+          "2032-01-15"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     '2032-01-15'\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "changed current bed price persists; no admission price snapshot is used",
+      "expected": [
+        [
+          "AVAILABLE",
+          2000.25
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'AVAILABLE',\n+     1250.5\n-     2000.25\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "cancelOccupied: bed guard/cancel/invalid discharge atomicity",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'OCCUPIED',\n-     'CANCELLED',\n      null,\n      null,\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "cancelMaintenance: bed guard/cancel/invalid discharge atomicity",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "MAINTENANCE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'MAINTENANCE',\n-     'CANCELLED',\n      null,\n      null,\n-     'MAINTENANCE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "busyOccupied: bed guard/cancel/invalid discharge atomicity",
+      "expected": [
+        [
+          "PENDING",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'OCCUPIED',\n-     'PENDING',\n      null,\n      null,\n-     'OCCUPIED'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "busyMaintenance: bed guard/cancel/invalid discharge atomicity",
+      "expected": [
+        [
+          "PENDING",
+          null,
+          null,
+          "MAINTENANCE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'MAINTENANCE',\n-     'PENDING',\n      null,\n      null,\n-     'MAINTENANCE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "dischargeGuards: bed guard/cancel/invalid discharge atomicity",
+      "expected": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'OCCUPIED',\n-     'ADMITTED',\n      null,\n      null,\n-     'OCCUPIED'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "one-day charge excludes extra admission/discharge day",
+      "expected": [
+        [
+          "DISCHARGED",
+          1250.5,
+          "2028-02-29",
+          "AVAILABLE"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'OCCUPIED',\n+     null,\n+     null\n-     'DISCHARGED',\n-     1250.5,\n-     '2028-02-29',\n-     'AVAILABLE'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "vital edit state PENDING: source fields/date preserved",
+      "expected": [
+        [
+          "unstructured",
+          -10,
+          -2.75,
+          "2026-11-03T10:00:00"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     '120/80',\n+     70,\n+     36.75,\n-     'unstructured',\n-     -10,\n-     -2.75,\n      '2026-11-03T10:00:00'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "vital create gate PENDING: no partial insert",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "vital edit state ADMITTED: source fields/date preserved",
+      "expected": [
+        [
+          "unstructured",
+          -10,
+          -2.75,
+          "2026-11-03T10:00:00"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     '120/80',\n+     70,\n+     36.75,\n-     'unstructured',\n-     -10,\n-     -2.75,\n      '2026-11-03T10:00:00'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "vital create gate ADMITTED: no partial insert",
+      "expected": [
+        [
+          3
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     1\n-     3\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "vital edit state DISCHARGED: source fields/date preserved",
+      "expected": [
+        [
+          "120/80",
+          70,
+          36.75,
+          "2026-11-03T10:00:00"
+        ]
+      ],
+      "actual": [
+        [
+          "120/80",
+          70,
+          36.75,
+          "2026-11-03T10:00:00"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "vital create gate DISCHARGED: no partial insert",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "vital edit state CANCELLED: source fields/date preserved",
+      "expected": [
+        [
+          "unstructured",
+          -10,
+          -2.75,
+          "2026-11-03T10:00:00"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     '120/80',\n+     70,\n+     36.75,\n-     'unstructured',\n-     -10,\n-     -2.75,\n      '2026-11-03T10:00:00'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "vital create gate CANCELLED: no partial insert",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "aCreatedNurseVitals: live create/edit content and immutable creation date",
+      "expected": [
+        [
+          "  arbitrary  ",
+          88,
+          37.25,
+          null
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     '  arbitrary  ',\n-     88,\n-     37.25,\n-     null\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "aCreatedDoctorVitals: live create/edit content and immutable creation date",
+      "expected": [
+        [
+          "not a pattern",
+          -1,
+          -1.25,
+          null
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'not a pattern',\n-     -1,\n-     -1.25,\n-     null\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "aFlowVitals: live create/edit content and immutable creation date",
+      "expected": [
+        [
+          " 120/80 ",
+          72,
+          36.75,
+          null
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     ' 120/80 ',\n-     72,\n-     36.75,\n-     null\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "Admission has no extra medical_record creation",
+      "expected": [
+        [
+          37
+        ]
+      ],
+      "actual": [
+        [
+          37
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "Admission has no extra appointment creation",
+      "expected": [
+        [
+          39
+        ]
+      ],
+      "actual": [
+        [
+          39
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "Admission has no extra payment_record creation",
+      "expected": [
+        [
+          14
+        ]
+      ],
+      "actual": [
+        [
+          14
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "Admission has no extra payment_transaction creation",
+      "expected": [
+        [
+          11
+        ]
+      ],
+      "actual": [
+        [
+          11
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "Admission does not alter existing medical_record versions",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "Admission does not alter existing appointment versions",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "all extension MRs remain COMPLETED version0",
+      "expected": [
+        [
+          32
+        ]
+      ],
+      "actual": [
+        [
+          32
+        ]
+      ],
+      "pass": true
+    }
+  ],
+  "passed": 13,
+  "total": 55,
+  "pass": false
+}

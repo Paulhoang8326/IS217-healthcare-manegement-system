@@ -1,0 +1,5185 @@
+{
+  "metadata": {
+    "target": "local",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "9244715740fa26bef95d0be8cc753913da9cb19d8203e44b41421426a9f3e8b4",
+    "collectionHash": "a8741585cb18bfe59caa33843565fa55a945d11f8c6712f16744a8b43057098b",
+    "startedAt": "2026-12-03T09:00:10.002Z",
+    "finishedAt": "2026-12-03T09:01:04.458Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-03T09:00:07.347Z",
+    "assertions": 513,
+    "assertionFailures": 431,
+    "transportErrors": 0,
+    "runtimeFailures": 431,
+    "expectedCaseIds": [
+      "LAB19-167-role-ADMIN",
+      "LAB19-167-role-DOCTOR",
+      "LAB19-167-role-PATIENT",
+      "LAB19-167-role-RECEPTIONIST",
+      "LAB19-167-role-TECHNICIAN",
+      "LAB19-167-role-PHARMACIST",
+      "LAB19-167-role-ACCOUNTANT",
+      "LAB19-167-anonymous",
+      "LAB19-168-role-ADMIN",
+      "LAB19-168-role-DOCTOR",
+      "LAB19-168-role-PATIENT",
+      "LAB19-168-role-RECEPTIONIST",
+      "LAB19-168-role-TECHNICIAN",
+      "LAB19-168-role-PHARMACIST",
+      "LAB19-168-role-ACCOUNTANT",
+      "LAB19-168-anonymous",
+      "LAB19-169-role-ADMIN",
+      "LAB19-169-role-DOCTOR",
+      "LAB19-169-role-PATIENT",
+      "LAB19-169-role-RECEPTIONIST",
+      "LAB19-169-role-TECHNICIAN",
+      "LAB19-169-role-PHARMACIST",
+      "LAB19-169-role-ACCOUNTANT",
+      "LAB19-169-anonymous",
+      "LAB19-170-role-ADMIN",
+      "LAB19-170-role-DOCTOR",
+      "LAB19-170-role-PATIENT",
+      "LAB19-170-role-RECEPTIONIST",
+      "LAB19-170-role-TECHNICIAN",
+      "LAB19-170-role-PHARMACIST",
+      "LAB19-170-role-ACCOUNTANT",
+      "LAB19-170-anonymous",
+      "LAB19-171-role-ADMIN",
+      "LAB19-171-role-DOCTOR",
+      "LAB19-171-role-PATIENT",
+      "LAB19-171-role-RECEPTIONIST",
+      "LAB19-171-role-TECHNICIAN",
+      "LAB19-171-role-PHARMACIST",
+      "LAB19-171-role-ACCOUNTANT",
+      "LAB19-171-anonymous",
+      "LAB19-172-role-ADMIN",
+      "LAB19-172-role-DOCTOR",
+      "LAB19-172-role-PATIENT",
+      "LAB19-172-role-RECEPTIONIST",
+      "LAB19-172-role-TECHNICIAN",
+      "LAB19-172-role-PHARMACIST",
+      "LAB19-172-role-ACCOUNTANT",
+      "LAB19-172-anonymous",
+      "LAB19-173-role-ADMIN",
+      "LAB19-173-role-DOCTOR",
+      "LAB19-173-role-PATIENT",
+      "LAB19-173-role-RECEPTIONIST",
+      "LAB19-173-role-TECHNICIAN",
+      "LAB19-173-role-PHARMACIST",
+      "LAB19-173-role-ACCOUNTANT",
+      "LAB19-173-anonymous",
+      "LAB19-176-role-ADMIN",
+      "LAB19-176-role-DOCTOR",
+      "LAB19-176-role-PATIENT",
+      "LAB19-176-role-RECEPTIONIST",
+      "LAB19-176-role-TECHNICIAN",
+      "LAB19-176-role-PHARMACIST",
+      "LAB19-176-role-ACCOUNTANT",
+      "LAB19-176-anonymous",
+      "LAB19-167-required",
+      "LAB19-167-malformed",
+      "LAB19-167-wrong-type",
+      "LAB19-167-array-body",
+      "LAB19-170-required",
+      "LAB19-170-malformed",
+      "LAB19-170-wrong-type",
+      "LAB19-170-array-body",
+      "LAB19-172-required",
+      "LAB19-172-malformed",
+      "LAB19-172-wrong-type",
+      "LAB19-172-array-body",
+      "LAB19-172-blank",
+      "LAB19-176-required",
+      "LAB19-176-malformed",
+      "LAB19-176-wrong-type",
+      "LAB19-176-array-body",
+      "LAB19-176-blank",
+      "LAB19-167-empty-items",
+      "LAB19-167-invalid-item-type",
+      "LAB19-170-invalid-enum",
+      "LAB19-168-parse--api-lab-test-requests-status-wrong",
+      "LAB19-168-parse--api-lab-test-requests-medRecordId-no-id",
+      "LAB19-169-parse--api-lab-test-requests-no-id",
+      "LAB19-171-parse--api-lab-test-requests-medical-record-no-id",
+      "LAB19-167-state-IN_PROGRESS",
+      "LAB19-167-state-COMPLETED",
+      "LAB19-167-state-LOCKED",
+      "LAB19-169-snapshot",
+      "LAB19-168-filter-global",
+      "LAB19-168-filter-global-status",
+      "LAB19-168-filter-mr",
+      "LAB19-168-filter-mr-status",
+      "LAB19-168-page-first",
+      "LAB19-168-page-second",
+      "LAB19-168-page-last",
+      "LAB19-168-page-beyond",
+      "LAB19-168-page-negative-page",
+      "LAB19-168-page-descending",
+      "LAB19-168-repeated-sort",
+      "LAB19-168-empty-page",
+      "LAB19-168-default-page",
+      "LAB19-171-mr-list-unpaid",
+      "LAB19-167-missing-item",
+      "LAB19-167-duplicate-items",
+      "LAB19-167-note-db-limit",
+      "LAB19-167-null-list-item",
+      "LAB19-167-create-inactive-zero-decimal",
+      "LAB19-169-created-read",
+      "LAB19-170-workflow-Draft",
+      "LAB19-170-workflow-Unpaid",
+      "LAB19-170-workflow-Partial",
+      "LAB19-170-workflow-Missing",
+      "LAB19-170-workflow-Completed",
+      "LAB19-170-workflow-Locked",
+      "LAB19-172-workflow-Draft",
+      "LAB19-172-workflow-Unpaid",
+      "LAB19-172-workflow-Partial",
+      "LAB19-172-workflow-Missing",
+      "LAB19-172-workflow-Completed",
+      "LAB19-172-workflow-Locked",
+      "LAB19-172-sample-not-collected",
+      "LAB19-170-manual-NOT_COLLECTED",
+      "LAB19-170-manual-RESULT_AVAILABLE",
+      "LAB19-170-collect",
+      "LAB19-170-collect-noop",
+      "LAB19-172-duplicate-409",
+      "LAB19-172-result-with-service-pending",
+      "LAB19-173-read-result",
+      "LAB19-172-duplicate-after-result",
+      "LAB19-170-cannot-change-result-available",
+      "LAB19-176-edit-result",
+      "LAB19-173-read-edited-result",
+      "LAB19-173-request-exists-result-missing",
+      "LAB19-176-existing-draft-result-blocked",
+      "LAB19-176-editUnpaid",
+      "LAB19-176-editPartial",
+      "LAB19-176-editMissing",
+      "LAB19-176-editLocked",
+      "LAB19-172-auto-complete",
+      "LAB19-176-edit-after-auto",
+      "LAB19-172-replay-after-auto-state-before-duplicate",
+      "LAB19-173-read-after-auto"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 149,
+    "accountADMIN": 237,
+    "roleDOCTOR": 150,
+    "accountDOCTOR": 238,
+    "rolePATIENT": 151,
+    "accountPATIENT": 239,
+    "roleRECEPTIONIST": 152,
+    "accountRECEPTIONIST": 240,
+    "roleTECHNICIAN": 153,
+    "accountTECHNICIAN": 241,
+    "rolePHARMACIST": 154,
+    "accountPHARMACIST": 242,
+    "roleACCOUNTANT": 155,
+    "accountACCOUNTANT": 243,
+    "accountVerify": 244,
+    "profileADMIN": 22,
+    "profileRECEPTIONIST": 22,
+    "profileTECHNICIAN": 22,
+    "profilePHARMACIST": 22,
+    "profileACCOUNTANT": 22,
+    "specialtyActive": 43,
+    "specialtyInactive": 44,
+    "doctor": 79,
+    "inactiveAccount": 245,
+    "doctorInactive": 80,
+    "patient": 372,
+    "patientWalkIn": 373,
+    "patientInactive": 374,
+    "insurance": 22,
+    "branch": 22,
+    "roomType": 22,
+    "room": 31,
+    "bed": 54,
+    "fee": 51,
+    "feeInactive": 52,
+    "schedule": 100,
+    "scheduleLastSlot": 101,
+    "appointmentonline": 999,
+    "appointmentwalkIn": 1000,
+    "patientdraft": 375,
+    "appointmentdraft": 1001,
+    "recorddraft": 772,
+    "patientinProgress": 376,
+    "appointmentinProgress": 1002,
+    "recordinProgress": 773,
+    "patientcompleted": 377,
+    "appointmentcompleted": 1003,
+    "recordcompleted": 774,
+    "patientlocked": 378,
+    "appointmentlocked": 1004,
+    "recordlocked": 775,
+    "patientadmission": 379,
+    "appointmentadmission": 1005,
+    "recordadmission": 776,
+    "lab": 34,
+    "service": 28,
+    "labRequest0": 314,
+    "serviceRequest0": 208,
+    "labRequest1": 315,
+    "serviceRequest1": 209,
+    "labRequest2": 316,
+    "serviceRequest2": 210,
+    "labResult": 90,
+    "serviceResult": 68,
+    "medicine": 22,
+    "lot0": 82,
+    "lot1": 83,
+    "lot2": 84,
+    "prescription0": 43,
+    "prescriptionDetail0": 43,
+    "prescription1": 44,
+    "prescriptionDetail1": 44,
+    "admission": 49,
+    "vitals": 26,
+    "invoiceAppointment": 1026,
+    "transactioninvoiceAppointment": 286,
+    "invoiceMR": 1027,
+    "transactioninvoiceMR": 287,
+    "invoicePR": 1028,
+    "transactioninvoicePR": 288,
+    "reportAfterBoundary": 289,
+    "reportFailed": 290,
+    "invoiceOnline": 1029,
+    "invoicePRUnpaid": 1030,
+    "invoiceMRdraft": 1031,
+    "invoiceMRinProgress": 1032,
+    "invoiceMRlocked": 1033,
+    "invoiceMRadmission": 1034,
+    "transactionMRPartial": 291,
+    "invoiceAPTdraft": 1035,
+    "transactionAPTdraft": 292,
+    "invoiceAPTinProgress": 1036,
+    "transactionAPTinProgress": 293,
+    "invoiceAPTcompleted": 1037,
+    "transactionAPTcompleted": 294,
+    "invoiceAPTlocked": 1038,
+    "transactionAPTlocked": 295,
+    "invoiceAPTadmission": 1039,
+    "transactionAPTadmission": 296,
+    "mAccountDoctor2": 246,
+    "mDoctor2": 81,
+    "mAccountPatient2": 247,
+    "mPatient2": 380,
+    "mSchedule2": 102,
+    "mApt_detailDraft": 1006,
+    "mMR_detailDraft": 777,
+    "mInvoice_detailDraft": 1040,
+    "mApt_updateDraftEmpty": 1007,
+    "mMR_updateDraftEmpty": 778,
+    "mInvoice_updateDraftEmpty": 1041,
+    "mApt_completeDraftEmpty": 1008,
+    "mMR_completeDraftEmpty": 779,
+    "mInvoice_completeDraftEmpty": 1042,
+    "mApt_completeAptAlreadyDone": 1009,
+    "mMR_completeAptAlreadyDone": 780,
+    "mInvoice_completeAptAlreadyDone": 1043,
+    "mApt_lockDraft": 1010,
+    "mMR_lockDraft": 781,
+    "mInvoice_lockDraft": 1044,
+    "mApt_patientOwned": 1011,
+    "mMR_patientOwned": 782,
+    "mInvoice_patientOwned": 1045,
+    "mApt_patientOther": 1012,
+    "mMR_patientOther": 783,
+    "mInvoice_patientOther": 1046,
+    "mApt_autoNoInvoice": 1013,
+    "mMR_autoNoInvoice": 784,
+    "mApt_detailCompleted": 1014,
+    "mMR_detailCompleted": 785,
+    "mInvoice_detailCompleted": 1047,
+    "mApt_detailLocked": 1015,
+    "mMR_detailLocked": 786,
+    "mInvoice_detailLocked": 1048,
+    "mApt_updateProgressEmpty": 1016,
+    "mMR_updateProgressEmpty": 787,
+    "mInvoice_updateProgressEmpty": 1049,
+    "mApt_updateCompleted": 1017,
+    "mMR_updateCompleted": 788,
+    "mInvoice_updateCompleted": 1050,
+    "mApt_updateLocked": 1018,
+    "mMR_updateLocked": 789,
+    "mInvoice_updateLocked": 1051,
+    "mApt_updateOtherDoctor": 1019,
+    "mMR_updateOtherDoctor": 790,
+    "mInvoice_updateOtherDoctor": 1052,
+    "mApt_updateNotes": 1020,
+    "mMR_updateNotes": 791,
+    "mInvoice_updateNotes": 1053,
+    "mReq_updateNotes_lab": 317,
+    "mApt_completeProgressEmpty": 1021,
+    "mMR_completeProgressEmpty": 792,
+    "mInvoice_completeProgressEmpty": 1054,
+    "mApt_completeCompleted": 1022,
+    "mMR_completeCompleted": 793,
+    "mInvoice_completeCompleted": 1055,
+    "mApt_completeLocked": 1023,
+    "mMR_completeLocked": 794,
+    "mInvoice_completeLocked": 1056,
+    "mApt_completeLabPending": 1024,
+    "mMR_completeLabPending": 795,
+    "mInvoice_completeLabPending": 1057,
+    "mReq_completeLabPending_lab": 318,
+    "mApt_completeServicePending": 1025,
+    "mMR_completeServicePending": 796,
+    "mInvoice_completeServicePending": 1058,
+    "mReq_completeServicePending_service": 211,
+    "mApt_completeMixed": 1026,
+    "mMR_completeMixed": 797,
+    "mInvoice_completeMixed": 1059,
+    "mReq_completeMixed_lab": 319,
+    "mResult_completeMixed_lab": 91,
+    "mReq_completeMixed_service": 212,
+    "mApt_completeLabDone": 1027,
+    "mMR_completeLabDone": 798,
+    "mInvoice_completeLabDone": 1060,
+    "mReq_completeLabDone_lab": 320,
+    "mResult_completeLabDone_lab": 92,
+    "mApt_completeServiceDone": 1028,
+    "mMR_completeServiceDone": 799,
+    "mInvoice_completeServiceDone": 1061,
+    "mReq_completeServiceDone_service": 213,
+    "mResult_completeServiceDone_service": 69,
+    "mApt_completeBothDone": 1029,
+    "mMR_completeBothDone": 800,
+    "mInvoice_completeBothDone": 1062,
+    "mReq_completeBothDone_lab": 321,
+    "mResult_completeBothDone_lab": 93,
+    "mReq_completeBothDone_service": 214,
+    "mResult_completeBothDone_service": 70,
+    "mApt_lockProgress": 1030,
+    "mMR_lockProgress": 801,
+    "mInvoice_lockProgress": 1063,
+    "mApt_lockCompleted": 1031,
+    "mMR_lockCompleted": 802,
+    "mInvoice_lockCompleted": 1064,
+    "mApt_lockLocked": 1032,
+    "mMR_lockLocked": 803,
+    "mInvoice_lockLocked": 1065,
+    "mApt_dateLower": 1033,
+    "mMR_dateLower": 804,
+    "mInvoice_dateLower": 1066,
+    "mApt_dateLast": 1034,
+    "mMR_dateLast": 805,
+    "mInvoice_dateLast": 1067,
+    "mApt_dateUpper": 1035,
+    "mMR_dateUpper": 806,
+    "mInvoice_dateUpper": 1068,
+    "mApt_billingZero": 1036,
+    "mMR_billingZero": 807,
+    "mInvoice_billingZero": 1069,
+    "mApt_billingPartial": 1037,
+    "mMR_billingPartial": 808,
+    "mInvoice_billingPartial": 1070,
+    "mApt_billingExact": 1038,
+    "mMR_billingExact": 809,
+    "mInvoice_billingExact": 1071,
+    "mApt_billingOver": 1039,
+    "mMR_billingOver": 810,
+    "mInvoice_billingOver": 1072,
+    "mApt_billingMissingInvoice": 1040,
+    "mMR_billingMissingInvoice": 811,
+    "mApt_billingMixed": 1041,
+    "mMR_billingMixed": 812,
+    "mInvoice_billingMixed": 1073,
+    "mReq_billingMixed_lab": 322,
+    "mResult_billingMixed_lab": 94,
+    "mReq_billingMixed_service": 215,
+    "mApt_billingRollback": 1042,
+    "mMR_billingRollback": 813,
+    "mInvoice_billingRollback": 1074,
+    "mApt_billingZeroTotal": 1043,
+    "mMR_billingZeroTotal": 814,
+    "mInvoice_billingZeroTotal": 1075,
+    "mReq_billingZeroTotal_lab": 323,
+    "mApt_billingZeroMissing": 1044,
+    "mMR_billingZeroMissing": 815,
+    "mApt_requestDRAFT": 1045,
+    "mMR_requestDRAFT": 816,
+    "mInvoice_requestDRAFT": 1076,
+    "mApt_requestIN_PROGRESS": 1046,
+    "mMR_requestIN_PROGRESS": 817,
+    "mInvoice_requestIN_PROGRESS": 1077,
+    "mApt_requestCOMPLETED": 1047,
+    "mMR_requestCOMPLETED": 818,
+    "mInvoice_requestCOMPLETED": 1078,
+    "mApt_requestLOCKED": 1048,
+    "mMR_requestLOCKED": 819,
+    "mInvoice_requestLOCKED": 1079,
+    "mApt_statusDraft": 1049,
+    "mMR_statusDraft": 820,
+    "mInvoice_statusDraft": 1080,
+    "mReq_statusDraft_lab": 324,
+    "mApt_statusUnpaid": 1050,
+    "mMR_statusUnpaid": 821,
+    "mInvoice_statusUnpaid": 1081,
+    "mReq_statusUnpaid_lab": 325,
+    "mApt_statusPartial": 1051,
+    "mMR_statusPartial": 822,
+    "mInvoice_statusPartial": 1082,
+    "mReq_statusPartial_lab": 326,
+    "mApt_statusPaid": 1052,
+    "mMR_statusPaid": 823,
+    "mInvoice_statusPaid": 1083,
+    "mReq_statusPaid_lab": 327,
+    "mApt_statusMissing": 1053,
+    "mMR_statusMissing": 824,
+    "mReq_statusMissing_lab": 328,
+    "mApt_statusCompleted": 1054,
+    "mMR_statusCompleted": 825,
+    "mInvoice_statusCompleted": 1084,
+    "mReq_statusCompleted_lab": 329,
+    "mApt_statusLocked": 1055,
+    "mMR_statusLocked": 826,
+    "mInvoice_statusLocked": 1085,
+    "mReq_statusLocked_lab": 330,
+    "mApt_resultAutoLab": 1056,
+    "mMR_resultAutoLab": 827,
+    "mInvoice_resultAutoLab": 1086,
+    "mReq_resultAutoLab_lab": 331,
+    "mApt_resultAutoMixed": 1057,
+    "mMR_resultAutoMixed": 828,
+    "mInvoice_resultAutoMixed": 1087,
+    "mReq_resultAutoMixed_lab": 332,
+    "mReq_resultAutoMixed_service": 216,
+    "mResult_resultAutoMixed_service": 71,
+    "mApt_resultStillPending": 1058,
+    "mMR_resultStillPending": 829,
+    "mInvoice_resultStillPending": 1088,
+    "mReq_resultStillPending_lab": 333,
+    "mReq_resultStillPending_service": 217,
+    "mApt_resultAutoService": 1059,
+    "mMR_resultAutoService": 830,
+    "mInvoice_resultAutoService": 1089,
+    "mReq_resultAutoService_service": 218,
+    "mApt_createDoctor": 1060,
+    "mApt_createAdmin": 1061,
+    "mApt_createOther": 1062,
+    "mApt_createConfirmed": 1063,
+    "lLabInactive": 35,
+    "lLabZero": 36,
+    "lLabSecond": 37,
+    "lApt_page": 1064,
+    "lMR_page": 831,
+    "lInvoice_page": 1090,
+    "lReq_page_0": 334,
+    "lReq_page_1": 335,
+    "lReq_page_2": 336,
+    "lReq_page_3": 337,
+    "lReq_page_4": 338,
+    "lResult_page_4": 95,
+    "lReq_page_5": 339,
+    "lResult_page_5": 96,
+    "lApt_snapshot": 1065,
+    "lMR_snapshot": 832,
+    "lInvoice_snapshot": 1091,
+    "lReq_snapshot_0": 340,
+    "lApt_create": 1066,
+    "lMR_create": 833,
+    "lInvoice_create": 1092,
+    "lApt_rollback": 1067,
+    "lMR_rollback": 834,
+    "lInvoice_rollback": 1093,
+    "lApt_flow": 1068,
+    "lMR_flow": 835,
+    "lInvoice_flow": 1094,
+    "lReq_flow_0": 341,
+    "lService_flow": 219,
+    "lApt_auto": 1069,
+    "lMR_auto": 836,
+    "lInvoice_auto": 1095,
+    "lReq_auto_0": 342,
+    "lApt_duplicate": 1070,
+    "lMR_duplicate": 837,
+    "lInvoice_duplicate": 1096,
+    "lReq_duplicate_0": 343,
+    "lResult_duplicate_0": 97,
+    "lService_duplicate": 220,
+    "lApt_missingResult": 1071,
+    "lMR_missingResult": 838,
+    "lInvoice_missingResult": 1097,
+    "lReq_missingResult_0": 344,
+    "lApt_editUnpaid": 1072,
+    "lMR_editUnpaid": 839,
+    "lInvoice_editUnpaid": 1098,
+    "lReq_editUnpaid_0": 345,
+    "lResult_editUnpaid_0": 98,
+    "lService_editUnpaid": 221,
+    "lApt_editPartial": 1073,
+    "lMR_editPartial": 840,
+    "lInvoice_editPartial": 1099,
+    "lReq_editPartial_0": 346,
+    "lResult_editPartial_0": 99,
+    "lService_editPartial": 222,
+    "lApt_editMissing": 1074,
+    "lMR_editMissing": 841,
+    "lReq_editMissing_0": 347,
+    "lResult_editMissing_0": 100,
+    "lService_editMissing": 223,
+    "lApt_editLocked": 1075,
+    "lMR_editLocked": 842,
+    "lInvoice_editLocked": 1100,
+    "lReq_editLocked_0": 348,
+    "lResult_editLocked_0": 101,
+    "lPdfUnknown": 2140019001,
+    "lPdfMissing": 2140019002,
+    "lPdfEmpty": 2140019003,
+    "lPdfRole": 2140019004,
+    "lPdfBinary": 2140019005
+  },
+  "cases": [
+    {
+      "id": "LAB19-167-role-ADMIN",
+      "name": "LAB19-167-role-ADMIN role-ADMIN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-role-DOCTOR",
+      "name": "LAB19-167-role-DOCTOR role-DOCTOR",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-role-PATIENT",
+      "name": "LAB19-167-role-PATIENT role-PATIENT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-role-RECEPTIONIST",
+      "name": "LAB19-167-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-role-TECHNICIAN",
+      "name": "LAB19-167-role-TECHNICIAN role-TECHNICIAN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-role-PHARMACIST",
+      "name": "LAB19-167-role-PHARMACIST role-PHARMACIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-role-ACCOUNTANT",
+      "name": "LAB19-167-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-anonymous",
+      "name": "LAB19-167-anonymous anonymous",
+      "method": "POST",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "LAB19-168-role-ADMIN",
+      "name": "LAB19-168-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-role-DOCTOR",
+      "name": "LAB19-168-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-role-PATIENT",
+      "name": "LAB19-168-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-role-RECEPTIONIST",
+      "name": "LAB19-168-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-role-TECHNICIAN",
+      "name": "LAB19-168-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-role-PHARMACIST",
+      "name": "LAB19-168-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-role-ACCOUNTANT",
+      "name": "LAB19-168-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-anonymous",
+      "name": "LAB19-168-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "LAB19-169-role-ADMIN",
+      "name": "LAB19-169-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-169-role-DOCTOR",
+      "name": "LAB19-169-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-169-role-PATIENT",
+      "name": "LAB19-169-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-169-role-RECEPTIONIST",
+      "name": "LAB19-169-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-169-role-TECHNICIAN",
+      "name": "LAB19-169-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-169-role-PHARMACIST",
+      "name": "LAB19-169-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-169-role-ACCOUNTANT",
+      "name": "LAB19-169-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-169-anonymous",
+      "name": "LAB19-169-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "LAB19-170-role-ADMIN",
+      "name": "LAB19-170-role-ADMIN role-ADMIN",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-role-DOCTOR",
+      "name": "LAB19-170-role-DOCTOR role-DOCTOR",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-role-PATIENT",
+      "name": "LAB19-170-role-PATIENT role-PATIENT",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-role-RECEPTIONIST",
+      "name": "LAB19-170-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-role-TECHNICIAN",
+      "name": "LAB19-170-role-TECHNICIAN role-TECHNICIAN",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-role-PHARMACIST",
+      "name": "LAB19-170-role-PHARMACIST role-PHARMACIST",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-role-ACCOUNTANT",
+      "name": "LAB19-170-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-anonymous",
+      "name": "LAB19-170-anonymous anonymous",
+      "method": "PUT",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "LAB19-171-role-ADMIN",
+      "name": "LAB19-171-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/medical-record/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-171-role-DOCTOR",
+      "name": "LAB19-171-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/medical-record/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-171-role-PATIENT",
+      "name": "LAB19-171-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/medical-record/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-171-role-RECEPTIONIST",
+      "name": "LAB19-171-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/medical-record/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-171-role-TECHNICIAN",
+      "name": "LAB19-171-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/medical-record/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-171-role-PHARMACIST",
+      "name": "LAB19-171-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/medical-record/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-171-role-ACCOUNTANT",
+      "name": "LAB19-171-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/medical-record/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-171-anonymous",
+      "name": "LAB19-171-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "LAB19-172-role-ADMIN",
+      "name": "LAB19-172-role-ADMIN role-ADMIN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-role-DOCTOR",
+      "name": "LAB19-172-role-DOCTOR role-DOCTOR",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-role-PATIENT",
+      "name": "LAB19-172-role-PATIENT role-PATIENT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-role-RECEPTIONIST",
+      "name": "LAB19-172-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-role-TECHNICIAN",
+      "name": "LAB19-172-role-TECHNICIAN role-TECHNICIAN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-role-PHARMACIST",
+      "name": "LAB19-172-role-PHARMACIST role-PHARMACIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-role-ACCOUNTANT",
+      "name": "LAB19-172-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-anonymous",
+      "name": "LAB19-172-anonymous anonymous",
+      "method": "POST",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "LAB19-173-role-ADMIN",
+      "name": "LAB19-173-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-173-role-DOCTOR",
+      "name": "LAB19-173-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-173-role-PATIENT",
+      "name": "LAB19-173-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-173-role-RECEPTIONIST",
+      "name": "LAB19-173-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-173-role-TECHNICIAN",
+      "name": "LAB19-173-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-173-role-PHARMACIST",
+      "name": "LAB19-173-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-173-role-ACCOUNTANT",
+      "name": "LAB19-173-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140000002/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-173-anonymous",
+      "name": "LAB19-173-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "LAB19-176-role-ADMIN",
+      "name": "LAB19-176-role-ADMIN role-ADMIN",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-role-DOCTOR",
+      "name": "LAB19-176-role-DOCTOR role-DOCTOR",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-role-PATIENT",
+      "name": "LAB19-176-role-PATIENT role-PATIENT",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-role-RECEPTIONIST",
+      "name": "LAB19-176-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-role-TECHNICIAN",
+      "name": "LAB19-176-role-TECHNICIAN role-TECHNICIAN",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-role-PHARMACIST",
+      "name": "LAB19-176-role-PHARMACIST role-PHARMACIST",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-role-ACCOUNTANT",
+      "name": "LAB19-176-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-anonymous",
+      "name": "LAB19-176-anonymous anonymous",
+      "method": "PUT",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "LAB19-167-required",
+      "name": "LAB19-167-required required",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-malformed",
+      "name": "LAB19-167-malformed malformed",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-wrong-type",
+      "name": "LAB19-167-wrong-type wrong-type",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-array-body",
+      "name": "LAB19-167-array-body array-body",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-required",
+      "name": "LAB19-170-required required",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-malformed",
+      "name": "LAB19-170-malformed malformed",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-wrong-type",
+      "name": "LAB19-170-wrong-type wrong-type",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-array-body",
+      "name": "LAB19-170-array-body array-body",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-required",
+      "name": "LAB19-172-required required",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-malformed",
+      "name": "LAB19-172-malformed malformed",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-wrong-type",
+      "name": "LAB19-172-wrong-type wrong-type",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-array-body",
+      "name": "LAB19-172-array-body array-body",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-blank",
+      "name": "LAB19-172-blank blank",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-required",
+      "name": "LAB19-176-required required",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/97 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-malformed",
+      "name": "LAB19-176-malformed malformed",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/97 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-wrong-type",
+      "name": "LAB19-176-wrong-type wrong-type",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/97 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-array-body",
+      "name": "LAB19-176-array-body array-body",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/97 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-blank",
+      "name": "LAB19-176-blank blank",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/97 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-empty-items",
+      "name": "LAB19-167-empty-items empty-items",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-invalid-item-type",
+      "name": "LAB19-167-invalid-item-type invalid-item-type",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-invalid-enum",
+      "name": "LAB19-170-invalid-enum invalid-enum",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-parse--api-lab-test-requests-status-wrong",
+      "name": "LAB19-168-parse--api-lab-test-requests-status-wrong parse--api-lab-test-requests-status-wrong",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-parse--api-lab-test-requests-medRecordId-no-id",
+      "name": "LAB19-168-parse--api-lab-test-requests-medRecordId-no-id parse--api-lab-test-requests-medRecordId-no-id",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-169-parse--api-lab-test-requests-no-id",
+      "name": "LAB19-169-parse--api-lab-test-requests-no-id parse--api-lab-test-requests-no-id",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/no-id could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-171-parse--api-lab-test-requests-medical-record-no-id",
+      "name": "LAB19-171-parse--api-lab-test-requests-medical-record-no-id parse--api-lab-test-requests-medical-record-no-id",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/medical-record/no-id could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-state-IN_PROGRESS",
+      "name": "LAB19-167-state-IN_PROGRESS state-IN_PROGRESS",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-state-COMPLETED",
+      "name": "LAB19-167-state-COMPLETED state-COMPLETED",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-state-LOCKED",
+      "name": "LAB19-167-state-LOCKED state-LOCKED",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-169-snapshot",
+      "name": "LAB19-169-snapshot snapshot",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/340 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-filter-global",
+      "name": "LAB19-168-filter-global filter-global",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-filter-global-status",
+      "name": "LAB19-168-filter-global-status filter-global-status",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-filter-mr",
+      "name": "LAB19-168-filter-mr filter-mr",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-filter-mr-status",
+      "name": "LAB19-168-filter-mr-status filter-mr-status",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-page-first",
+      "name": "LAB19-168-page-first page-first",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-page-second",
+      "name": "LAB19-168-page-second page-second",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-page-last",
+      "name": "LAB19-168-page-last page-last",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-page-beyond",
+      "name": "LAB19-168-page-beyond page-beyond",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-page-negative-page",
+      "name": "LAB19-168-page-negative-page page-negative-page",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-page-descending",
+      "name": "LAB19-168-page-descending page-descending",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-repeated-sort",
+      "name": "LAB19-168-repeated-sort repeated-sort",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-empty-page",
+      "name": "LAB19-168-empty-page empty-page",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-168-default-page",
+      "name": "LAB19-168-default-page default-page",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-171-mr-list-unpaid",
+      "name": "LAB19-171-mr-list-unpaid mr-list-unpaid",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/medical-record/831 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-missing-item",
+      "name": "LAB19-167-missing-item missing-item",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-duplicate-items",
+      "name": "LAB19-167-duplicate-items duplicate-items",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-note-db-limit",
+      "name": "LAB19-167-note-db-limit note-db-limit",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-null-list-item",
+      "name": "LAB19-167-null-list-item null-list-item",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-167-create-inactive-zero-decimal",
+      "name": "LAB19-167-create-inactive-zero-decimal create-inactive-zero-decimal",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-169-created-read",
+      "name": "LAB19-169-created-read created-read",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/%7B%7BlCreatedRequest%7D%7D could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-workflow-Draft",
+      "name": "LAB19-170-workflow-Draft workflow-Draft",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/324/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-workflow-Unpaid",
+      "name": "LAB19-170-workflow-Unpaid workflow-Unpaid",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/325/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-workflow-Partial",
+      "name": "LAB19-170-workflow-Partial workflow-Partial",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/326/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-workflow-Missing",
+      "name": "LAB19-170-workflow-Missing workflow-Missing",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/328/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-workflow-Completed",
+      "name": "LAB19-170-workflow-Completed workflow-Completed",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/329/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-workflow-Locked",
+      "name": "LAB19-170-workflow-Locked workflow-Locked",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/330/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-workflow-Draft",
+      "name": "LAB19-172-workflow-Draft workflow-Draft",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/324/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-workflow-Unpaid",
+      "name": "LAB19-172-workflow-Unpaid workflow-Unpaid",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/325/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-workflow-Partial",
+      "name": "LAB19-172-workflow-Partial workflow-Partial",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/326/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-workflow-Missing",
+      "name": "LAB19-172-workflow-Missing workflow-Missing",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/328/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-workflow-Completed",
+      "name": "LAB19-172-workflow-Completed workflow-Completed",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/329/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-workflow-Locked",
+      "name": "LAB19-172-workflow-Locked workflow-Locked",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/330/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-sample-not-collected",
+      "name": "LAB19-172-sample-not-collected sample-not-collected",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-manual-NOT_COLLECTED",
+      "name": "LAB19-170-manual-NOT_COLLECTED manual-NOT_COLLECTED",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-manual-RESULT_AVAILABLE",
+      "name": "LAB19-170-manual-RESULT_AVAILABLE manual-RESULT_AVAILABLE",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-collect",
+      "name": "LAB19-170-collect collect",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-collect-noop",
+      "name": "LAB19-170-collect-noop collect-noop",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-duplicate-409",
+      "name": "LAB19-172-duplicate-409 duplicate-409",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/343/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-result-with-service-pending",
+      "name": "LAB19-172-result-with-service-pending result-with-service-pending",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-173-read-result",
+      "name": "LAB19-173-read-result read-result",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-duplicate-after-result",
+      "name": "LAB19-172-duplicate-after-result duplicate-after-result",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-170-cannot-change-result-available",
+      "name": "LAB19-170-cannot-change-result-available cannot-change-result-available",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-edit-result",
+      "name": "LAB19-176-edit-result edit-result",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/%7B%7BlCreatedResult%7D%7D could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-173-read-edited-result",
+      "name": "LAB19-173-read-edited-result read-edited-result",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/341/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-173-request-exists-result-missing",
+      "name": "LAB19-173-request-exists-result-missing request-exists-result-missing",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/344/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-existing-draft-result-blocked",
+      "name": "LAB19-176-existing-draft-result-blocked existing-draft-result-blocked",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/91 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-editUnpaid",
+      "name": "LAB19-176-editUnpaid editUnpaid",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/98 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-editPartial",
+      "name": "LAB19-176-editPartial editPartial",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/99 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-editMissing",
+      "name": "LAB19-176-editMissing editMissing",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/100 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-editLocked",
+      "name": "LAB19-176-editLocked editLocked",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/101 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-auto-complete",
+      "name": "LAB19-172-auto-complete auto-complete",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/342/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-176-edit-after-auto",
+      "name": "LAB19-176-edit-after-auto edit-after-auto",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/%7B%7BlAutoResult%7D%7D could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-172-replay-after-auto-state-before-duplicate",
+      "name": "LAB19-172-replay-after-auto-state-before-duplicate replay-after-auto-state-before-duplicate",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/342/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-173-read-after-auto",
+      "name": "LAB19-173-read-after-auto read-after-auto",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/342/results could not be found."
+        },
+        "numbers": {}
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "LAB19-167-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical Record not found with id: 214…'"
+    },
+    {
+      "id": "LAB19-167-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical Record not found with id: 214…'"
+    },
+    {
+      "id": "LAB19-167-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-167-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-167-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-167-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-167-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-167-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-167-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-167-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-167-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-167-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-168-role-ADMIN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-role-ADMIN",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-role-ADMIN",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-role-DOCTOR",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-role-DOCTOR",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-role-DOCTOR",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-168-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-168-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-168-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-168-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-168-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-168-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-role-TECHNICIAN",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-role-TECHNICIAN",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-168-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-168-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-168-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-168-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-168-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-169-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-169-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test Request not found with id: 2…'"
+    },
+    {
+      "id": "LAB19-169-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-169-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test Request not found with id: 2…'"
+    },
+    {
+      "id": "LAB19-169-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-169-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test Request not found with id: 2…'"
+    },
+    {
+      "id": "LAB19-169-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-169-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-169-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-169-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-169-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test Request not found with id: 2…'"
+    },
+    {
+      "id": "LAB19-169-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-169-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-169-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-169-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-169-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-169-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-170-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test Request not found with id: 2…'"
+    },
+    {
+      "id": "LAB19-170-role-DOCTOR",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-170-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-170-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-170-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-170-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-170-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-170-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test Request not found with id: 2…'"
+    },
+    {
+      "id": "LAB19-170-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-170-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-170-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-170-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-171-role-ADMIN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-171-role-ADMIN",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-171-role-ADMIN",
+      "assertion": "missing MR returns list",
+      "message": "expected undefined to deeply equal []"
+    },
+    {
+      "id": "LAB19-171-role-DOCTOR",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-171-role-DOCTOR",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-171-role-DOCTOR",
+      "assertion": "missing MR returns list",
+      "message": "expected undefined to deeply equal []"
+    },
+    {
+      "id": "LAB19-171-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-171-role-PATIENT",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-171-role-PATIENT",
+      "assertion": "missing MR returns list",
+      "message": "expected undefined to deeply equal []"
+    },
+    {
+      "id": "LAB19-171-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-171-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-171-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-171-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-171-role-TECHNICIAN",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-171-role-TECHNICIAN",
+      "assertion": "missing MR returns list",
+      "message": "expected undefined to deeply equal []"
+    },
+    {
+      "id": "LAB19-171-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-171-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-171-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-171-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-171-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-171-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-172-role-ADMIN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-172-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-172-role-DOCTOR",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-172-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-172-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-172-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-172-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-172-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-172-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test Request not found with id: 2…'"
+    },
+    {
+      "id": "LAB19-172-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-172-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-172-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-172-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-173-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-173-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test Result not found for request…'"
+    },
+    {
+      "id": "LAB19-173-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-173-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test Result not found for request…'"
+    },
+    {
+      "id": "LAB19-173-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-173-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test Result not found for request…'"
+    },
+    {
+      "id": "LAB19-173-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-173-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-173-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-173-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-173-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test Result not found for request…'"
+    },
+    {
+      "id": "LAB19-173-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-173-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-173-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-173-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-173-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-173-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-176-role-ADMIN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-176-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-176-role-DOCTOR",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-176-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-176-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-176-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-176-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-176-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-176-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test Result not found with id: 21…'"
+    },
+    {
+      "id": "LAB19-176-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-176-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-176-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-176-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-167-required",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-167-required",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { …(2) }"
+    },
+    {
+      "id": "LAB19-167-malformed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-167-malformed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-malformed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-167-wrong-type",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-167-wrong-type",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-wrong-type",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-167-array-body",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-167-array-body",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-array-body",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-170-required",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-170-required",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { status: 'Status is required' }"
+    },
+    {
+      "id": "LAB19-170-malformed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-170-malformed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-malformed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-170-wrong-type",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-170-wrong-type",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-wrong-type",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-170-array-body",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-170-array-body",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-array-body",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-172-required",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-172-required",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (resultData) }"
+    },
+    {
+      "id": "LAB19-172-malformed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-172-malformed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-malformed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-172-wrong-type",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-172-wrong-type",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-wrong-type",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-172-array-body",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-172-array-body",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-array-body",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-172-blank",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-172-blank",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (resultData) }"
+    },
+    {
+      "id": "LAB19-176-required",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-176-required",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (resultData) }"
+    },
+    {
+      "id": "LAB19-176-malformed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-176-malformed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-malformed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-176-wrong-type",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-176-wrong-type",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-wrong-type",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-176-array-body",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-176-array-body",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-array-body",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-176-blank",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-176-blank",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (resultData) }"
+    },
+    {
+      "id": "LAB19-167-empty-items",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-167-empty-items",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (labTestIds) }"
+    },
+    {
+      "id": "LAB19-167-invalid-item-type",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-167-invalid-item-type",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-invalid-item-type",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-170-invalid-enum",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-170-invalid-enum",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-invalid-enum",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "LAB19-168-parse--api-lab-test-requests-status-wrong",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "LAB19-168-parse--api-lab-test-requests-status-wrong",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-168-parse--api-lab-test-requests-status-wrong",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "LAB19-168-parse--api-lab-test-requests-medRecordId-no-id",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "LAB19-168-parse--api-lab-test-requests-medRecordId-no-id",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-168-parse--api-lab-test-requests-medRecordId-no-id",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "LAB19-169-parse--api-lab-test-requests-no-id",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "LAB19-169-parse--api-lab-test-requests-no-id",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-169-parse--api-lab-test-requests-no-id",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "LAB19-171-parse--api-lab-test-requests-medical-record-no-id",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "LAB19-171-parse--api-lab-test-requests-medical-record-no-id",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-171-parse--api-lab-test-requests-medical-record-no-id",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "LAB19-167-state-IN_PROGRESS",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-167-state-IN_PROGRESS",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-state-IN_PROGRESS",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be created while me…'"
+    },
+    {
+      "id": "LAB19-167-state-COMPLETED",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-167-state-COMPLETED",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-state-COMPLETED",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be created while me…'"
+    },
+    {
+      "id": "LAB19-167-state-LOCKED",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-167-state-LOCKED",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-state-LOCKED",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be created while me…'"
+    },
+    {
+      "id": "LAB19-169-snapshot",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-169-snapshot",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-169-snapshot",
+      "assertion": "exact request/items/null/numeric DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-169-snapshot",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "LAB19-169-snapshot",
+      "assertion": "note",
+      "message": "Cannot read properties of undefined (reading 'note')"
+    },
+    {
+      "id": "LAB19-169-snapshot",
+      "assertion": "updatedAt",
+      "message": "Cannot read properties of undefined (reading 'updatedAt')"
+    },
+    {
+      "id": "LAB19-169-snapshot",
+      "assertion": "paidAt",
+      "message": "Cannot read properties of undefined (reading 'paidAt')"
+    },
+    {
+      "id": "LAB19-169-snapshot",
+      "assertion": "snapshot is not current catalog price",
+      "message": "Cannot read properties of undefined (reading 'items')"
+    },
+    {
+      "id": "LAB19-168-filter-global",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-filter-global",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-filter-global",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-filter-global",
+      "assertion": "exact filtered IDs/count/order",
+      "message": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "id": "LAB19-168-filter-global-status",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-filter-global-status",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-filter-global-status",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-filter-global-status",
+      "assertion": "exact filtered IDs/count/order",
+      "message": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "id": "LAB19-168-filter-mr",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-filter-mr",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-filter-mr",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-filter-mr",
+      "assertion": "exact filtered IDs/count/order",
+      "message": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "id": "LAB19-168-filter-mr-status",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-filter-mr-status",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-filter-mr-status",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-filter-mr-status",
+      "assertion": "exact filtered IDs/count/order",
+      "message": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "id": "LAB19-168-page-first",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-page-first",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-page-first",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-page-first",
+      "assertion": "page number/size/offset/total and deterministic content",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "LAB19-168-page-second",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-page-second",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-page-second",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-page-second",
+      "assertion": "page number/size/offset/total and deterministic content",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "LAB19-168-page-last",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-page-last",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-page-last",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-page-last",
+      "assertion": "page number/size/offset/total and deterministic content",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "LAB19-168-page-beyond",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-page-beyond",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-page-beyond",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-page-beyond",
+      "assertion": "page number/size/offset/total and deterministic content",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "LAB19-168-page-negative-page",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-page-negative-page",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-page-negative-page",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-page-negative-page",
+      "assertion": "page number/size/offset/total and deterministic content",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "LAB19-168-page-descending",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-page-descending",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-page-descending",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-page-descending",
+      "assertion": "page number/size/offset/total and deterministic content",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "LAB19-168-repeated-sort",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-repeated-sort",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-repeated-sort",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-repeated-sort",
+      "assertion": "repeated sort parameters retained",
+      "message": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "id": "LAB19-168-empty-page",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-empty-page",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-empty-page",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-empty-page",
+      "assertion": "empty Page",
+      "message": "Cannot read properties of undefined (reading 'content')"
+    },
+    {
+      "id": "LAB19-168-default-page",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-168-default-page",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-168-default-page",
+      "assertion": "exact Page/Pageable metadata",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-168-default-page",
+      "assertion": "Spring default page and unsorted metadata",
+      "message": "Cannot read properties of undefined (reading 'number')"
+    },
+    {
+      "id": "LAB19-171-mr-list-unpaid",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-171-mr-list-unpaid",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-171-mr-list-unpaid",
+      "assertion": "plain list includes unpaid and paid",
+      "message": "expected undefined to be an array"
+    },
+    {
+      "id": "LAB19-167-missing-item",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-missing-item",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test not found with id: 2140000002'"
+    },
+    {
+      "id": "LAB19-167-duplicate-items",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-167-duplicate-items",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-duplicate-items",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Request violates database constraints…'"
+    },
+    {
+      "id": "LAB19-167-note-db-limit",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "LAB19-167-note-db-limit",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-note-db-limit",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "LAB19-167-null-list-item",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "LAB19-167-null-list-item",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-167-null-list-item",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "LAB19-167-create-inactive-zero-decimal",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-167-create-inactive-zero-decimal",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-167-create-inactive-zero-decimal",
+      "assertion": "exact request/items/null/numeric DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-167-create-inactive-zero-decimal",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "LAB19-167-create-inactive-zero-decimal",
+      "assertion": "status",
+      "message": "Cannot read properties of undefined (reading 'status')"
+    },
+    {
+      "id": "LAB19-167-create-inactive-zero-decimal",
+      "assertion": "paymentStatus",
+      "message": "Cannot read properties of undefined (reading 'paymentStatus')"
+    },
+    {
+      "id": "LAB19-167-create-inactive-zero-decimal",
+      "assertion": "note",
+      "message": "Cannot read properties of undefined (reading 'note')"
+    },
+    {
+      "id": "LAB19-167-create-inactive-zero-decimal",
+      "assertion": "updatedAt",
+      "message": "Cannot read properties of undefined (reading 'updatedAt')"
+    },
+    {
+      "id": "LAB19-167-create-inactive-zero-decimal",
+      "assertion": "paidAt",
+      "message": "Cannot read properties of undefined (reading 'paidAt')"
+    },
+    {
+      "id": "LAB19-167-create-inactive-zero-decimal",
+      "assertion": "inactive is accepted and exact decimal/zero snapshots",
+      "message": "Cannot read properties of undefined (reading 'requestCode')"
+    },
+    {
+      "id": "LAB19-167-create-inactive-zero-decimal",
+      "assertion": "bind generated identifier",
+      "message": "Cannot read properties of undefined (reading 'labTestRequestId')"
+    },
+    {
+      "id": "LAB19-169-created-read",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-169-created-read",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-169-created-read",
+      "assertion": "exact request/items/null/numeric DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-169-created-read",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "LAB19-170-workflow-Draft",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-170-workflow-Draft",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-workflow-Draft",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "LAB19-170-workflow-Unpaid",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-170-workflow-Unpaid",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-workflow-Unpaid",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "LAB19-170-workflow-Partial",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-170-workflow-Partial",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-workflow-Partial",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "LAB19-170-workflow-Missing",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-workflow-Missing",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical record payment record not fou…'"
+    },
+    {
+      "id": "LAB19-170-workflow-Completed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-170-workflow-Completed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-workflow-Completed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "LAB19-170-workflow-Locked",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-170-workflow-Locked",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-workflow-Locked",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "LAB19-172-workflow-Draft",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-172-workflow-Draft",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-workflow-Draft",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "LAB19-172-workflow-Unpaid",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-172-workflow-Unpaid",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-workflow-Unpaid",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "LAB19-172-workflow-Partial",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-172-workflow-Partial",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-workflow-Partial",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "LAB19-172-workflow-Missing",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-workflow-Missing",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical record payment record not fou…'"
+    },
+    {
+      "id": "LAB19-172-workflow-Completed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-172-workflow-Completed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-workflow-Completed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "LAB19-172-workflow-Locked",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-172-workflow-Locked",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-workflow-Locked",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "LAB19-172-sample-not-collected",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-172-sample-not-collected",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-sample-not-collected",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Sample must be collected before addin…'"
+    },
+    {
+      "id": "LAB19-170-manual-NOT_COLLECTED",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-170-manual-NOT_COLLECTED",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-manual-NOT_COLLECTED",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab test request status can only be u…'"
+    },
+    {
+      "id": "LAB19-170-manual-RESULT_AVAILABLE",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-170-manual-RESULT_AVAILABLE",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-manual-RESULT_AVAILABLE",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab test request status can only be u…'"
+    },
+    {
+      "id": "LAB19-170-collect",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-170-collect",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-170-collect",
+      "assertion": "exact request/items/null/numeric DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-170-collect",
+      "assertion": "status",
+      "message": "Cannot read properties of undefined (reading 'status')"
+    },
+    {
+      "id": "LAB19-170-collect-noop",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-170-collect-noop",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-170-collect-noop",
+      "assertion": "exact request/items/null/numeric DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-170-collect-noop",
+      "assertion": "status",
+      "message": "Cannot read properties of undefined (reading 'status')"
+    },
+    {
+      "id": "LAB19-172-duplicate-409",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 409"
+    },
+    {
+      "id": "LAB19-172-duplicate-409",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-duplicate-409",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Result already exists for this request'"
+    },
+    {
+      "id": "LAB19-172-result-with-service-pending",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-172-result-with-service-pending",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-172-result-with-service-pending",
+      "assertion": "exact result DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-172-result-with-service-pending",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "LAB19-172-result-with-service-pending",
+      "assertion": "bind generated identifier",
+      "message": "Cannot read properties of undefined (reading 'labTestResultId')"
+    },
+    {
+      "id": "LAB19-173-read-result",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-173-read-result",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-173-read-result",
+      "assertion": "exact result DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-173-read-result",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "LAB19-173-read-result",
+      "assertion": "remember persisted resultDate",
+      "message": "Cannot read properties of undefined (reading 'resultDate')"
+    },
+    {
+      "id": "LAB19-172-duplicate-after-result",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 409"
+    },
+    {
+      "id": "LAB19-172-duplicate-after-result",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-duplicate-after-result",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Result already exists for this request'"
+    },
+    {
+      "id": "LAB19-170-cannot-change-result-available",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-170-cannot-change-result-available",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-170-cannot-change-result-available",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Cannot update status of a RESULT_AVAI…'"
+    },
+    {
+      "id": "LAB19-176-edit-result",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-176-edit-result",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-176-edit-result",
+      "assertion": "exact result DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-176-edit-result",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "LAB19-176-edit-result",
+      "assertion": "resultDate unchanged",
+      "message": "Cannot read properties of undefined (reading 'resultDate')"
+    },
+    {
+      "id": "LAB19-173-read-edited-result",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-173-read-edited-result",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-173-read-edited-result",
+      "assertion": "exact result DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-173-read-edited-result",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "LAB19-173-read-edited-result",
+      "assertion": "resultDate remains unchanged",
+      "message": "Cannot read properties of undefined (reading 'resultDate')"
+    },
+    {
+      "id": "LAB19-173-request-exists-result-missing",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-173-request-exists-result-missing",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test Result not found for request…'"
+    },
+    {
+      "id": "LAB19-176-existing-draft-result-blocked",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-176-existing-draft-result-blocked",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-existing-draft-result-blocked",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "LAB19-176-editUnpaid",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-176-editUnpaid",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-editUnpaid",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "LAB19-176-editPartial",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-176-editPartial",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-editPartial",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "LAB19-176-editMissing",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-editMissing",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical record payment record not fou…'"
+    },
+    {
+      "id": "LAB19-176-editLocked",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-176-editLocked",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-editLocked",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "LAB19-172-auto-complete",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-172-auto-complete",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-172-auto-complete",
+      "assertion": "exact result DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-172-auto-complete",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "LAB19-172-auto-complete",
+      "assertion": "bind generated identifier",
+      "message": "Cannot read properties of undefined (reading 'labTestResultId')"
+    },
+    {
+      "id": "LAB19-176-edit-after-auto",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-176-edit-after-auto",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-176-edit-after-auto",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "LAB19-172-replay-after-auto-state-before-duplicate",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "LAB19-172-replay-after-auto-state-before-duplicate",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-172-replay-after-auto-state-before-duplicate",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "LAB19-173-read-after-auto",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-173-read-after-auto",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-173-read-after-auto",
+      "assertion": "exact result DTO",
+      "message": "Cannot convert undefined or null to object"
+    },
+    {
+      "id": "LAB19-173-read-after-auto",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    }
+  ],
+  "transportErrors": []
+}

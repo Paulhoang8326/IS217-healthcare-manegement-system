@@ -1,0 +1,72 @@
+{
+  "target": "java",
+  "suite": "service-pdf",
+  "source": "live-http-db-and-controlled-files",
+  "responses": 31,
+  "assertions": 95,
+  "assertionFailures": 0,
+  "httpPassed": true,
+  "statePassed": true,
+  "files": {
+    "target": "java",
+    "inspected": true,
+    "checks": [
+      {
+        "alias": "sPdfRole",
+        "fileName": "service_2140021004.pdf",
+        "expectedExists": true,
+        "actualExists": true,
+        "expectedSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "actualSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "pass": true
+      },
+      {
+        "alias": "sPdfUnknown",
+        "fileName": "service_2140021001.pdf",
+        "expectedExists": true,
+        "actualExists": true,
+        "expectedSha256": "b552ef7e88b05f6f24dbb9e83078a51ec2961b922d64dde6a83ae692cd0a8fdc",
+        "actualSha256": "b552ef7e88b05f6f24dbb9e83078a51ec2961b922d64dde6a83ae692cd0a8fdc",
+        "pass": true
+      },
+      {
+        "alias": "sPdfEmpty",
+        "fileName": "service_2140021003.pdf",
+        "expectedExists": true,
+        "actualExists": true,
+        "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actualSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pass": true
+      },
+      {
+        "alias": "sPdfBinary",
+        "fileName": "service_2140021005.pdf",
+        "expectedExists": true,
+        "actualExists": true,
+        "expectedSha256": "02476d05f73e38b43465266d0595e9117a1a785c23811bb9c685d079db09d786",
+        "actualSha256": "02476d05f73e38b43465266d0595e9117a1a785c23811bb9c685d079db09d786",
+        "pass": true
+      },
+      {
+        "alias": "sReq_page_0",
+        "fileName": "service_514.pdf",
+        "expectedExists": true,
+        "actualExists": true,
+        "expectedSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "actualSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "pass": true
+      },
+      {
+        "alias": "sPdfMissing",
+        "fileName": "service_2140021002.pdf",
+        "expectedExists": false,
+        "actualExists": false,
+        "expectedSha256": null,
+        "actualSha256": null,
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "pass": true
+}

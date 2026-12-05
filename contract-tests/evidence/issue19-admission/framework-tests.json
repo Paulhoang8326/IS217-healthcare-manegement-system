@@ -1,0 +1,10 @@
+{
+  "source": "node-test-runner",
+  "capturedAt": "2026-12-03T09:11:28.653Z",
+  "node": "v24.15.0",
+  "tests": 89,
+  "failed": 0,
+  "exitCode": 0,
+  "pass": true,
+  "scope": "Framework/unit harness only; not Java/PHP parity"
+}

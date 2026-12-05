@@ -1,0 +1,11 @@
+{
+  "target": "local",
+  "suite": "admission",
+  "source": "live-http-and-database",
+  "responses": 187,
+  "assertions": 672,
+  "assertionFailures": 567,
+  "httpPassed": false,
+  "databasePassed": false,
+  "pass": false
+}

@@ -1,0 +1,2996 @@
+{
+  "compared": 187,
+  "differences": [
+    {
+      "id": "ADM19-186-role-ADMIN",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-186-role-DOCTOR",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-186-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-186-role-RECEPTIONIST",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-186-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-186-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-186-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-186-role-NURSE",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-186-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "ADM19-187-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlcXVlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-187-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlcXVlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-187-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-187-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlcXVlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-187-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-187-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-187-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-187-role-NURSE",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-187-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "ADM19-188-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Patient not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/patients/2140000002/admissions could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-188-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Patient not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/patients/2140000002/admissions could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-188-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Patient not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/patients/2140000002/admissions could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-188-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/patients/2140000002/admissions could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-188-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/patients/2140000002/admissions could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-188-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/patients/2140000002/admissions could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-188-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/patients/2140000002/admissions could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-188-role-NURSE",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/patients/2140000002/admissions could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-188-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "ADM19-189-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-role-NURSE",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "ADM19-190-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlcXVlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlcXVlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlcXVlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-role-NURSE",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "ADM19-191-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlcXVlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlcXVlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-role-NURSE",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlcXVlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "ADM19-192-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlcXVlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlcXVlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-role-NURSE",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission request not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/2140000002/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlcXVlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "ADM19-193-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlY29yZCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlY29yZCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-role-NURSE",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Admission record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/2140000002 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QWRtaXNzaW9uIHJlY29yZCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "ADM19-189-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     admissionDate: 'Ngày nhập viện không được để trống',\n+     bedId: 'BedId không được để trống',\n+     medRecordId: 'MedRecordId không được để trống',\n+     patientId: 'PatientId không được để trống'\n-     message: 'The route api/admission-requests could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/admissionDate",
+        "/body/medRecordId",
+        "/body/patientId",
+        "/body/bedId",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-explicit-null",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     admissionDate: 'Ngày nhập viện không được để trống',\n+     bedId: 'BedId không được để trống',\n+     medRecordId: 'MedRecordId không được để trống',\n+     patientId: 'PatientId không được để trống'\n-     message: 'The route api/admission-requests could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/admissionDate",
+        "/body/medRecordId",
+        "/body/patientId",
+        "/body/bedId",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-array-body",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     status: 'Status không được để trống'\n-     message: 'The route api/admission-requests/74/status could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/status",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-explicit-null",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     status: 'Status không được để trống'\n-     message: 'The route api/admission-requests/74/status could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/status",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/74/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-array-body",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/74/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/74/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     bloodPressure: 'Huyết áp không được để trống',\n+     heartRate: 'Nhịp tim không được để trống',\n+     temperature: 'Nhiệt độ không được để trống'\n-     message: 'The route api/admission-requests/77/records could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/bloodPressure",
+        "/body/heartRate",
+        "/body/temperature",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-explicit-null",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     bloodPressure: 'Huyết áp không được để trống',\n+     heartRate: 'Nhịp tim không được để trống',\n+     temperature: 'Nhiệt độ không được để trống'\n-     message: 'The route api/admission-requests/77/records could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/bloodPressure",
+        "/body/heartRate",
+        "/body/temperature",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/77/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-array-body",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/77/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/77/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-blank-0",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     bloodPressure: 'Huyết áp không được để trống'\n-     message: 'The route api/admission-requests/77/records could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/bloodPressure",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-blank-3",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     bloodPressure: 'Huyết áp không được để trống'\n-     message: 'The route api/admission-requests/77/records could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/bloodPressure",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     bloodPressure: 'Huyết áp không được để trống',\n+     heartRate: 'Nhịp tim không được để trống',\n+     temperature: 'Nhiệt độ không được để trống'\n-     message: 'The route api/admission-records/32 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/bloodPressure",
+        "/body/heartRate",
+        "/body/temperature",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-explicit-null",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     bloodPressure: 'Huyết áp không được để trống',\n+     heartRate: 'Nhịp tim không được để trống',\n+     temperature: 'Nhiệt độ không được để trống'\n-     message: 'The route api/admission-records/32 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/bloodPressure",
+        "/body/heartRate",
+        "/body/temperature",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/32 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-array-body",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/32 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/32 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-blank-0",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     bloodPressure: 'Huyết áp không được để trống'\n-     message: 'The route api/admission-records/32 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/bloodPressure",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-blank-3",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     bloodPressure: 'Huyết áp không được để trống'\n-     message: 'The route api/admission-records/32 could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/bloodPressure",
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-invalid-enum",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/74/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-187-bad-path-id",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"no-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/no-id could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnaWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJuby1pZCI=',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-188-bad-path-id",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'patientId': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"no-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/patients/no-id/admissions could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAncGF0aWVudElkJzogRmFpbGVkIHRvIGNvbnZlcnQgdmFsdWUgb2YgdHlwZSAnamF2YS5sYW5nLlN0cmluZycgdG8gcmVxdWlyZWQgdHlwZSAnamF2YS5sYW5nLkxvbmcnOyBGb3IgaW5wdXQgc3RyaW5nOiAibm8taWQi',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-bad-path-id",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"no-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/no-id/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnaWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJuby1pZCI=',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-bad-path-id",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'admissionId': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"no-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/no-id/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnYWRtaXNzaW9uSWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJuby1pZCI=',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-bad-path-id",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'admissionId': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"no-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/no-id/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnYWRtaXNzaW9uSWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJuby1pZCI=',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-bad-path-id",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"no-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/no-id could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnaWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJuby1pZCI=',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-missing-patient",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Patient not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-missing-mr",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-missing-bed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Bed not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QmVkIG5vdCBmb3VuZCB3aXRoIGlkOiAyMTQwMDAwMDAy',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-occupied-bed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Bed is not available, current status: OCCUPIED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QmVkIGlzIG5vdCBhdmFpbGFibGUsIGN1cnJlbnQgc3RhdHVzOiBPQ0NVUElFRA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-maintenance-bed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Bed is not available, current status: MAINTENANCE',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QmVkIGlzIG5vdCBhdmFpbGFibGUsIGN1cnJlbnQgc3RhdHVzOiBNQUlOVEVOQU5DRQ==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-duplicate-mr-before-bed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'This medical record already has an admission request',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'VGhpcyBtZWRpY2FsIHJlY29yZCBhbHJlYWR5IGhhcyBhbiBhZG1pc3Npb24gcmVxdWVzdA==',\n+   status: 409\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-same-day",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Discharge date must be after admission date',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'RGlzY2hhcmdlIGRhdGUgbXVzdCBiZSBhZnRlciBhZG1pc3Npb24gZGF0ZQ==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-earlier-day",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Discharge date must be after admission date',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'RGlzY2hhcmdlIGRhdGUgbXVzdCBiZSBhZnRlciBhZG1pc3Npb24gZGF0ZQ==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-mr-state-DRAFT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record must be COMPLETED before requesting admission',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbXVzdCBiZSBDT01QTEVURUQgYmVmb3JlIHJlcXVlc3RpbmcgYWRtaXNzaW9u',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-mr-state-IN_PROGRESS",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record must be COMPLETED before requesting admission',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbXVzdCBiZSBDT01QTEVURUQgYmVmb3JlIHJlcXVlc3RpbmcgYWRtaXNzaW9u',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-mr-state-LOCKED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record must be COMPLETED before requesting admission',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbXVzdCBiZSBDT01QTEVURUQgYmVmb3JlIHJlcXVlc3RpbmcgYWRtaXNzaW9u',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-wrong-date",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-wrong-date-format",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-wrong-discharge-date",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/74/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-186-all",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-186-query-ignored",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-188-patient-other-no-ownership",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-188-patient-empty",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: [],\n-   body: {\n-     message: 'The route api/patients/409/admissions could not be found.'\n-   },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-187-detail-null-room",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-187-detail-nested-mapping",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-create-flow",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-create-shared",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-create-provided",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-create-zero",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-32-pending-create-does-not-occupy",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-189-duplicate-after-create",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'This medical record already has an admission request',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'VGhpcyBtZWRpY2FsIHJlY29yZCBhbHJlYWR5IGhhcyBhbiBhZG1pc3Npb24gcmVxdWVzdA==',\n+   status: 409\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-187-read-created",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-PENDING-to-PENDING",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot transition status from PENDING to PENDING',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/54/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHRyYW5zaXRpb24gc3RhdHVzIGZyb20gUEVORElORyB0byBQRU5ESU5H',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-PENDING-to-ADMITTED",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-PENDING-to-DISCHARGED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot transition status from PENDING to DISCHARGED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/56/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHRyYW5zaXRpb24gc3RhdHVzIGZyb20gUEVORElORyB0byBESVNDSEFSR0VE',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-PENDING-to-CANCELLED",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-ADMITTED-to-PENDING",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot transition status from ADMITTED to PENDING',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/58/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHRyYW5zaXRpb24gc3RhdHVzIGZyb20gQURNSVRURUQgdG8gUEVORElORw==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-ADMITTED-to-ADMITTED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot transition status from ADMITTED to ADMITTED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/59/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHRyYW5zaXRpb24gc3RhdHVzIGZyb20gQURNSVRURUQgdG8gQURNSVRURUQ=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-ADMITTED-to-DISCHARGED",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-ADMITTED-to-CANCELLED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot transition status from ADMITTED to CANCELLED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/61/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHRyYW5zaXRpb24gc3RhdHVzIGZyb20gQURNSVRURUQgdG8gQ0FOQ0VMTEVE',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-DISCHARGED-to-PENDING",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot transition status from DISCHARGED to PENDING',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/62/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHRyYW5zaXRpb24gc3RhdHVzIGZyb20gRElTQ0hBUkdFRCB0byBQRU5ESU5H',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-DISCHARGED-to-ADMITTED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot transition status from DISCHARGED to ADMITTED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/63/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHRyYW5zaXRpb24gc3RhdHVzIGZyb20gRElTQ0hBUkdFRCB0byBBRE1JVFRFRA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-DISCHARGED-to-DISCHARGED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot transition status from DISCHARGED to DISCHARGED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/64/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHRyYW5zaXRpb24gc3RhdHVzIGZyb20gRElTQ0hBUkdFRCB0byBESVNDSEFSR0VE',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-DISCHARGED-to-CANCELLED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot transition status from DISCHARGED to CANCELLED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/65/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHRyYW5zaXRpb24gc3RhdHVzIGZyb20gRElTQ0hBUkdFRCB0byBDQU5DRUxMRUQ=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-CANCELLED-to-PENDING",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot transition status from CANCELLED to PENDING',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/66/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHRyYW5zaXRpb24gc3RhdHVzIGZyb20gQ0FOQ0VMTEVEIHRvIFBFTkRJTkc=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-CANCELLED-to-ADMITTED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot transition status from CANCELLED to ADMITTED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/67/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHRyYW5zaXRpb24gc3RhdHVzIGZyb20gQ0FOQ0VMTEVEIHRvIEFETUlUVEVE',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-CANCELLED-to-DISCHARGED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot transition status from CANCELLED to DISCHARGED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/68/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHRyYW5zaXRpb24gc3RhdHVzIGZyb20gQ0FOQ0VMTEVEIHRvIERJU0NIQVJHRUQ=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-CANCELLED-to-CANCELLED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot transition status from CANCELLED to CANCELLED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/69/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IHRyYW5zaXRpb24gc3RhdHVzIGZyb20gQ0FOQ0VMTEVEIHRvIENBTkNFTExFRA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-busyOccupied",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Bed is no longer available, status: OCCUPIED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/72/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QmVkIGlzIG5vIGxvbmdlciBhdmFpbGFibGUsIHN0YXR1czogT0NDVVBJRUQ=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-busyMaintenance",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Bed is no longer available, status: MAINTENANCE',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/73/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QmVkIGlzIG5vIGxvbmdlciBhdmFpbGFibGUsIHN0YXR1czogTUFJTlRFTkFOQ0U=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-cancelOccupied",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-cancelMaintenance",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-discharge-missing",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Discharge date is required upon discharge',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/74/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'RGlzY2hhcmdlIGRhdGUgaXMgcmVxdWlyZWQgdXBvbiBkaXNjaGFyZ2U=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-discharge-same-day",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Discharge date must be after admission date',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/74/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'RGlzY2hhcmdlIGRhdGUgbXVzdCBiZSBhZnRlciBhZG1pc3Npb24gZGF0ZQ==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-discharge-earlier",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Discharge date must be after admission date',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/74/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'RGlzY2hhcmdlIGRhdGUgbXVzdCBiZSBhZnRlciBhZG1pc3Npb24gZGF0ZQ==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-one-day",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-list-PENDING",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-create-state-PENDING",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Vital signs can only be recorded when the patient is admitted. Current status: PENDING',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/76/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Vml0YWwgc2lnbnMgY2FuIG9ubHkgYmUgcmVjb3JkZWQgd2hlbiB0aGUgcGF0aWVudCBpcyBhZG1pdHRlZC4gQ3VycmVudCBzdGF0dXM6IFBFTkRJTkc=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-edit-state-PENDING",
+      "reason": "Missing normalization path: admissionRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-list-ADMITTED",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-edit-state-ADMITTED",
+      "reason": "Missing normalization path: admissionRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-list-DISCHARGED",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-create-state-DISCHARGED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Vital signs can only be recorded when the patient is admitted. Current status: DISCHARGED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/78/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Vml0YWwgc2lnbnMgY2FuIG9ubHkgYmUgcmVjb3JkZWQgd2hlbiB0aGUgcGF0aWVudCBpcyBhZG1pdHRlZC4gQ3VycmVudCBzdGF0dXM6IERJU0NIQVJHRUQ=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-edit-state-DISCHARGED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot edit records of a closed admission',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/33 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IGVkaXQgcmVjb3JkcyBvZiBhIGNsb3NlZCBhZG1pc3Npb24=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-list-CANCELLED",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-create-state-CANCELLED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Vital signs can only be recorded when the patient is admitted. Current status: CANCELLED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/79/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Vml0YWwgc2lnbnMgY2FuIG9ubHkgYmUgcmVjb3JkZWQgd2hlbiB0aGUgcGF0aWVudCBpcyBhZG1pdHRlZC4gQ3VycmVudCBzdGF0dXM6IENBTkNFTExFRA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-edit-state-CANCELLED",
+      "reason": "Missing normalization path: admissionRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-empty-records",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: [],\n-   body: {\n-     message: 'The route api/admission-requests/74/records could not be found.'\n-   },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/message"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-blood-pressure-db-limit",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'An unexpected error occurred: could not execute statement [ORA-12899: value too large for column \"CONTRACT18\".\"ADMISSION_RECORD\".\"BLOOD_PRESSURE\" (actual: 21, maximum: 20)\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-12899/] [insert into admission_record (admission_id,blood_pressure,heart_rate,record_date,temperature,admission_record_id) values (?,?,?,?,?,default)]',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/77/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogY291bGQgbm90IGV4ZWN1dGUgc3RhdGVtZW50IFtPUkEtMTI4OTk6IHZhbHVlIHRvbyBsYXJnZSBmb3IgY29sdW1uICJDT05UUkFDVDE4Ii4iQURNSVNTSU9OX1JFQ09SRCIuIkJMT09EX1BSRVNTVVJFIiAoYWN0dWFsOiAyMSwgbWF4aW11bTogMjApCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMTI4OTkvXSBbaW5zZXJ0IGludG8gYWRtaXNzaW9uX3JlY29yZCAoYWRtaXNzaW9uX2lkLGJsb29kX3ByZXNzdXJlLGhlYXJ0X3JhdGUscmVjb3JkX2RhdGUsdGVtcGVyYXR1cmUsYWRtaXNzaW9uX3JlY29yZF9pZCkgdmFsdWVzICg/LD8sPyw/LD8sZGVmYXVsdCld',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-blood-pressure-db-limit",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'An unexpected error occurred: could not execute statement [ORA-12899: value too large for column \"CONTRACT18\".\"ADMISSION_RECORD\".\"BLOOD_PRESSURE\" (actual: 21, maximum: 20)\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-12899/] [update admission_record set admission_id=?,blood_pressure=?,heart_rate=?,record_date=?,temperature=? where admission_record_id=?]',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/32 could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogY291bGQgbm90IGV4ZWN1dGUgc3RhdGVtZW50IFtPUkEtMTI4OTk6IHZhbHVlIHRvbyBsYXJnZSBmb3IgY29sdW1uICJDT05UUkFDVDE4Ii4iQURNSVNTSU9OX1JFQ09SRCIuIkJMT09EX1BSRVNTVVJFIiAoYWN0dWFsOiAyMSwgbWF4aW11bTogMjApCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMTI4OTkvXSBbdXBkYXRlIGFkbWlzc2lvbl9yZWNvcmQgc2V0IGFkbWlzc2lvbl9pZD0/LGJsb29kX3ByZXNzdXJlPT8saGVhcnRfcmF0ZT0/LHJlY29yZF9kYXRlPT8sdGVtcGVyYXR1cmU9PyB3aGVyZSBhZG1pc3Npb25fcmVjb3JkX2lkPT9d',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-nurse-create",
+      "reason": "Missing normalization path: admissionRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-doctor-create",
+      "reason": "Missing normalization path: admissionRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-list-created-vitals",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-doctor-edit-nurse-record",
+      "reason": "Missing normalization path: admissionRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-flow-admit",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-32-admitted-occupies",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-shared-bed-admit-blocked",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Bed is no longer available, status: OCCUPIED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/%7B%7BaCreated_shared%7D%7D/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QmVkIGlzIG5vIGxvbmdlciBhdmFpbGFibGUsIHN0YXR1czogT0NDVVBJRUQ=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-flow-create-vitals",
+      "reason": "Missing normalization path: admissionRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-34-current-bed-price-changed",
+      "reason": "Missing normalization path: bedId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: bedId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-flow-discharge-current-price-leap-two-days",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-32-discharged-releases",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-192-flow-create-after-discharge-blocked",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Vital signs can only be recorded when the patient is admitted. Current status: DISCHARGED',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-requests/%7B%7BaCreated_flow%7D%7D/records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Vml0YWwgc2lnbnMgY2FuIG9ubHkgYmUgcmVjb3JkZWQgd2hlbiB0aGUgcGF0aWVudCBpcyBhZG1pdHRlZC4gQ3VycmVudCBzdGF0dXM6IERJU0NIQVJHRUQ=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-193-flow-edit-after-discharge-blocked",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Cannot edit records of a closed admission',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/admission-records/%7B%7BaFlowVitals%7D%7D could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'Q2Fubm90IGVkaXQgcmVjb3JkcyBvZiBhIGNsb3NlZCBhZG1pc3Npb24=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-191-flow-read-after-discharge",
+      "reason": "Missing normalization path: 0",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: 0",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-provided-admit",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-provided-discharge",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-zero-admit",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-190-zero-discharge",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "ADM19-187-read-closed",
+      "reason": "Missing normalization path: admissionId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: admissionId",
+      "pendingImplementation": true
+    }
+  ],
+  "assertionFailures": {
+    "java": 0,
+    "local": 567
+  },
+  "pass": false,
+  "headerOnlyMismatches": 8,
+  "pendingImplementationCases": 179,
+  "statePassed": {
+    "java": true,
+    "local": false
+  }
+}

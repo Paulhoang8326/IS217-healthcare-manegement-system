@@ -1,0 +1,72 @@
+{
+  "target": "java",
+  "suite": "lab-pdf",
+  "source": "live-http-db-and-controlled-files",
+  "responses": 31,
+  "assertions": 95,
+  "assertionFailures": 0,
+  "httpPassed": true,
+  "statePassed": true,
+  "files": {
+    "target": "java",
+    "inspected": true,
+    "checks": [
+      {
+        "alias": "lPdfRole",
+        "fileName": "lab_2140019004.pdf",
+        "expectedExists": true,
+        "actualExists": true,
+        "expectedSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "actualSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "pass": true
+      },
+      {
+        "alias": "lPdfUnknown",
+        "fileName": "lab_2140019001.pdf",
+        "expectedExists": true,
+        "actualExists": true,
+        "expectedSha256": "b552ef7e88b05f6f24dbb9e83078a51ec2961b922d64dde6a83ae692cd0a8fdc",
+        "actualSha256": "b552ef7e88b05f6f24dbb9e83078a51ec2961b922d64dde6a83ae692cd0a8fdc",
+        "pass": true
+      },
+      {
+        "alias": "lPdfEmpty",
+        "fileName": "lab_2140019003.pdf",
+        "expectedExists": true,
+        "actualExists": true,
+        "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actualSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pass": true
+      },
+      {
+        "alias": "lPdfBinary",
+        "fileName": "lab_2140019005.pdf",
+        "expectedExists": true,
+        "actualExists": true,
+        "expectedSha256": "02476d05f73e38b43465266d0595e9117a1a785c23811bb9c685d079db09d786",
+        "actualSha256": "02476d05f73e38b43465266d0595e9117a1a785c23811bb9c685d079db09d786",
+        "pass": true
+      },
+      {
+        "alias": "lReq_page_0",
+        "fileName": "lab_630.pdf",
+        "expectedExists": true,
+        "actualExists": true,
+        "expectedSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "actualSha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
+        "pass": true
+      },
+      {
+        "alias": "lPdfMissing",
+        "fileName": "lab_2140019002.pdf",
+        "expectedExists": false,
+        "actualExists": false,
+        "expectedSha256": null,
+        "actualSha256": null,
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "pass": true
+}

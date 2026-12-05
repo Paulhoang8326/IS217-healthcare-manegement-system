@@ -1,0 +1,383 @@
+{
+  "target": "local",
+  "suite": "medical-record",
+  "source": "live-database-readback",
+  "collectionHash": "3026738585944c440302a64649aa9a85357a3d6ed1a77beb4f96194290f9762a",
+  "manifestHash": "458dfd194ec28e682e4bbd9cb45376d863ed2a9debe88eec7bc0b25718867b5b",
+  "checkedAt": "2026-12-03T09:08:06.932Z",
+  "checks": [
+    {
+      "name": "initialize creates one invoice, MR owner only: createDoctor",
+      "pass": false,
+      "expected": [
+        [
+          "DRAFT",
+          0,
+          0,
+          0,
+          0,
+          "UNPAID",
+          null,
+          null
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'DRAFT',\n-     0,\n-     0,\n-     0,\n-     0,\n-     'UNPAID',\n-     null,\n-     null\n-   ]\n- ]\n"
+    },
+    {
+      "name": "duplicate create does not duplicate invoice: createDoctor",
+      "pass": false,
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     0\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "invoice requestCode tied to actual MR ID: createDoctor",
+      "pass": false,
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     1\n-   ]\n- ]\n"
+    },
+    {
+      "name": "initialize creates one invoice, MR owner only: createAdmin",
+      "pass": false,
+      "expected": [
+        [
+          "DRAFT",
+          0,
+          0,
+          0,
+          0,
+          "UNPAID",
+          null,
+          null
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'DRAFT',\n-     0,\n-     0,\n-     0,\n-     0,\n-     'UNPAID',\n-     null,\n-     null\n-   ]\n- ]\n"
+    },
+    {
+      "name": "duplicate create does not duplicate invoice: createAdmin",
+      "pass": false,
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     0\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "invoice requestCode tied to actual MR ID: createAdmin",
+      "pass": false,
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     1\n-   ]\n- ]\n"
+    },
+    {
+      "name": "rejected creation leaves no MR/invoice: createOther",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "rejected creation leaves no MR/invoice: createConfirmed",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "guarded update + stale replay + null no-op retain exact values and version",
+      "pass": false,
+      "expected": [
+        [
+          "Edited notes",
+          "Original plan",
+          "  Synthetic diagnosis  ",
+          "DRAFT",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'Original notes',\n-     'Edited notes',\n      'Original plan',\n      '  Synthetic diagnosis  ',\n      'DRAFT',\n+     0\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "auto-complete updates MR and appointment @Version: updateDraftEmpty",
+      "pass": false,
+      "expected": [
+        [
+          "COMPLETED",
+          2,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'IN_PROGRESS',\n+     0\n-     'COMPLETED',\n-     2,\n-     'COMPLETED',\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "auto-complete updates MR and appointment @Version: updateProgressEmpty",
+      "pass": false,
+      "expected": [
+        [
+          "COMPLETED",
+          2,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'IN_PROGRESS',\n+     0\n-     'COMPLETED',\n-     2,\n-     'COMPLETED',\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "auto-complete updates MR and appointment @Version: autoNoInvoice",
+      "pass": false,
+      "expected": [
+        [
+          "COMPLETED",
+          2,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'IN_PROGRESS',\n+     0\n-     'COMPLETED',\n-     2,\n-     'COMPLETED',\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "auto-complete ignores missing invoice, does not invent billing",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "completed stays editable; completeIfReady returns without changing completedAt or appointment",
+      "pass": false,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "Edited completed conclusion",
+          "ADMISSION_REQUIRED",
+          0
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'COMPLETED',\n-     1,\n-     'Edited completed conclusion',\n-     'ADMISSION_REQUIRED',\n      0,\n+     null,\n+     null\n    ]\n  ]\n"
+    },
+    {
+      "name": "manual complete commits both versions: completeDraftEmpty",
+      "pass": false,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'IN_PROGRESS',\n+     0\n-     'COMPLETED',\n-     1,\n-     'COMPLETED',\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "manual complete commits both versions: completeProgressEmpty",
+      "pass": false,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'IN_PROGRESS',\n+     0\n-     'COMPLETED',\n-     1,\n-     'COMPLETED',\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "manual complete commits both versions: completeLabDone",
+      "pass": false,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'IN_PROGRESS',\n+     0\n-     'COMPLETED',\n-     1,\n-     'COMPLETED',\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "manual complete commits both versions: completeServiceDone",
+      "pass": false,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'IN_PROGRESS',\n+     0\n-     'COMPLETED',\n-     1,\n-     'COMPLETED',\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "manual complete commits both versions: completeBothDone",
+      "pass": false,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'IN_PROGRESS',\n+     0\n-     'COMPLETED',\n-     1,\n-     'COMPLETED',\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "already COMPLETED appointment is not dirtied by completion",
+      "pass": false,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          0
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'COMPLETED',\n-     1,\n-     'COMPLETED',\n      0\n    ]\n  ]\n"
+    },
+    {
+      "name": "failed completion leaves state/version untouched: completeLabPending",
+      "pass": false,
+      "expected": [
+        [
+          "DRAFT",
+          0,
+          "IN_PROGRESS",
+          0
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n-     'DRAFT',\n-     0,\n      'IN_PROGRESS',\n      0\n    ]\n  ]\n"
+    },
+    {
+      "name": "failed completion leaves state/version untouched: completeServicePending",
+      "pass": false,
+      "expected": [
+        [
+          "IN_PROGRESS",
+          0,
+          "IN_PROGRESS",
+          0
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'IN_PROGRESS',\n      0,\n-     'IN_PROGRESS',\n-     0\n    ]\n  ]\n"
+    },
+    {
+      "name": "failed completion leaves state/version untouched: completeMixed",
+      "pass": false,
+      "expected": [
+        [
+          "DRAFT",
+          0,
+          "IN_PROGRESS",
+          0
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n-     'DRAFT',\n-     0,\n      'IN_PROGRESS',\n      0\n    ]\n  ]\n"
+    },
+    {
+      "name": "locked modification/stale version cannot overwrite original content",
+      "pass": true,
+      "expected": [
+        [
+          "Original notes",
+          "LOCKED",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "Original notes",
+          "LOCKED",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "other doctor cannot modify before stale-version check",
+      "pass": true,
+      "expected": [
+        [
+          "Original notes",
+          "DRAFT",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "Original notes",
+          "DRAFT",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "lock commits once without conclusion requirement",
+      "pass": false,
+      "expected": [
+        [
+          "LOCKED",
+          1,
+          null,
+          null
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'COMPLETED',\n+     0,\n-     'LOCKED',\n-     1,\n      null,\n      null\n    ]\n  ]\n"
+    }
+  ],
+  "passed": 5,
+  "failed": 21,
+  "pass": false
+}

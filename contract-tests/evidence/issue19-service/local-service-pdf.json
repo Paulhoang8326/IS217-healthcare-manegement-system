@@ -1,0 +1,1368 @@
+{
+  "metadata": {
+    "target": "local",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "7ed14071e09d29ab8dc0beabc1dab065a78bd9c88d9f5657b10aef37356a89d2",
+    "collectionHash": "66840cb91e8d637a508fde29876583296828517ed83d4dfb04f0fb749c80dd6d",
+    "startedAt": "2026-12-03T09:03:31.542Z",
+    "finishedAt": "2026-12-03T09:03:43.826Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-03T09:03:28.868Z",
+    "assertions": 95,
+    "assertionFailures": 77,
+    "transportErrors": 0,
+    "runtimeFailures": 77,
+    "expectedCaseIds": [
+      "SVC19-183-role-ADMIN",
+      "SVC19-183-role-DOCTOR",
+      "SVC19-183-role-PATIENT",
+      "SVC19-183-role-RECEPTIONIST",
+      "SVC19-183-role-TECHNICIAN",
+      "SVC19-183-role-PHARMACIST",
+      "SVC19-183-role-ACCOUNTANT",
+      "SVC19-183-anonymous",
+      "SVC19-184-role-ADMIN",
+      "SVC19-184-role-DOCTOR",
+      "SVC19-184-role-PATIENT",
+      "SVC19-184-role-RECEPTIONIST",
+      "SVC19-184-role-TECHNICIAN",
+      "SVC19-184-role-PHARMACIST",
+      "SVC19-184-role-ACCOUNTANT",
+      "SVC19-184-anonymous",
+      "SVC19-184-parse--api-medical-service-requests-no-id-download-pdf",
+      "SVC19-184-missing-file-empty-404",
+      "SVC19-183-existing-request",
+      "SVC19-184-download-existing",
+      "SVC19-183-denied-overwrite",
+      "SVC19-184-denied-upload-preserves-bytes",
+      "SVC19-183-unknown-request",
+      "SVC19-184-download-unknown",
+      "SVC19-183-overwrite",
+      "SVC19-184-download-overwritten",
+      "SVC19-183-non-pdf-bytes-and-extension",
+      "SVC19-184-download-non-pdf-as-pdf",
+      "SVC19-183-empty-file",
+      "SVC19-184-download-empty-file",
+      "SVC19-183-missing-multipart-file"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 170,
+    "accountADMIN": 270,
+    "roleDOCTOR": 171,
+    "accountDOCTOR": 271,
+    "rolePATIENT": 172,
+    "accountPATIENT": 272,
+    "roleRECEPTIONIST": 173,
+    "accountRECEPTIONIST": 273,
+    "roleTECHNICIAN": 174,
+    "accountTECHNICIAN": 274,
+    "rolePHARMACIST": 175,
+    "accountPHARMACIST": 275,
+    "roleACCOUNTANT": 176,
+    "accountACCOUNTANT": 276,
+    "accountVerify": 277,
+    "profileADMIN": 25,
+    "profileRECEPTIONIST": 25,
+    "profileTECHNICIAN": 25,
+    "profilePHARMACIST": 25,
+    "profileACCOUNTANT": 25,
+    "specialtyActive": 49,
+    "specialtyInactive": 50,
+    "doctor": 88,
+    "inactiveAccount": 278,
+    "doctorInactive": 89,
+    "patient": 399,
+    "patientWalkIn": 400,
+    "patientInactive": 401,
+    "insurance": 25,
+    "branch": 25,
+    "roomType": 25,
+    "room": 34,
+    "bed": 57,
+    "fee": 57,
+    "feeInactive": 58,
+    "schedule": 109,
+    "scheduleLastSlot": 110,
+    "appointmentonline": 1237,
+    "appointmentwalkIn": 1238,
+    "patientdraft": 402,
+    "appointmentdraft": 1239,
+    "recorddraft": 992,
+    "patientinProgress": 403,
+    "appointmentinProgress": 1240,
+    "recordinProgress": 993,
+    "patientcompleted": 404,
+    "appointmentcompleted": 1241,
+    "recordcompleted": 994,
+    "patientlocked": 405,
+    "appointmentlocked": 1242,
+    "recordlocked": 995,
+    "patientadmission": 406,
+    "appointmentadmission": 1243,
+    "recordadmission": 996,
+    "lab": 43,
+    "service": 34,
+    "labRequest0": 410,
+    "serviceRequest0": 273,
+    "labRequest1": 411,
+    "serviceRequest1": 274,
+    "labRequest2": 412,
+    "serviceRequest2": 275,
+    "labResult": 119,
+    "serviceResult": 88,
+    "medicine": 25,
+    "lot0": 91,
+    "lot1": 92,
+    "lot2": 93,
+    "prescription0": 49,
+    "prescriptionDetail0": 49,
+    "prescription1": 50,
+    "prescriptionDetail1": 50,
+    "admission": 52,
+    "vitals": 29,
+    "invoiceAppointment": 1257,
+    "transactioninvoiceAppointment": 319,
+    "invoiceMR": 1258,
+    "transactioninvoiceMR": 320,
+    "invoicePR": 1259,
+    "transactioninvoicePR": 321,
+    "reportAfterBoundary": 322,
+    "reportFailed": 323,
+    "invoiceOnline": 1260,
+    "invoicePRUnpaid": 1261,
+    "invoiceMRdraft": 1262,
+    "invoiceMRinProgress": 1263,
+    "invoiceMRlocked": 1264,
+    "invoiceMRadmission": 1265,
+    "transactionMRPartial": 324,
+    "invoiceAPTdraft": 1266,
+    "transactionAPTdraft": 325,
+    "invoiceAPTinProgress": 1267,
+    "transactionAPTinProgress": 326,
+    "invoiceAPTcompleted": 1268,
+    "transactionAPTcompleted": 327,
+    "invoiceAPTlocked": 1269,
+    "transactionAPTlocked": 328,
+    "invoiceAPTadmission": 1270,
+    "transactionAPTadmission": 329,
+    "mAccountDoctor2": 279,
+    "mDoctor2": 90,
+    "mAccountPatient2": 280,
+    "mPatient2": 407,
+    "mSchedule2": 111,
+    "mApt_detailDraft": 1244,
+    "mMR_detailDraft": 997,
+    "mInvoice_detailDraft": 1271,
+    "mApt_updateDraftEmpty": 1245,
+    "mMR_updateDraftEmpty": 998,
+    "mInvoice_updateDraftEmpty": 1272,
+    "mApt_completeDraftEmpty": 1246,
+    "mMR_completeDraftEmpty": 999,
+    "mInvoice_completeDraftEmpty": 1273,
+    "mApt_completeAptAlreadyDone": 1247,
+    "mMR_completeAptAlreadyDone": 1000,
+    "mInvoice_completeAptAlreadyDone": 1274,
+    "mApt_lockDraft": 1248,
+    "mMR_lockDraft": 1001,
+    "mInvoice_lockDraft": 1275,
+    "mApt_patientOwned": 1249,
+    "mMR_patientOwned": 1002,
+    "mInvoice_patientOwned": 1276,
+    "mApt_patientOther": 1250,
+    "mMR_patientOther": 1003,
+    "mInvoice_patientOther": 1277,
+    "mApt_autoNoInvoice": 1251,
+    "mMR_autoNoInvoice": 1004,
+    "mApt_detailCompleted": 1252,
+    "mMR_detailCompleted": 1005,
+    "mInvoice_detailCompleted": 1278,
+    "mApt_detailLocked": 1253,
+    "mMR_detailLocked": 1006,
+    "mInvoice_detailLocked": 1279,
+    "mApt_updateProgressEmpty": 1254,
+    "mMR_updateProgressEmpty": 1007,
+    "mInvoice_updateProgressEmpty": 1280,
+    "mApt_updateCompleted": 1255,
+    "mMR_updateCompleted": 1008,
+    "mInvoice_updateCompleted": 1281,
+    "mApt_updateLocked": 1256,
+    "mMR_updateLocked": 1009,
+    "mInvoice_updateLocked": 1282,
+    "mApt_updateOtherDoctor": 1257,
+    "mMR_updateOtherDoctor": 1010,
+    "mInvoice_updateOtherDoctor": 1283,
+    "mApt_updateNotes": 1258,
+    "mMR_updateNotes": 1011,
+    "mInvoice_updateNotes": 1284,
+    "mReq_updateNotes_lab": 413,
+    "mApt_completeProgressEmpty": 1259,
+    "mMR_completeProgressEmpty": 1012,
+    "mInvoice_completeProgressEmpty": 1285,
+    "mApt_completeCompleted": 1260,
+    "mMR_completeCompleted": 1013,
+    "mInvoice_completeCompleted": 1286,
+    "mApt_completeLocked": 1261,
+    "mMR_completeLocked": 1014,
+    "mInvoice_completeLocked": 1287,
+    "mApt_completeLabPending": 1262,
+    "mMR_completeLabPending": 1015,
+    "mInvoice_completeLabPending": 1288,
+    "mReq_completeLabPending_lab": 414,
+    "mApt_completeServicePending": 1263,
+    "mMR_completeServicePending": 1016,
+    "mInvoice_completeServicePending": 1289,
+    "mReq_completeServicePending_service": 276,
+    "mApt_completeMixed": 1264,
+    "mMR_completeMixed": 1017,
+    "mInvoice_completeMixed": 1290,
+    "mReq_completeMixed_lab": 415,
+    "mResult_completeMixed_lab": 120,
+    "mReq_completeMixed_service": 277,
+    "mApt_completeLabDone": 1265,
+    "mMR_completeLabDone": 1018,
+    "mInvoice_completeLabDone": 1291,
+    "mReq_completeLabDone_lab": 416,
+    "mResult_completeLabDone_lab": 121,
+    "mApt_completeServiceDone": 1266,
+    "mMR_completeServiceDone": 1019,
+    "mInvoice_completeServiceDone": 1292,
+    "mReq_completeServiceDone_service": 278,
+    "mResult_completeServiceDone_service": 89,
+    "mApt_completeBothDone": 1267,
+    "mMR_completeBothDone": 1020,
+    "mInvoice_completeBothDone": 1293,
+    "mReq_completeBothDone_lab": 417,
+    "mResult_completeBothDone_lab": 122,
+    "mReq_completeBothDone_service": 279,
+    "mResult_completeBothDone_service": 90,
+    "mApt_lockProgress": 1268,
+    "mMR_lockProgress": 1021,
+    "mInvoice_lockProgress": 1294,
+    "mApt_lockCompleted": 1269,
+    "mMR_lockCompleted": 1022,
+    "mInvoice_lockCompleted": 1295,
+    "mApt_lockLocked": 1270,
+    "mMR_lockLocked": 1023,
+    "mInvoice_lockLocked": 1296,
+    "mApt_dateLower": 1271,
+    "mMR_dateLower": 1024,
+    "mInvoice_dateLower": 1297,
+    "mApt_dateLast": 1272,
+    "mMR_dateLast": 1025,
+    "mInvoice_dateLast": 1298,
+    "mApt_dateUpper": 1273,
+    "mMR_dateUpper": 1026,
+    "mInvoice_dateUpper": 1299,
+    "mApt_billingZero": 1274,
+    "mMR_billingZero": 1027,
+    "mInvoice_billingZero": 1300,
+    "mApt_billingPartial": 1275,
+    "mMR_billingPartial": 1028,
+    "mInvoice_billingPartial": 1301,
+    "mApt_billingExact": 1276,
+    "mMR_billingExact": 1029,
+    "mInvoice_billingExact": 1302,
+    "mApt_billingOver": 1277,
+    "mMR_billingOver": 1030,
+    "mInvoice_billingOver": 1303,
+    "mApt_billingMissingInvoice": 1278,
+    "mMR_billingMissingInvoice": 1031,
+    "mApt_billingMixed": 1279,
+    "mMR_billingMixed": 1032,
+    "mInvoice_billingMixed": 1304,
+    "mReq_billingMixed_lab": 418,
+    "mResult_billingMixed_lab": 123,
+    "mReq_billingMixed_service": 280,
+    "mApt_billingRollback": 1280,
+    "mMR_billingRollback": 1033,
+    "mInvoice_billingRollback": 1305,
+    "mApt_billingZeroTotal": 1281,
+    "mMR_billingZeroTotal": 1034,
+    "mInvoice_billingZeroTotal": 1306,
+    "mReq_billingZeroTotal_lab": 419,
+    "mApt_billingZeroMissing": 1282,
+    "mMR_billingZeroMissing": 1035,
+    "mApt_requestDRAFT": 1283,
+    "mMR_requestDRAFT": 1036,
+    "mInvoice_requestDRAFT": 1307,
+    "mApt_requestIN_PROGRESS": 1284,
+    "mMR_requestIN_PROGRESS": 1037,
+    "mInvoice_requestIN_PROGRESS": 1308,
+    "mApt_requestCOMPLETED": 1285,
+    "mMR_requestCOMPLETED": 1038,
+    "mInvoice_requestCOMPLETED": 1309,
+    "mApt_requestLOCKED": 1286,
+    "mMR_requestLOCKED": 1039,
+    "mInvoice_requestLOCKED": 1310,
+    "mApt_statusDraft": 1287,
+    "mMR_statusDraft": 1040,
+    "mInvoice_statusDraft": 1311,
+    "mReq_statusDraft_lab": 420,
+    "mApt_statusUnpaid": 1288,
+    "mMR_statusUnpaid": 1041,
+    "mInvoice_statusUnpaid": 1312,
+    "mReq_statusUnpaid_lab": 421,
+    "mApt_statusPartial": 1289,
+    "mMR_statusPartial": 1042,
+    "mInvoice_statusPartial": 1313,
+    "mReq_statusPartial_lab": 422,
+    "mApt_statusPaid": 1290,
+    "mMR_statusPaid": 1043,
+    "mInvoice_statusPaid": 1314,
+    "mReq_statusPaid_lab": 423,
+    "mApt_statusMissing": 1291,
+    "mMR_statusMissing": 1044,
+    "mReq_statusMissing_lab": 424,
+    "mApt_statusCompleted": 1292,
+    "mMR_statusCompleted": 1045,
+    "mInvoice_statusCompleted": 1315,
+    "mReq_statusCompleted_lab": 425,
+    "mApt_statusLocked": 1293,
+    "mMR_statusLocked": 1046,
+    "mInvoice_statusLocked": 1316,
+    "mReq_statusLocked_lab": 426,
+    "mApt_resultAutoLab": 1294,
+    "mMR_resultAutoLab": 1047,
+    "mInvoice_resultAutoLab": 1317,
+    "mReq_resultAutoLab_lab": 427,
+    "mApt_resultAutoMixed": 1295,
+    "mMR_resultAutoMixed": 1048,
+    "mInvoice_resultAutoMixed": 1318,
+    "mReq_resultAutoMixed_lab": 428,
+    "mReq_resultAutoMixed_service": 281,
+    "mResult_resultAutoMixed_service": 91,
+    "mApt_resultStillPending": 1296,
+    "mMR_resultStillPending": 1049,
+    "mInvoice_resultStillPending": 1319,
+    "mReq_resultStillPending_lab": 429,
+    "mReq_resultStillPending_service": 282,
+    "mApt_resultAutoService": 1297,
+    "mMR_resultAutoService": 1050,
+    "mInvoice_resultAutoService": 1320,
+    "mReq_resultAutoService_service": 283,
+    "mApt_createDoctor": 1298,
+    "mApt_createAdmin": 1299,
+    "mApt_createOther": 1300,
+    "mApt_createConfirmed": 1301,
+    "sServiceInactive": 35,
+    "sServiceZero": 36,
+    "sServiceSecond": 37,
+    "sApt_page": 1302,
+    "sMR_page": 1051,
+    "sInvoice_page": 1321,
+    "sReq_page_0": 284,
+    "sReq_page_1": 285,
+    "sReq_page_2": 286,
+    "sReq_page_3": 287,
+    "sReq_page_4": 288,
+    "sResult_page_4": 92,
+    "sReq_page_5": 289,
+    "sResult_page_5": 93,
+    "sApt_snapshot": 1303,
+    "sMR_snapshot": 1052,
+    "sInvoice_snapshot": 1322,
+    "sReq_snapshot_0": 290,
+    "sApt_create": 1304,
+    "sMR_create": 1053,
+    "sInvoice_create": 1323,
+    "sApt_rollback": 1305,
+    "sMR_rollback": 1054,
+    "sInvoice_rollback": 1324,
+    "sApt_flow": 1306,
+    "sMR_flow": 1055,
+    "sInvoice_flow": 1325,
+    "sReq_flow_0": 291,
+    "sLab_flow": 430,
+    "sApt_auto": 1307,
+    "sMR_auto": 1056,
+    "sInvoice_auto": 1326,
+    "sReq_auto_0": 292,
+    "sApt_duplicate": 1308,
+    "sMR_duplicate": 1057,
+    "sInvoice_duplicate": 1327,
+    "sReq_duplicate_0": 293,
+    "sResult_duplicate_0": 94,
+    "sLab_duplicate": 431,
+    "sApt_missingResult": 1309,
+    "sMR_missingResult": 1058,
+    "sInvoice_missingResult": 1328,
+    "sReq_missingResult_0": 294,
+    "sApt_editDraft": 1310,
+    "sMR_editDraft": 1059,
+    "sInvoice_editDraft": 1329,
+    "sReq_editDraft_0": 295,
+    "sResult_editDraft_0": 95,
+    "sLab_editDraft": 432,
+    "sApt_editUnpaid": 1311,
+    "sMR_editUnpaid": 1060,
+    "sInvoice_editUnpaid": 1330,
+    "sReq_editUnpaid_0": 296,
+    "sResult_editUnpaid_0": 96,
+    "sLab_editUnpaid": 433,
+    "sApt_editPartial": 1312,
+    "sMR_editPartial": 1061,
+    "sInvoice_editPartial": 1331,
+    "sReq_editPartial_0": 297,
+    "sResult_editPartial_0": 97,
+    "sLab_editPartial": 434,
+    "sApt_editMissing": 1313,
+    "sMR_editMissing": 1062,
+    "sReq_editMissing_0": 298,
+    "sResult_editMissing_0": 98,
+    "sLab_editMissing": 435,
+    "sApt_editLocked": 1314,
+    "sMR_editLocked": 1063,
+    "sInvoice_editLocked": 1332,
+    "sReq_editLocked_0": 299,
+    "sResult_editLocked_0": 99,
+    "sApt_guardDraft": 1315,
+    "sMR_guardDraft": 1064,
+    "sInvoice_guardDraft": 1333,
+    "sReq_guardDraft_0": 300,
+    "sApt_guardUnpaid": 1316,
+    "sMR_guardUnpaid": 1065,
+    "sInvoice_guardUnpaid": 1334,
+    "sReq_guardUnpaid_0": 301,
+    "sApt_guardPartial": 1317,
+    "sMR_guardPartial": 1066,
+    "sInvoice_guardPartial": 1335,
+    "sReq_guardPartial_0": 302,
+    "sApt_guardMissing": 1318,
+    "sMR_guardMissing": 1067,
+    "sReq_guardMissing_0": 303,
+    "sApt_guardCompleted": 1319,
+    "sMR_guardCompleted": 1068,
+    "sInvoice_guardCompleted": 1336,
+    "sReq_guardCompleted_0": 304,
+    "sApt_guardLocked": 1320,
+    "sMR_guardLocked": 1069,
+    "sInvoice_guardLocked": 1337,
+    "sReq_guardLocked_0": 305,
+    "sPdfUnknown": 2140021001,
+    "sPdfMissing": 2140021002,
+    "sPdfEmpty": 2140021003,
+    "sPdfRole": 2140021004,
+    "sPdfBinary": 2140021005
+  },
+  "cases": [
+    {
+      "id": "SVC19-183-role-ADMIN",
+      "name": "SVC19-183-role-ADMIN role-ADMIN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-role-DOCTOR",
+      "name": "SVC19-183-role-DOCTOR role-DOCTOR",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-role-PATIENT",
+      "name": "SVC19-183-role-PATIENT role-PATIENT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-role-RECEPTIONIST",
+      "name": "SVC19-183-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-role-TECHNICIAN",
+      "name": "SVC19-183-role-TECHNICIAN role-TECHNICIAN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-role-PHARMACIST",
+      "name": "SVC19-183-role-PHARMACIST role-PHARMACIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-role-ACCOUNTANT",
+      "name": "SVC19-183-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-anonymous",
+      "name": "SVC19-183-anonymous anonymous",
+      "method": "POST",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SVC19-184-role-ADMIN",
+      "name": "SVC19-184-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-role-DOCTOR",
+      "name": "SVC19-184-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-role-PATIENT",
+      "name": "SVC19-184-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-role-RECEPTIONIST",
+      "name": "SVC19-184-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-role-TECHNICIAN",
+      "name": "SVC19-184-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-role-PHARMACIST",
+      "name": "SVC19-184-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-role-ACCOUNTANT",
+      "name": "SVC19-184-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-anonymous",
+      "name": "SVC19-184-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SVC19-184-parse--api-medical-service-requests-no-id-download-pdf",
+      "name": "SVC19-184-parse--api-medical-service-requests-no-id-download-pdf parse--api-medical-service-requests-no-id-download-pdf",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/no-id/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-missing-file-empty-404",
+      "name": "SVC19-184-missing-file-empty-404 missing-file-empty-404",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-existing-request",
+      "name": "SVC19-183-existing-request existing-request",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/284/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-download-existing",
+      "name": "SVC19-184-download-existing download-existing",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/284/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-denied-overwrite",
+      "name": "SVC19-183-denied-overwrite denied-overwrite",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/284/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-denied-upload-preserves-bytes",
+      "name": "SVC19-184-denied-upload-preserves-bytes denied-upload-preserves-bytes",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/284/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-unknown-request",
+      "name": "SVC19-183-unknown-request unknown-request",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021001/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-download-unknown",
+      "name": "SVC19-184-download-unknown download-unknown",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021001/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-overwrite",
+      "name": "SVC19-183-overwrite overwrite",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021001/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-download-overwritten",
+      "name": "SVC19-184-download-overwritten download-overwritten",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021001/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-non-pdf-bytes-and-extension",
+      "name": "SVC19-183-non-pdf-bytes-and-extension non-pdf-bytes-and-extension",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021005/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-download-non-pdf-as-pdf",
+      "name": "SVC19-184-download-non-pdf-as-pdf download-non-pdf-as-pdf",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021005/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-empty-file",
+      "name": "SVC19-183-empty-file empty-file",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021003/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-184-download-empty-file",
+      "name": "SVC19-184-download-empty-file download-empty-file",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021003/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SVC19-183-missing-multipart-file",
+      "name": "SVC19-183-missing-multipart-file missing-multipart-file",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/2140021001/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "SVC19-183-role-ADMIN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-183-role-ADMIN",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-183-role-ADMIN",
+      "assertion": "upload success",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "SVC19-183-role-DOCTOR",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-183-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-183-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-183-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-183-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-183-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-183-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-183-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-183-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-183-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-183-role-TECHNICIAN",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-183-role-TECHNICIAN",
+      "assertion": "upload success",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "SVC19-183-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-183-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-183-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-183-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-183-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-183-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-184-role-ADMIN",
+      "assertion": "empty missing PDF response",
+      "message": "expected 103 to deeply equal +0"
+    },
+    {
+      "id": "SVC19-184-role-DOCTOR",
+      "assertion": "empty missing PDF response",
+      "message": "expected 103 to deeply equal +0"
+    },
+    {
+      "id": "SVC19-184-role-PATIENT",
+      "assertion": "empty missing PDF response",
+      "message": "expected 103 to deeply equal +0"
+    },
+    {
+      "id": "SVC19-184-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-184-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-184-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-184-role-TECHNICIAN",
+      "assertion": "empty missing PDF response",
+      "message": "expected 103 to deeply equal +0"
+    },
+    {
+      "id": "SVC19-184-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-184-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-184-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-184-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-184-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-184-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-184-parse--api-medical-service-requests-no-id-download-pdf",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "SVC19-184-parse--api-medical-service-requests-no-id-download-pdf",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-184-parse--api-medical-service-requests-no-id-download-pdf",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "SVC19-184-missing-file-empty-404",
+      "assertion": "empty missing PDF response",
+      "message": "expected 103 to deeply equal +0"
+    },
+    {
+      "id": "SVC19-183-existing-request",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-183-existing-request",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-183-existing-request",
+      "assertion": "exact upload payload",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "SVC19-184-download-existing",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-184-download-existing",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^application\\/pdf(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-184-download-existing",
+      "assertion": "exact filename and binary byte length",
+      "message": "expected undefined to deeply equal 'attachment; filename=\"service_284.pdf\"'"
+    },
+    {
+      "id": "SVC19-183-denied-overwrite",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "SVC19-183-denied-overwrite",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-183-denied-overwrite",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "SVC19-184-denied-upload-preserves-bytes",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-184-denied-upload-preserves-bytes",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^application\\/pdf(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-184-denied-upload-preserves-bytes",
+      "assertion": "exact filename and binary byte length",
+      "message": "expected undefined to deeply equal 'attachment; filename=\"service_284.pdf\"'"
+    },
+    {
+      "id": "SVC19-183-unknown-request",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-183-unknown-request",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-183-unknown-request",
+      "assertion": "exact upload payload",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "SVC19-184-download-unknown",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-184-download-unknown",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^application\\/pdf(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-184-download-unknown",
+      "assertion": "exact filename and binary byte length",
+      "message": "expected undefined to deeply equal 'attachment; filename=\"service_2140021…'"
+    },
+    {
+      "id": "SVC19-183-overwrite",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-183-overwrite",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-183-overwrite",
+      "assertion": "exact upload payload",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "SVC19-184-download-overwritten",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-184-download-overwritten",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^application\\/pdf(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-184-download-overwritten",
+      "assertion": "exact filename and binary byte length",
+      "message": "expected undefined to deeply equal 'attachment; filename=\"service_2140021…'"
+    },
+    {
+      "id": "SVC19-183-non-pdf-bytes-and-extension",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-183-non-pdf-bytes-and-extension",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-183-non-pdf-bytes-and-extension",
+      "assertion": "exact upload payload",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "SVC19-184-download-non-pdf-as-pdf",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-184-download-non-pdf-as-pdf",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^application\\/pdf(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-184-download-non-pdf-as-pdf",
+      "assertion": "exact filename and binary byte length",
+      "message": "expected undefined to deeply equal 'attachment; filename=\"service_2140021…'"
+    },
+    {
+      "id": "SVC19-183-empty-file",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-183-empty-file",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "SVC19-183-empty-file",
+      "assertion": "exact upload payload",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "SVC19-184-download-empty-file",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SVC19-184-download-empty-file",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^application\\/pdf(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-184-download-empty-file",
+      "assertion": "exact filename and binary byte length",
+      "message": "expected undefined to deeply equal 'attachment; filename=\"service_2140021…'"
+    },
+    {
+      "id": "SVC19-183-missing-multipart-file",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "SVC19-183-missing-multipart-file",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "SVC19-183-missing-multipart-file",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to match /^An unexpected error occurred: /"
+    }
+  ],
+  "transportErrors": []
+}

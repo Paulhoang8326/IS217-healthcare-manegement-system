@@ -1,0 +1,523 @@
+{
+  "compared": 31,
+  "differences": [
+    {
+      "id": "LAB19-174-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests/2140019004/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140019004/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140019004/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140019004/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests/2140019004/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140019004/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140019004/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "LAB19-175-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: '',\n+     bytes: 0,\n+     sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\n-     message: 'The route api/lab-test-requests/2140019002/download-pdf could not be found.'\n    },\n+   format: 'binary',\n+   headers: {},\n-   format: 'json',\n-   headers: {\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n-   },\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: '',\n+     bytes: 0,\n+     sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\n-     message: 'The route api/lab-test-requests/2140019002/download-pdf could not be found.'\n    },\n+   format: 'binary',\n+   headers: {},\n-   format: 'json',\n-   headers: {\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n-   },\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: '',\n+     bytes: 0,\n+     sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\n-     message: 'The route api/lab-test-requests/2140019002/download-pdf could not be found.'\n    },\n+   format: 'binary',\n+   headers: {},\n-   format: 'json',\n-   headers: {\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n-   },\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140019002/download-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: '',\n+     bytes: 0,\n+     sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\n-     message: 'The route api/lab-test-requests/2140019002/download-pdf could not be found.'\n    },\n+   format: 'binary',\n+   headers: {},\n-   format: 'json',\n-   headers: {\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n-   },\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140019002/download-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140019002/download-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "LAB19-175-parse--api-lab-test-requests-no-id-download-pdf",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'requestId': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"no-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/no-id/download-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAncmVxdWVzdElkJzogRmFpbGVkIHRvIGNvbnZlcnQgdmFsdWUgb2YgdHlwZSAnamF2YS5sYW5nLlN0cmluZycgdG8gcmVxdWlyZWQgdHlwZSAnamF2YS5sYW5nLkxvbmcnOyBGb3IgaW5wdXQgc3RyaW5nOiAibm8taWQi',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-missing-file-empty-404",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: '',\n+     bytes: 0,\n+     sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\n-     message: 'The route api/lab-test-requests/2140019002/download-pdf could not be found.'\n    },\n+   format: 'binary',\n+   headers: {},\n-   format: 'json',\n-   headers: {\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n-   },\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-existing-request",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests/369/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-download-existing",
+      "reason": "Missing normalization path: content-disposition",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-disposition",
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: content-disposition",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-denied-overwrite",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/369/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-denied-upload-preserves-bytes",
+      "reason": "Missing normalization path: content-disposition",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-disposition",
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: content-disposition",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-unknown-request",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests/2140019001/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-download-unknown",
+      "reason": "Missing normalization path: content-disposition",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-disposition",
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: content-disposition",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-overwrite",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests/2140019001/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-download-overwritten",
+      "reason": "Missing normalization path: content-disposition",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-disposition",
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: content-disposition",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-non-pdf-bytes-and-extension",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests/2140019005/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-download-non-pdf-as-pdf",
+      "reason": "Missing normalization path: content-disposition",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-disposition",
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: content-disposition",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-empty-file",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests/2140019003/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-175-download-empty-file",
+      "reason": "Missing normalization path: content-disposition",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-disposition",
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: content-disposition",
+      "pendingImplementation": true
+    },
+    {
+      "id": "LAB19-174-missing-multipart-file",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: \"An unexpected error occurred: Required part 'file' is not present.\",\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/2140019001/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogUmVxdWlyZWQgcGFydCAnZmlsZScgaXMgbm90IHByZXNlbnQu',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    }
+  ],
+  "assertionFailures": {
+    "java": 0,
+    "local": 77
+  },
+  "pass": false,
+  "headerOnlyMismatches": 2,
+  "pendingImplementationCases": 29,
+  "statePassed": {
+    "java": true,
+    "local": false
+  }
+}

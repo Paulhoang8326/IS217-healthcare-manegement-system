@@ -1,0 +1,15 @@
+{
+  "target": "java",
+  "suite": "service-request-result",
+  "source": "live-http-db-and-controlled-files",
+  "responses": 140,
+  "assertions": 493,
+  "assertionFailures": 0,
+  "httpPassed": true,
+  "statePassed": true,
+  "files": {
+    "inspected": false,
+    "pass": null
+  },
+  "pass": true
+}
