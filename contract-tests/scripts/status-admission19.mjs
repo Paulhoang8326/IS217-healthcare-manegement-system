@@ -8,7 +8,7 @@ export function statusAdmission19(){
   assert.equal(manifest.primaryEndpointCount,8);assert.equal(manifest.primaryEndpoints.length,8);
   const j=readJson(path.join(root,'reports','java-admission.json'));
   for(const target of ['java','local']){
-    const r=readJson(path.join(root,'reports',`${target}-admission.json`)),db=readJson(path.join(root,'reports',`${target}-admission-db19.json`)),acceptance=readJson(path.join(root,'reports',`${target}-admission-acceptance19.json`)),fixture=readJson(path.join(root,'reports',`${target}-admission-fixture19.json`));
+    const r=readJson(path.join(root,'reports',`${target}-admission.json`)),db=readJson(path.join(root,'reports',`${target}-admission-db19.json`)),acceptance=readJson(path.join(root,'reports',`${target}-admission-acceptance19.json`)),fixture=readJson(path.join(root,'reports',`${target}-admission-fixture-verification.json`));
     assert.equal(r.metadata.baselineCommit,baseline.commit);assert.equal(r.metadata.source,'live-http');assert.equal(r.metadata.collectionHash,hash(text),'Stale Admission collection capture');assert.equal(r.metadata.transportErrors,0);assert.equal(r.metadata.redactions,0);
     assert.deepStrictEqual(r.cases.map(x=>x.id),collection.item.map(x=>x.id));assert.deepStrictEqual(r.metadata.expectedCaseIds,collection.item.map(x=>x.id));assert.deepStrictEqual(manifest.cases.map(x=>x.id),collection.item.map(x=>x.id));
     assert.equal(db.collectionHash,r.metadata.collectionHash);assert.equal(db.manifestHash,r.metadata.manifestHash);assert.equal(acceptance.assertions,r.metadata.assertions);assert.equal(fixture.pass,true);
@@ -23,7 +23,7 @@ export function statusAdmission19(){
   const dir=path.join(root,'evidence','issue19-admission');fs.mkdirSync(dir,{recursive:true});
   const secrets=Object.values(readJson(path.join(runtime,'secrets.json')));
   for(const target of ['java','local'])for(const [key,value]of Object.entries(environmentValues(readJson(path.join(root,'env',`${target}.json`)))))if(/token|secret|password/i.test(key))secrets.push(value);
-  const files=['admission-status19.json','admission-local-exit19.json','framework-tests.json','framework-tests.tap','comparison19-admission.json',...['java','local'].flatMap(t=>[`${t}-admission-fixture19.json`,`${t}-admission.json`,`${t}-admission-db19.json`,`${t}-admission-acceptance19.json`])];
+  const files=['admission-status19.json','admission-local-exit19.json','framework-tests.json','framework-tests.tap','comparison19-admission.json',...['java','local'].flatMap(t=>[`${t}-admission-fixture-verification.json`,`${t}-admission.json`,`${t}-admission-db19.json`,`${t}-admission-acceptance19.json`])];
   for(const name of files){const content=fs.readFileSync(path.join(root,'reports',name),'utf8');if(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/.test(content)||secrets.some(s=>typeof s==='string'&&s.length>=8&&content.includes(s)))throw new Error(`Private data in ${name}`);fs.writeFileSync(path.join(dir,name),content);}
   const lines=['# Issue #19 — Admission execution','',`Assembled ${status.checkedAt} (UTC); Java pin \`${baseline.commit}\`.`,
     '',`**8 primary endpoints, ${status.cases} cases (${status.primaryCases} primary + ${status.cases-status.primaryCases} supporting Bed calls)**. Current all-part audit: **49/49 primary endpoints prepared**; this module contributes eight. Full #19 complete: false.`,

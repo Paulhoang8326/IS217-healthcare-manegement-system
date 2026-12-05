@@ -1,0 +1,1045 @@
+{
+  "info": {
+    "name": "Issue 19 service-pdf",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "MedicalService #41 contracts against Java b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8; #18 framework unchanged."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):1801[89]$/.test(pm.environment.get('baseUrl')||''))throw new Error('Dedicated loopback required');",
+          "if(pm.environment.get('sv19FixtureVersion')!=='issue19-medical-service-pdf-v1'||pm.environment.get('fixtureReady')!=='true')throw new Error('Seed Service19 fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "SVC19-183-role-ADMIN",
+      "name": "SVC19-183-role-ADMIN role-ADMIN",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/a.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"upload success\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-role-DOCTOR",
+      "name": "SVC19-183-role-DOCTOR role-DOCTOR",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/a.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-role-PATIENT",
+      "name": "SVC19-183-role-PATIENT role-PATIENT",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/a.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-role-RECEPTIONIST",
+      "name": "SVC19-183-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/a.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-role-TECHNICIAN",
+      "name": "SVC19-183-role-TECHNICIAN role-TECHNICIAN",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/a.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"upload success\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-role-PHARMACIST",
+      "name": "SVC19-183-role-PHARMACIST role-PHARMACIST",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/a.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-role-ACCOUNTANT",
+      "name": "SVC19-183-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/a.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-anonymous",
+      "name": "SVC19-183-anonymous anonymous",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfRole}}/upload-pdf",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/a.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-role-ADMIN",
+      "name": "SVC19-184-role-ADMIN role-ADMIN",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"empty missing PDF response\",function(){pm.expect(pm.response.size().body).to.eql(0);pm.expect(pm.response.headers.get('Content-Type')).to.eql(undefined);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-role-DOCTOR",
+      "name": "SVC19-184-role-DOCTOR role-DOCTOR",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"empty missing PDF response\",function(){pm.expect(pm.response.size().body).to.eql(0);pm.expect(pm.response.headers.get('Content-Type')).to.eql(undefined);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-role-PATIENT",
+      "name": "SVC19-184-role-PATIENT role-PATIENT",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"empty missing PDF response\",function(){pm.expect(pm.response.size().body).to.eql(0);pm.expect(pm.response.headers.get('Content-Type')).to.eql(undefined);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-role-RECEPTIONIST",
+      "name": "SVC19-184-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-role-TECHNICIAN",
+      "name": "SVC19-184-role-TECHNICIAN role-TECHNICIAN",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"empty missing PDF response\",function(){pm.expect(pm.response.size().body).to.eql(0);pm.expect(pm.response.headers.get('Content-Type')).to.eql(undefined);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-role-PHARMACIST",
+      "name": "SVC19-184-role-PHARMACIST role-PHARMACIST",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-role-ACCOUNTANT",
+      "name": "SVC19-184-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-anonymous",
+      "name": "SVC19-184-anonymous anonymous",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfMissing}}/download-pdf",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-parse--api-medical-service-requests-no-id-download-pdf",
+      "name": "SVC19-184-parse--api-medical-service-requests-no-id-download-pdf parse--api-medical-service-requests-no-id-download-pdf",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/no-id/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java conversion/multipart exception\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-missing-file-empty-404",
+      "name": "SVC19-184-missing-file-empty-404 missing-file-empty-404",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"empty missing PDF response\",function(){pm.expect(pm.response.size().body).to.eql(0);pm.expect(pm.response.headers.get('Content-Type')).to.eql(undefined);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-existing-request",
+      "name": "SVC19-183-existing-request existing-request",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sReq_page_0}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/a.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"exact upload payload\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-download-existing",
+      "name": "SVC19-184-download-existing download-existing",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sReq_page_0}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/pdf(?:;|$)/i);});",
+              "pm.test(\"exact filename and binary byte length\",function(){pm.expect(pm.response.headers.get('Content-Disposition')).to.eql('attachment; filename=\"service_'+pm.variables.replaceIn(\"{{sReq_page_0}}\")+'.pdf\"');pm.expect(pm.response.size().body).to.eql(329);pm.expect(pm.response.headers.get('Content-Length')).to.eql(String(329));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-denied-overwrite",
+      "name": "SVC19-183-denied-overwrite denied-overwrite",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sReq_page_0}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/b.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-denied-upload-preserves-bytes",
+      "name": "SVC19-184-denied-upload-preserves-bytes denied-upload-preserves-bytes",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sReq_page_0}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/pdf(?:;|$)/i);});",
+              "pm.test(\"exact filename and binary byte length\",function(){pm.expect(pm.response.headers.get('Content-Disposition')).to.eql('attachment; filename=\"service_'+pm.variables.replaceIn(\"{{sReq_page_0}}\")+'.pdf\"');pm.expect(pm.response.size().body).to.eql(329);pm.expect(pm.response.headers.get('Content-Length')).to.eql(String(329));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-unknown-request",
+      "name": "SVC19-183-unknown-request unknown-request",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfUnknown}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/a.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"exact upload payload\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-download-unknown",
+      "name": "SVC19-184-download-unknown download-unknown",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfUnknown}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/pdf(?:;|$)/i);});",
+              "pm.test(\"exact filename and binary byte length\",function(){pm.expect(pm.response.headers.get('Content-Disposition')).to.eql('attachment; filename=\"service_'+pm.variables.replaceIn(\"{{sPdfUnknown}}\")+'.pdf\"');pm.expect(pm.response.size().body).to.eql(329);pm.expect(pm.response.headers.get('Content-Length')).to.eql(String(329));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-overwrite",
+      "name": "SVC19-183-overwrite overwrite",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfUnknown}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/b.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"exact upload payload\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-download-overwritten",
+      "name": "SVC19-184-download-overwritten download-overwritten",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfUnknown}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/pdf(?:;|$)/i);});",
+              "pm.test(\"exact filename and binary byte length\",function(){pm.expect(pm.response.headers.get('Content-Disposition')).to.eql('attachment; filename=\"service_'+pm.variables.replaceIn(\"{{sPdfUnknown}}\")+'.pdf\"');pm.expect(pm.response.size().body).to.eql(329);pm.expect(pm.response.headers.get('Content-Length')).to.eql(String(329));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-non-pdf-bytes-and-extension",
+      "name": "SVC19-183-non-pdf-bytes-and-extension non-pdf-bytes-and-extension",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfBinary}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/not-pdf.bin",
+              "contentType": "application/octet-stream"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"exact upload payload\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-download-non-pdf-as-pdf",
+      "name": "SVC19-184-download-non-pdf-as-pdf download-non-pdf-as-pdf",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfBinary}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/pdf(?:;|$)/i);});",
+              "pm.test(\"exact filename and binary byte length\",function(){pm.expect(pm.response.headers.get('Content-Disposition')).to.eql('attachment; filename=\"service_'+pm.variables.replaceIn(\"{{sPdfBinary}}\")+'.pdf\"');pm.expect(pm.response.size().body).to.eql(11);pm.expect(pm.response.headers.get('Content-Length')).to.eql(String(11));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-empty-file",
+      "name": "SVC19-183-empty-file empty-file",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfEmpty}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/service19/empty.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"exact upload payload\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-184-download-empty-file",
+      "name": "SVC19-184-download-empty-file download-empty-file",
+      "description": "Issue #19 / implementation #41 / EP-184. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfEmpty}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/pdf(?:;|$)/i);});",
+              "pm.test(\"exact filename and binary byte length\",function(){pm.expect(pm.response.headers.get('Content-Disposition')).to.eql('attachment; filename=\"service_'+pm.variables.replaceIn(\"{{sPdfEmpty}}\")+'.pdf\"');pm.expect(pm.response.size().body).to.eql(0);pm.expect(pm.response.headers.get('Content-Length')).to.eql(String(0));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SVC19-183-missing-multipart-file",
+      "name": "SVC19-183-missing-multipart-file missing-multipart-file",
+      "description": "Issue #19 / implementation #41 / EP-183. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{sPdfUnknown}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "wrongPart",
+              "type": "text",
+              "value": "no file"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java conversion/multipart exception\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

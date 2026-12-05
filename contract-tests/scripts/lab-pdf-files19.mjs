@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {root,runtime,hash,writeJson} from './common.mjs';
 export function managedLabFiles19(aliases){
   const dir=path.resolve(root,'uploads','lab');
-  return [['lPdfRole','a.pdf'],['lPdfUnknown','b.pdf'],['lPdfEmpty','empty.pdf'],['lPdfBinary','not-pdf.bin'],['lReq_page_0','a.pdf'],['lPdfMissing',null]].map(([alias,fixture])=>{
+  return [['lPdfRole','original.pdf'],['lPdfUnknown','replacement.pdf'],['lPdfEmpty','empty.pdf'],['lPdfBinary','not-pdf.bin'],['lReq_page_0','original.pdf'],['lPdfMissing',null]].map(([alias,fixture])=>{
     const id=Number(aliases[alias]);assert.ok(Number.isSafeInteger(id)&&id>0,'Invalid controlled PDF ID');
     const file=path.resolve(dir,`lab_${id}.pdf`);assert.ok(file.startsWith(dir+path.sep),'PDF path escaped controlled directory');
     return {alias,fixture,file};

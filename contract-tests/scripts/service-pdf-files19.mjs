@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {root,runtime,hash,writeJson} from './common.mjs';
 export function managedServiceFiles19(aliases){
   const dir=path.resolve(root,'uploads','service');
-  return [['sPdfRole','a.pdf'],['sPdfUnknown','b.pdf'],['sPdfEmpty','empty.pdf'],['sPdfBinary','not-pdf.bin'],['sReq_page_0','a.pdf'],['sPdfMissing',null]].map(([alias,fixture])=>{
+  return [['sPdfRole','original.pdf'],['sPdfUnknown','replacement.pdf'],['sPdfEmpty','empty.pdf'],['sPdfBinary','not-pdf.bin'],['sReq_page_0','original.pdf'],['sPdfMissing',null]].map(([alias,fixture])=>{
     const id=Number(aliases[alias]);assert.ok(Number.isSafeInteger(id)&&id>0,'Invalid controlled PDF ID');
     const file=path.resolve(dir,`service_${id}.pdf`);assert.ok(file.startsWith(dir+path.sep),'PDF path escaped controlled directory');
     return {alias,fixture,file};

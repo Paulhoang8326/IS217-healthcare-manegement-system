@@ -37,7 +37,7 @@ export function statusMedical19() {
   const dir=path.join(root,'evidence','issue19-medical-record');fs.mkdirSync(dir,{recursive:true});
   const secrets=Object.values(readJson(path.join(runtime,'secrets.json')));
   for(const target of ['java','local'])for(const [key,v]of Object.entries(environmentValues(readJson(path.join(root,'env',`${target}.json`)))))if(/token|secret|password/i.test(key))secrets.push(v);
-  const files=['medical-record-status19.json','medical-record-local-exit19.json','framework-tests.json','framework-tests.tap','java-medical-record-fixture19.json','local-medical-record-fixture19.json',
+  const files=['medical-record-status19.json','medical-record-local-exit19.json','framework-tests.json','framework-tests.tap','java-medical-record-fixture-verification.json','local-medical-record-fixture-verification.json',
     ...suites.flatMap(s=>[`java-${s}.json`,`local-${s}.json`,`java-${s}-db19.json`,`local-${s}-db19.json`,`java-${s}-acceptance19.json`,`local-${s}-acceptance19.json`,`comparison19-${s}.json`])];
   for(const name of files) {
     const text=fs.readFileSync(path.join(root,'reports',name),'utf8');

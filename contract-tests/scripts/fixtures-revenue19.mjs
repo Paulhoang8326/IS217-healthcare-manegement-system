@@ -44,7 +44,7 @@ export async function seedRevenue19(target) {
     writeJson(path.join(root,'env',`${target}.json`),env);
     writeJson(path.join(runtime,`${target}.fixture-state.json`),{...state,aliases,extensionVersion:revenueFixtureVersion,manifestHash:hash(state.manifestHash+JSON.stringify(scenarioRevenue19())+manifest.today)});
     writeJson(path.join(runtime,`${target}.aliases.json`),aliases);
-    writeJson(path.join(root,'reports',`${target}-revenue-fixture19.json`),{target,extensionVersion:revenueFixtureVersion,rows:rows.length,declaredValuesChecked:checked,pass:true});
+    writeJson(path.join(root,'reports',`${target}-revenue-fixture-verification.json`),{target,extensionVersion:revenueFixtureVersion,rows:rows.length,declaredValuesChecked:checked,pass:true});
     console.log(`#19 Revenue ${target}: ${rows.length} extension rows, ${checked} values verified.`);
   }catch(error){await db.rollback();throw error;}finally{await db.close();}
 }

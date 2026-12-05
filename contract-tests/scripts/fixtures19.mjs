@@ -64,7 +64,7 @@ export async function seed19(target) {
     writeJson(path.join(root,'env',`${target}.json`),env);
     writeJson(path.join(runtime,`${target}.fixture-state.json`),{...state,aliases,extensionVersion:fixture19Version,manifestHash:hash(state.manifestHash+JSON.stringify(scenario19())+manifest.schedulingToday)});
     writeJson(path.join(runtime,`${target}.aliases.json`),aliases);
-    writeJson(path.join(root,'reports',`${target}-fixture19.json`),{target,extensionVersion:fixture19Version,rows:scenario19().length,declaredValuesChecked:checked,pass:true});
+    writeJson(path.join(root,'reports',`${target}-scheduling-appointment-fixture-verification.json`),{target,extensionVersion:fixture19Version,rows:scenario19().length,declaredValuesChecked:checked,pass:true});
     console.log(`#19 ${target}: ${scenario19().length} additive fixture rows verified (${checked} values).`);
   } catch(error) {await db.rollback();throw error;} finally {await db.close();}
 }

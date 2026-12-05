@@ -45,7 +45,7 @@ export async function seedAdmission19(target) {
     writeJson(path.join(root,'env',`${target}.json`),env);
     writeJson(path.join(runtime,`${target}.fixture-state.json`),{...state,aliases,extensionVersion:admissionFixtureVersion,manifestHash:hash(state.manifestHash+JSON.stringify(scenarioAdmission19()))});
     writeJson(path.join(runtime,`${target}.aliases.json`),aliases);
-    writeJson(path.join(root,'reports',`${target}-admission-fixture19.json`),{target,extensionVersion:admissionFixtureVersion,rows:rows.length,declaredValuesChecked:checked,pass:true});
+    writeJson(path.join(root,'reports',`${target}-admission-fixture-verification.json`),{target,extensionVersion:admissionFixtureVersion,rows:rows.length,declaredValuesChecked:checked,pass:true});
     console.log(`#19 Admission ${target}: ${rows.length} extension rows, ${checked} values verified.`);
   }catch(error){await db.rollback();throw error;}finally{await db.close();}
 }
