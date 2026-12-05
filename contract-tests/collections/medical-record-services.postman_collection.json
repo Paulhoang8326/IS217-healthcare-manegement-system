@@ -1,0 +1,1613 @@
+{
+  "info": {
+    "name": "Issue 19 medical-record-services",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Pinned b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8; #39 with real Billing/Workflow callers #22/#23; no added endpoint."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):1801[89]$/.test(pm.environment.get('baseUrl')||''))throw new Error('Dedicated loopback contract18 origin required');",
+          "if(pm.environment.get('m19FixtureVersion')!=='issue19-medical-record-v1'||pm.environment.get('fixtureReady')!=='true')throw new Error('Seed MedicalRecord fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "MR19-SVC-can-create-DRAFT",
+      "name": "MR19-SVC-can-create-DRAFT can-create-DRAFT",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_requestDRAFT}},\"labTestIds\":[{{lab}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json().data[\"totalPrice\"]).to.eql(30000);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.labTestRequestId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedRequestDraft',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-can-create-IN_PROGRESS",
+      "name": "MR19-SVC-can-create-IN_PROGRESS can-create-IN_PROGRESS",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_requestIN_PROGRESS}},\"labTestIds\":[{{lab}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Requests can only be created while medical record is DRAFT\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-can-create-COMPLETED",
+      "name": "MR19-SVC-can-create-COMPLETED can-create-COMPLETED",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_requestCOMPLETED}},\"labTestIds\":[{{lab}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Requests can only be created while medical record is DRAFT\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-can-create-LOCKED",
+      "name": "MR19-SVC-can-create-LOCKED can-create-LOCKED",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_requestLOCKED}},\"labTestIds\":[{{lab}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Requests can only be created while medical record is DRAFT\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-can-update-Draft",
+      "name": "MR19-SVC-can-update-Draft can-update-Draft",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{mReq_statusDraft_lab}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"SAMPLE_COLLECTED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Requests can only be updated after medical record payment is recorded\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-can-update-Unpaid",
+      "name": "MR19-SVC-can-update-Unpaid can-update-Unpaid",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{mReq_statusUnpaid_lab}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"SAMPLE_COLLECTED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record must be fully paid before updating requests\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-can-update-Partial",
+      "name": "MR19-SVC-can-update-Partial can-update-Partial",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{mReq_statusPartial_lab}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"SAMPLE_COLLECTED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record must be fully paid before updating requests\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-can-update-Missing",
+      "name": "MR19-SVC-can-update-Missing can-update-Missing",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{mReq_statusMissing_lab}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"SAMPLE_COLLECTED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record payment record not found for id: {{mMR_statusMissing}}\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-can-update-Completed",
+      "name": "MR19-SVC-can-update-Completed can-update-Completed",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{mReq_statusCompleted_lab}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"SAMPLE_COLLECTED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Requests can only be updated after medical record payment is recorded\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-can-update-Locked",
+      "name": "MR19-SVC-can-update-Locked can-update-Locked",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{mReq_statusLocked_lab}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"SAMPLE_COLLECTED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Requests can only be updated after medical record payment is recorded\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-can-update-Paid",
+      "name": "MR19-SVC-can-update-Paid can-update-Paid",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{mReq_statusPaid_lab}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"SAMPLE_COLLECTED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json().data[\"status\"]).to.eql(\"SAMPLE_COLLECTED\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingZero",
+      "name": "MR19-SVC-bill-lab-billingZero bill-lab-billingZero",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_billingZero}},\"labTestIds\":[{{lab}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json().data[\"totalPrice\"]).to.eql(30000);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.labTestRequestId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedLab_billingZero',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingZero",
+      "name": "MR19-SVC-bill-service-billingZero bill-service-billingZero",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_billingZero}},\"medServiceIds\":[{{service}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json().data[\"totalPrice\"]).to.eql(20000);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.medServiceRequestId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedService_billingZero',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-billing-total",
+      "name": "MR19-SVC-read-billingZero-billing-total read-billingZero-billing-total",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_billingZero}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json()[\"totalPrice\"]).to.eql(50000);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"DRAFT\");});",
+              "pm.test(\"version\",function(){pm.expect(pm.response.json()[\"version\"]).to.eql(2);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingPartial",
+      "name": "MR19-SVC-bill-lab-billingPartial bill-lab-billingPartial",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_billingPartial}},\"labTestIds\":[{{lab}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json().data[\"totalPrice\"]).to.eql(30000);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.labTestRequestId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedLab_billingPartial',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingPartial",
+      "name": "MR19-SVC-bill-service-billingPartial bill-service-billingPartial",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_billingPartial}},\"medServiceIds\":[{{service}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json().data[\"totalPrice\"]).to.eql(20000);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.medServiceRequestId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedService_billingPartial',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-read-billingPartial-billing-total",
+      "name": "MR19-SVC-read-billingPartial-billing-total read-billingPartial-billing-total",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_billingPartial}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json()[\"totalPrice\"]).to.eql(50000);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"DRAFT\");});",
+              "pm.test(\"version\",function(){pm.expect(pm.response.json()[\"version\"]).to.eql(2);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingExact",
+      "name": "MR19-SVC-bill-lab-billingExact bill-lab-billingExact",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_billingExact}},\"labTestIds\":[{{lab}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json().data[\"totalPrice\"]).to.eql(30000);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.labTestRequestId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedLab_billingExact',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingExact",
+      "name": "MR19-SVC-bill-service-billingExact bill-service-billingExact",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_billingExact}},\"medServiceIds\":[{{service}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json().data[\"totalPrice\"]).to.eql(20000);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.medServiceRequestId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedService_billingExact',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-read-billingExact-billing-total",
+      "name": "MR19-SVC-read-billingExact-billing-total read-billingExact-billing-total",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_billingExact}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json()[\"totalPrice\"]).to.eql(50000);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"DRAFT\");});",
+              "pm.test(\"version\",function(){pm.expect(pm.response.json()[\"version\"]).to.eql(2);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingOver",
+      "name": "MR19-SVC-bill-lab-billingOver bill-lab-billingOver",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_billingOver}},\"labTestIds\":[{{lab}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json().data[\"totalPrice\"]).to.eql(30000);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.labTestRequestId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedLab_billingOver',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingOver",
+      "name": "MR19-SVC-bill-service-billingOver bill-service-billingOver",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_billingOver}},\"medServiceIds\":[{{service}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json().data[\"totalPrice\"]).to.eql(20000);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.medServiceRequestId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedService_billingOver',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-read-billingOver-billing-total",
+      "name": "MR19-SVC-read-billingOver-billing-total read-billingOver-billing-total",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_billingOver}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json()[\"totalPrice\"]).to.eql(50000);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"DRAFT\");});",
+              "pm.test(\"version\",function(){pm.expect(pm.response.json()[\"version\"]).to.eql(2);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingMissingInvoice",
+      "name": "MR19-SVC-bill-lab-billingMissingInvoice bill-lab-billingMissingInvoice",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_billingMissingInvoice}},\"labTestIds\":[{{lab}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json().data[\"totalPrice\"]).to.eql(30000);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.labTestRequestId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedLab_billingMissingInvoice',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingMissingInvoice",
+      "name": "MR19-SVC-bill-service-billingMissingInvoice bill-service-billingMissingInvoice",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_billingMissingInvoice}},\"medServiceIds\":[{{service}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json().data[\"totalPrice\"]).to.eql(20000);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.medServiceRequestId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedService_billingMissingInvoice',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-read-billingMissingInvoice-billing-total",
+      "name": "MR19-SVC-read-billingMissingInvoice-billing-total read-billingMissingInvoice-billing-total",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_billingMissingInvoice}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json()[\"totalPrice\"]).to.eql(50000);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"DRAFT\");});",
+              "pm.test(\"version\",function(){pm.expect(pm.response.json()[\"version\"]).to.eql(2);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-snapshot-statuses",
+      "name": "MR19-SVC-bill-snapshot-statuses bill-snapshot-statuses",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_billingMixed}},\"labTestIds\":[{{lab}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json().data[\"totalPrice\"]).to.eql(30000);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.labTestRequestId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedLab_mixed',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-read-billingMixed-all-status-snapshot-sum",
+      "name": "MR19-SVC-read-billingMixed-all-status-snapshot-sum read-billingMixed-all-status-snapshot-sum",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_billingMixed}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json()[\"totalPrice\"]).to.eql(63000);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-missing-item",
+      "name": "MR19-SVC-bill-rollback-missing-item bill-rollback-missing-item",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{mMR_billingRollback}},\"labTestIds\":[{{lab}},2140000002]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Lab Test not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-after-sync",
+      "name": "MR19-SVC-bill-rollback-after-sync bill-rollback-after-sync",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/medical-records/{{mMR_billingRollback}}/cash",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"receivedAmount\":1,\"receiptNumber\":\"MR19-ROLLBACK\",\"note\":\"Synthetic rollback\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record has no payable requests\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-created-invoice",
+      "name": "MR19-SVC-bill-rollback-created-invoice bill-rollback-created-invoice",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/medical-records/{{mMR_billingZeroMissing}}/cash",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"receivedAmount\":1,\"receiptNumber\":\"MR19-ROLLBACK2\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record has no payable requests\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-zero-even-received",
+      "name": "MR19-SVC-bill-zero-even-received bill-zero-even-received",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{mReq_billingZeroTotal_lab}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"SAMPLE_COLLECTED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json().data[\"totalPrice\"]).to.eql(0);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-bill-paid-noop",
+      "name": "MR19-SVC-bill-paid-noop bill-paid-noop",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. Repeated same value must not dirty MR or increment MR version.",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{mReq_statusPaid_lab}}/status",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"SAMPLE_COLLECTED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json().data[\"status\"]).to.eql(\"SAMPLE_COLLECTED\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-cash-pay-after-billing",
+      "name": "MR19-SVC-cash-pay-after-billing cash-pay-after-billing",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/medical-records/{{mMR_billingZero}}/cash",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"receivedAmount\":50000,\"receiptNumber\":\"MR19-CASH\",\"note\":\"Synthetic medical cash\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"paymentStatus\",function(){pm.expect(pm.response.json()[\"paymentStatus\"]).to.eql(\"PAID\");});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json()[\"totalPrice\"]).to.eql(50000);});",
+              "pm.test(\"receivedAmount\",function(){pm.expect(pm.response.json()[\"receivedAmount\"]).to.eql(50000);});",
+              "pm.test(\"one real payment transaction\",function(){pm.expect(pm.response.json().transactions).to.have.length(1);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-paid-state",
+      "name": "MR19-SVC-read-billingZero-paid-state read-billingZero-paid-state",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_billingZero}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"IN_PROGRESS\");});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json()[\"totalPrice\"]).to.eql(50000);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoLab",
+      "name": "MR19-SVC-result-resultAutoLab result-resultAutoLab",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{mReq_resultAutoLab_lab}}/results",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"resultData\":\"Synthetic completed lab result\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"resultData\",function(){pm.expect(pm.response.json().data[\"resultData\"]).to.eql(\"Synthetic completed lab result\");});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.labTestResultId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedResult_resultAutoLab',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoLab-auto-state",
+      "name": "MR19-SVC-read-resultAutoLab-auto-state read-resultAutoLab-auto-state",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_resultAutoLab}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"COMPLETED\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoLab",
+      "name": "MR19-SVC-result-edit-after-auto-resultAutoLab result-edit-after-auto-resultAutoLab",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/lab-test-results/{{mCreatedResult_resultAutoLab}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"resultData\":\"Rejected rewrite\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Requests can only be updated after medical record payment is recorded\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoMixed",
+      "name": "MR19-SVC-result-resultAutoMixed result-resultAutoMixed",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{mReq_resultAutoMixed_lab}}/results",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"resultData\":\"Synthetic completed lab result\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"resultData\",function(){pm.expect(pm.response.json().data[\"resultData\"]).to.eql(\"Synthetic completed lab result\");});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.labTestResultId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedResult_resultAutoMixed',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoMixed-auto-state",
+      "name": "MR19-SVC-read-resultAutoMixed-auto-state read-resultAutoMixed-auto-state",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_resultAutoMixed}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"COMPLETED\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoMixed",
+      "name": "MR19-SVC-result-edit-after-auto-resultAutoMixed result-edit-after-auto-resultAutoMixed",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/lab-test-results/{{mCreatedResult_resultAutoMixed}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"resultData\":\"Rejected rewrite\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Requests can only be updated after medical record payment is recorded\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-result-resultStillPending",
+      "name": "MR19-SVC-result-resultStillPending result-resultStillPending",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{mReq_resultStillPending_lab}}/results",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"resultData\":\"Synthetic completed lab result\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"resultData\",function(){pm.expect(pm.response.json().data[\"resultData\"]).to.eql(\"Synthetic completed lab result\");});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.labTestResultId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedResult_resultStillPending',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-read-resultStillPending-auto-state",
+      "name": "MR19-SVC-read-resultStillPending-auto-state read-resultStillPending-auto-state",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_resultStillPending}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"IN_PROGRESS\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-service-result-auto",
+      "name": "MR19-SVC-service-result-auto service-result-auto",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{mReq_resultAutoService_service}}/results",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"resultData\":\"Synthetic completed service result\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact ApiResponse wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"resultData\",function(){pm.expect(pm.response.json().data[\"resultData\"]).to.eql(\"Synthetic completed service result\");});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.data.medServiceResultId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedServiceResult',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoService-auto-state",
+      "name": "MR19-SVC-read-resultAutoService-auto-state read-resultAutoService-auto-state",
+      "description": "Issue #19; supporting caller only; #22/#23 integration, not full caller-module acceptance. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_resultAutoService}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"COMPLETED\");});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

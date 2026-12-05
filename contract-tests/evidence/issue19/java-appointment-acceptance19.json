@@ -1,0 +1,15 @@
+{
+  "target": "java",
+  "suite": "appointment",
+  "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+  "collectionHash": "0eb7b9334f96d9588c9bfa47b3790e39dee2e9e2847b95fc99270895948fe88d",
+  "manifestHash": "1d232f68d64fec9d409a9858902b3287b84c959e3a7b24796b9915011d930d01",
+  "source": "live-http-and-database",
+  "responses": 171,
+  "assertions": 583,
+  "assertionFailures": 0,
+  "httpPassed": true,
+  "databasePassed": true,
+  "pass": true,
+  "databaseCheckedAt": "2026-12-03T08:56:12.510Z"
+}

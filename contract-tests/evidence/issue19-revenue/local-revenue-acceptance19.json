@@ -1,0 +1,13 @@
+{
+  "target": "local",
+  "suite": "revenue",
+  "source": "live-http-full-db-snapshot-and-independent-reference",
+  "responses": 47,
+  "assertions": 175,
+  "assertionFailures": 137,
+  "httpPassed": false,
+  "databasePassed": false,
+  "referencePassed": false,
+  "utcAnchorUnchanged": true,
+  "pass": false
+}

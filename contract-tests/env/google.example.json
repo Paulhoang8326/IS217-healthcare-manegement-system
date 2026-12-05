@@ -1,0 +1,7 @@
+{
+  "instruction":"Copy to .runtime/google-test.json only for a dedicated Google test integration; never commit that private file.",
+  "clientId":"",
+  "idToken":"",
+  "testAccountConsentConfirmed":false,
+  "piiSafeCaptureApproved":false
+}

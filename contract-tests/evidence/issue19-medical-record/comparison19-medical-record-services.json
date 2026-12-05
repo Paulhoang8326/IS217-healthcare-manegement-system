@@ -1,0 +1,688 @@
+{
+  "compared": 45,
+  "differences": [
+    {
+      "id": "MR19-SVC-can-create-DRAFT",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-can-create-IN_PROGRESS",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be created while medical record is DRAFT',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgY3JlYXRlZCB3aGlsZSBtZWRpY2FsIHJlY29yZCBpcyBEUkFGVA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-can-create-COMPLETED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be created while medical record is DRAFT',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgY3JlYXRlZCB3aGlsZSBtZWRpY2FsIHJlY29yZCBpcyBEUkFGVA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-can-create-LOCKED",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be created while medical record is DRAFT',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgY3JlYXRlZCB3aGlsZSBtZWRpY2FsIHJlY29yZCBpcyBEUkFGVA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-can-update-Draft",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/472/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-can-update-Unpaid",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record must be fully paid before updating requests',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/473/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbXVzdCBiZSBmdWxseSBwYWlkIGJlZm9yZSB1cGRhdGluZyByZXF1ZXN0cw==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-can-update-Partial",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record must be fully paid before updating requests',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/474/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgbXVzdCBiZSBmdWxseSBwYWlkIGJlZm9yZSB1cGRhdGluZyByZXF1ZXN0cw==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-can-update-Missing",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record payment record not found for id: {{mMR_statusMissing}}',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/476/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgcGF5bWVudCByZWNvcmQgbm90IGZvdW5kIGZvciBpZDoge3ttTVJfc3RhdHVzTWlzc2luZ319',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-can-update-Completed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/477/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-can-update-Locked",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests/478/status could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-can-update-Paid",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingZero",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingZero",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-billing-total",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingPartial",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingPartial",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-read-billingPartial-billing-total",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingExact",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingExact",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-read-billingExact-billing-total",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingOver",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingOver",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-read-billingOver-billing-total",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingMissingInvoice",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingMissingInvoice",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-read-billingMissingInvoice-billing-total",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-snapshot-statuses",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-read-billingMixed-all-status-snapshot-sum",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-missing-item",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lab Test not found with id: 2140000002',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-requests could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TGFiIFRlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI=',\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-after-sync",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record has no payable requests',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/payment-records/medical-records/1212/cash could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgaGFzIG5vIHBheWFibGUgcmVxdWVzdHM=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-created-invoice",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Medical record has no payable requests',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/payment-records/medical-records/1214/cash could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TWVkaWNhbCByZWNvcmQgaGFzIG5vIHBheWFibGUgcmVxdWVzdHM=',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-zero-even-received",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-bill-paid-noop",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-cash-pay-after-billing",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-paid-state",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoLab",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoLab-auto-state",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoLab",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/%7B%7BmCreatedResult_resultAutoLab%7D%7D could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoMixed",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoMixed-auto-state",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoMixed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Requests can only be updated after medical record payment is recorded',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/lab-test-results/%7B%7BmCreatedResult_resultAutoMixed%7D%7D could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-result-resultStillPending",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-read-resultStillPending-auto-state",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-service-result-auto",
+      "reason": "Missing normalization path: data",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: data",
+      "pendingImplementation": true
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoService-auto-state",
+      "reason": "Missing normalization path: medicalRecordId",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "headerOnly": false,
+      "payloadDifferences": [
+        "/normalization"
+      ],
+      "normalizationError": "Missing normalization path: medicalRecordId",
+      "pendingImplementation": true
+    }
+  ],
+  "assertionFailures": {
+    "java": 0,
+    "local": 162
+  },
+  "pass": false,
+  "headerOnlyMismatches": 0,
+  "pendingImplementationCases": 45,
+  "databasePassed": {
+    "java": true,
+    "local": false
+  }
+}

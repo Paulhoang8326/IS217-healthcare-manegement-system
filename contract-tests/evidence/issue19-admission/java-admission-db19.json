@@ -1,0 +1,1011 @@
+{
+  "target": "java",
+  "suite": "admission",
+  "source": "live-database-readback",
+  "checkedAt": "2026-12-03T09:04:25.938Z",
+  "collectionHash": "e159b5a17deedebeed6fee87e35e4c1d86160c3a00b2d6f2a687764796e55b27",
+  "manifestHash": "5da7c641fd312f00d1499b3a051e5a7e417eadcb9fe434acdc5da03b1074ce30",
+  "checks": [
+    {
+      "name": "Baseline vital timestamp column is Oracle DATE",
+      "expected": [
+        [
+          "DATE"
+        ]
+      ],
+      "actual": [
+        [
+          "DATE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "admission_request: only successful creates persist; failed writes roll back",
+      "expected": [
+        [
+          32
+        ]
+      ],
+      "actual": [
+        [
+          32
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "admission_record: only successful creates persist; failed writes roll back",
+      "expected": [
+        [
+          8
+        ]
+      ],
+      "actual": [
+        [
+          8
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "all rejected creates leave rollback MR without admission",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rejected create does not occupy available bed",
+      "expected": [
+        [
+          "AVAILABLE",
+          1250.5
+        ]
+      ],
+      "actual": [
+        [
+          "AVAILABLE",
+          1250.5
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition PENDING -> PENDING: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "PENDING",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "PENDING",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition PENDING -> ADMITTED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "actual": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition PENDING -> DISCHARGED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "PENDING",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "PENDING",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition PENDING -> CANCELLED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition ADMITTED -> PENDING: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "actual": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition ADMITTED -> ADMITTED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "actual": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition ADMITTED -> DISCHARGED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition ADMITTED -> CANCELLED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "actual": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition DISCHARGED -> PENDING: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition DISCHARGED -> ADMITTED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition DISCHARGED -> DISCHARGED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition DISCHARGED -> CANCELLED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition CANCELLED -> PENDING: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition CANCELLED -> ADMITTED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition CANCELLED -> DISCHARGED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "transition CANCELLED -> CANCELLED: persisted state/amount/date/bed",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "flow: created request final state/current-price amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          4000.5,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "DISCHARGED",
+          4000.5,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "flow: at most one request per MR despite duplicate/guard calls",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "shared: created request final state/current-price amount/date/bed",
+      "expected": [
+        [
+          "PENDING",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "PENDING",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "shared: at most one request per MR despite duplicate/guard calls",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "provided: created request final state/current-price amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "DISCHARGED",
+          2501,
+          "2028-03-01",
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "provided: at most one request per MR despite duplicate/guard calls",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "zero: created request final state/current-price amount/date/bed",
+      "expected": [
+        [
+          "DISCHARGED",
+          0,
+          "2020-01-02",
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "DISCHARGED",
+          0,
+          "2020-01-02",
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "zero: at most one request per MR despite duplicate/guard calls",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "flow admits mismatched patient with null conclusion; MR/APT stay completed/version0",
+      "expected": [
+        [
+          709,
+          717,
+          null,
+          "COMPLETED",
+          0,
+          "COMPLETED",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          709,
+          717,
+          null,
+          "COMPLETED",
+          0,
+          "COMPLETED",
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "future admission date accepted on shared PENDING request",
+      "expected": [
+        [
+          "2032-01-15"
+        ]
+      ],
+      "actual": [
+        [
+          "2032-01-15"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "changed current bed price persists; no admission price snapshot is used",
+      "expected": [
+        [
+          "AVAILABLE",
+          2000.25
+        ]
+      ],
+      "actual": [
+        [
+          "AVAILABLE",
+          2000.25
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "cancelOccupied: bed guard/cancel/invalid discharge atomicity",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "cancelMaintenance: bed guard/cancel/invalid discharge atomicity",
+      "expected": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "MAINTENANCE"
+        ]
+      ],
+      "actual": [
+        [
+          "CANCELLED",
+          null,
+          null,
+          "MAINTENANCE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "busyOccupied: bed guard/cancel/invalid discharge atomicity",
+      "expected": [
+        [
+          "PENDING",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "actual": [
+        [
+          "PENDING",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "busyMaintenance: bed guard/cancel/invalid discharge atomicity",
+      "expected": [
+        [
+          "PENDING",
+          null,
+          null,
+          "MAINTENANCE"
+        ]
+      ],
+      "actual": [
+        [
+          "PENDING",
+          null,
+          null,
+          "MAINTENANCE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "dischargeGuards: bed guard/cancel/invalid discharge atomicity",
+      "expected": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "actual": [
+        [
+          "ADMITTED",
+          null,
+          null,
+          "OCCUPIED"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "one-day charge excludes extra admission/discharge day",
+      "expected": [
+        [
+          "DISCHARGED",
+          1250.5,
+          "2028-02-29",
+          "AVAILABLE"
+        ]
+      ],
+      "actual": [
+        [
+          "DISCHARGED",
+          1250.5,
+          "2028-02-29",
+          "AVAILABLE"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "vital edit state PENDING: source fields/date preserved",
+      "expected": [
+        [
+          "unstructured",
+          -10,
+          -2.75,
+          "2026-11-03T10:00:00"
+        ]
+      ],
+      "actual": [
+        [
+          "unstructured",
+          -10,
+          -2.75,
+          "2026-11-03T10:00:00"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "vital create gate PENDING: no partial insert",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "vital edit state ADMITTED: source fields/date preserved",
+      "expected": [
+        [
+          "unstructured",
+          -10,
+          -2.75,
+          "2026-11-03T10:00:00"
+        ]
+      ],
+      "actual": [
+        [
+          "unstructured",
+          -10,
+          -2.75,
+          "2026-11-03T10:00:00"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "vital create gate ADMITTED: no partial insert",
+      "expected": [
+        [
+          3
+        ]
+      ],
+      "actual": [
+        [
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "vital edit state DISCHARGED: source fields/date preserved",
+      "expected": [
+        [
+          "120/80",
+          70,
+          36.75,
+          "2026-11-03T10:00:00"
+        ]
+      ],
+      "actual": [
+        [
+          "120/80",
+          70,
+          36.75,
+          "2026-11-03T10:00:00"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "vital create gate DISCHARGED: no partial insert",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "vital edit state CANCELLED: source fields/date preserved",
+      "expected": [
+        [
+          "unstructured",
+          -10,
+          -2.75,
+          "2026-11-03T10:00:00"
+        ]
+      ],
+      "actual": [
+        [
+          "unstructured",
+          -10,
+          -2.75,
+          "2026-11-03T10:00:00"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "vital create gate CANCELLED: no partial insert",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "aCreatedNurseVitals: live create/edit content and immutable creation date",
+      "expected": [
+        [
+          "  arbitrary  ",
+          88,
+          37.25,
+          "2026-12-03T09:04:21"
+        ]
+      ],
+      "actual": [
+        [
+          "  arbitrary  ",
+          88,
+          37.25,
+          "2026-12-03T09:04:21"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "aCreatedDoctorVitals: live create/edit content and immutable creation date",
+      "expected": [
+        [
+          "not a pattern",
+          -1,
+          -1.25,
+          "2026-12-03T09:04:21"
+        ]
+      ],
+      "actual": [
+        [
+          "not a pattern",
+          -1,
+          -1.25,
+          "2026-12-03T09:04:21"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "aFlowVitals: live create/edit content and immutable creation date",
+      "expected": [
+        [
+          " 120/80 ",
+          72,
+          36.75,
+          "2026-12-03T09:04:23"
+        ]
+      ],
+      "actual": [
+        [
+          " 120/80 ",
+          72,
+          36.75,
+          "2026-12-03T09:04:23"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "Admission has no extra medical_record creation",
+      "expected": [
+        [
+          37
+        ]
+      ],
+      "actual": [
+        [
+          37
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "Admission has no extra appointment creation",
+      "expected": [
+        [
+          39
+        ]
+      ],
+      "actual": [
+        [
+          39
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "Admission has no extra payment_record creation",
+      "expected": [
+        [
+          14
+        ]
+      ],
+      "actual": [
+        [
+          14
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "Admission has no extra payment_transaction creation",
+      "expected": [
+        [
+          11
+        ]
+      ],
+      "actual": [
+        [
+          11
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "Admission does not alter existing medical_record versions",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "Admission does not alter existing appointment versions",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "all extension MRs remain COMPLETED version0",
+      "expected": [
+        [
+          32
+        ]
+      ],
+      "actual": [
+        [
+          32
+        ]
+      ],
+      "pass": true
+    }
+  ],
+  "passed": 56,
+  "total": 56,
+  "pass": true
+}

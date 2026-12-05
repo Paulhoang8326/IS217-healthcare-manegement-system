@@ -1,0 +1,8 @@
+{
+  "target": "local",
+  "source": "live-database-readback",
+  "rows": 86,
+  "declaredValuesChecked": 542,
+  "extensionVersion": "issue19-lab-pdf-v1",
+  "pass": true
+}

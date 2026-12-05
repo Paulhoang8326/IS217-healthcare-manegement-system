@@ -1,0 +1,13 @@
+{
+  "target": "java",
+  "suite": "revenue",
+  "source": "live-http-full-db-snapshot-and-independent-reference",
+  "responses": 47,
+  "assertions": 175,
+  "assertionFailures": 0,
+  "httpPassed": true,
+  "databasePassed": true,
+  "referencePassed": true,
+  "utcAnchorUnchanged": true,
+  "pass": true
+}

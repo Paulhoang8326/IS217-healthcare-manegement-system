@@ -1,6 +1,26 @@
 {
   "name": "healthcare-contract-tests",
+  "version": "1.0.0",
   "private": true,
-  "scripts": { "auth": "node auth/run.cjs" },
-  "devDependencies": { "newman": "6.2.3", "bcryptjs": "3.0.3", "mailparser": "3.15.1" }
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:collection": "node scripts/build-collection.mjs",
+    "prepare:fixtures": "node scripts/fixtures.mjs prepare",
+    "run": "node scripts/run.mjs",
+    "compare": "node scripts/compare.mjs",
+    "auth": "node auth/run.cjs"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "mysql2": "3.26.0",
+    "newman": "6.2.3",
+    "oracledb": "26.1.0"
+  },
+  "devDependencies": {
+    "mailparser": "3.15.1"
+  }
 }

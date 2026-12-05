@@ -1,0 +1,15 @@
+{
+  "target": "java",
+  "suite": "lab-request-result",
+  "source": "live-http-db-and-controlled-files",
+  "responses": 147,
+  "assertions": 513,
+  "assertionFailures": 0,
+  "httpPassed": true,
+  "statePassed": true,
+  "files": {
+    "inspected": false,
+    "pass": null
+  },
+  "pass": true
+}

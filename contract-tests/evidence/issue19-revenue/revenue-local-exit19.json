@@ -1,0 +1,20 @@
+{
+  "source": "actual-node-child-process",
+  "runs": [
+    {
+      "target": "local",
+      "suite": "revenue",
+      "exitCode": 1,
+      "signal": null,
+      "error": null
+    },
+    {
+      "target": "local",
+      "suite": "revenue",
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "reason": "Final full-precision DB snapshot replay after Java"
+    }
+  ]
+}

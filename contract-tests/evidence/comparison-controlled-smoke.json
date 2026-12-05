@@ -1,0 +1,34 @@
+{
+  "compared": 6,
+  "differences": [
+    {
+      "id": "SMOKE-login",
+      "reason": "Volatile value lacks validated capture projection"
+    },
+    {
+      "id": "SMOKE-html",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: \"<!DOCTYPE html><html><head><meta charset='utf-8'><title>Xác thực tài khoản thành công</title><style>body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f3f4f6; }.card { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); text-align: center; max-width: 450px; border-top: 5px solid #10B981; }h2 { color: #10B981; margin-top: 0; margin-bottom: 12px; font-size: 24px; }p { color: #4B5563; margin-bottom: 24px; font-size: 16px; line-height: 1.6; }.btn { display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, #0D6EFD 0%, #0043A8 100%); color: white !important; text-decoration: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2); transition: all 0.3s ease; }</style></head><body><div class='card'><h2>Xác thực thành công!</h2><p>Tài khoản của bạn đã được kích hoạt thành công. Giờ đây bạn đã có thể đăng nhập vào hệ thống The Clinical Curator.</p><a href='http://161.35.109.58/login' class='btn'>Đến trang Đăng nhập</a></div></body></html>\",\n+   format: 'text',\n-   body: {\n-     message: 'The route api/auth/register/verification-email could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/html;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PG1ldGEgY2hhcnNldD0ndXRmLTgnPjx0aXRsZT5Yw6FjIHRo4buxYyB0w6BpIGtob+G6o24gdGjDoG5oIGPDtG5nPC90aXRsZT48c3R5bGU+Ym9keSB7IGZvbnQtZmFtaWx5OiAnU2Vnb2UgVUknLCBUYWhvbWEsIEdlbmV2YSwgVmVyZGFuYSwgc2Fucy1zZXJpZjsgZGlzcGxheTogZmxleDsganVzdGlmeS1jb250ZW50OiBjZW50ZXI7IGFsaWduLWl0ZW1zOiBjZW50ZXI7IGhlaWdodDogMTAwdmg7IG1hcmdpbjogMDsgYmFja2dyb3VuZC1jb2xvcjogI2YzZjRmNjsgfS5jYXJkIHsgYmFja2dyb3VuZDogd2hpdGU7IHBhZGRpbmc6IDQwcHg7IGJvcmRlci1yYWRpdXM6IDE2cHg7IGJveC1zaGFkb3c6IDAgMTBweCAyNXB4IC01cHggcmdiYSgwLCAwLCAwLCAwLjEpOyB0ZXh0LWFsaWduOiBjZW50ZXI7IG1heC13aWR0aDogNDUwcHg7IGJvcmRlci10b3A6IDVweCBzb2xpZCAjMTBCOTgxOyB9aDIgeyBjb2xvcjogIzEwQjk4MTsgbWFyZ2luLXRvcDogMDsgbWFyZ2luLWJvdHRvbTogMTJweDsgZm9udC1zaXplOiAyNHB4OyB9cCB7IGNvbG9yOiAjNEI1NTYzOyBtYXJnaW4tYm90dG9tOiAyNHB4OyBmb250LXNpemU6IDE2cHg7IGxpbmUtaGVpZ2h0OiAxLjY7IH0uYnRuIHsgZGlzcGxheTogaW5saW5lLWJsb2NrOyBwYWRkaW5nOiAxMnB4IDI4cHg7IGJhY2tncm91bmQ6IGxpbmVhci1ncmFkaWVudCgxMzVkZWcsICMwRDZFRkQgMCUsICMwMDQzQTggMTAwJSk7IGNvbG9yOiB3aGl0ZSAhaW1wb3J0YW50OyB0ZXh0LWRlY29yYXRpb246IG5vbmU7IGJvcmRlci1yYWRpdXM6IDhweDsgZm9udC13ZWlnaHQ6IDYwMDsgYm94LXNoYWRvdzogMCA0cHggMTVweCByZ2JhKDEzLCAxMTAsIDI1MywgMC4yKTsgdHJhbnNpdGlvbjogYWxsIDAuM3MgZWFzZTsgfTwvc3R5bGU+PC9oZWFkPjxib2R5PjxkaXYgY2xhc3M9J2NhcmQnPjxoMj5Yw6FjIHRo4buxYyB0aMOgbmggY8O0bmchPC9oMj48cD5Uw6BpIGtob+G6o24gY+G7p2EgYuG6oW4gxJHDoyDEkcaw4bujYyBrw61jaCBob+G6oXQgdGjDoG5oIGPDtG5nLiBHaeG7nSDEkcOieSBi4bqhbiDEkcOjIGPDsyB0aOG7gyDEkcSDbmcgbmjhuq1wIHbDoG8gaOG7hyB0aOG7kW5nIFRoZSBDbGluaWNhbCBDdXJhdG9yLjwvcD48YSBocmVmPSdodHRwOi8vMTYxLjM1LjEwOS41OC9sb2dpbicgY2xhc3M9J2J0bic+xJDhur9uIHRyYW5nIMSQxINuZyBuaOG6rXA8L2E+PC9kaXY+PC9ib2R5PjwvaHRtbD4=',\n+   status: 200\n-   numbers: {},\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "SMOKE-pdf-upload",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/lab-test-requests/6/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "SMOKE-pdf-download",
+      "reason": "Missing normalization path: content-disposition"
+    },
+    {
+      "id": "SMOKE-sepay",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-CT180001',\n      appointmentId: {\n        '$fixture': 'appointmentonline',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:appointmentonline'\n    },\n"
+    },
+    {
+      "id": "SMOKE-sepay-duplicate",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-CT180001',\n      appointmentId: {\n        '$fixture': 'appointmentonline',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/appointmentId': 'fixture:appointmentonline'\n    },\n"
+    }
+  ],
+  "assertionFailures": {
+    "java": 0,
+    "local": 9
+  },
+  "pass": false
+}

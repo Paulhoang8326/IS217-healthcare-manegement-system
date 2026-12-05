@@ -1,0 +1,649 @@
+{
+  "metadata": {
+    "target": "local",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "11c1ddc3a665848d2c2ab1b8f65be93be776bb2cca3c747de91bb1b1a5ad88e9",
+    "startedAt": "2026-12-02T17:54:44.111Z",
+    "finishedAt": "2026-12-02T17:54:47.731Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ef305686b92e83c98bab41bc12535c9d7aa77f1cdf5ba827d6b3b9aed628b75d",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-02T17:53:35.920Z",
+    "assertions": 45,
+    "assertionFailures": 31,
+    "transportErrors": 0,
+    "runtimeFailures": 31,
+    "expectedCaseIds": [
+      "PROBE-doctor-boolean",
+      "PROBE-doctor-reactivation",
+      "PROBE-fraction",
+      "PROBE-nested",
+      "GOOGLE-empty",
+      "GOOGLE-malformed",
+      "PROBE-change-password",
+      "PROBE-change-password-empty",
+      "PROBE-query-conversion",
+      "PROBE-path-conversion",
+      "PROBE-missing-query",
+      "PROBE-admin-mr",
+      "PROBE-admin-pr",
+      "PROBE-admin-payment",
+      "PROBE-admin-no-technician",
+      "PROBE-admin-no-pharmacist",
+      "PROBE-public-medical-records",
+      "PROBE-public-prescriptions"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 8,
+    "accountADMIN": 10,
+    "roleDOCTOR": 9,
+    "accountDOCTOR": 11,
+    "rolePATIENT": 10,
+    "accountPATIENT": 12,
+    "roleRECEPTIONIST": 11,
+    "accountRECEPTIONIST": 13,
+    "roleTECHNICIAN": 12,
+    "accountTECHNICIAN": 14,
+    "rolePHARMACIST": 13,
+    "accountPHARMACIST": 15,
+    "roleACCOUNTANT": 14,
+    "accountACCOUNTANT": 16,
+    "accountVerify": 17,
+    "profileADMIN": 2,
+    "profileRECEPTIONIST": 2,
+    "profileTECHNICIAN": 2,
+    "profilePHARMACIST": 2,
+    "profileACCOUNTANT": 2,
+    "specialtyActive": 3,
+    "specialtyInactive": 4,
+    "doctor": 3,
+    "inactiveAccount": 18,
+    "doctorInactive": 4,
+    "patient": 9,
+    "patientWalkIn": 10,
+    "patientInactive": 11,
+    "insurance": 2,
+    "branch": 2,
+    "roomType": 2,
+    "room": 2,
+    "bed": 2,
+    "fee": 3,
+    "feeInactive": 4,
+    "schedule": 3,
+    "scheduleLastSlot": 4,
+    "appointmentonline": 8,
+    "appointmentwalkIn": 9,
+    "patientdraft": 12,
+    "appointmentdraft": 10,
+    "recorddraft": 6,
+    "patientinProgress": 13,
+    "appointmentinProgress": 11,
+    "recordinProgress": 7,
+    "patientcompleted": 14,
+    "appointmentcompleted": 12,
+    "recordcompleted": 8,
+    "patientlocked": 15,
+    "appointmentlocked": 13,
+    "recordlocked": 9,
+    "patientadmission": 16,
+    "appointmentadmission": 14,
+    "recordadmission": 10,
+    "lab": 2,
+    "service": 2,
+    "labRequest0": 4,
+    "serviceRequest0": 4,
+    "labRequest1": 5,
+    "serviceRequest1": 5,
+    "labRequest2": 6,
+    "serviceRequest2": 6,
+    "labResult": 2,
+    "serviceResult": 2,
+    "medicine": 2,
+    "lot0": 4,
+    "lot1": 5,
+    "lot2": 6,
+    "prescription0": 3,
+    "prescriptionDetail0": 3,
+    "prescription1": 4,
+    "prescriptionDetail1": 4,
+    "admission": 2,
+    "vitals": 2,
+    "invoiceAppointment": 15,
+    "transactioninvoiceAppointment": 12,
+    "invoiceMR": 16,
+    "transactioninvoiceMR": 13,
+    "invoicePR": 17,
+    "transactioninvoicePR": 14,
+    "reportAfterBoundary": 15,
+    "reportFailed": 16,
+    "invoiceOnline": 18,
+    "invoicePRUnpaid": 19,
+    "invoiceMRdraft": 20,
+    "invoiceMRinProgress": 21,
+    "invoiceMRlocked": 22,
+    "invoiceMRadmission": 23,
+    "transactionMRPartial": 17,
+    "invoiceAPTdraft": 24,
+    "transactionAPTdraft": 18,
+    "invoiceAPTinProgress": 25,
+    "transactionAPTinProgress": 19,
+    "invoiceAPTcompleted": 26,
+    "transactionAPTcompleted": 20,
+    "invoiceAPTlocked": 27,
+    "transactionAPTlocked": 21,
+    "invoiceAPTadmission": 28,
+    "transactionAPTadmission": 22
+  },
+  "cases": [
+    {
+      "id": "PROBE-doctor-boolean",
+      "name": "PROBE-doctor-boolean Jackson boolean key",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/doctors/3 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "PROBE-doctor-reactivation",
+      "name": "PROBE-doctor-reactivation readOnly getById with inactive doctor",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/doctors/4 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "PROBE-fraction",
+      "name": "PROBE-fraction LocalDateTime fraction from fixed fixture",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "3e0"
+          },
+          "doctorId": {
+            "$number": "3e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "3e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "2e0"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "2e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-01-15",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "2e1"
+          },
+          "currentBookingCount": {
+            "$number": "7e0"
+          },
+          "lastQueueNumber": {
+            "$number": "7e0"
+          },
+          "note": "contract18-v2",
+          "createdAt": "2026-12-01T10:20:30",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "3e0",
+          "/doctorId": "3e0",
+          "/specialtyId": "3e0",
+          "/roomId": "2e0",
+          "/branchId": "2e0",
+          "/maxCapacity": "2e1",
+          "/currentBookingCount": "7e0",
+          "/lastQueueNumber": "7e0"
+        }
+      }
+    },
+    {
+      "id": "PROBE-nested",
+      "name": "PROBE-nested nested request, items, nulls and JSON numbers",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/6 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "GOOGLE-empty",
+      "name": "GOOGLE-empty controlled Google DTO rejection",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/auth/google could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "GOOGLE-malformed",
+      "name": "GOOGLE-malformed controlled malformed token, no external OAuth",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/auth/google could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "PROBE-change-password",
+      "name": "PROBE-change-password anonymous method guard with valid DTO",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/auth/change-password could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "PROBE-change-password-empty",
+      "name": "PROBE-change-password-empty validation precedes anonymous method guard",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/auth/change-password could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "PROBE-query-conversion",
+      "name": "PROBE-query-conversion query conversion exception",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Method parameter 'date': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [not-a-date]",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnZGF0ZSc6IEZhaWxlZCB0byBjb252ZXJ0IHZhbHVlIG9mIHR5cGUgJ2phdmEubGFuZy5TdHJpbmcnIHRvIHJlcXVpcmVkIHR5cGUgJ2phdmEudGltZS5Mb2NhbERhdGUnOyBGYWlsZWQgdG8gY29udmVydCBmcm9tIHR5cGUgW2phdmEubGFuZy5TdHJpbmddIHRvIHR5cGUgW0Bvcmcuc3ByaW5nZnJhbWV3b3JrLmZvcm1hdC5hbm5vdGF0aW9uLkRhdGVUaW1lRm9ybWF0IGphdmEudGltZS5Mb2NhbERhdGVdIGZvciB2YWx1ZSBbbm90LWEtZGF0ZV0="
+      }
+    },
+    {
+      "id": "PROBE-path-conversion",
+      "name": "PROBE-path-conversion path conversion exception",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"not-a-number\"",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnaWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJub3QtYS1udW1iZXIi"
+      }
+    },
+    {
+      "id": "PROBE-missing-query",
+      "name": "PROBE-missing-query missing required query parameter",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/auth/register/verification-email could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "PROBE-admin-mr",
+      "name": "PROBE-admin-mr ADMIN without patient profile",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "PROBE-admin-pr",
+      "name": "PROBE-admin-pr ADMIN without patient profile",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/prescriptions could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "PROBE-admin-payment",
+      "name": "PROBE-admin-payment ADMIN without patient profile",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/payment-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "PROBE-admin-no-technician",
+      "name": "PROBE-admin-no-technician ADMIN authority excludes role",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/technicians/me could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "PROBE-admin-no-pharmacist",
+      "name": "PROBE-admin-no-pharmacist ADMIN authority excludes role",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/pharmacists/me could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "PROBE-public-medical-records",
+      "name": "PROBE-public-medical-records public Payment webhook",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/payment-records/medical-records/sepay/webhook could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "PROBE-public-prescriptions",
+      "name": "PROBE-public-prescriptions public Payment webhook",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/payment-records/prescriptions/sepay/webhook could not be found."
+        },
+        "numbers": {}
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "PROBE-doctor-boolean",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "PROBE-doctor-boolean",
+      "assertion": "Jackson key pinned from live Java baseline",
+      "message": "expected { Object (message) } to have property 'active'"
+    },
+    {
+      "id": "PROBE-doctor-reactivation",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "PROBE-nested",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "PROBE-nested",
+      "assertion": "exact nested keys",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "GOOGLE-empty",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "GOOGLE-empty",
+      "assertion": "Google field validation",
+      "message": "expected { Object (message) } to have property 'idToken'"
+    },
+    {
+      "id": "GOOGLE-malformed",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "GOOGLE-malformed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "GOOGLE-malformed",
+      "assertion": "Google verification rejected",
+      "message": "expected '{\\n    \"message\": \"The route api/auth…' to include 'Google token'"
+    },
+    {
+      "id": "PROBE-change-password",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "PROBE-change-password",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "PROBE-change-password-empty",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "PROBE-missing-query",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "PROBE-missing-query",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "PROBE-admin-mr",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "PROBE-admin-mr",
+      "assertion": "exact error message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Patient profile not found for account…'"
+    },
+    {
+      "id": "PROBE-admin-pr",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "PROBE-admin-pr",
+      "assertion": "exact error message",
+      "message": "expected '{\\n    \"message\": \"The route api/pres…' to deeply equal 'Patient profile not found for account…'"
+    },
+    {
+      "id": "PROBE-admin-payment",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "PROBE-admin-payment",
+      "assertion": "exact error message",
+      "message": "expected '{\\n    \"message\": \"The route api/paym…' to deeply equal 'Patient profile not found for account…'"
+    },
+    {
+      "id": "PROBE-admin-no-technician",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "PROBE-admin-no-technician",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "PROBE-admin-no-technician",
+      "assertion": "exact error message",
+      "message": "expected '{\\n    \"message\": \"The route api/tech…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "PROBE-admin-no-pharmacist",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "PROBE-admin-no-pharmacist",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "PROBE-admin-no-pharmacist",
+      "assertion": "exact error message",
+      "message": "expected '{\\n    \"message\": \"The route api/phar…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "PROBE-public-medical-records",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "PROBE-public-medical-records",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "PROBE-public-prescriptions",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "PROBE-public-prescriptions",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    }
+  ],
+  "transportErrors": []
+}

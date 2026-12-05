@@ -1,0 +1,535 @@
+{
+  "info": {
+    "name": "Issue 18 runtime probes",
+    "description": "Baseline b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8; synthetic fixture issue18-v2. Full collections: #19/#20.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!/^https?:\\/\\/(127\\.0\\.0\\.1|localhost|\\[::1\\])(?::\\d+)?$/.test(pm.environment.get('baseUrl') || '')) throw new Error('Loopback test origin required');",
+          "if (pm.environment.get('fixtureVersion') !== 'issue18-v2' || pm.environment.get('fixtureReady') !== 'true') throw new Error('Seed fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "PROBE-doctor-boolean Jackson boolean key",
+      "id": "PROBE-doctor-boolean",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctors/{{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });",
+              "pm.test('Jackson key pinned from live Java baseline', function () { const b=pm.response.json(); pm.expect(b).to.have.property('active',true); pm.expect(b).not.to.have.property('isActive'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-doctor-reactivation readOnly getById with inactive doctor",
+      "id": "PROBE-doctor-reactivation",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctors/{{doctorInactive}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-fraction LocalDateTime fraction from fixed fixture",
+      "id": "PROBE-fraction",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-nested nested request, items, nulls and JSON numbers",
+      "id": "PROBE-nested",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{labRequest2}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });",
+              "pm.test('exact nested keys',()=>{const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.data).to.have.all.keys('labTestRequestId','medRecordId','requestCode','status','paymentStatus','totalPrice','note','createdAt','updatedAt','paidAt','patientName','items');pm.expect(b.data.note).to.eql(null);pm.expect(b.data.updatedAt).to.eql(null);pm.expect(b.data.totalPrice).to.be.a('number');pm.expect(b.data.items).to.have.length(1);pm.expect(b.data.items[0]).to.have.all.keys('labTestId','labTestName','snapshotPrice');pm.expect(b.data.items[0].snapshotPrice).to.eql(30000);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GOOGLE-empty controlled Google DTO rejection",
+      "id": "GOOGLE-empty",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/google",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"idToken\":\"\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(400); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });",
+              "pm.test('Google field validation',()=>pm.expect(pm.response.json()).to.have.property('idToken'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GOOGLE-malformed controlled malformed token, no external OAuth",
+      "id": "GOOGLE-malformed",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/google",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"idToken\":\"contract18-malformed-not-a-jwt\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(400); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('Google verification rejected',()=>pm.expect(pm.response.text()).to.include('Google token'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-change-password anonymous method guard with valid DTO",
+      "id": "PROBE-change-password",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/change-password",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"oldPassword\":\"Oldpass123!\",\"newPassword\":\"Newpass123!\",\"confirmNewPassword\":\"Newpass123!\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(403); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-change-password-empty validation precedes anonymous method guard",
+      "id": "PROBE-change-password-empty",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/change-password",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(400); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-query-conversion query conversion exception",
+      "id": "PROBE-query-conversion",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?date=not-a-date",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(500); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-path-conversion path conversion exception",
+      "id": "PROBE-path-conversion",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/not-a-number",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(500); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-missing-query missing required query parameter",
+      "id": "PROBE-missing-query",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/register/verification-email",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(500); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-admin-mr ADMIN without patient profile",
+      "id": "PROBE-admin-mr",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(404); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"Patient profile not found for account: admin@contract18.test\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-admin-pr ADMIN without patient profile",
+      "id": "PROBE-admin-pr",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/prescriptions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(404); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"Patient profile not found for account: admin@contract18.test\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-admin-payment ADMIN without patient profile",
+      "id": "PROBE-admin-payment",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payment-records",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(404); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"Patient profile not found for account: admin@contract18.test\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-admin-no-technician ADMIN authority excludes role",
+      "id": "PROBE-admin-no-technician",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/technicians/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(403); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-admin-no-pharmacist ADMIN authority excludes role",
+      "id": "PROBE-admin-no-pharmacist",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/pharmacists/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(403); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });",
+              "pm.test('exact error message', function () { pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-public-medical-records public Payment webhook",
+      "id": "PROBE-public-medical-records",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/medical-records/sepay/webhook",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(400); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PROBE-public-prescriptions public Payment webhook",
+      "id": "PROBE-public-prescriptions",
+      "description": "Issue #18 bootstrap probe; not full endpoint acceptance.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/prescriptions/sepay/webhook",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(400); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
