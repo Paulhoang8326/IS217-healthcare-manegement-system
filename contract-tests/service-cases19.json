@@ -2173,7 +2173,7 @@
       "save": null,
       "volatile": [],
       "pdf": {
-        "fixture": "a.pdf",
+        "fixture": "original.pdf",
         "bytes": 329,
         "sha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
         "requestAlias": "sReq_page_0"
@@ -2204,7 +2204,7 @@
       "save": null,
       "volatile": [],
       "pdf": {
-        "fixture": "a.pdf",
+        "fixture": "original.pdf",
         "bytes": 329,
         "sha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
         "requestAlias": "sReq_page_0"
@@ -2235,7 +2235,7 @@
       "save": null,
       "volatile": [],
       "pdf": {
-        "fixture": "a.pdf",
+        "fixture": "original.pdf",
         "bytes": 329,
         "sha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b",
         "requestAlias": "sPdfUnknown"
@@ -2266,7 +2266,7 @@
       "save": null,
       "volatile": [],
       "pdf": {
-        "fixture": "b.pdf",
+        "fixture": "replacement.pdf",
         "bytes": 329,
         "sha256": "b552ef7e88b05f6f24dbb9e83078a51ec2961b922d64dde6a83ae692cd0a8fdc",
         "requestAlias": "sPdfUnknown"
@@ -2350,11 +2350,11 @@
     }
   ],
   "pdfFixtures": {
-    "a.pdf": {
+    "original.pdf": {
       "bytes": 329,
       "sha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b"
     },
-    "b.pdf": {
+    "replacement.pdf": {
       "bytes": 329,
       "sha256": "b552ef7e88b05f6f24dbb9e83078a51ec2961b922d64dde6a83ae692cd0a8fdc"
     },

@@ -36,7 +36,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": "fixtures/lab19/a.pdf",
+              "src": "fixtures/lab19/original.pdf",
               "contentType": "application/pdf"
             }
           ]
@@ -76,7 +76,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": "fixtures/lab19/a.pdf",
+              "src": "fixtures/lab19/original.pdf",
               "contentType": "application/pdf"
             }
           ]
@@ -115,7 +115,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": "fixtures/lab19/a.pdf",
+              "src": "fixtures/lab19/original.pdf",
               "contentType": "application/pdf"
             }
           ]
@@ -154,7 +154,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": "fixtures/lab19/a.pdf",
+              "src": "fixtures/lab19/original.pdf",
               "contentType": "application/pdf"
             }
           ]
@@ -193,7 +193,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": "fixtures/lab19/a.pdf",
+              "src": "fixtures/lab19/original.pdf",
               "contentType": "application/pdf"
             }
           ]
@@ -233,7 +233,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": "fixtures/lab19/a.pdf",
+              "src": "fixtures/lab19/original.pdf",
               "contentType": "application/pdf"
             }
           ]
@@ -272,7 +272,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": "fixtures/lab19/a.pdf",
+              "src": "fixtures/lab19/original.pdf",
               "contentType": "application/pdf"
             }
           ]
@@ -306,7 +306,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": "fixtures/lab19/a.pdf",
+              "src": "fixtures/lab19/original.pdf",
               "contentType": "application/pdf"
             }
           ]
@@ -615,7 +615,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": "fixtures/lab19/a.pdf",
+              "src": "fixtures/lab19/original.pdf",
               "contentType": "application/pdf"
             }
           ]
@@ -683,7 +683,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": "fixtures/lab19/b.pdf",
+              "src": "fixtures/lab19/replacement.pdf",
               "contentType": "application/pdf"
             }
           ]
@@ -750,7 +750,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": "fixtures/lab19/a.pdf",
+              "src": "fixtures/lab19/original.pdf",
               "contentType": "application/pdf"
             }
           ]
@@ -818,7 +818,7 @@
             {
               "key": "file",
               "type": "file",
-              "src": "fixtures/lab19/b.pdf",
+              "src": "fixtures/lab19/replacement.pdf",
               "contentType": "application/pdf"
             }
           ]

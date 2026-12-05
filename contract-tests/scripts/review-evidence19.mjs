@@ -8,6 +8,7 @@ import {prepareServiceReport19} from './compare-service19.mjs';
 import {prepareAdmissionReport19} from './compare-admission19.mjs';
 import {revenuePolicy19} from './compare-revenue19.mjs';
 import {verifyRevenueBodies19} from './verify-revenue19.mjs';
+import {capturedCollection19} from './captured-collection19.mjs';
 
 export function compareEvidence19(suite,manifest,java,local){
   const prepare=['scheduling','appointment'].includes(suite)?prepareComparison19:suite.startsWith('medical-record')?prepareMedical19:suite.startsWith('lab-')?prepareLabReport19:suite.startsWith('service-')?prepareServiceReport19:suite==='admission'?prepareAdmissionReport19:null;
@@ -41,6 +42,7 @@ export function validateState19(state,http,manifest,suite,acceptance){
   assert.equal(acceptance.pass,httpPass&&state.pass&&acceptance.files?.pass!==false);
 }
 export function validateSuiteEvidence19({suite,manifest,collectionText,java,local,javaState,localState,javaAcceptance,localAcceptance,comparison}){
+  collectionText=capturedCollection19(suite,collectionText,java.metadata.collectionHash);
   const collection=JSON.parse(collectionText),specs=manifest.cases.filter(c=>c.suite===suite),ids=specs.map(c=>c.id);assert.ok(ids.length);assert.equal(new Set(ids).size,ids.length);assert.deepStrictEqual(collection.item.map(c=>c.id),ids);
   const events=[...(collection.event??[]),...collection.item.flatMap(i=>i.event??[])];for(const e of events)new Function(e.script.exec.join('\n'));
   const tests=(events.filter(e=>e.listen==='test').flatMap(e=>e.script.exec).join('\n').match(/pm\.test\(/g)??[]).length;assert.ok(tests>ids.length,'Requests require executable semantic assertions');

@@ -22,7 +22,7 @@ export async function seedService19(target){
     for(const [key,v]of Object.entries({...a,...servicePdfIDs,sv19FixtureVersion:serviceFixtureVersion})){const e=env.values.find(x=>x.key===key);if(e)e.value=String(v);else env.values.push({key,value:String(v),enabled:true});}
     writeJson(path.join(root,'env',`${target}.json`),env);
     writeJson(path.join(runtime,`${target}.fixture-state.json`),{...state,aliases:{...a,...servicePdfIDs},extensionVersion:serviceFixtureVersion,manifestHash:hash(state.manifestHash+JSON.stringify(rows)+JSON.stringify(servicePdfIDs))});
-    writeJson(path.join(root,'reports',`${target}-service-fixture19.json`),{target,source:'live-database-readback',rows:rows.length,declaredValuesChecked:checked,extensionVersion:serviceFixtureVersion,pass:true});
+    writeJson(path.join(root,'reports',`${target}-service-fixture-verification.json`),{target,source:'live-database-readback',rows:rows.length,declaredValuesChecked:checked,extensionVersion:serviceFixtureVersion,pass:true});
     console.log(`#19 MedicalService ${target}: ${rows.length} additive rows, ${checked} values verified.`);
   }catch(e){await db.rollback();throw e;}finally{await db.close();}
 }

@@ -103,6 +103,26 @@ backend đúng audience rồi mới chạy riêng valid-token smoke; không đư
 
 ## Bàn giao, artifact và dừng môi trường
 
+### Tên fixture và evidence
+
+- `fixtures/` chứa đầu vào tổng hợp. Trong `lab19/` và `service19/`,
+  `original.pdf` là bản upload đầu tiên, `replacement.pdf` là bản ghi đè;
+  `empty.pdf` và `not-pdf.bin` giữ vai trò kiểm tra file rỗng/sai định dạng.
+- `<target>-<module>-fixture-verification.json` là báo cáo kiểm tra dữ liệu đã
+  seed/readback, không phải dữ liệu đầu vào. Ví dụ:
+  `java-scheduling-appointment-fixture-verification.json`.
+- `<target>` luôn theo env: `java` = Java/Oracle, `local` = PHP/MySQL. Quy ước này
+  áp dụng cho cả report và evidence, không đổi tên env hoặc metadata target.
+- `reports/` là kết quả chạy cục bộ; `evidence/` là bản xuất đã kiểm tra để bàn giao.
+  Đổi tên file không tạo một lượt chạy HTTP mới và không xác nhận parity mới.
+- Hai file `lab-pdf.capture.postman_collection.json` và
+  `service-pdf.capture.postman_collection.json` trong evidence giữ nguyên collection
+  đã dùng để thu response lịch sử. Hash/thời gian/payload của capture giữ nguyên.
+  Audit kiểm tra hash bản lưu, rồi chỉ cho phép hai đường dẫn upload
+  `a.pdf` → `original.pdf`, `b.pdf` → `replacement.pdf` khác collection hiện tại;
+  mọi thay đổi request/assertion khác đều cần capture mới. Sau replay mới, hash
+  collection hiện tại phải khớp trực tiếp như trước.
+
 evidence/STATUS.md ghi từng kết quả pass/fail/blocked. coverage.json phân biệt case
 đã gửi request với nghiệm thu endpoint; danh sách chưa chạy vẫn thuộc #19/#20.
 PHP thiếu endpoint hoặc khác contract được ghi mismatch, không sửa ngoài #18.

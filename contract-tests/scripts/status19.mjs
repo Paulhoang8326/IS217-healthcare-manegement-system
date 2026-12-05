@@ -52,7 +52,7 @@ export function status19() {
   for(const target of ['java','local'])for(const [key,value]of Object.entries(environmentValues(readJson(path.join(root,'env',`${target}.json`)))))if(/token|secret|password/i.test(key))secrets.push(value);
   const files=['framework-tests.json','framework-tests.tap','issue19-status.json',...suites.flatMap(s=>[
     `java-${s}.json`,`local-${s}.json`,`java-${s}-state19.json`,`local-${s}-state19.json`,`java-${s}-acceptance19.json`,`local-${s}-acceptance19.json`,`comparison19-${s}.json`,
-  ]),'java-fixture19.json','local-fixture19.json'];
+  ]),'java-scheduling-appointment-fixture-verification.json','local-scheduling-appointment-fixture-verification.json'];
   if(fs.existsSync(path.join(root,'reports','issue19-exit-codes.json')))files.push('issue19-exit-codes.json');
   for(const name of files) {
     const content=fs.readFileSync(path.join(root,'reports',name),'utf8');

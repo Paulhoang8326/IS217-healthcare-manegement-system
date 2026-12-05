@@ -46,7 +46,7 @@ export async function seedMedical19(target) {
     writeJson(path.join(root,'env',`${target}.json`),env);
     writeJson(path.join(runtime,`${target}.fixture-state.json`),{...state,aliases,extensionVersion:mrFixtureVersion,manifestHash:hash(state.manifestHash+JSON.stringify(scenarioMedical19()))});
     writeJson(path.join(runtime,`${target}.aliases.json`),aliases);
-    writeJson(path.join(root,'reports',`${target}-medical-record-fixture19.json`),{target,extensionVersion:mrFixtureVersion,rows:rows.length,declaredValuesChecked:checked,pass:true});
+    writeJson(path.join(root,'reports',`${target}-medical-record-fixture-verification.json`),{target,extensionVersion:mrFixtureVersion,rows:rows.length,declaredValuesChecked:checked,pass:true});
     console.log(`#19 MedicalRecord ${target}: ${rows.length} extension rows, ${checked} values verified.`);
   }catch(error){await db.rollback();throw error;}finally{await db.close();}
 }

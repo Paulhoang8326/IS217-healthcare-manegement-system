@@ -23,7 +23,7 @@ export function serviceRoleAllowed19(ep,role){return ep===177?['ADMIN','DOCTOR']
 export function buildService19(){
   const dir=path.join(root,'fixtures','service19');fs.mkdirSync(dir,{recursive:true});
   const original=fs.readFileSync(path.join(root,'fixtures','probe.pdf'));
-  const binaries={'a.pdf':original,'b.pdf':Buffer.from(original.toString('ascii').replace('%PDF-1.4','%PDF-1.5'),'ascii'),'not-pdf.bin':Buffer.from([0,255,1,128,13,10,76,65,66,49,57]),'empty.pdf':Buffer.alloc(0)};
+  const binaries={'original.pdf':original,'replacement.pdf':Buffer.from(original.toString('ascii').replace('%PDF-1.4','%PDF-1.5'),'ascii'),'not-pdf.bin':Buffer.from([0,255,1,128,13,10,76,65,66,49,57]),'empty.pdf':Buffer.alloc(0)};
   for(const [name,b]of Object.entries(binaries))fs.writeFileSync(path.join(dir,name),b);
   const suites={'service-request-result':[],'service-pdf':[]},cases=[];
   function add(ep,suffix,o={}){
@@ -48,10 +48,10 @@ export function buildService19(){
     const allowed=role=>serviceRoleAllowed19(ep,role);
     for(const role of roles){
       const ok=allowed(role),list=[178].includes(ep),status=!ok?403:list||ep===183?200:404;
-      add(ep,`role-${role}`,{token:`token${role}`,body:guardBodies[ep],...(ep===178?{url:'/api/medical-service-requests?size=1000&sort=medServiceRequestId,asc'}:{}),...(ep===183?{id:'{{sPdfRole}}',file:'a.pdf'}:{}),...(ep===184?{id:'{{sPdfMissing}}'}:{}),status,type:ok&&ep===184?'empty':status<300?'json':'text',text:!ok?denied:status===404?(ep===177?'Medical Record not found with id: 2140000002':ep===185?'Medical Service Result not found with id: 2140000002':ep===182?'Medical Service Result not found for request id: 2140000002':ep===184?undefined:'Medical Service Request not found with id: 2140000002'):undefined,
+      add(ep,`role-${role}`,{token:`token${role}`,body:guardBodies[ep],...(ep===178?{url:'/api/medical-service-requests?size=1000&sort=medServiceRequestId,asc'}:{}),...(ep===183?{id:'{{sPdfRole}}',file:'original.pdf'}:{}),...(ep===184?{id:'{{sPdfMissing}}'}:{}),status,type:ok&&ep===184?'empty':status<300?'json':'text',text:!ok?denied:status===404?(ep===177?'Medical Record not found with id: 2140000002':ep===185?'Medical Service Result not found with id: 2140000002':ep===182?'Medical Service Result not found for request id: 2140000002':ep===184?undefined:'Medical Service Request not found with id: 2140000002'):undefined,
         tests:ok&&list?[wrapper,...(ep===178?[pageShape]:[test('missing MR returns list',"pm.expect(pm.response.json().data).to.eql([]);")])]:ok&&ep===183?[wrapper,test('upload success',"pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');")]:[],category:'role'});
     }
-    add(ep,'anonymous',{token:false,body:guardBodies[ep],...(ep===183?{id:'{{sPdfRole}}',file:'a.pdf'}:{}),...(ep===184?{id:'{{sPdfMissing}}'}:{}),status:401,text:'Missing Authorization Bearer token',category:'role'});
+    add(ep,'anonymous',{token:false,body:guardBodies[ep],...(ep===183?{id:'{{sPdfRole}}',file:'original.pdf'}:{}),...(ep===184?{id:'{{sPdfMissing}}'}:{}),status:401,text:'Missing Authorization Bearer token',category:'role'});
   }
   const bodies={177:{medRecordId:'@sMR_create',medServiceIds:['@service']},180:{status:'SAMPLE_COLLECTED'},181:{resultData:'Synthetic result'},185:{resultData:'Synthetic result'}};
   for(const ep of [177,180,181,185]){
@@ -121,10 +121,10 @@ export function buildService19(){
   const up=(suffix,id,file,o={})=>add(183,suffix,{id,file,token:'tokenTECHNICIAN',tests:[wrapper,test('exact upload payload',"pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');")],...o});
   const down=(suffix,id,file)=>add(184,suffix,{id,type:'pdf',pdf:file,token:'tokenPATIENT'});
   add(184,'missing-file-empty-404',{id:'{{sPdfMissing}}',type:'empty',status:404});
-  up('existing-request','{{sReq_page_0}}','a.pdf');down('download-existing','{{sReq_page_0}}','a.pdf');
-  up('denied-overwrite','{{sReq_page_0}}','b.pdf',{token:'tokenPATIENT',status:403,text:denied,tests:[]});down('denied-upload-preserves-bytes','{{sReq_page_0}}','a.pdf');
-  up('unknown-request','{{sPdfUnknown}}','a.pdf');down('download-unknown','{{sPdfUnknown}}','a.pdf');
-  up('overwrite','{{sPdfUnknown}}','b.pdf');down('download-overwritten','{{sPdfUnknown}}','b.pdf');
+  up('existing-request','{{sReq_page_0}}','original.pdf');down('download-existing','{{sReq_page_0}}','original.pdf');
+  up('denied-overwrite','{{sReq_page_0}}','replacement.pdf',{token:'tokenPATIENT',status:403,text:denied,tests:[]});down('denied-upload-preserves-bytes','{{sReq_page_0}}','original.pdf');
+  up('unknown-request','{{sPdfUnknown}}','original.pdf');down('download-unknown','{{sPdfUnknown}}','original.pdf');
+  up('overwrite','{{sPdfUnknown}}','replacement.pdf');down('download-overwritten','{{sPdfUnknown}}','replacement.pdf');
   up('non-pdf-bytes-and-extension','{{sPdfBinary}}','not-pdf.bin');down('download-non-pdf-as-pdf','{{sPdfBinary}}','not-pdf.bin');
   up('empty-file','{{sPdfEmpty}}','empty.pdf');down('download-empty-file','{{sPdfEmpty}}','empty.pdf');
   add(183,'missing-multipart-file',{id:'{{sPdfUnknown}}',missingPart:true,token:'tokenTECHNICIAN',status:500,prefix:true});
