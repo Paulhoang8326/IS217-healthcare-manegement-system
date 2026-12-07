@@ -1,0 +1,3956 @@
+{
+  "metadata": {
+    "target": "local",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "458dfd194ec28e682e4bbd9cb45376d863ed2a9debe88eec7bc0b25718867b5b",
+    "collectionHash": "3026738585944c440302a64649aa9a85357a3d6ed1a77beb4f96194290f9762a",
+    "startedAt": "2026-12-03T09:07:27.543Z",
+    "finishedAt": "2026-12-03T09:08:06.773Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-03T09:07:25.725Z",
+    "assertions": 396,
+    "assertionFailures": 328,
+    "transportErrors": 0,
+    "runtimeFailures": 328,
+    "expectedCaseIds": [
+      "MR19-161-role-ADMIN",
+      "MR19-161-role-DOCTOR",
+      "MR19-161-role-PATIENT",
+      "MR19-161-role-RECEPTIONIST",
+      "MR19-161-role-TECHNICIAN",
+      "MR19-161-role-PHARMACIST",
+      "MR19-161-role-ACCOUNTANT",
+      "MR19-161-anonymous",
+      "MR19-162-role-ADMIN",
+      "MR19-162-role-DOCTOR",
+      "MR19-162-role-PATIENT",
+      "MR19-162-role-RECEPTIONIST",
+      "MR19-162-role-TECHNICIAN",
+      "MR19-162-role-PHARMACIST",
+      "MR19-162-role-ACCOUNTANT",
+      "MR19-162-anonymous",
+      "MR19-163-role-ADMIN",
+      "MR19-163-role-DOCTOR",
+      "MR19-163-role-PATIENT",
+      "MR19-163-role-RECEPTIONIST",
+      "MR19-163-role-TECHNICIAN",
+      "MR19-163-role-PHARMACIST",
+      "MR19-163-role-ACCOUNTANT",
+      "MR19-163-anonymous",
+      "MR19-164-role-ADMIN",
+      "MR19-164-role-DOCTOR",
+      "MR19-164-role-PATIENT",
+      "MR19-164-role-RECEPTIONIST",
+      "MR19-164-role-TECHNICIAN",
+      "MR19-164-role-PHARMACIST",
+      "MR19-164-role-ACCOUNTANT",
+      "MR19-164-anonymous",
+      "MR19-165-role-ADMIN",
+      "MR19-165-role-DOCTOR",
+      "MR19-165-role-PATIENT",
+      "MR19-165-role-RECEPTIONIST",
+      "MR19-165-role-TECHNICIAN",
+      "MR19-165-role-PHARMACIST",
+      "MR19-165-role-ACCOUNTANT",
+      "MR19-165-anonymous",
+      "MR19-166-role-ADMIN",
+      "MR19-166-role-DOCTOR",
+      "MR19-166-role-PATIENT",
+      "MR19-166-role-RECEPTIONIST",
+      "MR19-166-role-TECHNICIAN",
+      "MR19-166-role-PHARMACIST",
+      "MR19-166-role-ACCOUNTANT",
+      "MR19-166-anonymous",
+      "MR19-161-required",
+      "MR19-161-malformed",
+      "MR19-161-wrong-type",
+      "MR19-161-array-body",
+      "MR19-161-diagnosis-long",
+      "MR19-164-required",
+      "MR19-164-malformed",
+      "MR19-164-wrong-type",
+      "MR19-164-array-body",
+      "MR19-164-diagnosis-long",
+      "MR19-161-blank",
+      "MR19-164-enum-invalid",
+      "MR19-161-parse--api-medical-records-from-appointment-not-id",
+      "MR19-162-parse--api-medical-records-not-id",
+      "MR19-163-parse--api-medical-records-date",
+      "MR19-163-parse--api-medical-records-status",
+      "MR19-163-parse--api-medical-records-doctorId",
+      "MR19-161-state",
+      "MR19-161-duplicate",
+      "MR19-161-other-doctor",
+      "MR19-162-patient-cross-owner",
+      "MR19-162-doctor-cross-owner",
+      "MR19-163-patient-scoped",
+      "MR19-163-patient-filter-denied",
+      "MR19-163-filter-date-boundaries",
+      "MR19-163-filter-doctor",
+      "MR19-163-filter-AND",
+      "MR19-163-filter-empty",
+      "MR19-163-combined",
+      "MR19-163-doctor-can-list-other-doctor",
+      "MR19-161-create-doctor",
+      "MR19-161-create-admin",
+      "MR19-161-create-repeat",
+      "MR19-164-other-owner-before-version",
+      "MR19-164-locked-before-version",
+      "MR19-164-stale--1",
+      "MR19-164-stale-1",
+      "MR19-164-stale-99",
+      "MR19-164-edit-with-pending-request",
+      "MR19-164-stale-after-success",
+      "MR19-162-version-read-after-update",
+      "MR19-164-null-noop",
+      "MR19-164-auto-complete-draft",
+      "MR19-164-auto-complete-inprogress",
+      "MR19-164-auto-complete-missing-invoice",
+      "MR19-164-completed-editable",
+      "MR19-165-state-completeCompleted",
+      "MR19-165-state-completeLocked",
+      "MR19-165-state-completeLabPending",
+      "MR19-165-state-completeServicePending",
+      "MR19-165-state-completeMixed",
+      "MR19-165-complete-completeDraftEmpty",
+      "MR19-165-complete-completeProgressEmpty",
+      "MR19-165-complete-completeAptAlreadyDone",
+      "MR19-165-complete-completeLabDone",
+      "MR19-165-complete-completeServiceDone",
+      "MR19-165-complete-completeBothDone",
+      "MR19-166-state-lockDraft",
+      "MR19-166-state-lockProgress",
+      "MR19-166-state-lockLocked",
+      "MR19-166-lock-completed",
+      "MR19-166-lock-repeat",
+      "MR19-164-edit-after-lock"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 192,
+    "accountADMIN": 300,
+    "roleDOCTOR": 193,
+    "accountDOCTOR": 301,
+    "rolePATIENT": 194,
+    "accountPATIENT": 302,
+    "roleRECEPTIONIST": 195,
+    "accountRECEPTIONIST": 303,
+    "roleTECHNICIAN": 196,
+    "accountTECHNICIAN": 304,
+    "rolePHARMACIST": 197,
+    "accountPHARMACIST": 305,
+    "roleACCOUNTANT": 198,
+    "accountACCOUNTANT": 306,
+    "accountVerify": 307,
+    "profileADMIN": 28,
+    "profileRECEPTIONIST": 28,
+    "profileTECHNICIAN": 28,
+    "profilePHARMACIST": 28,
+    "profileACCOUNTANT": 28,
+    "specialtyActive": 55,
+    "specialtyInactive": 56,
+    "doctor": 95,
+    "inactiveAccount": 308,
+    "doctorInactive": 96,
+    "patient": 425,
+    "patientWalkIn": 426,
+    "patientInactive": 427,
+    "insurance": 28,
+    "branch": 28,
+    "roomType": 28,
+    "room": 38,
+    "bed": 92,
+    "fee": 63,
+    "feeInactive": 64,
+    "schedule": 116,
+    "scheduleLastSlot": 117,
+    "appointmentonline": 1367,
+    "appointmentwalkIn": 1368,
+    "patientdraft": 428,
+    "appointmentdraft": 1369,
+    "recorddraft": 1112,
+    "patientinProgress": 429,
+    "appointmentinProgress": 1370,
+    "recordinProgress": 1113,
+    "patientcompleted": 430,
+    "appointmentcompleted": 1371,
+    "recordcompleted": 1114,
+    "patientlocked": 431,
+    "appointmentlocked": 1372,
+    "recordlocked": 1115,
+    "patientadmission": 432,
+    "appointmentadmission": 1373,
+    "recordadmission": 1116,
+    "lab": 46,
+    "service": 40,
+    "labRequest0": 442,
+    "serviceRequest0": 312,
+    "labRequest1": 443,
+    "serviceRequest1": 313,
+    "labRequest2": 444,
+    "serviceRequest2": 314,
+    "labResult": 126,
+    "serviceResult": 102,
+    "medicine": 28,
+    "lot0": 109,
+    "lot1": 110,
+    "lot2": 111,
+    "prescription0": 55,
+    "prescriptionDetail0": 55,
+    "prescription1": 56,
+    "prescriptionDetail1": 56,
+    "admission": 82,
+    "vitals": 36,
+    "invoiceAppointment": 1366,
+    "transactioninvoiceAppointment": 364,
+    "invoiceMR": 1367,
+    "transactioninvoiceMR": 365,
+    "invoicePR": 1368,
+    "transactioninvoicePR": 366,
+    "reportAfterBoundary": 367,
+    "reportFailed": 368,
+    "invoiceOnline": 1369,
+    "invoicePRUnpaid": 1370,
+    "invoiceMRdraft": 1371,
+    "invoiceMRinProgress": 1372,
+    "invoiceMRlocked": 1373,
+    "invoiceMRadmission": 1374,
+    "transactionMRPartial": 369,
+    "invoiceAPTdraft": 1375,
+    "transactionAPTdraft": 370,
+    "invoiceAPTinProgress": 1376,
+    "transactionAPTinProgress": 371,
+    "invoiceAPTcompleted": 1377,
+    "transactionAPTcompleted": 372,
+    "invoiceAPTlocked": 1378,
+    "transactionAPTlocked": 373,
+    "invoiceAPTadmission": 1379,
+    "transactionAPTadmission": 374,
+    "mAccountDoctor2": 309,
+    "mDoctor2": 97,
+    "mAccountPatient2": 310,
+    "mPatient2": 433,
+    "mSchedule2": 118,
+    "mApt_detailDraft": 1374,
+    "mMR_detailDraft": 1117,
+    "mInvoice_detailDraft": 1380,
+    "mApt_updateDraftEmpty": 1375,
+    "mMR_updateDraftEmpty": 1118,
+    "mInvoice_updateDraftEmpty": 1381,
+    "mApt_completeDraftEmpty": 1376,
+    "mMR_completeDraftEmpty": 1119,
+    "mInvoice_completeDraftEmpty": 1382,
+    "mApt_completeAptAlreadyDone": 1377,
+    "mMR_completeAptAlreadyDone": 1120,
+    "mInvoice_completeAptAlreadyDone": 1383,
+    "mApt_lockDraft": 1378,
+    "mMR_lockDraft": 1121,
+    "mInvoice_lockDraft": 1384,
+    "mApt_patientOwned": 1379,
+    "mMR_patientOwned": 1122,
+    "mInvoice_patientOwned": 1385,
+    "mApt_patientOther": 1380,
+    "mMR_patientOther": 1123,
+    "mInvoice_patientOther": 1386,
+    "mApt_autoNoInvoice": 1381,
+    "mMR_autoNoInvoice": 1124,
+    "mApt_detailCompleted": 1382,
+    "mMR_detailCompleted": 1125,
+    "mInvoice_detailCompleted": 1387,
+    "mApt_detailLocked": 1383,
+    "mMR_detailLocked": 1126,
+    "mInvoice_detailLocked": 1388,
+    "mApt_updateProgressEmpty": 1384,
+    "mMR_updateProgressEmpty": 1127,
+    "mInvoice_updateProgressEmpty": 1389,
+    "mApt_updateCompleted": 1385,
+    "mMR_updateCompleted": 1128,
+    "mInvoice_updateCompleted": 1390,
+    "mApt_updateLocked": 1386,
+    "mMR_updateLocked": 1129,
+    "mInvoice_updateLocked": 1391,
+    "mApt_updateOtherDoctor": 1387,
+    "mMR_updateOtherDoctor": 1130,
+    "mInvoice_updateOtherDoctor": 1392,
+    "mApt_updateNotes": 1388,
+    "mMR_updateNotes": 1131,
+    "mInvoice_updateNotes": 1393,
+    "mReq_updateNotes_lab": 445,
+    "mApt_completeProgressEmpty": 1389,
+    "mMR_completeProgressEmpty": 1132,
+    "mInvoice_completeProgressEmpty": 1394,
+    "mApt_completeCompleted": 1390,
+    "mMR_completeCompleted": 1133,
+    "mInvoice_completeCompleted": 1395,
+    "mApt_completeLocked": 1391,
+    "mMR_completeLocked": 1134,
+    "mInvoice_completeLocked": 1396,
+    "mApt_completeLabPending": 1392,
+    "mMR_completeLabPending": 1135,
+    "mInvoice_completeLabPending": 1397,
+    "mReq_completeLabPending_lab": 446,
+    "mApt_completeServicePending": 1393,
+    "mMR_completeServicePending": 1136,
+    "mInvoice_completeServicePending": 1398,
+    "mReq_completeServicePending_service": 315,
+    "mApt_completeMixed": 1394,
+    "mMR_completeMixed": 1137,
+    "mInvoice_completeMixed": 1399,
+    "mReq_completeMixed_lab": 447,
+    "mResult_completeMixed_lab": 127,
+    "mReq_completeMixed_service": 316,
+    "mApt_completeLabDone": 1395,
+    "mMR_completeLabDone": 1138,
+    "mInvoice_completeLabDone": 1400,
+    "mReq_completeLabDone_lab": 448,
+    "mResult_completeLabDone_lab": 128,
+    "mApt_completeServiceDone": 1396,
+    "mMR_completeServiceDone": 1139,
+    "mInvoice_completeServiceDone": 1401,
+    "mReq_completeServiceDone_service": 317,
+    "mResult_completeServiceDone_service": 103,
+    "mApt_completeBothDone": 1397,
+    "mMR_completeBothDone": 1140,
+    "mInvoice_completeBothDone": 1402,
+    "mReq_completeBothDone_lab": 449,
+    "mResult_completeBothDone_lab": 129,
+    "mReq_completeBothDone_service": 318,
+    "mResult_completeBothDone_service": 104,
+    "mApt_lockProgress": 1398,
+    "mMR_lockProgress": 1141,
+    "mInvoice_lockProgress": 1403,
+    "mApt_lockCompleted": 1399,
+    "mMR_lockCompleted": 1142,
+    "mInvoice_lockCompleted": 1404,
+    "mApt_lockLocked": 1400,
+    "mMR_lockLocked": 1143,
+    "mInvoice_lockLocked": 1405,
+    "mApt_dateLower": 1401,
+    "mMR_dateLower": 1144,
+    "mInvoice_dateLower": 1406,
+    "mApt_dateLast": 1402,
+    "mMR_dateLast": 1145,
+    "mInvoice_dateLast": 1407,
+    "mApt_dateUpper": 1403,
+    "mMR_dateUpper": 1146,
+    "mInvoice_dateUpper": 1408,
+    "mApt_billingZero": 1404,
+    "mMR_billingZero": 1147,
+    "mInvoice_billingZero": 1409,
+    "mApt_billingPartial": 1405,
+    "mMR_billingPartial": 1148,
+    "mInvoice_billingPartial": 1410,
+    "mApt_billingExact": 1406,
+    "mMR_billingExact": 1149,
+    "mInvoice_billingExact": 1411,
+    "mApt_billingOver": 1407,
+    "mMR_billingOver": 1150,
+    "mInvoice_billingOver": 1412,
+    "mApt_billingMissingInvoice": 1408,
+    "mMR_billingMissingInvoice": 1151,
+    "mApt_billingMixed": 1409,
+    "mMR_billingMixed": 1152,
+    "mInvoice_billingMixed": 1413,
+    "mReq_billingMixed_lab": 450,
+    "mResult_billingMixed_lab": 130,
+    "mReq_billingMixed_service": 319,
+    "mApt_billingRollback": 1410,
+    "mMR_billingRollback": 1153,
+    "mInvoice_billingRollback": 1414,
+    "mApt_billingZeroTotal": 1411,
+    "mMR_billingZeroTotal": 1154,
+    "mInvoice_billingZeroTotal": 1415,
+    "mReq_billingZeroTotal_lab": 451,
+    "mApt_billingZeroMissing": 1412,
+    "mMR_billingZeroMissing": 1155,
+    "mApt_requestDRAFT": 1413,
+    "mMR_requestDRAFT": 1156,
+    "mInvoice_requestDRAFT": 1416,
+    "mApt_requestIN_PROGRESS": 1414,
+    "mMR_requestIN_PROGRESS": 1157,
+    "mInvoice_requestIN_PROGRESS": 1417,
+    "mApt_requestCOMPLETED": 1415,
+    "mMR_requestCOMPLETED": 1158,
+    "mInvoice_requestCOMPLETED": 1418,
+    "mApt_requestLOCKED": 1416,
+    "mMR_requestLOCKED": 1159,
+    "mInvoice_requestLOCKED": 1419,
+    "mApt_statusDraft": 1417,
+    "mMR_statusDraft": 1160,
+    "mInvoice_statusDraft": 1420,
+    "mReq_statusDraft_lab": 452,
+    "mApt_statusUnpaid": 1418,
+    "mMR_statusUnpaid": 1161,
+    "mInvoice_statusUnpaid": 1421,
+    "mReq_statusUnpaid_lab": 453,
+    "mApt_statusPartial": 1419,
+    "mMR_statusPartial": 1162,
+    "mInvoice_statusPartial": 1422,
+    "mReq_statusPartial_lab": 454,
+    "mApt_statusPaid": 1420,
+    "mMR_statusPaid": 1163,
+    "mInvoice_statusPaid": 1423,
+    "mReq_statusPaid_lab": 455,
+    "mApt_statusMissing": 1421,
+    "mMR_statusMissing": 1164,
+    "mReq_statusMissing_lab": 456,
+    "mApt_statusCompleted": 1422,
+    "mMR_statusCompleted": 1165,
+    "mInvoice_statusCompleted": 1424,
+    "mReq_statusCompleted_lab": 457,
+    "mApt_statusLocked": 1423,
+    "mMR_statusLocked": 1166,
+    "mInvoice_statusLocked": 1425,
+    "mReq_statusLocked_lab": 458,
+    "mApt_resultAutoLab": 1424,
+    "mMR_resultAutoLab": 1167,
+    "mInvoice_resultAutoLab": 1426,
+    "mReq_resultAutoLab_lab": 459,
+    "mApt_resultAutoMixed": 1425,
+    "mMR_resultAutoMixed": 1168,
+    "mInvoice_resultAutoMixed": 1427,
+    "mReq_resultAutoMixed_lab": 460,
+    "mReq_resultAutoMixed_service": 320,
+    "mResult_resultAutoMixed_service": 105,
+    "mApt_resultStillPending": 1426,
+    "mMR_resultStillPending": 1169,
+    "mInvoice_resultStillPending": 1428,
+    "mReq_resultStillPending_lab": 461,
+    "mReq_resultStillPending_service": 321,
+    "mApt_resultAutoService": 1427,
+    "mMR_resultAutoService": 1170,
+    "mInvoice_resultAutoService": 1429,
+    "mReq_resultAutoService_service": 322,
+    "mApt_createDoctor": 1428,
+    "mApt_createAdmin": 1429,
+    "mApt_createOther": 1430,
+    "mApt_createConfirmed": 1431
+  },
+  "cases": [
+    {
+      "id": "MR19-161-role-ADMIN",
+      "name": "MR19-161-role-ADMIN role-ADMIN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-role-DOCTOR",
+      "name": "MR19-161-role-DOCTOR role-DOCTOR",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-role-PATIENT",
+      "name": "MR19-161-role-PATIENT role-PATIENT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-role-RECEPTIONIST",
+      "name": "MR19-161-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-role-TECHNICIAN",
+      "name": "MR19-161-role-TECHNICIAN role-TECHNICIAN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-role-PHARMACIST",
+      "name": "MR19-161-role-PHARMACIST role-PHARMACIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-role-ACCOUNTANT",
+      "name": "MR19-161-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-anonymous",
+      "name": "MR19-161-anonymous anonymous",
+      "method": "POST",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "MR19-162-role-ADMIN",
+      "name": "MR19-162-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-162-role-DOCTOR",
+      "name": "MR19-162-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-162-role-PATIENT",
+      "name": "MR19-162-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-162-role-RECEPTIONIST",
+      "name": "MR19-162-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-162-role-TECHNICIAN",
+      "name": "MR19-162-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-162-role-PHARMACIST",
+      "name": "MR19-162-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-162-role-ACCOUNTANT",
+      "name": "MR19-162-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-162-anonymous",
+      "name": "MR19-162-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "MR19-163-role-ADMIN",
+      "name": "MR19-163-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-role-DOCTOR",
+      "name": "MR19-163-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-role-PATIENT",
+      "name": "MR19-163-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-role-RECEPTIONIST",
+      "name": "MR19-163-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-role-TECHNICIAN",
+      "name": "MR19-163-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-role-PHARMACIST",
+      "name": "MR19-163-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-role-ACCOUNTANT",
+      "name": "MR19-163-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-anonymous",
+      "name": "MR19-163-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "MR19-164-role-ADMIN",
+      "name": "MR19-164-role-ADMIN role-ADMIN",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-role-DOCTOR",
+      "name": "MR19-164-role-DOCTOR role-DOCTOR",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-role-PATIENT",
+      "name": "MR19-164-role-PATIENT role-PATIENT",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-role-RECEPTIONIST",
+      "name": "MR19-164-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-role-TECHNICIAN",
+      "name": "MR19-164-role-TECHNICIAN role-TECHNICIAN",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-role-PHARMACIST",
+      "name": "MR19-164-role-PHARMACIST role-PHARMACIST",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-role-ACCOUNTANT",
+      "name": "MR19-164-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-anonymous",
+      "name": "MR19-164-anonymous anonymous",
+      "method": "PUT",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "MR19-165-role-ADMIN",
+      "name": "MR19-165-role-ADMIN role-ADMIN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-role-DOCTOR",
+      "name": "MR19-165-role-DOCTOR role-DOCTOR",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-role-PATIENT",
+      "name": "MR19-165-role-PATIENT role-PATIENT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-role-RECEPTIONIST",
+      "name": "MR19-165-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-role-TECHNICIAN",
+      "name": "MR19-165-role-TECHNICIAN role-TECHNICIAN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-role-PHARMACIST",
+      "name": "MR19-165-role-PHARMACIST role-PHARMACIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-role-ACCOUNTANT",
+      "name": "MR19-165-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-anonymous",
+      "name": "MR19-165-anonymous anonymous",
+      "method": "POST",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "MR19-166-role-ADMIN",
+      "name": "MR19-166-role-ADMIN role-ADMIN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/lock could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-166-role-DOCTOR",
+      "name": "MR19-166-role-DOCTOR role-DOCTOR",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/lock could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-166-role-PATIENT",
+      "name": "MR19-166-role-PATIENT role-PATIENT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/lock could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-166-role-RECEPTIONIST",
+      "name": "MR19-166-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/lock could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-166-role-TECHNICIAN",
+      "name": "MR19-166-role-TECHNICIAN role-TECHNICIAN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/lock could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-166-role-PHARMACIST",
+      "name": "MR19-166-role-PHARMACIST role-PHARMACIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/lock could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-166-role-ACCOUNTANT",
+      "name": "MR19-166-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/2140000002/lock could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-166-anonymous",
+      "name": "MR19-166-anonymous anonymous",
+      "method": "POST",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "MR19-161-required",
+      "name": "MR19-161-required required",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/1428 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-malformed",
+      "name": "MR19-161-malformed malformed",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/1428 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-wrong-type",
+      "name": "MR19-161-wrong-type wrong-type",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/1428 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-array-body",
+      "name": "MR19-161-array-body array-body",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/1428 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-diagnosis-long",
+      "name": "MR19-161-diagnosis-long diagnosis-long",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/1428 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-required",
+      "name": "MR19-164-required required",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1131 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-malformed",
+      "name": "MR19-164-malformed malformed",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1131 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-wrong-type",
+      "name": "MR19-164-wrong-type wrong-type",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1131 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-array-body",
+      "name": "MR19-164-array-body array-body",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1131 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-diagnosis-long",
+      "name": "MR19-164-diagnosis-long diagnosis-long",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1131 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-blank",
+      "name": "MR19-161-blank blank",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/1428 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-enum-invalid",
+      "name": "MR19-164-enum-invalid enum-invalid",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1131 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-parse--api-medical-records-from-appointment-not-id",
+      "name": "MR19-161-parse--api-medical-records-from-appointment-not-id parse--api-medical-records-from-appointment-not-id",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/not-id could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-162-parse--api-medical-records-not-id",
+      "name": "MR19-162-parse--api-medical-records-not-id parse--api-medical-records-not-id",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/not-id could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-date",
+      "name": "MR19-163-parse--api-medical-records-date parse--api-medical-records-date",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-status",
+      "name": "MR19-163-parse--api-medical-records-status parse--api-medical-records-status",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-doctorId",
+      "name": "MR19-163-parse--api-medical-records-doctorId parse--api-medical-records-doctorId",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-state",
+      "name": "MR19-161-state state",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/1431 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-duplicate",
+      "name": "MR19-161-duplicate duplicate",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/1369 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-other-doctor",
+      "name": "MR19-161-other-doctor other-doctor",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/1430 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-162-patient-cross-owner",
+      "name": "MR19-162-patient-cross-owner patient-cross-owner",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1123 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-162-doctor-cross-owner",
+      "name": "MR19-162-doctor-cross-owner doctor-cross-owner",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1130 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-patient-scoped",
+      "name": "MR19-163-patient-scoped patient-scoped",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-patient-filter-denied",
+      "name": "MR19-163-patient-filter-denied patient-filter-denied",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-filter-date-boundaries",
+      "name": "MR19-163-filter-date-boundaries filter-date-boundaries",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-filter-doctor",
+      "name": "MR19-163-filter-doctor filter-doctor",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-filter-AND",
+      "name": "MR19-163-filter-AND filter-AND",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-filter-empty",
+      "name": "MR19-163-filter-empty filter-empty",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-combined",
+      "name": "MR19-163-combined combined",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-163-doctor-can-list-other-doctor",
+      "name": "MR19-163-doctor-can-list-other-doctor doctor-can-list-other-doctor",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "name": "MR19-161-create-doctor create-doctor",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/1428 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "name": "MR19-161-create-admin create-admin",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/1429 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-161-create-repeat",
+      "name": "MR19-161-create-repeat create-repeat",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/from-appointment/1428 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-other-owner-before-version",
+      "name": "MR19-164-other-owner-before-version other-owner-before-version",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1130 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-locked-before-version",
+      "name": "MR19-164-locked-before-version locked-before-version",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1129 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-stale--1",
+      "name": "MR19-164-stale--1 stale--1",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1131 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-stale-1",
+      "name": "MR19-164-stale-1 stale-1",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1131 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-stale-99",
+      "name": "MR19-164-stale-99 stale-99",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1131 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-edit-with-pending-request",
+      "name": "MR19-164-edit-with-pending-request edit-with-pending-request",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1131 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-stale-after-success",
+      "name": "MR19-164-stale-after-success stale-after-success",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1131 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-162-version-read-after-update",
+      "name": "MR19-162-version-read-after-update version-read-after-update",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1131 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-null-noop",
+      "name": "MR19-164-null-noop null-noop",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1131 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-auto-complete-draft",
+      "name": "MR19-164-auto-complete-draft auto-complete-draft",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1118 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-auto-complete-inprogress",
+      "name": "MR19-164-auto-complete-inprogress auto-complete-inprogress",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1127 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-auto-complete-missing-invoice",
+      "name": "MR19-164-auto-complete-missing-invoice auto-complete-missing-invoice",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1124 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-completed-editable",
+      "name": "MR19-164-completed-editable completed-editable",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1128 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-state-completeCompleted",
+      "name": "MR19-165-state-completeCompleted state-completeCompleted",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1133/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-state-completeLocked",
+      "name": "MR19-165-state-completeLocked state-completeLocked",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1134/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-state-completeLabPending",
+      "name": "MR19-165-state-completeLabPending state-completeLabPending",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1135/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-state-completeServicePending",
+      "name": "MR19-165-state-completeServicePending state-completeServicePending",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1136/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-state-completeMixed",
+      "name": "MR19-165-state-completeMixed state-completeMixed",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1137/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-complete-completeDraftEmpty",
+      "name": "MR19-165-complete-completeDraftEmpty complete-completeDraftEmpty",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1119/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-complete-completeProgressEmpty",
+      "name": "MR19-165-complete-completeProgressEmpty complete-completeProgressEmpty",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1132/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-complete-completeAptAlreadyDone",
+      "name": "MR19-165-complete-completeAptAlreadyDone complete-completeAptAlreadyDone",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1120/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-complete-completeLabDone",
+      "name": "MR19-165-complete-completeLabDone complete-completeLabDone",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1138/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-complete-completeServiceDone",
+      "name": "MR19-165-complete-completeServiceDone complete-completeServiceDone",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1139/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-165-complete-completeBothDone",
+      "name": "MR19-165-complete-completeBothDone complete-completeBothDone",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1140/complete could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-166-state-lockDraft",
+      "name": "MR19-166-state-lockDraft state-lockDraft",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1121/lock could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-166-state-lockProgress",
+      "name": "MR19-166-state-lockProgress state-lockProgress",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1141/lock could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-166-state-lockLocked",
+      "name": "MR19-166-state-lockLocked state-lockLocked",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1143/lock could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-166-lock-completed",
+      "name": "MR19-166-lock-completed lock-completed",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1142/lock could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-166-lock-repeat",
+      "name": "MR19-166-lock-repeat lock-repeat",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1142/lock could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-164-edit-after-lock",
+      "name": "MR19-164-edit-after-lock edit-after-lock",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1142 could not be found."
+        },
+        "numbers": {}
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "MR19-161-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Appointment not found with id: 214000…'"
+    },
+    {
+      "id": "MR19-161-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Appointment not found with id: 214000…'"
+    },
+    {
+      "id": "MR19-161-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-161-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-161-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-161-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-161-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-161-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-161-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-161-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-161-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-161-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-162-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-162-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record not found with id: 214…'"
+    },
+    {
+      "id": "MR19-162-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-162-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record not found with id: 214…'"
+    },
+    {
+      "id": "MR19-162-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-162-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record not found with id: 214…'"
+    },
+    {
+      "id": "MR19-162-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-162-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record not found with id: 214…'"
+    },
+    {
+      "id": "MR19-162-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-162-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record not found with id: 214…'"
+    },
+    {
+      "id": "MR19-162-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-162-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record not found with id: 214…'"
+    },
+    {
+      "id": "MR19-162-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-162-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-162-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-163-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-163-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Patient profile not found for account…'"
+    },
+    {
+      "id": "MR19-163-role-DOCTOR",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-163-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-163-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-163-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-163-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-163-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-163-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-163-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-164-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record not found with id: 214…'"
+    },
+    {
+      "id": "MR19-164-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record not found with id: 214…'"
+    },
+    {
+      "id": "MR19-164-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-164-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-164-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-164-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-164-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-164-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-164-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-164-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-164-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-164-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-165-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-165-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record not found with id: 214…'"
+    },
+    {
+      "id": "MR19-165-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-165-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record not found with id: 214…'"
+    },
+    {
+      "id": "MR19-165-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-165-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-165-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-165-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-165-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-165-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-165-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-165-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-165-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-165-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-165-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-165-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-165-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-165-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-165-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-166-role-ADMIN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-166-role-ADMIN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record not found with id: 214…'"
+    },
+    {
+      "id": "MR19-166-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-166-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record not found with id: 214…'"
+    },
+    {
+      "id": "MR19-166-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-166-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-166-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-166-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-166-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-166-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-166-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-166-role-TECHNICIAN",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-166-role-TECHNICIAN",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-166-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-166-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-166-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-166-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "MR19-166-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-166-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "MR19-161-required",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-161-required",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (initialDiagnosis) }"
+    },
+    {
+      "id": "MR19-161-malformed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-161-malformed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-malformed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "MR19-161-wrong-type",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-161-wrong-type",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-wrong-type",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "MR19-161-array-body",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-161-array-body",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-array-body",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "MR19-161-diagnosis-long",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-161-diagnosis-long",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (initialDiagnosis) }"
+    },
+    {
+      "id": "MR19-164-required",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-164-required",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { version: 'Version must not be null' }"
+    },
+    {
+      "id": "MR19-164-malformed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-164-malformed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-malformed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "MR19-164-wrong-type",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-164-wrong-type",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-wrong-type",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "MR19-164-array-body",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-164-array-body",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-array-body",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "MR19-164-diagnosis-long",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-164-diagnosis-long",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (initialDiagnosis) }"
+    },
+    {
+      "id": "MR19-161-blank",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-161-blank",
+      "assertion": "exact constraint map",
+      "message": "expected { Object (message) } to deeply equal { Object (initialDiagnosis) }"
+    },
+    {
+      "id": "MR19-164-enum-invalid",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-164-enum-invalid",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-enum-invalid",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Invalid request body. Please check JS…'"
+    },
+    {
+      "id": "MR19-161-parse--api-medical-records-from-appointment-not-id",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "MR19-161-parse--api-medical-records-from-appointment-not-id",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-parse--api-medical-records-from-appointment-not-id",
+      "assertion": "Java exception prefix",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "MR19-162-parse--api-medical-records-not-id",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "MR19-162-parse--api-medical-records-not-id",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-162-parse--api-medical-records-not-id",
+      "assertion": "Java exception prefix",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-date",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-date",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-date",
+      "assertion": "Java exception prefix",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-status",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-status",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-status",
+      "assertion": "Java exception prefix",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-doctorId",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-doctorId",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-doctorId",
+      "assertion": "Java exception prefix",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "MR19-161-state",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-161-state",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-state",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record can only be created fo…'"
+    },
+    {
+      "id": "MR19-161-duplicate",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 409"
+    },
+    {
+      "id": "MR19-161-duplicate",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-duplicate",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record already exists for app…'"
+    },
+    {
+      "id": "MR19-161-other-doctor",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-161-other-doctor",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-other-doctor",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Doctor is not allowed to access this …'"
+    },
+    {
+      "id": "MR19-162-patient-cross-owner",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-162-patient-cross-owner",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-162-patient-cross-owner",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'DRAFT'"
+    },
+    {
+      "id": "MR19-162-doctor-cross-owner",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-162-doctor-cross-owner",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-163-patient-scoped",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-163-patient-scoped",
+      "assertion": "only current patient records",
+      "message": "expected { Object (message) } to have property 'length'"
+    },
+    {
+      "id": "MR19-163-patient-filter-denied",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-163-patient-filter-denied",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-163-patient-filter-denied",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Patient is not allowed to access othe…'"
+    },
+    {
+      "id": "MR19-163-filter-date-boundaries",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-163-filter-date-boundaries",
+      "assertion": "exact aliases and order",
+      "message": "pm.response.json(...).map is not a function"
+    },
+    {
+      "id": "MR19-163-filter-doctor",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-163-filter-doctor",
+      "assertion": "exact aliases and order",
+      "message": "pm.response.json(...).map is not a function"
+    },
+    {
+      "id": "MR19-163-filter-AND",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-163-filter-AND",
+      "assertion": "exact aliases and order",
+      "message": "pm.response.json(...).map is not a function"
+    },
+    {
+      "id": "MR19-163-filter-empty",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-163-filter-empty",
+      "assertion": "exact aliases and order",
+      "message": "pm.response.json(...).map is not a function"
+    },
+    {
+      "id": "MR19-163-combined",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-163-combined",
+      "assertion": "AND filter and createdAt DESC",
+      "message": "expected undefined to be a number or a date"
+    },
+    {
+      "id": "MR19-163-doctor-can-list-other-doctor",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-163-doctor-can-list-other-doctor",
+      "assertion": "not auto scoped to current doctor",
+      "message": "Cannot read properties of undefined (reading 'doctorId')"
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 201"
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'DRAFT'"
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "assertion": "version",
+      "message": "expected undefined to deeply equal +0"
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "assertion": "totalPrice",
+      "message": "expected undefined to deeply equal +0"
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "assertion": "initialDiagnosis",
+      "message": "expected undefined to deeply equal '  Synthetic created diagnosis  '"
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "assertion": "clinicalConclusion",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "assertion": "conclusionType",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "assertion": "treatmentPlan",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "assertion": "updatedAt",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "assertion": "completedAt",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "assertion": "lockedAt",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "assertion": "bind returned identifier",
+      "message": "expected undefined to be a number"
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 201"
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'DRAFT'"
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "assertion": "version",
+      "message": "expected undefined to deeply equal +0"
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "assertion": "totalPrice",
+      "message": "expected undefined to deeply equal +0"
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "assertion": "initialDiagnosis",
+      "message": "expected undefined to deeply equal '  Synthetic created diagnosis  '"
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "assertion": "clinicalConclusion",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "assertion": "conclusionType",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "assertion": "treatmentPlan",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "assertion": "updatedAt",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "assertion": "completedAt",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "assertion": "lockedAt",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "assertion": "bind returned identifier",
+      "message": "expected undefined to be a number"
+    },
+    {
+      "id": "MR19-161-create-repeat",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 409"
+    },
+    {
+      "id": "MR19-161-create-repeat",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-161-create-repeat",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record already exists for app…'"
+    },
+    {
+      "id": "MR19-164-other-owner-before-version",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-164-other-owner-before-version",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-other-owner-before-version",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Doctor is not allowed to access this …'"
+    },
+    {
+      "id": "MR19-164-locked-before-version",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-164-locked-before-version",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-locked-before-version",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record is not editable'"
+    },
+    {
+      "id": "MR19-164-stale--1",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 409"
+    },
+    {
+      "id": "MR19-164-stale--1",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-stale--1",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Data was changed by another transacti…'"
+    },
+    {
+      "id": "MR19-164-stale-1",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 409"
+    },
+    {
+      "id": "MR19-164-stale-1",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-stale-1",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Data was changed by another transacti…'"
+    },
+    {
+      "id": "MR19-164-stale-99",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 409"
+    },
+    {
+      "id": "MR19-164-stale-99",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-stale-99",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Data was changed by another transacti…'"
+    },
+    {
+      "id": "MR19-164-edit-with-pending-request",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-164-edit-with-pending-request",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-164-edit-with-pending-request",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'DRAFT'"
+    },
+    {
+      "id": "MR19-164-edit-with-pending-request",
+      "assertion": "clinicalNotes",
+      "message": "expected undefined to deeply equal 'Edited notes'"
+    },
+    {
+      "id": "MR19-164-edit-with-pending-request",
+      "assertion": "initialDiagnosis",
+      "message": "expected undefined to deeply equal '  Synthetic diagnosis  '"
+    },
+    {
+      "id": "MR19-164-edit-with-pending-request",
+      "assertion": "treatmentPlan",
+      "message": "expected undefined to deeply equal 'Original plan'"
+    },
+    {
+      "id": "MR19-164-stale-after-success",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 409"
+    },
+    {
+      "id": "MR19-164-stale-after-success",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-stale-after-success",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Data was changed by another transacti…'"
+    },
+    {
+      "id": "MR19-162-version-read-after-update",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-162-version-read-after-update",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-162-version-read-after-update",
+      "assertion": "version",
+      "message": "expected undefined to deeply equal 1"
+    },
+    {
+      "id": "MR19-162-version-read-after-update",
+      "assertion": "clinicalNotes",
+      "message": "expected undefined to deeply equal 'Edited notes'"
+    },
+    {
+      "id": "MR19-164-null-noop",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-164-null-noop",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-164-null-noop",
+      "assertion": "version",
+      "message": "expected undefined to deeply equal 1"
+    },
+    {
+      "id": "MR19-164-null-noop",
+      "assertion": "clinicalNotes",
+      "message": "expected undefined to deeply equal 'Edited notes'"
+    },
+    {
+      "id": "MR19-164-null-noop",
+      "assertion": "treatmentPlan",
+      "message": "expected undefined to deeply equal 'Original plan'"
+    },
+    {
+      "id": "MR19-164-auto-complete-draft",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-164-auto-complete-draft",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-164-auto-complete-draft",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'COMPLETED'"
+    },
+    {
+      "id": "MR19-164-auto-complete-draft",
+      "assertion": "initialDiagnosis",
+      "message": "expected undefined to deeply equal ''"
+    },
+    {
+      "id": "MR19-164-auto-complete-draft",
+      "assertion": "clinicalConclusion",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-164-auto-complete-draft",
+      "assertion": "conclusionType",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-164-auto-complete-inprogress",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-164-auto-complete-inprogress",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-164-auto-complete-inprogress",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'COMPLETED'"
+    },
+    {
+      "id": "MR19-164-auto-complete-inprogress",
+      "assertion": "initialDiagnosis",
+      "message": "expected undefined to deeply equal ''"
+    },
+    {
+      "id": "MR19-164-auto-complete-inprogress",
+      "assertion": "clinicalConclusion",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-164-auto-complete-inprogress",
+      "assertion": "conclusionType",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-164-auto-complete-missing-invoice",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-164-auto-complete-missing-invoice",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-164-auto-complete-missing-invoice",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'COMPLETED'"
+    },
+    {
+      "id": "MR19-164-auto-complete-missing-invoice",
+      "assertion": "initialDiagnosis",
+      "message": "expected undefined to deeply equal ''"
+    },
+    {
+      "id": "MR19-164-auto-complete-missing-invoice",
+      "assertion": "clinicalConclusion",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-164-auto-complete-missing-invoice",
+      "assertion": "conclusionType",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-164-completed-editable",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-164-completed-editable",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-164-completed-editable",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'COMPLETED'"
+    },
+    {
+      "id": "MR19-164-completed-editable",
+      "assertion": "clinicalConclusion",
+      "message": "expected undefined to deeply equal 'Edited completed conclusion'"
+    },
+    {
+      "id": "MR19-164-completed-editable",
+      "assertion": "conclusionType",
+      "message": "expected undefined to deeply equal 'ADMISSION_REQUIRED'"
+    },
+    {
+      "id": "MR19-165-state-completeCompleted",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-165-state-completeCompleted",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-165-state-completeCompleted",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Only in-progress or draft medical rec…'"
+    },
+    {
+      "id": "MR19-165-state-completeLocked",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-165-state-completeLocked",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-165-state-completeLocked",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record is not editable'"
+    },
+    {
+      "id": "MR19-165-state-completeLabPending",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-165-state-completeLabPending",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-165-state-completeLabPending",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'All lab test and medical service requ…'"
+    },
+    {
+      "id": "MR19-165-state-completeServicePending",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-165-state-completeServicePending",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-165-state-completeServicePending",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'All lab test and medical service requ…'"
+    },
+    {
+      "id": "MR19-165-state-completeMixed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-165-state-completeMixed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-165-state-completeMixed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'All lab test and medical service requ…'"
+    },
+    {
+      "id": "MR19-165-complete-completeDraftEmpty",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-165-complete-completeDraftEmpty",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-165-complete-completeDraftEmpty",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'COMPLETED'"
+    },
+    {
+      "id": "MR19-165-complete-completeDraftEmpty",
+      "assertion": "clinicalConclusion",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-165-complete-completeDraftEmpty",
+      "assertion": "conclusionType",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-165-complete-completeProgressEmpty",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-165-complete-completeProgressEmpty",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-165-complete-completeProgressEmpty",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'COMPLETED'"
+    },
+    {
+      "id": "MR19-165-complete-completeProgressEmpty",
+      "assertion": "clinicalConclusion",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-165-complete-completeProgressEmpty",
+      "assertion": "conclusionType",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-165-complete-completeAptAlreadyDone",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-165-complete-completeAptAlreadyDone",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-165-complete-completeAptAlreadyDone",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'COMPLETED'"
+    },
+    {
+      "id": "MR19-165-complete-completeAptAlreadyDone",
+      "assertion": "clinicalConclusion",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-165-complete-completeAptAlreadyDone",
+      "assertion": "conclusionType",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-165-complete-completeLabDone",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-165-complete-completeLabDone",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-165-complete-completeLabDone",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'COMPLETED'"
+    },
+    {
+      "id": "MR19-165-complete-completeLabDone",
+      "assertion": "clinicalConclusion",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-165-complete-completeLabDone",
+      "assertion": "conclusionType",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-165-complete-completeServiceDone",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-165-complete-completeServiceDone",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-165-complete-completeServiceDone",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'COMPLETED'"
+    },
+    {
+      "id": "MR19-165-complete-completeServiceDone",
+      "assertion": "clinicalConclusion",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-165-complete-completeServiceDone",
+      "assertion": "conclusionType",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-165-complete-completeBothDone",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-165-complete-completeBothDone",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-165-complete-completeBothDone",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'COMPLETED'"
+    },
+    {
+      "id": "MR19-165-complete-completeBothDone",
+      "assertion": "clinicalConclusion",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-165-complete-completeBothDone",
+      "assertion": "conclusionType",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-166-state-lockDraft",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-166-state-lockDraft",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-166-state-lockDraft",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Only completed medical records can be…'"
+    },
+    {
+      "id": "MR19-166-state-lockProgress",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-166-state-lockProgress",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-166-state-lockProgress",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Only completed medical records can be…'"
+    },
+    {
+      "id": "MR19-166-state-lockLocked",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-166-state-lockLocked",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-166-state-lockLocked",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Only completed medical records can be…'"
+    },
+    {
+      "id": "MR19-166-lock-completed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-166-lock-completed",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-166-lock-completed",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'LOCKED'"
+    },
+    {
+      "id": "MR19-166-lock-completed",
+      "assertion": "clinicalConclusion",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-166-lock-completed",
+      "assertion": "conclusionType",
+      "message": "expected undefined to deeply equal null"
+    },
+    {
+      "id": "MR19-166-lock-repeat",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-166-lock-repeat",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-166-lock-repeat",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Only completed medical records can be…'"
+    },
+    {
+      "id": "MR19-164-edit-after-lock",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-164-edit-after-lock",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-164-edit-after-lock",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/medi…' to deeply equal 'Medical record is not editable'"
+    }
+  ],
+  "transportErrors": []
+}

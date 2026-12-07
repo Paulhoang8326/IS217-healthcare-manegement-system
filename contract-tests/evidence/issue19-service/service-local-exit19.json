@@ -1,0 +1,17 @@
+{
+  "source": "actual-node-child-process",
+  "runs": [
+    {
+      "suite": "service-request-result",
+      "exitCode": 1,
+      "signal": null,
+      "error": null
+    },
+    {
+      "suite": "service-pdf",
+      "exitCode": 1,
+      "signal": null,
+      "error": null
+    }
+  ]
+}

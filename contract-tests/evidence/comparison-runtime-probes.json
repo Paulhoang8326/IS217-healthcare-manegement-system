@@ -1,0 +1,82 @@
+{
+  "compared": 18,
+  "differences": [
+    {
+      "id": "PROBE-doctor-boolean",
+      "reason": "Missing normalization path: doctorId"
+    },
+    {
+      "id": "PROBE-doctor-reactivation",
+      "reason": "Missing normalization path: doctorId"
+    },
+    {
+      "id": "PROBE-fraction",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n      },\n      branchName: 'Contract Branch',\n+     createdAt: '2026-12-01T10:20:30.123456',\n-     createdAt: '2026-12-01T10:20:30',\n      currentBookingCount: {\n        '$number': '7e0'\n      },\n      doctorId: {\n        '$fixture': 'doctor',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/branchId': 'fixture:branch',\n      '/currentBookingCount': '7e0',\n"
+    },
+    {
+      "id": "PROBE-nested",
+      "reason": "Missing normalization path: data"
+    },
+    {
+      "id": "GOOGLE-empty",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     idToken: 'ID Token không được để trống'\n-     message: 'The route api/auth/google could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "GOOGLE-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Không thể xác thực Google token: null',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/auth/google could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'S2jDtG5nIHRo4buDIHjDoWMgdGjhu7FjIEdvb2dsZSB0b2tlbjogbnVsbA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "PROBE-change-password",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/auth/change-password could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "PROBE-change-password-empty",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     confirmNewPassword: 'Confirm new password is required',\n+     newPassword: 'New password is required',\n+     oldPassword: 'Old password is required'\n-     message: 'The route api/auth/change-password could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 400\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "PROBE-query-conversion",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: \"An unexpected error occurred: Method parameter 'date': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [not-a-date]\",\n-   body: \"An unexpected error occurred: Method parameter 'date': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [not-a-date]\",\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnZGF0ZSc6IEZhaWxlZCB0byBjb252ZXJ0IHZhbHVlIG9mIHR5cGUgJ2phdmEubGFuZy5TdHJpbmcnIHRvIHJlcXVpcmVkIHR5cGUgJ2phdmEudGltZS5Mb2NhbERhdGUnOyBGYWlsZWQgdG8gY29udmVydCBmcm9tIHR5cGUgW2phdmEubGFuZy5TdHJpbmddIHRvIHR5cGUgW0Bvcmcuc3ByaW5nZnJhbWV3b3JrLndlYi5iaW5kLmFubm90YXRpb24uUmVxdWVzdFBhcmFtIEBvcmcuc3ByaW5nZnJhbWV3b3JrLmZvcm1hdC5hbm5vdGF0aW9uLkRhdGVUaW1lRm9ybWF0IGphdmEudGltZS5Mb2NhbERhdGVdIGZvciB2YWx1ZSBbbm90LWEtZGF0ZV0=',\n-   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnZGF0ZSc6IEZhaWxlZCB0byBjb252ZXJ0IHZhbHVlIG9mIHR5cGUgJ2phdmEubGFuZy5TdHJpbmcnIHRvIHJlcXVpcmVkIHR5cGUgJ2phdmEudGltZS5Mb2NhbERhdGUnOyBGYWlsZWQgdG8gY29udmVydCBmcm9tIHR5cGUgW2phdmEubGFuZy5TdHJpbmddIHRvIHR5cGUgW0Bvcmcuc3ByaW5nZnJhbWV3b3JrLmZvcm1hdC5hbm5vdGF0aW9uLkRhdGVUaW1lRm9ybWF0IGphdmEudGltZS5Mb2NhbERhdGVdIGZvciB2YWx1ZSBbbm90LWEtZGF0ZV0=',\n    status: 500\n  }\n"
+    },
+    {
+      "id": "PROBE-path-conversion",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: `An unexpected error occurred: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"not-a-number\"`,\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnaWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJub3QtYS1udW1iZXIi',\n    status: 500\n  }\n"
+    },
+    {
+      "id": "PROBE-missing-query",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: \"An unexpected error occurred: Required request parameter 'token' for method parameter type String is not present\",\n+   format: 'text',\n-   body: {\n-     message: 'The route api/auth/register/verification-email could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogUmVxdWlyZWQgcmVxdWVzdCBwYXJhbWV0ZXIgJ3Rva2VuJyBmb3IgbWV0aG9kIHBhcmFtZXRlciB0eXBlIFN0cmluZyBpcyBub3QgcHJlc2VudA==',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "PROBE-admin-mr",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Patient profile not found for account: admin@contract18.test',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UGF0aWVudCBwcm9maWxlIG5vdCBmb3VuZCBmb3IgYWNjb3VudDogYWRtaW5AY29udHJhY3QxOC50ZXN0',\n-   numbers: {},\n    status: 404\n  }\n"
+    },
+    {
+      "id": "PROBE-admin-pr",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Patient profile not found for account: admin@contract18.test',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/prescriptions could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UGF0aWVudCBwcm9maWxlIG5vdCBmb3VuZCBmb3IgYWNjb3VudDogYWRtaW5AY29udHJhY3QxOC50ZXN0',\n-   numbers: {},\n    status: 404\n  }\n"
+    },
+    {
+      "id": "PROBE-admin-payment",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Patient profile not found for account: admin@contract18.test',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/payment-records could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UGF0aWVudCBwcm9maWxlIG5vdCBmb3VuZCBmb3IgYWNjb3VudDogYWRtaW5AY29udHJhY3QxOC50ZXN0',\n-   numbers: {},\n    status: 404\n  }\n"
+    },
+    {
+      "id": "PROBE-admin-no-technician",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/technicians/me could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "PROBE-admin-no-pharmacist",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/pharmacists/me could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "PROBE-public-medical-records",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid SePay webhook secret',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/payment-records/medical-records/sepay/webhook could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCBTZVBheSB3ZWJob29rIHNlY3JldA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "PROBE-public-prescriptions",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Invalid SePay webhook secret',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/payment-records/prescriptions/sepay/webhook could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'SW52YWxpZCBTZVBheSB3ZWJob29rIHNlY3JldA==',\n+   status: 400\n-   numbers: {},\n-   status: 404\n  }\n"
+    }
+  ],
+  "assertionFailures": {
+    "java": 0,
+    "local": 31
+  },
+  "pass": false
+}

@@ -1,0 +1,1167 @@
+{
+  "compared": 108,
+  "differences": [
+    {
+      "id": "SA19-146-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: '[SCHED] Không tìm thấy bác sĩ với id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'W1NDSEVEXSBLaMO0bmcgdMOsbSB0aOG6pXkgYsOhYyBzxKkgduG7m2kgaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: '[SCHED] Không tìm thấy bác sĩ với id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'W1NDSEVEXSBLaMO0bmcgdMOsbSB0aOG6pXkgYsOhYyBzxKkgduG7m2kgaWQ6IDIxNDAwMDAwMDI=',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy bác sĩ đang hoạt động với tên: Missing Doctor ở dòng 2',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IGLDoWMgc8SpIMSRYW5nIGhv4bqhdCDEkeG7mW5nIHbhu5tpIHTDqm46IE1pc3NpbmcgRG9jdG9yIOG7nyBkw7JuZyAy',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy bác sĩ đang hoạt động với tên: Missing Doctor ở dòng 2',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IGLDoWMgc8SpIMSRYW5nIGhv4bqhdCDEkeG7mW5nIHbhu5tpIHTDqm46IE1pc3NpbmcgRG9jdG9yIOG7nyBkw7JuZyAy',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-148-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '7e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '0e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '1e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/1/createdAt",
+        "/body/2/createdAt"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-148-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '7e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '0e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '1e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/1/createdAt",
+        "/body/2/createdAt"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-148-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '7e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '0e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '1e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/1/createdAt",
+        "/body/2/createdAt"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-148-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '7e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '0e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '1e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/1/createdAt",
+        "/body/2/createdAt"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-148-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-148-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-148-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-148-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-149-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy lịch làm việc bác sĩ với id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-149-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy lịch làm việc bác sĩ với id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-149-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy lịch làm việc bác sĩ với id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-149-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy lịch làm việc bác sĩ với id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-149-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-149-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-149-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-149-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy lịch làm việc bác sĩ với id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy lịch làm việc bác sĩ với id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-151-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy lịch làm việc bác sĩ với id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-151-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-151-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-151-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy lịch làm việc bác sĩ với id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-151-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-151-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-151-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-151-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      doctorId: 'Bác sĩ không được để trống',\n      maxCapacity: 'Sức chứa tối đa không được để trống',\n      roomId: 'Phòng không được để trống',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-invalid-date",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-unknown-shift",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      maxCapacity: 'Sức chứa tối đa phải lớn hơn 0'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-capacity-max",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      maxCapacity: 'Sức chứa tối đa không được vượt quá 99999'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-note-long",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      note: 'Ghi chú không được vượt quá 500 ký tự'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-past",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      scheduleDate: 'Ngày làm việc không được ở trong quá khứ'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-doctor-conflict",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Bác sĩ đã có lịch ở ca này trong ngày đã chọn',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QsOhYyBzxKkgxJHDoyBjw7MgbOG7i2NoIOG7nyBjYSBuw6B5IHRyb25nIG5nw6B5IMSRw6MgY2jhu41u',\n    status: 409\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-room-conflict",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Phòng đã được phân công cho bác sĩ khác ở ca này trong ngày đã chọn',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGjDsm5nIMSRw6MgxJHGsOG7o2MgcGjDom4gY8O0bmcgY2hvIGLDoWMgc8SpIGtow6FjIOG7nyBjYSBuw6B5IHRyb25nIG5nw6B5IMSRw6MgY2jhu41u',\n    status: 409\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-missing-room",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy phòng với id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IHBow7JuZyB24bubaSBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-required",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      doctorId: 'Bác sĩ không được để trống',\n      maxCapacity: 'Sức chứa tối đa không được để trống',\n      roomId: 'Phòng không được để trống',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-malformed",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-wrong-type",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-invalid-date",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-unknown-shift",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      maxCapacity: 'Sức chứa tối đa phải lớn hơn 0'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-capacity-max",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      maxCapacity: 'Sức chứa tối đa không được vượt quá 99999'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-note-long",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      note: 'Ghi chú không được vượt quá 500 ký tự'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-past",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n      scheduleDate: 'Ngày làm việc không được ở trong quá khứ'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-doctor-conflict",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Bác sĩ đã có lịch ở ca này trong ngày đã chọn',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QsOhYyBzxKkgxJHDoyBjw7MgbOG7i2NoIOG7nyBjYSBuw6B5IHRyb25nIG5nw6B5IMSRw6MgY2jhu41u',\n    status: 409\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-room-conflict",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Phòng đã được phân công cho bác sĩ khác ở ca này trong ngày đã chọn',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGjDsm5nIMSRw6MgxJHGsOG7o2MgcGjDom4gY8O0bmcgY2hvIGLDoWMgc8SpIGtow6FjIOG7nyBjYSBuw6B5IHRyb25nIG5nw6B5IMSRw6MgY2jhu41u',\n    status: 409\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-missing-room",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy phòng với id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IHBow7JuZyB24bubaSBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-150-below-booked",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Sức chứa tối đa không được nhỏ hơn số lượng đã đặt hiện tại',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'U+G7qWMgY2jhu6lhIHThu5FpIMSRYSBraMO0bmcgxJHGsOG7o2Mgbmjhu48gaMahbiBz4buRIGzGsOG7o25nIMSRw6MgxJHhurd0IGhp4buHbiB04bqhaQ==',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-149-detail",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/branchId': 'fixture:branch',\n      '/currentBookingCount': '17e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-148-filter-order",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '17e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-148-filter-doctor",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '0e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-148-filter-room",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '0e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-148-filter-range",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '17e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-148-filter-combined",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '17e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-148-filter-contradictory",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: [],\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 200\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-148-filter-empty",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: [],\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 200\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-148-parameter-parse",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: \"An unexpected error occurred: Method parameter 'date': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [no-date]\",\n-   body: \"An unexpected error occurred: Method parameter 'date': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [no-date]\",\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnZGF0ZSc6IEZhaWxlZCB0byBjb252ZXJ0IHZhbHVlIG9mIHR5cGUgJ2phdmEubGFuZy5TdHJpbmcnIHRvIHJlcXVpcmVkIHR5cGUgJ2phdmEudGltZS5Mb2NhbERhdGUnOyBGYWlsZWQgdG8gY29udmVydCBmcm9tIHR5cGUgW2phdmEubGFuZy5TdHJpbmddIHRvIHR5cGUgW0Bvcmcuc3ByaW5nZnJhbWV3b3JrLndlYi5iaW5kLmFubm90YXRpb24uUmVxdWVzdFBhcmFtIEBvcmcuc3ByaW5nZnJhbWV3b3JrLmZvcm1hdC5hbm5vdGF0aW9uLkRhdGVUaW1lRm9ybWF0IGphdmEudGltZS5Mb2NhbERhdGVdIGZvciB2YWx1ZSBbbm8tZGF0ZV0=',\n-   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnZGF0ZSc6IEZhaWxlZCB0byBjb252ZXJ0IHZhbHVlIG9mIHR5cGUgJ2phdmEubGFuZy5TdHJpbmcnIHRvIHJlcXVpcmVkIHR5cGUgJ2phdmEudGltZS5Mb2NhbERhdGUnOyBGYWlsZWQgdG8gY29udmVydCBmcm9tIHR5cGUgW2phdmEubGFuZy5TdHJpbmddIHRvIHR5cGUgW0Bvcmcuc3ByaW5nZnJhbWV3b3JrLmZvcm1hdC5hbm5vdGF0aW9uLkRhdGVUaW1lRm9ybWF0IGphdmEudGltZS5Mb2NhbERhdGVdIGZvciB2YWx1ZSBbbm8tZGF0ZV0=',\n    status: 500\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-149-parameter-parse",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: `An unexpected error occurred: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"not-a-number\"`,\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnaWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJub3QtYS1udW1iZXIi',\n    status: 500\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-151-delete-existing",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không hỗ trợ xóa lịch làm việc bác sĩ',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIGjhu5cgdHLhu6MgeMOzYSBs4buLY2ggbMOgbSB2aeG7h2MgYsOhYyBzxKk=',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-149-after-delete",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/branchId': 'fixture:branch',\n      '/currentBookingCount': '17e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-146-create",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      currentBookingCount: {\n        '$number': '0e0'\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/branchId': 'fixture:branch',\n      '/currentBookingCount': '0e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-150-update",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      currentBookingCount: {\n        '$number': '0e0'\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      }\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/branchId': 'fixture:branch',\n      '/currentBookingCount': '0e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits",
+        "/body/updatedAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-149-updated-read",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      currentBookingCount: {\n        '$number': '0e0'\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      }\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/branchId': 'fixture:branch',\n      '/currentBookingCount': '0e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits",
+        "/body/updatedAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-146-today-inclusive",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      currentBookingCount: {\n        '$number': '0e0'\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/branchId': 'fixture:branch',\n      '/currentBookingCount': '0e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-146-inactive-doctor-reactivates",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      currentBookingCount: {\n        '$number': '0e0'\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/branchId': 'fixture:branch',\n      '/currentBookingCount': '0e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-146-account-id-fallback",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      currentBookingCount: {\n        '$number': '0e0'\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/branchId': 'fixture:branch',\n      '/currentBookingCount': '0e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-150-update-account-id-fallback",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 4,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      },\n      currentBookingCount: {\n        '$number': '0e0'\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 0,\n          zone: 'local'\n        }\n      }\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/branchId': 'fixture:branch',\n      '/currentBookingCount': '0e0',\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits",
+        "/body/updatedAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-empty",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'File tải lên trống',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'RmlsZSB04bqjaSBsw6puIHRy4buRbmc=',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-import-header-only",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      createdCount: {\n        '$number': '0e0'\n      },\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/createdCount': '0e0'\n    },\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-import-blank-rows",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      createdCount: {\n        '$number': '0e0'\n      },\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/createdCount': '0e0'\n    },\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-import-doctor",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy bác sĩ đang hoạt động với tên: Missing Doctor ở dòng 2',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IGLDoWMgc8SpIMSRYW5nIGhv4bqhdCDEkeG7mW5nIHbhu5tpIHTDqm46IE1pc3NpbmcgRG9jdG9yIOG7nyBkw7JuZyAy',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-import-room",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Không tìm thấy phòng với mã: MISSING ở dòng 2',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'S2jDtG5nIHTDrG0gdGjhuqV5IHBow7JuZyB24bubaSBtw6M6IE1JU1NJTkcg4bufIGTDsm5nIDI=',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-import-date",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Ngày trực không hợp lệ ở dòng 2',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TmfDoHkgdHLhu7FjIGtow7RuZyBo4bujcCBs4buHIOG7nyBkw7JuZyAy',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [],
+      "headerOnly": true
+    },
+    {
+      "id": "SA19-147-import-shift",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Ca trực không hợp lệ (MORNING, AFTERNOON, EVENING, NIGHT): EVENING ở dòng 2',\n-   body: 'Ngày trực không hợp lệ ở dòng 2',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'Q2EgdHLhu7FjIGtow7RuZyBo4bujcCBs4buHIChNT1JOSU5HLCBBRlRFUk5PT04sIEVWRU5JTkcsIE5JR0hUKTogRVZFTklORyDhu58gZMOybmcgMg==',\n-   rawTextBase64: 'TmfDoHkgdHLhu7FjIGtow7RuZyBo4bujcCBs4buHIOG7nyBkw7JuZyAy',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-duplicate-doctor",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: Bác sĩ đã có lịch ở ca này trong ngày đã chọn',\n-   body: 'Ngày trực không hợp lệ ở dòng 2',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBCw6FjIHPEqSDEkcOjIGPDsyBs4buLY2gg4bufIGNhIG7DoHkgdHJvbmcgbmfDoHkgxJHDoyBjaOG7jW4=',\n-   rawTextBase64: 'TmfDoHkgdHLhu7FjIGtow7RuZyBo4bujcCBs4buHIOG7nyBkw7JuZyAy',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-duplicate-room",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: Phòng đã được phân công cho bác sĩ khác ở ca này trong ngày đã chọn',\n-   body: 'Ngày trực không hợp lệ ở dòng 2',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBQaMOybmcgxJHDoyDEkcaw4bujYyBwaMOibiBjw7RuZyBjaG8gYsOhYyBzxKkga2jDoWMg4bufIGNhIG7DoHkgdHJvbmcgbmfDoHkgxJHDoyBjaOG7jW4=',\n-   rawTextBase64: 'TmfDoHkgdHLhu7FjIGtow7RuZyBo4bujcCBs4buHIOG7nyBkw7JuZyAy',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-iso-capacity-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]',\n-   body: 'Ngày trực không hợp lệ ở dòng 2',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ==',\n-   rawTextBase64: 'TmfDoHkgdHLhu7FjIGtow7RuZyBo4bujcCBs4buHIOG7nyBkw7JuZyAy',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-dmy-capacity-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]',\n-   body: 'Ngày trực không hợp lệ ở dòng 2',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ==',\n-   rawTextBase64: 'TmfDoHkgdHLhu7FjIGtow7RuZyBo4bujcCBs4buHIOG7nyBkw7JuZyAy',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-excel-date-capacity-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]',\n-   body: \"Lỗi khi đọc file Excel: SQLSTATE[HY000]: General error: 3819 Check constraint 'chk_schedule_capacity' is violated. (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_contract18, SQL: insert into `doctor_schedule` (`version_number`, `doctor_id`, `room_id`, `schedule_date`, `shift`, `max_capacity`, `current_booking_count`, `last_queue_number`, `note`, `created_at`) values (0, 61, 25, 2032-02-23 00:00:00, MORNING, 0, 0, 0, ?, 2026-12-03 08:55:30))\",\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ==',\n-   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBTUUxTVEFURVtIWTAwMF06IEdlbmVyYWwgZXJyb3I6IDM4MTkgQ2hlY2sgY29uc3RyYWludCAnY2hrX3NjaGVkdWxlX2NhcGFjaXR5JyBpcyB2aW9sYXRlZC4gKENvbm5lY3Rpb246IG15c3FsLCBIb3N0OiBteXNxbCwgUG9ydDogMzMwNiwgRGF0YWJhc2U6IGhlYWx0aGNhcmVfY29udHJhY3QxOCwgU1FMOiBpbnNlcnQgaW50byBgZG9jdG9yX3NjaGVkdWxlYCAoYHZlcnNpb25fbnVtYmVyYCwgYGRvY3Rvcl9pZGAsIGByb29tX2lkYCwgYHNjaGVkdWxlX2RhdGVgLCBgc2hpZnRgLCBgbWF4X2NhcGFjaXR5YCwgYGN1cnJlbnRfYm9va2luZ19jb3VudGAsIGBsYXN0X3F1ZXVlX251bWJlcmAsIGBub3RlYCwgYGNyZWF0ZWRfYXRgKSB2YWx1ZXMgKDAsIDYxLCAyNSwgMjAzMi0wMi0yMyAwMDowMDowMCwgTU9STklORywgMCwgMCwgMCwgPywgMjAyNi0xMi0wMyAwODo1NTozMCkp',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-smart-date-capacity-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]',\n-   body: 'Ngày trực không hợp lệ ở dòng 2',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ==',\n-   rawTextBase64: 'TmfDoHkgdHLhu7FjIGtow7RuZyBo4bujcCBs4buHIOG7nyBkw7JuZyAy',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-duplicate-name-capacity-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]',\n-   body: 'Ngày trực không hợp lệ ở dòng 2',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ==',\n-   rawTextBase64: 'TmfDoHkgdHLhu7FjIGtow7RuZyBo4bujcCBs4buHIOG7nyBkw7JuZyAy',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-rollback",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]',\n-   body: 'Ngày trực không hợp lệ ở dòng 2',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ==',\n-   rawTextBase64: 'TmfDoHkgdHLhu7FjIGtow7RuZyBo4bujcCBs4buHIOG7nyBkw7JuZyAy',\n    status: 400\n  }\n",
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-corrupt",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: \"Lỗi khi đọc file Excel: Can't open workbook - unsupported file type: UNKNOWN\",\n+   format: 'text',\n-   body: {\n-     createdCount: {\n-       '$number': '0e0'\n-     },\n-     schedules: []\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBDYW4ndCBvcGVuIHdvcmtib29rIC0gdW5zdXBwb3J0ZWQgZmlsZSB0eXBlOiBVTktOT1dO',\n+   status: 400\n-   numbers: {\n-     '/createdCount': '0e0'\n-   },\n-   status: 201\n  }\n",
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "statusDifference": true,
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/format",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    }
+  ],
+  "assertionFailures": {
+    "java": 0,
+    "local": 17
+  },
+  "pass": false,
+  "headerOnlyMismatches": 86,
+  "payloadOrStatusMismatches": 22,
+  "databasePassed": {
+    "java": true,
+    "local": false
+  }
+}

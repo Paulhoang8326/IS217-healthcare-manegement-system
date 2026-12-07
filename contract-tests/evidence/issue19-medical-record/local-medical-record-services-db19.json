@@ -1,0 +1,462 @@
+{
+  "target": "local",
+  "suite": "medical-record-services",
+  "source": "live-database-readback",
+  "collectionHash": "cbe4fbee4221dee139deec1f95dca96d3216950500ae88198f1ada929b78d55b",
+  "manifestHash": "458dfd194ec28e682e4bbd9cb45376d863ed2a9debe88eec7bc0b25718867b5b",
+  "checkedAt": "2026-12-03T09:08:45.873Z",
+  "checks": [
+    {
+      "name": "sync sums lab + service and state, does not auto-complete: billingPartial",
+      "pass": false,
+      "expected": [
+        [
+          50000,
+          "DRAFT",
+          2,
+          50000,
+          10000,
+          "PARTIAL",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     0,\n-     50000,\n      'DRAFT',\n+     0,\n-     2,\n-     50000,\n      10000,\n+     'UNPAID',\n-     'PARTIAL',\n      1\n    ]\n  ]\n"
+    },
+    {
+      "name": "sync leaves paidAt untouched: billingPartial",
+      "pass": true,
+      "expected": [
+        [
+          "2026-11-02T10:00:00"
+        ]
+      ],
+      "actual": [
+        [
+          "2026-11-02T10:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "sync sums lab + service and state, does not auto-complete: billingExact",
+      "pass": false,
+      "expected": [
+        [
+          50000,
+          "DRAFT",
+          2,
+          50000,
+          50000,
+          "PAID",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     0,\n-     50000,\n      'DRAFT',\n+     0,\n-     2,\n      50000,\n+     'UNPAID',\n-     50000,\n-     'PAID',\n      1\n    ]\n  ]\n"
+    },
+    {
+      "name": "sync leaves paidAt untouched: billingExact",
+      "pass": true,
+      "expected": [
+        [
+          "2026-11-02T10:00:00"
+        ]
+      ],
+      "actual": [
+        [
+          "2026-11-02T10:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "sync sums lab + service and state, does not auto-complete: billingOver",
+      "pass": false,
+      "expected": [
+        [
+          50000,
+          "DRAFT",
+          2,
+          50000,
+          60000,
+          "PAID",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     0,\n-     50000,\n      'DRAFT',\n+     0,\n-     2,\n-     50000,\n      60000,\n+     'UNPAID',\n-     'PAID',\n      1\n    ]\n  ]\n"
+    },
+    {
+      "name": "sync leaves paidAt untouched: billingOver",
+      "pass": true,
+      "expected": [
+        [
+          "2026-11-02T10:00:00"
+        ]
+      ],
+      "actual": [
+        [
+          "2026-11-02T10:00:00"
+        ]
+      ]
+    },
+    {
+      "name": "sync sums lab + service and state, does not auto-complete: billingMissingInvoice",
+      "pass": false,
+      "expected": [
+        [
+          50000,
+          "DRAFT",
+          2,
+          50000,
+          0,
+          "UNPAID",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     50000,\n-     'DRAFT',\n-     2,\n-     50000,\n-     0,\n-     'UNPAID',\n-     1\n-   ]\n- ]\n"
+    },
+    {
+      "name": "sync leaves paidAt untouched: billingMissingInvoice",
+      "pass": false,
+      "expected": [
+        [
+          null
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     null\n-   ]\n- ]\n"
+    },
+    {
+      "name": "snapshot totals include RESULT_AVAILABLE and SAMPLE_COLLECTED, exclude consultation fee",
+      "pass": false,
+      "expected": [
+        [
+          63000,
+          1,
+          63000
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     33000,\n+     0\n-     63000,\n-     1,\n-     63000\n    ]\n  ]\n"
+    },
+    {
+      "name": "snapshot prices not repriced from current catalog",
+      "pass": true,
+      "expected": [
+        [
+          11000
+        ]
+      ],
+      "actual": [
+        [
+          11000
+        ]
+      ]
+    },
+    {
+      "name": "failed nested sync/payment rollback total/version/invoice together",
+      "pass": false,
+      "expected": [
+        [
+          999,
+          0,
+          999,
+          0
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      999,\n      0,\n-     999,\n      0\n    ]\n  ]\n"
+    },
+    {
+      "name": "new invoice rolled back with caller failure",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "zero expected amount is UNPAID even with received > 0; no dirty MR update",
+      "pass": false,
+      "expected": [
+        [
+          0,
+          0,
+          50000,
+          "UNPAID"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      0,\n      0,\n      50000,\n+     'PAID'\n-     'UNPAID'\n    ]\n  ]\n"
+    },
+    {
+      "name": "status update with unchanged sums does not dirty MR",
+      "pass": true,
+      "expected": [
+        [
+          "IN_PROGRESS",
+          0,
+          30000
+        ]
+      ],
+      "actual": [
+        [
+          "IN_PROGRESS",
+          0,
+          30000
+        ]
+      ]
+    },
+    {
+      "name": "workflow rejects update before item mutation: statusDraft",
+      "pass": true,
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ]
+    },
+    {
+      "name": "workflow rejects update before item mutation: statusUnpaid",
+      "pass": true,
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ]
+    },
+    {
+      "name": "workflow rejects update before item mutation: statusPartial",
+      "pass": true,
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ]
+    },
+    {
+      "name": "workflow rejects update before item mutation: statusMissing",
+      "pass": true,
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ]
+    },
+    {
+      "name": "workflow rejects update before item mutation: statusCompleted",
+      "pass": true,
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ]
+    },
+    {
+      "name": "workflow rejects update before item mutation: statusLocked",
+      "pass": true,
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ]
+    },
+    {
+      "name": "non-DRAFT request creation rolls back: requestIN_PROGRESS",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "non-DRAFT request creation rolls back: requestCOMPLETED",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "non-DRAFT request creation rolls back: requestLOCKED",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "cash caller syncs billing and propagates PAID after real payment",
+      "pass": false,
+      "expected": [
+        [
+          "IN_PROGRESS",
+          3,
+          "PAID",
+          50000,
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'DRAFT',\n+     0,\n+     'UNPAID',\n+     0,\n+     0\n-     'IN_PROGRESS',\n-     3,\n-     'PAID',\n-     50000,\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "cash marks both internal request invoices paid",
+      "pass": false,
+      "expected": [
+        [
+          "PAID"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'PAID'\n-   ]\n- ]\n"
+    },
+    {
+      "name": "cash marks service paid",
+      "pass": false,
+      "expected": [
+        [
+          "PAID"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'PAID'\n-   ]\n- ]\n"
+    },
+    {
+      "name": "real result caller auto-completes MR and appointment: resultAutoLab",
+      "pass": false,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'IN_PROGRESS',\n+     0\n-     'COMPLETED',\n-     1,\n-     'COMPLETED',\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "real result caller auto-completes MR and appointment: resultAutoMixed",
+      "pass": false,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'IN_PROGRESS',\n+     0\n-     'COMPLETED',\n-     1,\n-     'COMPLETED',\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "real result caller auto-completes MR and appointment: resultAutoService",
+      "pass": false,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'IN_PROGRESS',\n+     0\n-     'COMPLETED',\n-     1,\n-     'COMPLETED',\n-     1\n    ]\n  ]\n"
+    },
+    {
+      "name": "unfinished service prevents automatic completion",
+      "pass": false,
+      "expected": [
+        [
+          "IN_PROGRESS",
+          0,
+          "IN_PROGRESS",
+          0
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'IN_PROGRESS',\n      0,\n-     'IN_PROGRESS',\n-     0\n    ]\n  ]\n"
+    },
+    {
+      "name": "result rewrite after auto-completion cannot change data: resultAutoLab",
+      "pass": false,
+      "expected": [
+        [
+          "Synthetic completed lab result"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'Synthetic completed lab result'\n-   ]\n- ]\n"
+    },
+    {
+      "name": "result rewrite after auto-completion cannot change data: resultAutoMixed",
+      "pass": false,
+      "expected": [
+        [
+          "Synthetic completed lab result"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'Synthetic completed lab result'\n-   ]\n- ]\n"
+    }
+  ],
+  "passed": 15,
+  "failed": 17,
+  "pass": false
+}

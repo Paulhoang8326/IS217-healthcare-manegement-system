@@ -1,0 +1,547 @@
+{
+  "compared": 31,
+  "differences": [
+    {
+      "id": "SVC19-183-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/medical-service-requests/2140021004/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-service-requests/2140021004/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-service-requests/2140021004/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-service-requests/2140021004/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/medical-service-requests/2140021004/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-service-requests/2140021004/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-service-requests/2140021004/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "SVC19-184-role-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: '',\n+     bytes: 0,\n+     sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\n-     message: 'The route api/medical-service-requests/2140021002/download-pdf could not be found.'\n    },\n+   format: 'binary',\n+   headers: {},\n-   format: 'json',\n-   headers: {\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n-   },\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-role-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: '',\n+     bytes: 0,\n+     sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\n-     message: 'The route api/medical-service-requests/2140021002/download-pdf could not be found.'\n    },\n+   format: 'binary',\n+   headers: {},\n-   format: 'json',\n-   headers: {\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n-   },\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-role-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: '',\n+     bytes: 0,\n+     sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\n-     message: 'The route api/medical-service-requests/2140021002/download-pdf could not be found.'\n    },\n+   format: 'binary',\n+   headers: {},\n-   format: 'json',\n-   headers: {\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n-   },\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-role-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-service-requests/2140021002/download-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-role-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: '',\n+     bytes: 0,\n+     sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\n-     message: 'The route api/medical-service-requests/2140021002/download-pdf could not be found.'\n    },\n+   format: 'binary',\n+   headers: {},\n-   format: 'json',\n-   headers: {\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n-   },\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-role-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-service-requests/2140021002/download-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-role-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-service-requests/2140021002/download-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-anonymous",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [],
+      "headerOnly": true,
+      "pendingImplementation": false
+    },
+    {
+      "id": "SVC19-184-parse--api-medical-service-requests-no-id-download-pdf",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: `An unexpected error occurred: Method parameter 'requestId': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"no-id\"`,\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-service-requests/no-id/download-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAncmVxdWVzdElkJzogRmFpbGVkIHRvIGNvbnZlcnQgdmFsdWUgb2YgdHlwZSAnamF2YS5sYW5nLlN0cmluZycgdG8gcmVxdWlyZWQgdHlwZSAnamF2YS5sYW5nLkxvbmcnOyBGb3IgaW5wdXQgc3RyaW5nOiAibm8taWQi',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-missing-file-empty-404",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: '',\n+     bytes: 0,\n+     sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\n-     message: 'The route api/medical-service-requests/2140021002/download-pdf could not be found.'\n    },\n+   format: 'binary',\n+   headers: {},\n-   format: 'json',\n-   headers: {\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n-   },\n-   numbers: {},\n    status: 404\n  }\n",
+      "statusDifference": false,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-existing-request",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/medical-service-requests/284/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-download-existing",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: 'JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAxMDAgMTAwXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=',\n+     bytes: 329,\n+     sha256: '1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b'\n-     message: 'The route api/medical-service-requests/284/download-pdf could not be found.'\n    },\n+   format: 'binary',\n-   format: 'json',\n    headers: {\n+     'content-disposition': 'attachment; filename=\"service_@sReq_page_0.pdf\"',\n+     'content-type': 'application/pdf'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   status: 200\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-disposition",
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-denied-overwrite",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-service-requests/284/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-denied-upload-preserves-bytes",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: 'JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAxMDAgMTAwXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=',\n+     bytes: 329,\n+     sha256: '1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b'\n-     message: 'The route api/medical-service-requests/284/download-pdf could not be found.'\n    },\n+   format: 'binary',\n-   format: 'json',\n    headers: {\n+     'content-disposition': 'attachment; filename=\"service_@sReq_page_0.pdf\"',\n+     'content-type': 'application/pdf'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   status: 200\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-disposition",
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-unknown-request",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/medical-service-requests/2140021001/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-download-unknown",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: 'JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAxMDAgMTAwXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=',\n+     bytes: 329,\n+     sha256: '1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b'\n-     message: 'The route api/medical-service-requests/2140021001/download-pdf could not be found.'\n    },\n+   format: 'binary',\n-   format: 'json',\n    headers: {\n+     'content-disposition': 'attachment; filename=\"service_@sPdfUnknown.pdf\"',\n+     'content-type': 'application/pdf'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   status: 200\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-disposition",
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-overwrite",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/medical-service-requests/2140021001/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-download-overwritten",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: 'JVBERi0xLjUKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAxMDAgMTAwXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=',\n+     bytes: 329,\n+     sha256: 'b552ef7e88b05f6f24dbb9e83078a51ec2961b922d64dde6a83ae692cd0a8fdc'\n-     message: 'The route api/medical-service-requests/2140021001/download-pdf could not be found.'\n    },\n+   format: 'binary',\n-   format: 'json',\n    headers: {\n+     'content-disposition': 'attachment; filename=\"service_@sPdfUnknown.pdf\"',\n+     'content-type': 'application/pdf'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   status: 200\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-disposition",
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-non-pdf-bytes-and-extension",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/medical-service-requests/2140021005/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-download-non-pdf-as-pdf",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: 'AP8BgA0KTEFCMTk=',\n+     bytes: 11,\n+     sha256: '02476d05f73e38b43465266d0595e9117a1a785c23811bb9c685d079db09d786'\n-     message: 'The route api/medical-service-requests/2140021005/download-pdf could not be found.'\n    },\n+   format: 'binary',\n-   format: 'json',\n    headers: {\n+     'content-disposition': 'attachment; filename=\"service_@sPdfBinary.pdf\"',\n+     'content-type': 'application/pdf'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   status: 200\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-disposition",
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-empty-file",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     data: 'Upload PDF thành công',\n+     message: 'Success',\n+     success: true\n-     message: 'The route api/medical-service-requests/2140021003/upload-pdf could not be found.'\n    },\n    format: 'json',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n+   status: 200\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/success",
+        "/body/message",
+        "/body/data"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-184-download-empty-file",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: {\n+     base64: '',\n+     bytes: 0,\n+     sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\n-     message: 'The route api/medical-service-requests/2140021003/download-pdf could not be found.'\n    },\n+   format: 'binary',\n-   format: 'json',\n    headers: {\n+     'content-disposition': 'attachment; filename=\"service_@sPdfEmpty.pdf\"',\n+     'content-type': 'application/pdf'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   status: 200\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-disposition",
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body/base64",
+        "/body/bytes",
+        "/body/sha256",
+        "/body/message",
+        "/numbers",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    },
+    {
+      "id": "SVC19-183-missing-multipart-file",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: \"An unexpected error occurred: Required part 'file' is not present.\",\n+   format: 'text',\n-   body: {\n-     message: 'The route api/medical-service-requests/2140021001/upload-pdf could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogUmVxdWlyZWQgcGFydCAnZmlsZScgaXMgbm90IHByZXNlbnQu',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n",
+      "statusDifference": true,
+      "headerDifferences": [
+        "/headers/content-type",
+        "/headers/access-control-allow-origin"
+      ],
+      "payloadDifferences": [
+        "/body",
+        "/numbers",
+        "/raw",
+        "/format"
+      ],
+      "headerOnly": false,
+      "pendingImplementation": true
+    }
+  ],
+  "assertionFailures": {
+    "java": 0,
+    "local": 77
+  },
+  "pass": false,
+  "headerOnlyMismatches": 2,
+  "pendingImplementationCases": 29,
+  "statePassed": {
+    "java": true,
+    "local": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "repository": "eltuzk/healthcare-management-system",
+  "commit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+  "schema": "Flyway through V32 (31 migrations; V20 absent)",
+  "fixtureVersion": "issue18-v2",
+  "inventoryCommit": "c94ff13224e9d9be95212c7450d7ef12d2d0bb21",
+  "scope": "Bootstrap and runtime probes for #18; full endpoint collections belong to #19/#20"
+}

@@ -1,0 +1,7 @@
+{
+  "target": "java",
+  "extensionVersion": "issue19-medical-record-v1",
+  "rows": 224,
+  "declaredValuesChecked": 1888,
+  "pass": true
+}

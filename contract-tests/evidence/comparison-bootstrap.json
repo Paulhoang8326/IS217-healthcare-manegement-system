@@ -1,0 +1,134 @@
+{
+  "compared": 31,
+  "differences": [
+    {
+      "id": "BOOT-01",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n      },\n      branchName: 'Contract Branch',\n+     createdAt: '2026-12-01T10:20:30.123456',\n-     createdAt: '2026-12-01T10:20:30',\n      currentBookingCount: {\n        '$number': '7e0'\n      },\n      doctorId: {\n        '$fixture': 'doctor',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/branchId': 'fixture:branch',\n      '/currentBookingCount': '7e0',\n"
+    },
+    {
+      "id": "AUTH-01",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Missing Authorization Bearer token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg==',\n    status: 401\n  }\n"
+    },
+    {
+      "id": "AUTH-02",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Authorization header must start with Bearer',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'QXV0aG9yaXphdGlvbiBoZWFkZXIgbXVzdCBzdGFydCB3aXRoIEJlYXJlcg==',\n    status: 401\n  }\n"
+    },
+    {
+      "id": "AUTH-03",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid or expired token',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCBvciBleHBpcmVkIHRva2Vu',\n    status: 401\n  }\n"
+    },
+    {
+      "id": "AUTH-04",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Cannot read authentication data from token: Token does not contain a valid accountId claim',\n    format: 'text',\n    headers: {\n+     'content-type': 'text/plain;charset=ISO-8859-1'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'Q2Fubm90IHJlYWQgYXV0aGVudGljYXRpb24gZGF0YSBmcm9tIHRva2VuOiBUb2tlbiBkb2VzIG5vdCBjb250YWluIGEgdmFsaWQgYWNjb3VudElkIGNsYWlt',\n    status: 401\n  }\n"
+    },
+    {
+      "id": "ROLE-ADMIN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '7e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '0e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '7e0',\n"
+    },
+    {
+      "id": "ROLE-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '7e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '0e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '7e0',\n"
+    },
+    {
+      "id": "ROLE-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '7e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '0e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '7e0',\n"
+    },
+    {
+      "id": "ROLE-RECEPTIONIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '7e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '0e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '7e0',\n"
+    },
+    {
+      "id": "ROLE-TECHNICIAN",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n"
+    },
+    {
+      "id": "ROLE-PHARMACIST",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n"
+    },
+    {
+      "id": "ROLE-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n"
+    },
+    {
+      "id": "CLAIM-tokenNoRoleDB",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n"
+    },
+    {
+      "id": "CLAIM-tokenDBOverridesRole",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n"
+    },
+    {
+      "id": "CLAIM-tokenClaimFallback",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n"
+    },
+    {
+      "id": "READ-tokenNoRoleDB",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '7e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '0e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '7e0',\n"
+    },
+    {
+      "id": "READ-tokenDBOverridesRole",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '7e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '0e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '7e0',\n"
+    },
+    {
+      "id": "READ-tokenClaimFallback",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: [\n      {\n        branchId: {\n          '$fixture': 'branch',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '7e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n        branchName: 'Contract Branch',\n+       createdAt: '2026-12-01T10:20:30.123456',\n-       createdAt: '2026-12-01T10:20:30',\n        currentBookingCount: {\n          '$number': '0e0'\n        },\n        doctorId: {\n          '$fixture': 'doctor',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {\n      '/0/branchId': 'fixture:branch',\n      '/0/currentBookingCount': '7e0',\n"
+    },
+    {
+      "id": "CLAIM-no-role-no-db",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'You do not have permission to perform this action',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n    status: 403\n  }\n"
+    },
+    {
+      "id": "BODY-01",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n"
+    },
+    {
+      "id": "BODY-02",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA==',\n    status: 400\n  }\n"
+    },
+    {
+      "id": "BODY-03",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      doctorId: 'Bác sĩ không được để trống',\n      maxCapacity: 'Sức chứa tối đa không được để trống',\n      roomId: 'Phòng không được để trống',\n...\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'application/json'\n    },\n    numbers: {},\n    status: 400\n  }\n"
+    },
+    {
+      "id": "ADMIN-receptionist",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Patient not found with id: 2140000002',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBpZDogMjE0MDAwMDAwMg==',\n    status: 404\n  }\n"
+    },
+    {
+      "id": "ADMIN-doctor",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Bác sĩ không tồn tại cho tài khoản email: admin@contract18.test',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/doctors/me could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QsOhYyBzxKkga2jDtG5nIHThu5NuIHThuqFpIGNobyB0w6BpIGtob+G6o24gZW1haWw6IGFkbWluQGNvbnRyYWN0MTgudGVzdA==',\n-   numbers: {},\n    status: 404\n  }\n"
+    },
+    {
+      "id": "ADMIN-accountant",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'An unexpected error occurred: Accountant not found with email: admin@contract18.test',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/accountants/me could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogQWNjb3VudGFudCBub3QgZm91bmQgd2l0aCBlbWFpbDogYWRtaW5AY29udHJhY3QxOC50ZXN0',\n+   status: 500\n-   numbers: {},\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "ADMIN-patient",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Patient not found with email: admin@contract18.test',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/patients/me could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'UGF0aWVudCBub3QgZm91bmQgd2l0aCBlbWFpbDogYWRtaW5AY29udHJhY3QxOC50ZXN0',\n-   numbers: {},\n    status: 404\n  }\n"
+    },
+    {
+      "id": "DENY-DOCTOR",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/doctors/me could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "DENY-ACCOUNTANT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/accountants/me could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "DENY-PATIENT",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'You do not have permission to perform this action',\n+   format: 'text',\n-   body: {\n-     message: 'The route api/patients/me could not be found.'\n-   },\n-   format: 'json',\n    headers: {\n+     'content-type': 'text/plain;charset=UTF-8'\n-     'access-control-allow-origin': '*',\n-     'content-type': 'application/json'\n    },\n+   rawTextBase64: 'WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg==',\n+   status: 403\n-   numbers: {},\n-   status: 404\n  }\n"
+    },
+    {
+      "id": "PUBLIC-webhook",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    body: 'Invalid SePay webhook secret',\n    format: 'text',\n    headers: {\n-     'access-control-allow-origin': '*',\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n    rawTextBase64: 'SW52YWxpZCBTZVBheSB3ZWJob29rIHNlY3JldA==',\n    status: 400\n  }\n"
+    },
+    {
+      "id": "PUBLIC-options",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: {\n+     base64: '',\n+     bytes: 0,\n+     sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\n+   },\n+   format: 'binary',\n-   body: '',\n-   format: 'text',\n    headers: {\n+     'access-control-allow-credentials': 'true',\n+     'access-control-allow-methods': 'GET,POST,PUT,DELETE,PATCH,OPTIONS',\n+     'access-control-allow-origin': 'http://localhost:3000'\n-     'access-control-allow-headers': '',\n-     'access-control-allow-methods': 'GET',\n-     'access-control-allow-origin': '*',\n-     'content-type': 'text/html; charset=UTF-8'\n    },\n+   status: 200\n-   rawTextBase64: '',\n-   status: 204\n  }\n"
+    }
+  ],
+  "assertionFailures": {
+    "java": 0,
+    "local": 14
+  },
+  "pass": false
+}

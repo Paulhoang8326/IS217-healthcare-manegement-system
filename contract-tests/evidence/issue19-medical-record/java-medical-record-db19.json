@@ -1,0 +1,507 @@
+{
+  "target": "java",
+  "suite": "medical-record",
+  "source": "live-database-readback",
+  "collectionHash": "3026738585944c440302a64649aa9a85357a3d6ed1a77beb4f96194290f9762a",
+  "manifestHash": "458dfd194ec28e682e4bbd9cb45376d863ed2a9debe88eec7bc0b25718867b5b",
+  "checkedAt": "2026-12-03T09:07:22.760Z",
+  "checks": [
+    {
+      "name": "initialize creates one invoice, MR owner only: createDoctor",
+      "pass": true,
+      "expected": [
+        [
+          "DRAFT",
+          0,
+          0,
+          0,
+          0,
+          "UNPAID",
+          null,
+          null
+        ]
+      ],
+      "actual": [
+        [
+          "DRAFT",
+          0,
+          0,
+          0,
+          0,
+          "UNPAID",
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "duplicate create does not duplicate invoice: createDoctor",
+      "pass": true,
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "invoice requestCode tied to actual MR ID: createDoctor",
+      "pass": true,
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "initialize creates one invoice, MR owner only: createAdmin",
+      "pass": true,
+      "expected": [
+        [
+          "DRAFT",
+          0,
+          0,
+          0,
+          0,
+          "UNPAID",
+          null,
+          null
+        ]
+      ],
+      "actual": [
+        [
+          "DRAFT",
+          0,
+          0,
+          0,
+          0,
+          "UNPAID",
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "duplicate create does not duplicate invoice: createAdmin",
+      "pass": true,
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "invoice requestCode tied to actual MR ID: createAdmin",
+      "pass": true,
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "rejected creation leaves no MR/invoice: createOther",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "rejected creation leaves no MR/invoice: createConfirmed",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "guarded update + stale replay + null no-op retain exact values and version",
+      "pass": true,
+      "expected": [
+        [
+          "Edited notes",
+          "Original plan",
+          "  Synthetic diagnosis  ",
+          "DRAFT",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "Edited notes",
+          "Original plan",
+          "  Synthetic diagnosis  ",
+          "DRAFT",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "auto-complete updates MR and appointment @Version: updateDraftEmpty",
+      "pass": true,
+      "expected": [
+        [
+          "COMPLETED",
+          2,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "COMPLETED",
+          2,
+          "COMPLETED",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "auto-complete updates MR and appointment @Version: updateProgressEmpty",
+      "pass": true,
+      "expected": [
+        [
+          "COMPLETED",
+          2,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "COMPLETED",
+          2,
+          "COMPLETED",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "auto-complete updates MR and appointment @Version: autoNoInvoice",
+      "pass": true,
+      "expected": [
+        [
+          "COMPLETED",
+          2,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "COMPLETED",
+          2,
+          "COMPLETED",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "auto-complete ignores missing invoice, does not invent billing",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "completed stays editable; completeIfReady returns without changing completedAt or appointment",
+      "pass": true,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "Edited completed conclusion",
+          "ADMISSION_REQUIRED",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "COMPLETED",
+          1,
+          "Edited completed conclusion",
+          "ADMISSION_REQUIRED",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "manual complete commits both versions: completeDraftEmpty",
+      "pass": true,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "manual complete commits both versions: completeProgressEmpty",
+      "pass": true,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "manual complete commits both versions: completeLabDone",
+      "pass": true,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "manual complete commits both versions: completeServiceDone",
+      "pass": true,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "manual complete commits both versions: completeBothDone",
+      "pass": true,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "already COMPLETED appointment is not dirtied by completion",
+      "pass": true,
+      "expected": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "failed completion leaves state/version untouched: completeLabPending",
+      "pass": true,
+      "expected": [
+        [
+          "DRAFT",
+          0,
+          "IN_PROGRESS",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "DRAFT",
+          0,
+          "IN_PROGRESS",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "failed completion leaves state/version untouched: completeServicePending",
+      "pass": true,
+      "expected": [
+        [
+          "IN_PROGRESS",
+          0,
+          "IN_PROGRESS",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "IN_PROGRESS",
+          0,
+          "IN_PROGRESS",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "failed completion leaves state/version untouched: completeMixed",
+      "pass": true,
+      "expected": [
+        [
+          "DRAFT",
+          0,
+          "IN_PROGRESS",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "DRAFT",
+          0,
+          "IN_PROGRESS",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "locked modification/stale version cannot overwrite original content",
+      "pass": true,
+      "expected": [
+        [
+          "Original notes",
+          "LOCKED",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "Original notes",
+          "LOCKED",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "other doctor cannot modify before stale-version check",
+      "pass": true,
+      "expected": [
+        [
+          "Original notes",
+          "DRAFT",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "Original notes",
+          "DRAFT",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "lock commits once without conclusion requirement",
+      "pass": true,
+      "expected": [
+        [
+          "LOCKED",
+          1,
+          null,
+          null
+        ]
+      ],
+      "actual": [
+        [
+          "LOCKED",
+          1,
+          null,
+          null
+        ]
+      ]
+    }
+  ],
+  "passed": 26,
+  "failed": 0,
+  "pass": true
+}

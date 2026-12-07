@@ -1,0 +1,546 @@
+TAP version 13
+# Subtest: Admission has eight primary contracts, independent Bed support, and executable eight-role/anonymous assertions
+ok 1 - Admission has eight primary contracts, independent Bed support, and executable eight-role/anonymous assertions
+  ---
+  duration_ms: 10.1029
+  type: 'test'
+  ...
+# Subtest: Admission covers all 16 state pairs, distinct workflow guards and real changed-price support
+ok 2 - Admission covers all 16 state pairs, distinct workflow guards and real changed-price support
+  ---
+  duration_ms: 1.0514
+  type: 'test'
+  ...
+# Subtest: Admission fixture preserves FK ordering, independent beds, null conclusion and DB-backed NURSE
+ok 3 - Admission fixture preserves FK ordering, independent beds, null conclusion and DB-backed NURSE
+  ---
+  duration_ms: 2.038
+  type: 'test'
+  ...
+# Subtest: Admission projection binds numeric IDs and Oracle DATE relation while preserving money/null/date/status/keys/header/list order
+ok 4 - Admission projection binds numeric IDs and Oracle DATE relation while preserving money/null/date/status/keys/header/list order
+  ---
+  duration_ms: 70.7302
+  type: 'test'
+  ...
+# Subtest: Admission projection rejects unknown/string/marker IDs and missing/changed timestamp bindings
+ok 5 - Admission projection rejects unknown/string/marker IDs and missing/changed timestamp bindings
+  ---
+  duration_ms: 18.604
+  type: 'test'
+  ...
+# Subtest: Admission timestamp projection retains creation fraction precision and rejects out-of-window time
+ok 6 - Admission timestamp projection retains creation fraction precision and rejects out-of-window time
+  ---
+  duration_ms: 5.5162
+  type: 'test'
+  ...
+# Subtest: Admission missing-route classification cannot turn business 404 or 500 into pending
+ok 7 - Admission missing-route classification cannot turn business 404 or 500 into pending
+  ---
+  duration_ms: 0.8217
+  type: 'test'
+  ...
+# Subtest: Admission collection prerequisites compile and reject wrong origin/fixture before requests
+ok 8 - Admission collection prerequisites compile and reject wrong origin/fixture before requests
+  ---
+  duration_ms: 5.2449
+  type: 'test'
+  ...
+# Subtest: ISO-8859-1 bytes decode distinctly and are preserved
+ok 9 - ISO-8859-1 bytes decode distinctly and are preserved
+  ---
+  duration_ms: 4.7824
+  type: 'test'
+  ...
+# Subtest: invalid UTF-8 fails closed rather than replacing bytes
+ok 10 - invalid UTF-8 fails closed rather than replacing bytes
+  ---
+  duration_ms: 1.1015
+  type: 'test'
+  ...
+# Subtest: fixture MR prices, invoices and paid requests are coherent
+ok 11 - fixture MR prices, invoices and paid requests are coherent
+  ---
+  duration_ms: 4.5507
+  type: 'test'
+  ...
+# Subtest: readback canonical model keeps every row/field and symbolic FKs
+ok 12 - readback canonical model keeps every row/field and symbolic FKs
+  ---
+  duration_ms: 4.6243
+  type: 'test'
+  ...
+# Subtest: JWT projection verifies signature, claims, TTL and account relation
+ok 13 - JWT projection verifies signature, claims, TTL and account relation
+  ---
+  duration_ms: 5.8689
+  type: 'test'
+  ...
+# Subtest: JWT unknown claims remain compared; unprojected values cannot normalize
+ok 14 - JWT unknown claims remain compared; unprojected values cannot normalize
+  ---
+  duration_ms: 1.1057
+  type: 'test'
+  ...
+# Subtest: now timestamps check format/window/calendar and preserve fractional precision
+ok 15 - now timestamps check format/window/calendar and preserve fractional precision
+  ---
+  duration_ms: 5.6118
+  type: 'test'
+  ...
+# Subtest: UUID and request codes enforce formats and repeated-value relationships
+ok 16 - UUID and request codes enforce formats and repeated-value relationships
+  ---
+  duration_ms: 0.9384
+  type: 'test'
+  ...
+# Subtest: volatile policies do not blanket-normalize unlisted fields
+ok 17 - volatile policies do not blanket-normalize unlisted fields
+  ---
+  duration_ms: 2.5196
+  type: 'test'
+  ...
+# Subtest: Google positive fixture is explicitly blocked, not passed
+ok 18 - Google positive fixture is explicitly blocked, not passed
+  ---
+  duration_ms: 3.2449
+  type: 'test'
+  ...
+# Subtest: JAR binding rejects stale source/archive/artifact
+ok 19 - JAR binding rejects stale source/archive/artifact
+  ---
+  duration_ms: 0.8107
+  type: 'test'
+  ...
+# Subtest: redaction also removes encoded copies of text secrets
+ok 20 - redaction also removes encoded copies of text secrets
+  ---
+  duration_ms: 0.7951
+  type: 'test'
+  ...
+# Subtest: volatile timestamps enforce declared ordering; future nbf is rejected
+ok 21 - volatile timestamps enforce declared ordering; future nbf is rejected
+  ---
+  duration_ms: 1.8041
+  type: 'test'
+  ...
+# Subtest: timestamp ordering rejects backwards microseconds and nanoseconds within one millisecond
+ok 22 - timestamp ordering rejects backwards microseconds and nanoseconds within one millisecond
+  ---
+  duration_ms: 1.6708
+  type: 'test'
+  ...
+# Subtest: timestamp ordering accepts equal instants with different widths and forward nanoseconds
+ok 23 - timestamp ordering accepts equal instants with different widths and forward nanoseconds
+  ---
+  duration_ms: 0.5177
+  type: 'test'
+  ...
+# Subtest: unported endpoint errors are captured without JWT projection failure
+ok 24 - unported endpoint errors are captured without JWT projection failure
+  ---
+  duration_ms: 0.9933
+  type: 'test'
+  ...
+# Subtest: Oracle decimal text without leading zero remains exact
+ok 25 - Oracle decimal text without leading zero remains exact
+  ---
+  duration_ms: 1.6212
+  type: 'test'
+  ...
+# Subtest: Final audit independently accepts complete live evidence without converting PHP failure to pass
+ok 26 - Final audit independently accepts complete live evidence without converting PHP failure to pass
+  ---
+  duration_ms: 114.0604
+  type: 'test'
+  ...
+# Subtest: Final audit rejects incomplete/stale/mismatched capture or skipped assertions
+ok 27 - Final audit rejects incomplete/stale/mismatched capture or skipped assertions
+  ---
+  duration_ms: 142.5101
+  type: 'test'
+  ...
+# Subtest: Final audit cannot trust forged DB/reference/comparison success flags
+ok 28 - Final audit cannot trust forged DB/reference/comparison success flags
+  ---
+  duration_ms: 106.5421
+  type: 'test'
+  ...
+# Subtest: Final audit PDF gate recalculates headers independently of passing stored flags
+ok 29 - Final audit PDF gate recalculates headers independently of passing stored flags
+  ---
+  duration_ms: 37.1836
+  type: 'test'
+  ...
+# Subtest: Final endpoint audit rejects duplicate/missing roles and wrong route assignment
+ok 30 - Final endpoint audit rejects duplicate/missing roles and wrong route assignment
+  ---
+  duration_ms: 8.1703
+  type: 'test'
+  ...
+# Subtest: Billing service-created updatedAt is explicitly whitelisted without relaxing prices/nulls
+ok 31 - Billing service-created updatedAt is explicitly whitelisted without relaxing prices/nulls
+  ---
+  duration_ms: 2.7621
+  type: 'test'
+  ...
+# (node:23012) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: adjacent large numbers and fine decimals remain distinguishable
+ok 32 - adjacent large numbers and fine decimals remain distinguishable
+  ---
+  duration_ms: 7.6131
+  type: 'test'
+  ...
+# Subtest: equivalent JSON decimal notations compare equally
+ok 33 - equivalent JSON decimal notations compare equally
+  ---
+  duration_ms: 0.8647
+  type: 'test'
+  ...
+# Subtest: numeric token cannot collide with user JSON object or string
+ok 34 - numeric token cannot collide with user JSON object or string
+  ---
+  duration_ms: 0.8085
+  type: 'test'
+  ...
+# Subtest: null, missing keys, array order, extra fields remain significant
+ok 35 - null, missing keys, array order, extra fields remain significant
+  ---
+  duration_ms: 6.912
+  type: 'test'
+  ...
+# Subtest: only whitelisted fixture IDs normalize; numeric type stays checked
+ok 36 - only whitelisted fixture IDs normalize; numeric type stays checked
+  ---
+  duration_ms: 2.3772
+  type: 'test'
+  ...
+# Subtest: headers include CORS credentials and disposition
+ok 37 - headers include CORS credentials and disposition
+  ---
+  duration_ms: 0.6924
+  type: 'test'
+  ...
+# Subtest: PDF bytes and HTML are retained without text conversion
+ok 38 - PDF bytes and HTML are retained without text conversion
+  ---
+  duration_ms: 1.4889
+  type: 'test'
+  ...
+# Subtest: PDF filename normalization replaces only the known fixture ID
+ok 39 - PDF filename normalization replaces only the known fixture ID
+  ---
+  duration_ms: 1.3996
+  type: 'test'
+  ...
+# Subtest: redacted JWT captures fail closed instead of producing false parity
+ok 40 - redacted JWT captures fail closed instead of producing false parity
+  ---
+  duration_ms: 2.3879
+  type: 'test'
+  ...
+# Subtest: transport errors, non-live provenance and incomplete captures are rejected
+ok 41 - transport errors, non-live provenance and incomplete captures are rejected
+  ---
+  duration_ms: 1.7418
+  type: 'test'
+  ...
+# Subtest: runtime/assertion failures never pass comparison
+ok 42 - runtime/assertion failures never pass comparison
+  ---
+  duration_ms: 0.7029
+  type: 'test'
+  ...
+# Subtest: loopback origin rejects remote hosts and URL credentials
+ok 43 - loopback origin rejects remote hosts and URL credentials
+  ---
+  duration_ms: 0.6554
+  type: 'test'
+  ...
+# Subtest: fixture aliases are unique and references resolve in insertion order
+ok 44 - fixture aliases are unique and references resolve in insertion order
+  ---
+  duration_ms: 3.8225
+  type: 'test'
+  ...
+# Subtest: fixtures have seven roles, correct lab date and four report boundaries
+ok 45 - fixtures have seven roles, correct lab date and four report boundaries
+  ---
+  duration_ms: 1.058
+  type: 'test'
+  ...
+# Subtest: generated collections match files, compile and have unique IDs
+ok 46 - generated collections match files, compile and have unique IDs
+  ---
+  duration_ms: 29.9585
+  type: 'test'
+  ...
+# Subtest: Newman propagates a failed assertion (local harness only, no Java parity claim)
+ok 47 - Newman propagates a failed assertion (local harness only, no Java parity claim)
+  ---
+  duration_ms: 658.579
+  type: 'test'
+  ...
+# Subtest: Lab covers exactly ten endpoint contracts and complete seven-role/anonymous matrix with executable assertions
+ok 48 - Lab covers exactly ten endpoint contracts and complete seven-role/anonymous matrix with executable assertions
+  ---
+  duration_ms: 8.8986
+  type: 'test'
+  ...
+# Subtest: Lab fixture FK order, paid visibility/status variants and snapshot decimals remain explicit
+ok 49 - Lab fixture FK order, paid visibility/status variants and snapshot decimals remain explicit
+  ---
+  duration_ms: 4.3378
+  type: 'test'
+  ...
+# Subtest: Lab projection permits bound IDs/codes only while preserving price/status/null/key/header/time precision
+ok 50 - Lab projection permits bound IDs/codes only while preserving price/status/null/key/header/time precision
+  ---
+  duration_ms: 39.5656
+  type: 'test'
+  ...
+# Subtest: Lab generated code must keep string type, format and create/read binding
+ok 51 - Lab generated code must keep string type, format and create/read binding
+  ---
+  duration_ms: 5.2903
+  type: 'test'
+  ...
+# Subtest: PDF byte verifier checks expected bytes independently of equal Java/PHP captures
+ok 52 - PDF byte verifier checks expected bytes independently of equal Java/PHP captures
+  ---
+  duration_ms: 1.2807
+  type: 'test'
+  ...
+# Subtest: controlled PDF paths reject traversal/nonpositive IDs and define only six fixture files
+ok 53 - controlled PDF paths reject traversal/nonpositive IDs and define only six fixture files
+  ---
+  duration_ms: 1.281
+  type: 'test'
+  ...
+# Subtest: controlled synthetic upload isolation restores preexisting bytes and removes only newly created files
+ok 54 - controlled synthetic upload isolation restores preexisting bytes and removes only newly created files
+  ---
+  duration_ms: 23.8705
+  type: 'test'
+  ...
+# Subtest: Lab expected PDF gate rejects identically corrupt header captures
+ok 55 - Lab expected PDF gate rejects identically corrupt header captures
+  ---
+  duration_ms: 0.7512
+  type: 'test'
+  ...
+# Subtest: MedicalRecord contract covers six primary APIs with seven roles + anonymous; supporting callers remain separate
+ok 56 - MedicalRecord contract covers six primary APIs with seven roles + anonymous; supporting callers remain separate
+  ---
+  duration_ms: 7.9363
+  type: 'test'
+  ...
+# Subtest: MedicalRecord fixture references resolve and preserves state/result/invoice matrices and snapshot amounts
+ok 57 - MedicalRecord fixture references resolve and preserves state/result/invoice matrices and snapshot amounts
+  ---
+  duration_ms: 6.5605
+  type: 'test'
+  ...
+# Subtest: MedicalRecord comparison aliases identifiers while retaining version, price, nulls, notes, key shape and precision
+ok 58 - MedicalRecord comparison aliases identifiers while retaining version, price, nulls, notes, key shape and precision
+  ---
+  duration_ms: 28.4038
+  type: 'test'
+  ...
+# Subtest: MedicalRecord comparator rejects string ID, unsafe ID, invalid timestamp and missing captures
+ok 59 - MedicalRecord comparator rejects string ID, unsafe ID, invalid timestamp and missing captures
+  ---
+  duration_ms: 3.55
+  type: 'test'
+  ...
+# Subtest: pending classifier recognizes missing Laravel route JSON, preserving business 404 and 500 as distinct failures
+ok 60 - pending classifier recognizes missing Laravel route JSON, preserving business 404 and 500 as distinct failures
+  ---
+  duration_ms: 0.7295
+  type: 'test'
+  ...
+# Subtest: Revenue covers the single primary endpoint, seven roles/anonymous and compiles every script
+ok 61 - Revenue covers the single primary endpoint, seven roles/anonymous and compiles every script
+  ---
+  duration_ms: 6.9925
+  type: 'test'
+  ...
+# Subtest: Revenue prerequisite rejects remote origins, stale UTC anchor and wrong fixture
+ok 62 - Revenue prerequisite rejects remote origins, stale UTC anchor and wrong fixture
+  ---
+  duration_ms: 1.2526
+  type: 'test'
+  ...
+# Subtest: Revenue fixture preserves FK order, non-null/positive amount constraints and null-price control
+ok 63 - Revenue fixture preserves FK order, non-null/positive amount constraints and null-price control
+  ---
+  duration_ms: 1.1909
+  type: 'test'
+  ...
+# Subtest: Hand-calculated month totals and nonalphabetic group order pin the independent cent ledger
+ok 64 - Hand-calculated month totals and nonalphabetic group order pin the independent cent ledger
+  ---
+  duration_ms: 2.8505
+  type: 'test'
+  ...
+# Subtest: Hand-calculated boundary/filter/default/quantity cases keep all expenses and exact cents
+ok 65 - Hand-calculated boundary/filter/default/quantity cases keep all expenses and exact cents
+  ---
+  duration_ms: 2.2339
+  type: 'test'
+  ...
+# Subtest: Revenue comparison never normalizes money/count/null/date/wrapper/header or breakdown order
+ok 66 - Revenue comparison never normalizes money/count/null/date/wrapper/header or breakdown order
+  ---
+  duration_ms: 36.4214
+  type: 'test'
+  ...
+# Subtest: Independent Revenue expected gate rejects two identical wrong captures
+ok 67 - Independent Revenue expected gate rejects two identical wrong captures
+  ---
+  duration_ms: 3.384
+  type: 'test'
+  ...
+# Subtest: Revenue pending classifier cannot hide business 400, generic 500 or other module routes
+ok 68 - Revenue pending classifier cannot hide business 400, generic 500 or other module routes
+  ---
+  duration_ms: 0.6763
+  type: 'test'
+  ...
+# Subtest: \#19 covers exactly the 15 requested endpoints with executable assertions and full role matrices
+ok 69 - \#19 covers exactly the 15 requested endpoints with executable assertions and full role matrices
+  ---
+  duration_ms: 12.8154
+  type: 'test'
+  ...
+# Subtest: explicit aliases allow generated IDs/code differences but keep semantic price/null/keys/status/type
+ok 70 - explicit aliases allow generated IDs/code differences but keep semantic price/null/keys/status/type
+  ---
+  duration_ms: 21.9802
+  type: 'test'
+  ...
+# Subtest: malformed generated codes and nonnumeric generated IDs fail closed
+ok 71 - malformed generated codes and nonnumeric generated IDs fail closed
+  ---
+  duration_ms: 1.9048
+  type: 'test'
+  ...
+# Subtest: capture metadata and missing requests prevent false parity
+ok 72 - capture metadata and missing requests prevent false parity
+  ---
+  duration_ms: 3.3266
+  type: 'test'
+  ...
+# Subtest: Scheduling final review covers UTC today and real inactive/account fallback behavior
+ok 73 - Scheduling final review covers UTC today and real inactive/account fallback behavior
+  ---
+  duration_ms: 0.553
+  type: 'test'
+  ...
+# Subtest: Service covers exactly nine endpoint contracts and complete seven-role/anonymous matrix with executable assertions
+ok 74 - Service covers exactly nine endpoint contracts and complete seven-role/anonymous matrix with executable assertions
+  ---
+  duration_ms: 6.0046
+  type: 'test'
+  ...
+# Subtest: Service fixture FK order, paid visibility/status variants and snapshot decimals remain explicit
+ok 75 - Service fixture FK order, paid visibility/status variants and snapshot decimals remain explicit
+  ---
+  duration_ms: 3.9101
+  type: 'test'
+  ...
+# Subtest: Service projection permits bound IDs/codes only while preserving price/status/null/key/header/time precision
+ok 76 - Service projection permits bound IDs/codes only while preserving price/status/null/key/header/time precision
+  ---
+  duration_ms: 35.8568
+  type: 'test'
+  ...
+# Subtest: Service generated code must keep string type, format and create/read binding
+ok 77 - Service generated code must keep string type, format and create/read binding
+  ---
+  duration_ms: 3.5641
+  type: 'test'
+  ...
+# Subtest: PDF byte verifier checks expected bytes independently of equal Java/PHP captures
+ok 78 - PDF byte verifier checks expected bytes independently of equal Java/PHP captures
+  ---
+  duration_ms: 1.0138
+  type: 'test'
+  ...
+# Subtest: controlled PDF paths reject traversal/nonpositive IDs and define only six fixture files
+ok 79 - controlled PDF paths reject traversal/nonpositive IDs and define only six fixture files
+  ---
+  duration_ms: 2.2204
+  type: 'test'
+  ...
+# Subtest: controlled synthetic upload isolation restores preexisting bytes and removes only newly created files
+ok 80 - controlled synthetic upload isolation restores preexisting bytes and removes only newly created files
+  ---
+  duration_ms: 15.4473
+  type: 'test'
+  ...
+# Subtest: Service roles and pending classifier preserve result-read asymmetry and business errors
+ok 81 - Service roles and pending classifier preserve result-read asymmetry and business errors
+  ---
+  duration_ms: 0.8245
+  type: 'test'
+  ...
+# Subtest: Service PDF checks reject wrong MIME/filename even with matching bytes
+ok 82 - Service PDF checks reject wrong MIME/filename even with matching bytes
+  ---
+  duration_ms: 0.7946
+  type: 'test'
+  ...
+# Subtest: Service result IDs bind through actual med_service_result_id and stay numeric
+ok 83 - Service result IDs bind through actual med_service_result_id and stay numeric
+  ---
+  duration_ms: 3.4388
+  type: 'test'
+  ...
+# Subtest: Service PDF projection aliases only an exact expected filename and preserves bytes
+ok 84 - Service PDF projection aliases only an exact expected filename and preserves bytes
+  ---
+  duration_ms: 3.909
+  type: 'test'
+  ...
+# Subtest: setup audit accepts default and new dedicated project names with real-shape provenance
+ok 85 - setup audit accepts default and new dedicated project names with real-shape provenance
+  ---
+  duration_ms: 9.2315
+  type: 'test'
+  ...
+# Subtest: project name and legacy setup evidence alone never prove fresh volumes
+ok 86 - project name and legacy setup evidence alone never prove fresh volumes
+  ---
+  duration_ms: 2.9947
+  type: 'test'
+  ...
+# Subtest: reused volumes remain explicitly reused even when the project name looks clean
+ok 87 - reused volumes remain explicitly reused even when the project name looks clean
+  ---
+  duration_ms: 2.4466
+  type: 'test'
+  ...
+# Subtest: setup evidence rejects missing volumes, foreign ownership and preexisting creation times
+ok 88 - setup evidence rejects missing volumes, foreign ownership and preexisting creation times
+  ---
+  duration_ms: 8.1511
+  type: 'test'
+  ...
+# Subtest: setup audit binds all captures to the pinned source archive and built JAR
+ok 89 - setup audit binds all captures to the pinned source archive and built JAR
+  ---
+  duration_ms: 3.8384
+  type: 'test'
+  ...
+1..89
+# tests 89
+# suites 0
+# pass 89
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5890.7992

@@ -1,0 +1,856 @@
+{
+  "target": "local",
+  "suite": "revenue",
+  "source": "live-database-full-snapshot-and-exact-JSON-reference",
+  "checkedAt": "2026-12-03T09:06:09.728Z",
+  "collectionHash": "9bc6998f83c987229a94dc71e2b74c16b97033e15bed49e0284d8b2396113892",
+  "manifestHash": "6d7822ef1981c2e7467bb9cc2afe79406103320123166a2970723c1bf7025416",
+  "checks": [
+    {
+      "name": "payment_transaction: all rows/columns unchanged except explicit supporting lot quantity",
+      "rows": 23,
+      "before": "393ddf15adc41cfb6687f6c31a6aedd9c2bc1a8c40b97f6c28063195f06c1de7",
+      "after": "393ddf15adc41cfb6687f6c31a6aedd9c2bc1a8c40b97f6c28063195f06c1de7",
+      "pass": true
+    },
+    {
+      "name": "payment_record: all rows/columns unchanged except explicit supporting lot quantity",
+      "rows": 14,
+      "before": "ac649e700c80956386d9a164191e076c8b7b635e41f2be9c0b9ae7096985cd5f",
+      "after": "ac649e700c80956386d9a164191e076c8b7b635e41f2be9c0b9ae7096985cd5f",
+      "pass": true
+    },
+    {
+      "name": "medicine_lot: all rows/columns unchanged except explicit supporting lot quantity",
+      "rows": 12,
+      "before": "db3e8b26e7160b5230db727faa64d08b712c9117508ce6639bea9aeb08c645cc",
+      "after": "db3e8b26e7160b5230db727faa64d08b712c9117508ce6639bea9aeb08c645cc",
+      "pass": true
+    },
+    {
+      "name": "supporting real API reduced quantity 10 -> 3",
+      "before": 10,
+      "after": 10,
+      "pass": false
+    },
+    {
+      "name": "rTxn_last: every declared fixture value after HTTP",
+      "expected": [
+        [
+          1353,
+          "in",
+          "alpha",
+          4.56,
+          "2030-05-31T23:59:59.999999",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          1353,
+          "in",
+          "alpha",
+          4.56,
+          "2030-05-31T23:59:59.999999",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rTxn_first: every declared fixture value after HTTP",
+      "expected": [
+        [
+          1354,
+          "in",
+          "zeta",
+          0.1,
+          "2030-05-01T00:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          1354,
+          "in",
+          "zeta",
+          0.1,
+          "2030-05-01T00:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rTxn_before: every declared fixture value after HTTP",
+      "expected": [
+        [
+          1355,
+          "in",
+          "alpha",
+          8888.88,
+          "2030-04-30T23:59:59.999999",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          1355,
+          "in",
+          "alpha",
+          8888.88,
+          "2030-04-30T23:59:59.999999",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rTxn_cashCase: every declared fixture value after HTTP",
+      "expected": [
+        [
+          1355,
+          "in",
+          "caSh",
+          0.2,
+          "2030-05-01T01:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          1355,
+          "in",
+          "caSh",
+          0.2,
+          "2030-05-01T01:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rTxn_blank: every declared fixture value after HTTP",
+      "expected": [
+        [
+          1353,
+          "in",
+          "   ",
+          10.01,
+          "2030-05-01T23:59:59.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          1353,
+          "in",
+          "   ",
+          10.01,
+          "2030-05-01T23:59:59.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rTxn_storedPadded: every declared fixture value after HTTP",
+      "expected": [
+        [
+          1355,
+          "in",
+          " cash ",
+          20.02,
+          "2030-05-02T00:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          1355,
+          "in",
+          " cash ",
+          20.02,
+          "2030-05-02T00:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rTxn_out: every declared fixture value after HTTP",
+      "expected": [
+        [
+          1356,
+          "out",
+          "zeta",
+          7.77,
+          "2030-05-15T12:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          1356,
+          "out",
+          "zeta",
+          7.77,
+          "2030-05-15T12:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rTxn_cashAgain: every declared fixture value after HTTP",
+      "expected": [
+        [
+          1353,
+          "in",
+          "caSh",
+          30.03,
+          "2030-05-15T13:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          1353,
+          "in",
+          "caSh",
+          30.03,
+          "2030-05-15T13:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rTxn_lastDayStart: every declared fixture value after HTTP",
+      "expected": [
+        [
+          1355,
+          "in",
+          "alpha",
+          40.04,
+          "2030-05-31T00:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          1355,
+          "in",
+          "alpha",
+          40.04,
+          "2030-05-31T00:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rTxn_nextDay: every declared fixture value after HTTP",
+      "expected": [
+        [
+          1354,
+          "in",
+          "alpha",
+          999.99,
+          "2030-06-01T00:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          1354,
+          "in",
+          "alpha",
+          999.99,
+          "2030-06-01T00:00:00.000000",
+          "SUCCESS",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rTxn_failed: every declared fixture value after HTTP",
+      "expected": [
+        [
+          1353,
+          "in",
+          "caSh",
+          5000,
+          "2030-05-10T00:00:00.000000",
+          "FAILED",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          1353,
+          "in",
+          "caSh",
+          5000,
+          "2030-05-10T00:00:00.000000",
+          "FAILED",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rTxn_pending: every declared fixture value after HTTP",
+      "expected": [
+        [
+          1355,
+          "in",
+          "zeta",
+          6000,
+          "2030-05-10T01:00:00.000000",
+          "PENDING",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          1355,
+          "in",
+          "zeta",
+          6000,
+          "2030-05-10T01:00:00.000000",
+          "PENDING",
+          "Synthetic report19",
+          "{}"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rLot_first: every declared fixture value after HTTP",
+      "expected": [
+        [
+          27,
+          "CT19-REPORT-first",
+          "2019-01-01",
+          "2040-01-01",
+          2,
+          10.01,
+          1,
+          "2030-05-01"
+        ]
+      ],
+      "actual": [
+        [
+          27,
+          "CT19-REPORT-first",
+          "2019-01-01",
+          "2040-01-01",
+          2,
+          10.01,
+          1,
+          "2030-05-01"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rLot_expiredInactive: every declared fixture value after HTTP",
+      "expected": [
+        [
+          27,
+          "CT19-REPORT-expiredInactive",
+          "2019-01-01",
+          "2020-01-01",
+          3,
+          20.02,
+          0,
+          "2030-05-31"
+        ]
+      ],
+      "actual": [
+        [
+          27,
+          "CT19-REPORT-expiredInactive",
+          "2019-01-01",
+          "2020-01-01",
+          3,
+          20.02,
+          0,
+          "2030-05-31"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rLot_reduced: every declared fixture value after HTTP",
+      "expected": [
+        [
+          27,
+          "CT19-REPORT-reduced",
+          "2019-01-01",
+          "2040-01-01",
+          3,
+          12.5,
+          1,
+          "2030-05-15"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      27,\n      'CT19-REPORT-reduced',\n      '2019-01-01',\n      '2040-01-01',\n+     10,\n-     3,\n      12.5,\n      1,\n      '2030-05-15'\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "rLot_nullPrice: every declared fixture value after HTTP",
+      "expected": [
+        [
+          27,
+          "CT19-REPORT-nullPrice",
+          "2019-01-01",
+          "2040-01-01",
+          99,
+          null,
+          1,
+          "2030-05-10"
+        ]
+      ],
+      "actual": [
+        [
+          27,
+          "CT19-REPORT-nullPrice",
+          "2019-01-01",
+          "2040-01-01",
+          99,
+          null,
+          1,
+          "2030-05-10"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rLot_zeroPrice: every declared fixture value after HTTP",
+      "expected": [
+        [
+          27,
+          "CT19-REPORT-zeroPrice",
+          "2019-01-01",
+          "2040-01-01",
+          100,
+          0,
+          0,
+          "2030-05-02"
+        ]
+      ],
+      "actual": [
+        [
+          27,
+          "CT19-REPORT-zeroPrice",
+          "2019-01-01",
+          "2040-01-01",
+          100,
+          0,
+          0,
+          "2030-05-02"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rLot_zeroQuantity: every declared fixture value after HTTP",
+      "expected": [
+        [
+          27,
+          "CT19-REPORT-zeroQuantity",
+          "2019-01-01",
+          "2040-01-01",
+          0,
+          99.99,
+          0,
+          "2030-05-20"
+        ]
+      ],
+      "actual": [
+        [
+          27,
+          "CT19-REPORT-zeroQuantity",
+          "2019-01-01",
+          "2040-01-01",
+          0,
+          99.99,
+          0,
+          "2030-05-20"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rLot_expenseOnly: every declared fixture value after HTTP",
+      "expected": [
+        [
+          27,
+          "CT19-REPORT-expenseOnly",
+          "2019-01-01",
+          "2040-01-01",
+          1,
+          2.25,
+          1,
+          "2030-05-14"
+        ]
+      ],
+      "actual": [
+        [
+          27,
+          "CT19-REPORT-expenseOnly",
+          "2019-01-01",
+          "2040-01-01",
+          1,
+          2.25,
+          1,
+          "2030-05-14"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rLot_before: every declared fixture value after HTTP",
+      "expected": [
+        [
+          27,
+          "CT19-REPORT-before",
+          "2019-01-01",
+          "2040-01-01",
+          8,
+          1,
+          1,
+          "2030-04-30"
+        ]
+      ],
+      "actual": [
+        [
+          27,
+          "CT19-REPORT-before",
+          "2019-01-01",
+          "2040-01-01",
+          8,
+          1,
+          1,
+          "2030-04-30"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rLot_after: every declared fixture value after HTTP",
+      "expected": [
+        [
+          27,
+          "CT19-REPORT-after",
+          "2019-01-01",
+          "2040-01-01",
+          9,
+          1,
+          1,
+          "2030-06-01"
+        ]
+      ],
+      "actual": [
+        [
+          27,
+          "CT19-REPORT-after",
+          "2019-01-01",
+          "2040-01-01",
+          9,
+          1,
+          1,
+          "2030-06-01"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "SUCCESS-only month fixture: eight transactions and exact sum",
+      "expected": [
+        [
+          8,
+          112.73
+        ]
+      ],
+      "actual": [
+        [
+          8,
+          112.73
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "FAILED/PENDING controls remain excluded, not rewritten",
+      "expected": [
+        [
+          "FAILED",
+          1
+        ],
+        [
+          "PENDING",
+          1
+        ],
+        [
+          "SUCCESS",
+          8
+        ]
+      ],
+      "actual": [
+        [
+          "FAILED",
+          1
+        ],
+        [
+          "PENDING",
+          1
+        ],
+        [
+          "SUCCESS",
+          8
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "current quantity expense includes inactive/expired and ignores null price",
+      "expected": [
+        [
+          119.83
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     207.33\n-     119.83\n    ]\n  ]\n",
+      "pass": false
+    }
+  ],
+  "total": 28,
+  "passed": 25,
+  "databasePassed": false,
+  "reference": {
+    "source": "independent-integer-cent-fixture-reference-vs-lossless-HTTP-JSON",
+    "checks": [
+      {
+        "id": "REV19-194-role-ADMIN",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-role-ACCOUNTANT",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-month",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-default-from-with-explicit-to",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-default-to-with-explicit-from",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-all-defaults",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-empty-dates-default",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-empty-owner",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-empty-gateway",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-blank-gateway",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-gateway-case",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-gateway-trim",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-gateway-zeta",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-gateway-no-match-expense-retained",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-owner-APPOINTMENT",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-owner-MEDICAL_RECORD",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-owner-PRESCRIPTION",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-gateway-owner-appointment",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-gateway-owner-medical",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-gateway-owner-prescription",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-gateway-owner-no-match",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-first-day",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-last-day",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-two-days",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-lower-bound-before-and-first",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-upper-bound-next-day-included",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-expense-only",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-null-import-price-only",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-zero-quantity-no-revenue",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-revenue-zero-cost-lot",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-no-data",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-unknown-query-ignored",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-after-quantity-change",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      },
+      {
+        "id": "REV19-194-after-quantity-change-filtered",
+        "pass": false,
+        "reason": "Expected exact numeric JSON report/reference, including field sets, null/types, dates and array order"
+      }
+    ],
+    "total": 34,
+    "passed": 0,
+    "pass": false
+  },
+  "pass": false
+}

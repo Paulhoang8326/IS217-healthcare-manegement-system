@@ -1,0 +1,3 @@
+# Preserve PDF xref and exact binary upload fixtures across Windows checkouts.
+*.pdf binary
+*.bin binary

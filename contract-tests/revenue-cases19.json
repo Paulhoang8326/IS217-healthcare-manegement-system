@@ -1,0 +1,2263 @@
+{
+  "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+  "fixtureExtension": "issue19-revenue-v1",
+  "today": "2026-12-03",
+  "todayZone": "UTC matches Java -Duser.timezone=UTC",
+  "primaryEndpointCount": 1,
+  "primaryEndpoints": [
+    {
+      "id": "EP-194",
+      "method": "GET",
+      "path": "/api/reports/revenue",
+      "issue": 45
+    }
+  ],
+  "supportingEndpoints": [
+    {
+      "id": "EP-064",
+      "method": "PUT",
+      "path": "/api/medicine-lots/{id}",
+      "issue": 28
+    }
+  ],
+  "cases": [
+    {
+      "id": "REV19-194-role-ADMIN",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "role",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 112.73,
+        "totalExpense": 207.33,
+        "netProfit": -94.6,
+        "transactionCount": 8,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.31,
+            "transactionCount": 3
+          },
+          {
+            "key": "2030-05-02",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 37.8,
+            "transactionCount": 2
+          },
+          {
+            "key": "2030-05-31",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 30.23,
+            "transactionCount": 2
+          },
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          },
+          {
+            "key": " CASH ",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "ALPHA",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 60.26,
+            "transactionCount": 3
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 44.6,
+            "transactionCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-role-DOCTOR",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "role",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 403,
+      "expectedText": "You do not have permission to perform this action",
+      "expectedReport": null
+    },
+    {
+      "id": "REV19-194-role-PATIENT",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "role",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 403,
+      "expectedText": "You do not have permission to perform this action",
+      "expectedReport": null
+    },
+    {
+      "id": "REV19-194-role-RECEPTIONIST",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "role",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 403,
+      "expectedText": "You do not have permission to perform this action",
+      "expectedReport": null
+    },
+    {
+      "id": "REV19-194-role-TECHNICIAN",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "role",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 403,
+      "expectedText": "You do not have permission to perform this action",
+      "expectedReport": null
+    },
+    {
+      "id": "REV19-194-role-PHARMACIST",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "role",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 403,
+      "expectedText": "You do not have permission to perform this action",
+      "expectedReport": null
+    },
+    {
+      "id": "REV19-194-role-ACCOUNTANT",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "role",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 112.73,
+        "totalExpense": 207.33,
+        "netProfit": -94.6,
+        "transactionCount": 8,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.31,
+            "transactionCount": 3
+          },
+          {
+            "key": "2030-05-02",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 37.8,
+            "transactionCount": 2
+          },
+          {
+            "key": "2030-05-31",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 30.23,
+            "transactionCount": 2
+          },
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          },
+          {
+            "key": " CASH ",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "ALPHA",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 60.26,
+            "transactionCount": 3
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 44.6,
+            "transactionCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-anonymous",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "role",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 401,
+      "expectedText": "Missing Authorization Bearer token",
+      "expectedReport": null
+    },
+    {
+      "id": "REV19-194-reversed-interval",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "validation",
+      "query": {
+        "fromDate": "2030-06-01",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 400,
+      "expectedText": "fromDate must be before or equal to toDate",
+      "expectedReport": null
+    },
+    {
+      "id": "REV19-194-bad-from",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "parsing",
+      "query": {
+        "fromDate": "wrong",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 500,
+      "expectedText": null,
+      "expectedReport": null
+    },
+    {
+      "id": "REV19-194-bad-to",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "parsing",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-13-01"
+      },
+      "quantity": 10,
+      "expectedStatus": 500,
+      "expectedText": null,
+      "expectedReport": null
+    },
+    {
+      "id": "REV19-194-wrong-date-format",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "parsing",
+      "query": {
+        "fromDate": "01/05/2030",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 500,
+      "expectedText": null,
+      "expectedReport": null
+    },
+    {
+      "id": "REV19-194-bad-owner",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "parsing",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "ownerType": "wrong"
+      },
+      "quantity": 10,
+      "expectedStatus": 500,
+      "expectedText": null,
+      "expectedReport": null
+    },
+    {
+      "id": "REV19-194-lower-owner",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "parsing",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "ownerType": "appointment"
+      },
+      "quantity": 10,
+      "expectedStatus": 500,
+      "expectedText": null,
+      "expectedReport": null
+    },
+    {
+      "id": "REV19-194-month",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 112.73,
+        "totalExpense": 207.33,
+        "netProfit": -94.6,
+        "transactionCount": 8,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.31,
+            "transactionCount": 3
+          },
+          {
+            "key": "2030-05-02",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 37.8,
+            "transactionCount": 2
+          },
+          {
+            "key": "2030-05-31",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 30.23,
+            "transactionCount": 2
+          },
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          },
+          {
+            "key": " CASH ",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "ALPHA",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 60.26,
+            "transactionCount": 3
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 44.6,
+            "transactionCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-default-from-with-explicit-to",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 112.73,
+        "totalExpense": 207.33,
+        "netProfit": -94.6,
+        "transactionCount": 8,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.31,
+            "transactionCount": 3
+          },
+          {
+            "key": "2030-05-02",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 37.8,
+            "transactionCount": 2
+          },
+          {
+            "key": "2030-05-31",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 30.23,
+            "transactionCount": 2
+          },
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          },
+          {
+            "key": " CASH ",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "ALPHA",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 60.26,
+            "transactionCount": 3
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 44.6,
+            "transactionCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-default-to-with-explicit-from",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2026-12-01"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2026-12-01",
+        "toDate": "2026-12-03",
+        "totalRevenue": 52501,
+        "totalExpense": 23000,
+        "netProfit": 29501,
+        "transactionCount": 3,
+        "revenueByDate": [
+          {
+            "key": "2026-12-01",
+            "totalAmount": 52500,
+            "transactionCount": 2
+          },
+          {
+            "key": "2026-12-02",
+            "totalAmount": 1,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "SEPAY",
+            "totalAmount": 52501,
+            "transactionCount": 3
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 50000,
+            "transactionCount": 1
+          },
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 2501,
+            "transactionCount": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-all-defaults",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {},
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2026-12-01",
+        "toDate": "2026-12-03",
+        "totalRevenue": 52501,
+        "totalExpense": 23000,
+        "netProfit": 29501,
+        "transactionCount": 3,
+        "revenueByDate": [
+          {
+            "key": "2026-12-01",
+            "totalAmount": 52500,
+            "transactionCount": 2
+          },
+          {
+            "key": "2026-12-02",
+            "totalAmount": 1,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "SEPAY",
+            "totalAmount": 52501,
+            "transactionCount": 3
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 50000,
+            "transactionCount": 1
+          },
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 2501,
+            "transactionCount": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-empty-dates-default",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "",
+        "toDate": ""
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2026-12-01",
+        "toDate": "2026-12-03",
+        "totalRevenue": 52501,
+        "totalExpense": 23000,
+        "netProfit": 29501,
+        "transactionCount": 3,
+        "revenueByDate": [
+          {
+            "key": "2026-12-01",
+            "totalAmount": 52500,
+            "transactionCount": 2
+          },
+          {
+            "key": "2026-12-02",
+            "totalAmount": 1,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "SEPAY",
+            "totalAmount": 52501,
+            "transactionCount": 3
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 50000,
+            "transactionCount": 1
+          },
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 2501,
+            "transactionCount": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-empty-owner",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "ownerType": ""
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 112.73,
+        "totalExpense": 207.33,
+        "netProfit": -94.6,
+        "transactionCount": 8,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.31,
+            "transactionCount": 3
+          },
+          {
+            "key": "2030-05-02",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 37.8,
+            "transactionCount": 2
+          },
+          {
+            "key": "2030-05-31",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 30.23,
+            "transactionCount": 2
+          },
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          },
+          {
+            "key": " CASH ",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "ALPHA",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 60.26,
+            "transactionCount": 3
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 44.6,
+            "transactionCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-empty-gateway",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "gateway": ""
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 112.73,
+        "totalExpense": 207.33,
+        "netProfit": -94.6,
+        "transactionCount": 8,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.31,
+            "transactionCount": 3
+          },
+          {
+            "key": "2030-05-02",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 37.8,
+            "transactionCount": 2
+          },
+          {
+            "key": "2030-05-31",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 30.23,
+            "transactionCount": 2
+          },
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          },
+          {
+            "key": " CASH ",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "ALPHA",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 60.26,
+            "transactionCount": 3
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 44.6,
+            "transactionCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-blank-gateway",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "gateway": "   "
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 112.73,
+        "totalExpense": 207.33,
+        "netProfit": -94.6,
+        "transactionCount": 8,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.31,
+            "transactionCount": 3
+          },
+          {
+            "key": "2030-05-02",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 37.8,
+            "transactionCount": 2
+          },
+          {
+            "key": "2030-05-31",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 30.23,
+            "transactionCount": 2
+          },
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          },
+          {
+            "key": " CASH ",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "ALPHA",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 60.26,
+            "transactionCount": 3
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 44.6,
+            "transactionCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-gateway-case",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "gateway": "cash"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 30.23,
+        "totalExpense": 207.33,
+        "netProfit": -177.1,
+        "transactionCount": 2,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 0.2,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 30.03,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "CASH",
+            "totalAmount": 30.23,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 0.2,
+            "transactionCount": 1
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 30.03,
+            "transactionCount": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-gateway-trim",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "gateway": "  cAsH  "
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 30.23,
+        "totalExpense": 207.33,
+        "netProfit": -177.1,
+        "transactionCount": 2,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 0.2,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 30.03,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "CASH",
+            "totalAmount": 30.23,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 0.2,
+            "transactionCount": 1
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 30.03,
+            "transactionCount": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-gateway-zeta",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "gateway": "ZeTa"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 7.87,
+        "totalExpense": 207.33,
+        "netProfit": -199.46,
+        "transactionCount": 2,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 0.1,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 7.77,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-gateway-no-match-expense-retained",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "gateway": "missing-gateway"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 0,
+        "totalExpense": 207.33,
+        "netProfit": -207.33,
+        "transactionCount": 0,
+        "revenueByDate": [],
+        "revenueByGateway": [],
+        "revenueByOwnerType": []
+      }
+    },
+    {
+      "id": "REV19-194-owner-APPOINTMENT",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "ownerType": "APPOINTMENT"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 60.26,
+        "totalExpense": 207.33,
+        "netProfit": -147.07,
+        "transactionCount": 3,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 0.2,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-02",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-31",
+            "totalAmount": 40.04,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "CASH",
+            "totalAmount": 0.2,
+            "transactionCount": 1
+          },
+          {
+            "key": " CASH ",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "ALPHA",
+            "totalAmount": 40.04,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 60.26,
+            "transactionCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-owner-MEDICAL_RECORD",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "ownerType": "MEDICAL_RECORD"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 44.6,
+        "totalExpense": 207.33,
+        "netProfit": -162.73,
+        "transactionCount": 3,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 30.03,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-31",
+            "totalAmount": 4.56,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 30.03,
+            "transactionCount": 1
+          },
+          {
+            "key": "ALPHA",
+            "totalAmount": 4.56,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 44.6,
+            "transactionCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-owner-PRESCRIPTION",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "ownerType": "PRESCRIPTION"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 7.87,
+        "totalExpense": 207.33,
+        "netProfit": -199.46,
+        "transactionCount": 2,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 0.1,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 7.77,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-gateway-owner-appointment",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "gateway": "cash",
+        "ownerType": "APPOINTMENT"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 0.2,
+        "totalExpense": 207.33,
+        "netProfit": -207.13,
+        "transactionCount": 1,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 0.2,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "CASH",
+            "totalAmount": 0.2,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 0.2,
+            "transactionCount": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-gateway-owner-medical",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "gateway": "alpha",
+        "ownerType": "MEDICAL_RECORD"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 4.56,
+        "totalExpense": 207.33,
+        "netProfit": -202.77,
+        "transactionCount": 1,
+        "revenueByDate": [
+          {
+            "key": "2030-05-31",
+            "totalAmount": 4.56,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ALPHA",
+            "totalAmount": 4.56,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 4.56,
+            "transactionCount": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-gateway-owner-prescription",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "gateway": "zeta",
+        "ownerType": "PRESCRIPTION"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 7.87,
+        "totalExpense": 207.33,
+        "netProfit": -199.46,
+        "transactionCount": 2,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 0.1,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 7.77,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-gateway-owner-no-match",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "gateway": "cash",
+        "ownerType": "PRESCRIPTION"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 0,
+        "totalExpense": 207.33,
+        "netProfit": -207.33,
+        "transactionCount": 0,
+        "revenueByDate": [],
+        "revenueByGateway": [],
+        "revenueByOwnerType": []
+      }
+    },
+    {
+      "id": "REV19-194-first-day",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-01"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-01",
+        "totalRevenue": 10.31,
+        "totalExpense": 20.02,
+        "netProfit": -9.71,
+        "transactionCount": 3,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.31,
+            "transactionCount": 3
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 0.1,
+            "transactionCount": 1
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 0.2,
+            "transactionCount": 1
+          },
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 0.1,
+            "transactionCount": 1
+          },
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 0.2,
+            "transactionCount": 1
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-last-day",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-31",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-31",
+        "toDate": "2030-05-31",
+        "totalRevenue": 44.6,
+        "totalExpense": 60.06,
+        "netProfit": -15.46,
+        "transactionCount": 2,
+        "revenueByDate": [
+          {
+            "key": "2030-05-31",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ALPHA",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 40.04,
+            "transactionCount": 1
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 4.56,
+            "transactionCount": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-two-days",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-02"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-02",
+        "totalRevenue": 30.33,
+        "totalExpense": 20.02,
+        "netProfit": 10.31,
+        "transactionCount": 4,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.31,
+            "transactionCount": 3
+          },
+          {
+            "key": "2030-05-02",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 0.1,
+            "transactionCount": 1
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 0.2,
+            "transactionCount": 1
+          },
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          },
+          {
+            "key": " CASH ",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 0.1,
+            "transactionCount": 1
+          },
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 20.22,
+            "transactionCount": 2
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-lower-bound-before-and-first",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-04-30",
+        "toDate": "2030-05-01"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-04-30",
+        "toDate": "2030-05-01",
+        "totalRevenue": 8899.19,
+        "totalExpense": 28.02,
+        "netProfit": 8871.17,
+        "transactionCount": 4,
+        "revenueByDate": [
+          {
+            "key": "2030-04-30",
+            "totalAmount": 8888.88,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.31,
+            "transactionCount": 3
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ALPHA",
+            "totalAmount": 8888.88,
+            "transactionCount": 1
+          },
+          {
+            "key": "ZETA",
+            "totalAmount": 0.1,
+            "transactionCount": 1
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 0.2,
+            "transactionCount": 1
+          },
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 8889.08,
+            "transactionCount": 2
+          },
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 0.1,
+            "transactionCount": 1
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-upper-bound-next-day-included",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-06-01"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-06-01",
+        "totalRevenue": 1112.72,
+        "totalExpense": 216.33,
+        "netProfit": 896.39,
+        "transactionCount": 9,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.31,
+            "transactionCount": 3
+          },
+          {
+            "key": "2030-05-02",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 37.8,
+            "transactionCount": 2
+          },
+          {
+            "key": "2030-05-31",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          },
+          {
+            "key": "2030-06-01",
+            "totalAmount": 999.99,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 30.23,
+            "transactionCount": 2
+          },
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          },
+          {
+            "key": " CASH ",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "ALPHA",
+            "totalAmount": 1044.59,
+            "transactionCount": 3
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 1007.86,
+            "transactionCount": 3
+          },
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 60.26,
+            "transactionCount": 3
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 44.6,
+            "transactionCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-expense-only",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-14",
+        "toDate": "2030-05-14"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-14",
+        "toDate": "2030-05-14",
+        "totalRevenue": 0,
+        "totalExpense": 2.25,
+        "netProfit": -2.25,
+        "transactionCount": 0,
+        "revenueByDate": [],
+        "revenueByGateway": [],
+        "revenueByOwnerType": []
+      }
+    },
+    {
+      "id": "REV19-194-null-import-price-only",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-10",
+        "toDate": "2030-05-10"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-10",
+        "toDate": "2030-05-10",
+        "totalRevenue": 0,
+        "totalExpense": 0,
+        "netProfit": 0,
+        "transactionCount": 0,
+        "revenueByDate": [],
+        "revenueByGateway": [],
+        "revenueByOwnerType": []
+      }
+    },
+    {
+      "id": "REV19-194-zero-quantity-no-revenue",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-20",
+        "toDate": "2030-05-20"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-20",
+        "toDate": "2030-05-20",
+        "totalRevenue": 0,
+        "totalExpense": 0,
+        "netProfit": 0,
+        "transactionCount": 0,
+        "revenueByDate": [],
+        "revenueByGateway": [],
+        "revenueByOwnerType": []
+      }
+    },
+    {
+      "id": "REV19-194-revenue-zero-cost-lot",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-02",
+        "toDate": "2030-05-02"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-02",
+        "toDate": "2030-05-02",
+        "totalRevenue": 20.02,
+        "totalExpense": 0,
+        "netProfit": 20.02,
+        "transactionCount": 1,
+        "revenueByDate": [
+          {
+            "key": "2030-05-02",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": " CASH ",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-no-data",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2000-01-01",
+        "toDate": "2000-01-31"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2000-01-01",
+        "toDate": "2000-01-31",
+        "totalRevenue": 0,
+        "totalExpense": 0,
+        "netProfit": 0,
+        "transactionCount": 0,
+        "revenueByDate": [],
+        "revenueByGateway": [],
+        "revenueByOwnerType": []
+      }
+    },
+    {
+      "id": "REV19-194-unknown-query-ignored",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "filter",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "page": "99",
+        "size": "1",
+        "sort": "totalAmount,desc",
+        "status": "FAILED"
+      },
+      "quantity": 10,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 112.73,
+        "totalExpense": 207.33,
+        "netProfit": -94.6,
+        "transactionCount": 8,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.31,
+            "transactionCount": 3
+          },
+          {
+            "key": "2030-05-02",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 37.8,
+            "transactionCount": 2
+          },
+          {
+            "key": "2030-05-31",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 30.23,
+            "transactionCount": 2
+          },
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          },
+          {
+            "key": " CASH ",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "ALPHA",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 60.26,
+            "transactionCount": 3
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 44.6,
+            "transactionCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-064-reduce-current-quantity",
+      "suite": "revenue",
+      "endpoint": "EP-064",
+      "issue": 28,
+      "primary": false,
+      "category": "support",
+      "expectedStatus": 200,
+      "expectedReport": null
+    },
+    {
+      "id": "REV19-194-after-quantity-change",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "quantity-change",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31"
+      },
+      "quantity": 3,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 112.73,
+        "totalExpense": 119.83,
+        "netProfit": -7.1,
+        "transactionCount": 8,
+        "revenueByDate": [
+          {
+            "key": "2030-05-01",
+            "totalAmount": 10.31,
+            "transactionCount": 3
+          },
+          {
+            "key": "2030-05-02",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "2030-05-15",
+            "totalAmount": 37.8,
+            "transactionCount": 2
+          },
+          {
+            "key": "2030-05-31",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByGateway": [
+          {
+            "key": "ZETA",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "CASH",
+            "totalAmount": 30.23,
+            "transactionCount": 2
+          },
+          {
+            "key": "UNKNOWN",
+            "totalAmount": 10.01,
+            "transactionCount": 1
+          },
+          {
+            "key": " CASH ",
+            "totalAmount": 20.02,
+            "transactionCount": 1
+          },
+          {
+            "key": "ALPHA",
+            "totalAmount": 44.6,
+            "transactionCount": 2
+          }
+        ],
+        "revenueByOwnerType": [
+          {
+            "key": "PRESCRIPTION",
+            "totalAmount": 7.87,
+            "transactionCount": 2
+          },
+          {
+            "key": "APPOINTMENT",
+            "totalAmount": 60.26,
+            "transactionCount": 3
+          },
+          {
+            "key": "MEDICAL_RECORD",
+            "totalAmount": 44.6,
+            "transactionCount": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "REV19-194-after-quantity-change-filtered",
+      "suite": "revenue",
+      "endpoint": "EP-194",
+      "issue": 45,
+      "primary": true,
+      "category": "quantity-change",
+      "query": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "gateway": "missing-gateway",
+        "ownerType": "APPOINTMENT"
+      },
+      "quantity": 3,
+      "expectedStatus": 200,
+      "expectedText": null,
+      "expectedReport": {
+        "fromDate": "2030-05-01",
+        "toDate": "2030-05-31",
+        "totalRevenue": 0,
+        "totalExpense": 119.83,
+        "netProfit": -119.83,
+        "transactionCount": 0,
+        "revenueByDate": [],
+        "revenueByGateway": [],
+        "revenueByOwnerType": []
+      }
+    }
+  ]
+}

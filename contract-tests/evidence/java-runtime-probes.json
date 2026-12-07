@@ -1,0 +1,548 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "11c1ddc3a665848d2c2ab1b8f65be93be776bb2cca3c747de91bb1b1a5ad88e9",
+    "startedAt": "2026-12-02T17:54:39.006Z",
+    "finishedAt": "2026-12-02T17:54:41.290Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ef305686b92e83c98bab41bc12535c9d7aa77f1cdf5ba827d6b3b9aed628b75d",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-02T17:53:31.253Z",
+    "assertions": 45,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "PROBE-doctor-boolean",
+      "PROBE-doctor-reactivation",
+      "PROBE-fraction",
+      "PROBE-nested",
+      "GOOGLE-empty",
+      "GOOGLE-malformed",
+      "PROBE-change-password",
+      "PROBE-change-password-empty",
+      "PROBE-query-conversion",
+      "PROBE-path-conversion",
+      "PROBE-missing-query",
+      "PROBE-admin-mr",
+      "PROBE-admin-pr",
+      "PROBE-admin-payment",
+      "PROBE-admin-no-technician",
+      "PROBE-admin-no-pharmacist",
+      "PROBE-public-medical-records",
+      "PROBE-public-prescriptions"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 15,
+    "accountADMIN": 11,
+    "roleDOCTOR": 16,
+    "accountDOCTOR": 12,
+    "rolePATIENT": 17,
+    "accountPATIENT": 13,
+    "roleRECEPTIONIST": 18,
+    "accountRECEPTIONIST": 14,
+    "roleTECHNICIAN": 19,
+    "accountTECHNICIAN": 15,
+    "rolePHARMACIST": 20,
+    "accountPHARMACIST": 16,
+    "roleACCOUNTANT": 21,
+    "accountACCOUNTANT": 17,
+    "accountVerify": 18,
+    "profileADMIN": 2,
+    "profileRECEPTIONIST": 2,
+    "profileTECHNICIAN": 2,
+    "profilePHARMACIST": 2,
+    "profileACCOUNTANT": 2,
+    "specialtyActive": 3,
+    "specialtyInactive": 4,
+    "doctor": 3,
+    "inactiveAccount": 19,
+    "doctorInactive": 4,
+    "patient": 9,
+    "patientWalkIn": 10,
+    "patientInactive": 11,
+    "insurance": 2,
+    "branch": 2,
+    "roomType": 2,
+    "room": 2,
+    "bed": 2,
+    "fee": 3,
+    "feeInactive": 4,
+    "schedule": 3,
+    "scheduleLastSlot": 4,
+    "appointmentonline": 8,
+    "appointmentwalkIn": 9,
+    "patientdraft": 12,
+    "appointmentdraft": 10,
+    "recorddraft": 6,
+    "patientinProgress": 13,
+    "appointmentinProgress": 11,
+    "recordinProgress": 7,
+    "patientcompleted": 14,
+    "appointmentcompleted": 12,
+    "recordcompleted": 8,
+    "patientlocked": 15,
+    "appointmentlocked": 13,
+    "recordlocked": 9,
+    "patientadmission": 16,
+    "appointmentadmission": 14,
+    "recordadmission": 10,
+    "lab": 2,
+    "service": 2,
+    "labRequest0": 4,
+    "serviceRequest0": 4,
+    "labRequest1": 5,
+    "serviceRequest1": 5,
+    "labRequest2": 6,
+    "serviceRequest2": 6,
+    "labResult": 2,
+    "serviceResult": 2,
+    "medicine": 10,
+    "lot0": 4,
+    "lot1": 5,
+    "lot2": 6,
+    "prescription0": 3,
+    "prescriptionDetail0": 3,
+    "prescription1": 4,
+    "prescriptionDetail1": 4,
+    "admission": 2,
+    "vitals": 2,
+    "invoiceAppointment": 15,
+    "transactioninvoiceAppointment": 12,
+    "invoiceMR": 16,
+    "transactioninvoiceMR": 13,
+    "invoicePR": 17,
+    "transactioninvoicePR": 14,
+    "reportAfterBoundary": 15,
+    "reportFailed": 16,
+    "invoiceOnline": 18,
+    "invoicePRUnpaid": 19,
+    "invoiceMRdraft": 20,
+    "invoiceMRinProgress": 21,
+    "invoiceMRlocked": 22,
+    "invoiceMRadmission": 23,
+    "transactionMRPartial": 17,
+    "invoiceAPTdraft": 24,
+    "transactionAPTdraft": 18,
+    "invoiceAPTinProgress": 25,
+    "transactionAPTinProgress": 19,
+    "invoiceAPTcompleted": 26,
+    "transactionAPTcompleted": 20,
+    "invoiceAPTlocked": 27,
+    "transactionAPTlocked": 21,
+    "invoiceAPTadmission": 28,
+    "transactionAPTadmission": 22
+  },
+  "cases": [
+    {
+      "id": "PROBE-doctor-boolean",
+      "name": "PROBE-doctor-boolean Jackson boolean key",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "12e0"
+          },
+          "active": true,
+          "address": null,
+          "dateOfBirth": null,
+          "doctorId": {
+            "$number": "3e0"
+          },
+          "email": "doctor@contract18.test",
+          "experience": "Three years",
+          "fullName": "Contract Doctor",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "licenseNum": "CT18-DOCTOR",
+          "phone": null,
+          "qualification": null,
+          "specialization": "Contract specialty",
+          "specialtyCode": "CT18",
+          "specialtyId": {
+            "$number": "3e0"
+          },
+          "specialtyName": "Contract specialty"
+        },
+        "numbers": {
+          "/accountId": "12e0",
+          "/doctorId": "3e0",
+          "/specialtyId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "PROBE-doctor-reactivation",
+      "name": "PROBE-doctor-reactivation readOnly getById with inactive doctor",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "19e0"
+          },
+          "active": true,
+          "address": null,
+          "dateOfBirth": null,
+          "doctorId": {
+            "$number": "4e0"
+          },
+          "email": "inactive@contract18.test",
+          "experience": null,
+          "fullName": "Contract Inactive Doctor",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "licenseNum": "CT18-INACTIVE",
+          "phone": null,
+          "qualification": null,
+          "specialization": "Contract specialty",
+          "specialtyCode": "CT18",
+          "specialtyId": {
+            "$number": "3e0"
+          },
+          "specialtyName": "Contract specialty"
+        },
+        "numbers": {
+          "/accountId": "19e0",
+          "/doctorId": "4e0",
+          "/specialtyId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "PROBE-fraction",
+      "name": "PROBE-fraction LocalDateTime fraction from fixed fixture",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "3e0"
+          },
+          "doctorId": {
+            "$number": "3e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "3e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "2e0"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "2e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-01-15",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "2e1"
+          },
+          "currentBookingCount": {
+            "$number": "7e0"
+          },
+          "lastQueueNumber": {
+            "$number": "7e0"
+          },
+          "note": "contract18-v2",
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "3e0",
+          "/doctorId": "3e0",
+          "/specialtyId": "3e0",
+          "/roomId": "2e0",
+          "/branchId": "2e0",
+          "/maxCapacity": "2e1",
+          "/currentBookingCount": "7e0",
+          "/lastQueueNumber": "7e0"
+        }
+      }
+    },
+    {
+      "id": "PROBE-nested",
+      "name": "PROBE-nested nested request, items, nulls and JSON numbers",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "6e0"
+            },
+            "medRecordId": {
+              "$number": "8e0"
+            },
+            "requestCode": "CT18-LAB-2",
+            "status": "RESULT_AVAILABLE",
+            "paymentStatus": "PAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "updatedAt": null,
+            "paidAt": "2026-12-01T10:20:30.123456",
+            "patientName": "Contract completed",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "2e0"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "6e0",
+          "/data/medRecordId": "8e0",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "2e0",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "GOOGLE-empty",
+      "name": "GOOGLE-empty controlled Google DTO rejection",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "idToken": "ID Token không được để trống"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "GOOGLE-malformed",
+      "name": "GOOGLE-malformed controlled malformed token, no external OAuth",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không thể xác thực Google token: null",
+        "rawTextBase64": "S2jDtG5nIHRo4buDIHjDoWMgdGjhu7FjIEdvb2dsZSB0b2tlbjogbnVsbA=="
+      }
+    },
+    {
+      "id": "PROBE-change-password",
+      "name": "PROBE-change-password anonymous method guard with valid DTO",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "PROBE-change-password-empty",
+      "name": "PROBE-change-password-empty validation precedes anonymous method guard",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "confirmNewPassword": "Confirm new password is required",
+          "oldPassword": "Old password is required",
+          "newPassword": "New password is required"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "PROBE-query-conversion",
+      "name": "PROBE-query-conversion query conversion exception",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Method parameter 'date': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [not-a-date]",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnZGF0ZSc6IEZhaWxlZCB0byBjb252ZXJ0IHZhbHVlIG9mIHR5cGUgJ2phdmEubGFuZy5TdHJpbmcnIHRvIHJlcXVpcmVkIHR5cGUgJ2phdmEudGltZS5Mb2NhbERhdGUnOyBGYWlsZWQgdG8gY29udmVydCBmcm9tIHR5cGUgW2phdmEubGFuZy5TdHJpbmddIHRvIHR5cGUgW0Bvcmcuc3ByaW5nZnJhbWV3b3JrLndlYi5iaW5kLmFubm90YXRpb24uUmVxdWVzdFBhcmFtIEBvcmcuc3ByaW5nZnJhbWV3b3JrLmZvcm1hdC5hbm5vdGF0aW9uLkRhdGVUaW1lRm9ybWF0IGphdmEudGltZS5Mb2NhbERhdGVdIGZvciB2YWx1ZSBbbm90LWEtZGF0ZV0="
+      }
+    },
+    {
+      "id": "PROBE-path-conversion",
+      "name": "PROBE-path-conversion path conversion exception",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"not-a-number\"",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnaWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJub3QtYS1udW1iZXIi"
+      }
+    },
+    {
+      "id": "PROBE-missing-query",
+      "name": "PROBE-missing-query missing required query parameter",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Required request parameter 'token' for method parameter type String is not present",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogUmVxdWlyZWQgcmVxdWVzdCBwYXJhbWV0ZXIgJ3Rva2VuJyBmb3IgbWV0aG9kIHBhcmFtZXRlciB0eXBlIFN0cmluZyBpcyBub3QgcHJlc2VudA=="
+      }
+    },
+    {
+      "id": "PROBE-admin-mr",
+      "name": "PROBE-admin-mr ADMIN without patient profile",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Patient profile not found for account: admin@contract18.test",
+        "rawTextBase64": "UGF0aWVudCBwcm9maWxlIG5vdCBmb3VuZCBmb3IgYWNjb3VudDogYWRtaW5AY29udHJhY3QxOC50ZXN0"
+      }
+    },
+    {
+      "id": "PROBE-admin-pr",
+      "name": "PROBE-admin-pr ADMIN without patient profile",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Patient profile not found for account: admin@contract18.test",
+        "rawTextBase64": "UGF0aWVudCBwcm9maWxlIG5vdCBmb3VuZCBmb3IgYWNjb3VudDogYWRtaW5AY29udHJhY3QxOC50ZXN0"
+      }
+    },
+    {
+      "id": "PROBE-admin-payment",
+      "name": "PROBE-admin-payment ADMIN without patient profile",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Patient profile not found for account: admin@contract18.test",
+        "rawTextBase64": "UGF0aWVudCBwcm9maWxlIG5vdCBmb3VuZCBmb3IgYWNjb3VudDogYWRtaW5AY29udHJhY3QxOC50ZXN0"
+      }
+    },
+    {
+      "id": "PROBE-admin-no-technician",
+      "name": "PROBE-admin-no-technician ADMIN authority excludes role",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "PROBE-admin-no-pharmacist",
+      "name": "PROBE-admin-no-pharmacist ADMIN authority excludes role",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "PROBE-public-medical-records",
+      "name": "PROBE-public-medical-records public Payment webhook",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid SePay webhook secret",
+        "rawTextBase64": "SW52YWxpZCBTZVBheSB3ZWJob29rIHNlY3JldA=="
+      }
+    },
+    {
+      "id": "PROBE-public-prescriptions",
+      "name": "PROBE-public-prescriptions public Payment webhook",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid SePay webhook secret",
+        "rawTextBase64": "SW52YWxpZCBTZVBheSB3ZWJob29rIHNlY3JldA=="
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}

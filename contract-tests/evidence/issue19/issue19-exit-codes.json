@@ -1,0 +1,8 @@
+{
+  "java/scheduling": 0,
+  "java/appointment": 0,
+  "local/scheduling": 1,
+  "local/appointment": 1,
+  "javaSource": "existing current-hash live capture, completed before PHP",
+  "localSource": "replayed after Docker restart"
+}

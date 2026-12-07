@@ -1,0 +1,1045 @@
+{
+  "info": {
+    "name": "Issue 19 lab-pdf",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Lab #40 contracts against Java b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8; #18 framework unchanged."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):1801[89]$/.test(pm.environment.get('baseUrl')||''))throw new Error('Dedicated loopback required');",
+          "if(pm.environment.get('l19FixtureVersion')!=='issue19-lab-pdf-v1'||pm.environment.get('fixtureReady')!=='true')throw new Error('Seed Lab19 fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "LAB19-174-role-ADMIN",
+      "name": "LAB19-174-role-ADMIN role-ADMIN",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/original.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"upload success\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-role-DOCTOR",
+      "name": "LAB19-174-role-DOCTOR role-DOCTOR",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/original.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-role-PATIENT",
+      "name": "LAB19-174-role-PATIENT role-PATIENT",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/original.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-role-RECEPTIONIST",
+      "name": "LAB19-174-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/original.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-role-TECHNICIAN",
+      "name": "LAB19-174-role-TECHNICIAN role-TECHNICIAN",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/original.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"upload success\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-role-PHARMACIST",
+      "name": "LAB19-174-role-PHARMACIST role-PHARMACIST",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/original.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-role-ACCOUNTANT",
+      "name": "LAB19-174-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfRole}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/original.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-anonymous",
+      "name": "LAB19-174-anonymous anonymous",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfRole}}/upload-pdf",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/original.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-role-ADMIN",
+      "name": "LAB19-175-role-ADMIN role-ADMIN",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"empty missing PDF response\",function(){pm.expect(pm.response.size().body).to.eql(0);pm.expect(pm.response.headers.get('Content-Type')).to.eql(undefined);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-role-DOCTOR",
+      "name": "LAB19-175-role-DOCTOR role-DOCTOR",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"empty missing PDF response\",function(){pm.expect(pm.response.size().body).to.eql(0);pm.expect(pm.response.headers.get('Content-Type')).to.eql(undefined);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-role-PATIENT",
+      "name": "LAB19-175-role-PATIENT role-PATIENT",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"empty missing PDF response\",function(){pm.expect(pm.response.size().body).to.eql(0);pm.expect(pm.response.headers.get('Content-Type')).to.eql(undefined);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-role-RECEPTIONIST",
+      "name": "LAB19-175-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-role-TECHNICIAN",
+      "name": "LAB19-175-role-TECHNICIAN role-TECHNICIAN",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"empty missing PDF response\",function(){pm.expect(pm.response.size().body).to.eql(0);pm.expect(pm.response.headers.get('Content-Type')).to.eql(undefined);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-role-PHARMACIST",
+      "name": "LAB19-175-role-PHARMACIST role-PHARMACIST",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-role-ACCOUNTANT",
+      "name": "LAB19-175-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-anonymous",
+      "name": "LAB19-175-anonymous anonymous",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfMissing}}/download-pdf",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-parse--api-lab-test-requests-no-id-download-pdf",
+      "name": "LAB19-175-parse--api-lab-test-requests-no-id-download-pdf parse--api-lab-test-requests-no-id-download-pdf",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/no-id/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java conversion/multipart exception\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-missing-file-empty-404",
+      "name": "LAB19-175-missing-file-empty-404 missing-file-empty-404",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfMissing}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"empty missing PDF response\",function(){pm.expect(pm.response.size().body).to.eql(0);pm.expect(pm.response.headers.get('Content-Type')).to.eql(undefined);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-existing-request",
+      "name": "LAB19-174-existing-request existing-request",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lReq_page_0}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/original.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"exact upload payload\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-download-existing",
+      "name": "LAB19-175-download-existing download-existing",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lReq_page_0}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/pdf(?:;|$)/i);});",
+              "pm.test(\"exact filename and binary byte length\",function(){pm.expect(pm.response.headers.get('Content-Disposition')).to.eql('attachment; filename=\"lab_'+pm.variables.replaceIn(\"{{lReq_page_0}}\")+'.pdf\"');pm.expect(pm.response.size().body).to.eql(329);pm.expect(pm.response.headers.get('Content-Length')).to.eql(String(329));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-denied-overwrite",
+      "name": "LAB19-174-denied-overwrite denied-overwrite",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lReq_page_0}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/replacement.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-denied-upload-preserves-bytes",
+      "name": "LAB19-175-denied-upload-preserves-bytes denied-upload-preserves-bytes",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lReq_page_0}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/pdf(?:;|$)/i);});",
+              "pm.test(\"exact filename and binary byte length\",function(){pm.expect(pm.response.headers.get('Content-Disposition')).to.eql('attachment; filename=\"lab_'+pm.variables.replaceIn(\"{{lReq_page_0}}\")+'.pdf\"');pm.expect(pm.response.size().body).to.eql(329);pm.expect(pm.response.headers.get('Content-Length')).to.eql(String(329));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-unknown-request",
+      "name": "LAB19-174-unknown-request unknown-request",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfUnknown}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/original.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"exact upload payload\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-download-unknown",
+      "name": "LAB19-175-download-unknown download-unknown",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfUnknown}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/pdf(?:;|$)/i);});",
+              "pm.test(\"exact filename and binary byte length\",function(){pm.expect(pm.response.headers.get('Content-Disposition')).to.eql('attachment; filename=\"lab_'+pm.variables.replaceIn(\"{{lPdfUnknown}}\")+'.pdf\"');pm.expect(pm.response.size().body).to.eql(329);pm.expect(pm.response.headers.get('Content-Length')).to.eql(String(329));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-overwrite",
+      "name": "LAB19-174-overwrite overwrite",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfUnknown}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/replacement.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"exact upload payload\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-download-overwritten",
+      "name": "LAB19-175-download-overwritten download-overwritten",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfUnknown}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/pdf(?:;|$)/i);});",
+              "pm.test(\"exact filename and binary byte length\",function(){pm.expect(pm.response.headers.get('Content-Disposition')).to.eql('attachment; filename=\"lab_'+pm.variables.replaceIn(\"{{lPdfUnknown}}\")+'.pdf\"');pm.expect(pm.response.size().body).to.eql(329);pm.expect(pm.response.headers.get('Content-Length')).to.eql(String(329));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-non-pdf-bytes-and-extension",
+      "name": "LAB19-174-non-pdf-bytes-and-extension non-pdf-bytes-and-extension",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfBinary}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/not-pdf.bin",
+              "contentType": "application/octet-stream"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"exact upload payload\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-download-non-pdf-as-pdf",
+      "name": "LAB19-175-download-non-pdf-as-pdf download-non-pdf-as-pdf",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfBinary}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/pdf(?:;|$)/i);});",
+              "pm.test(\"exact filename and binary byte length\",function(){pm.expect(pm.response.headers.get('Content-Disposition')).to.eql('attachment; filename=\"lab_'+pm.variables.replaceIn(\"{{lPdfBinary}}\")+'.pdf\"');pm.expect(pm.response.size().body).to.eql(11);pm.expect(pm.response.headers.get('Content-Length')).to.eql(String(11));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-empty-file",
+      "name": "LAB19-174-empty-file empty-file",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfEmpty}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/lab19/empty.pdf",
+              "contentType": "application/pdf"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Success wrapper\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys('success','message','data');pm.expect(b.success).to.eql(true);pm.expect(b.message).to.eql('Success');});",
+              "pm.test(\"exact upload payload\",function(){pm.expect(pm.response.json().data).to.eql('Upload PDF thành công');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-175-download-empty-file",
+      "name": "LAB19-175-download-empty-file download-empty-file",
+      "description": "Issue #19 / implementation #40 / EP-175. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfEmpty}}/download-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/pdf(?:;|$)/i);});",
+              "pm.test(\"exact filename and binary byte length\",function(){pm.expect(pm.response.headers.get('Content-Disposition')).to.eql('attachment; filename=\"lab_'+pm.variables.replaceIn(\"{{lPdfEmpty}}\")+'.pdf\"');pm.expect(pm.response.size().body).to.eql(0);pm.expect(pm.response.headers.get('Content-Length')).to.eql(String(0));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "LAB19-174-missing-multipart-file",
+      "name": "LAB19-174-missing-multipart-file missing-multipart-file",
+      "description": "Issue #19 / implementation #40 / EP-174. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lPdfUnknown}}/upload-pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "wrongPart",
+              "type": "text",
+              "value": "no file"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java conversion/multipart exception\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

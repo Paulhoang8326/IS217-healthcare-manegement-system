@@ -1,0 +1,921 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "9244715740fa26bef95d0be8cc753913da9cb19d8203e44b41421426a9f3e8b4",
+    "collectionHash": "a2f76c84a3b20235a7d99f38ef87af1fa43a406d2158a02f2d5928411f78ab25",
+    "startedAt": "2026-12-03T09:01:10.641Z",
+    "finishedAt": "2026-12-03T09:01:17.325Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-03T09:01:08.060Z",
+    "assertions": 95,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "LAB19-174-role-ADMIN",
+      "LAB19-174-role-DOCTOR",
+      "LAB19-174-role-PATIENT",
+      "LAB19-174-role-RECEPTIONIST",
+      "LAB19-174-role-TECHNICIAN",
+      "LAB19-174-role-PHARMACIST",
+      "LAB19-174-role-ACCOUNTANT",
+      "LAB19-174-anonymous",
+      "LAB19-175-role-ADMIN",
+      "LAB19-175-role-DOCTOR",
+      "LAB19-175-role-PATIENT",
+      "LAB19-175-role-RECEPTIONIST",
+      "LAB19-175-role-TECHNICIAN",
+      "LAB19-175-role-PHARMACIST",
+      "LAB19-175-role-ACCOUNTANT",
+      "LAB19-175-anonymous",
+      "LAB19-175-parse--api-lab-test-requests-no-id-download-pdf",
+      "LAB19-175-missing-file-empty-404",
+      "LAB19-174-existing-request",
+      "LAB19-175-download-existing",
+      "LAB19-174-denied-overwrite",
+      "LAB19-175-denied-upload-preserves-bytes",
+      "LAB19-174-unknown-request",
+      "LAB19-175-download-unknown",
+      "LAB19-174-overwrite",
+      "LAB19-175-download-overwritten",
+      "LAB19-174-non-pdf-bytes-and-extension",
+      "LAB19-175-download-non-pdf-as-pdf",
+      "LAB19-174-empty-file",
+      "LAB19-175-download-empty-file",
+      "LAB19-174-missing-multipart-file"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 333,
+    "accountADMIN": 499,
+    "roleDOCTOR": 334,
+    "accountDOCTOR": 500,
+    "rolePATIENT": 335,
+    "accountPATIENT": 501,
+    "roleRECEPTIONIST": 336,
+    "accountRECEPTIONIST": 502,
+    "roleTECHNICIAN": 337,
+    "accountTECHNICIAN": 503,
+    "rolePHARMACIST": 338,
+    "accountPHARMACIST": 504,
+    "roleACCOUNTANT": 339,
+    "accountACCOUNTANT": 505,
+    "accountVerify": 506,
+    "profileADMIN": 125,
+    "profileRECEPTIONIST": 125,
+    "profileTECHNICIAN": 125,
+    "profilePHARMACIST": 125,
+    "profileACCOUNTANT": 125,
+    "specialtyActive": 149,
+    "specialtyInactive": 150,
+    "doctor": 194,
+    "inactiveAccount": 507,
+    "doctorInactive": 195,
+    "patient": 682,
+    "patientWalkIn": 683,
+    "patientInactive": 684,
+    "insurance": 125,
+    "branch": 125,
+    "roomType": 125,
+    "room": 132,
+    "bed": 253,
+    "fee": 170,
+    "feeInactive": 171,
+    "schedule": 277,
+    "scheduleLastSlot": 278,
+    "appointmentonline": 1856,
+    "appointmentwalkIn": 1857,
+    "patientdraft": 685,
+    "appointmentdraft": 1858,
+    "recorddraft": 1484,
+    "patientinProgress": 686,
+    "appointmentinProgress": 1859,
+    "recordinProgress": 1485,
+    "patientcompleted": 687,
+    "appointmentcompleted": 1860,
+    "recordcompleted": 1486,
+    "patientlocked": 688,
+    "appointmentlocked": 1861,
+    "recordlocked": 1487,
+    "patientadmission": 689,
+    "appointmentadmission": 1862,
+    "recordadmission": 1488,
+    "lab": 146,
+    "service": 137,
+    "labRequest0": 610,
+    "serviceRequest0": 448,
+    "labRequest1": 611,
+    "serviceRequest1": 449,
+    "labRequest2": 612,
+    "serviceRequest2": 450,
+    "labResult": 243,
+    "serviceResult": 201,
+    "medicine": 144,
+    "lot0": 217,
+    "lot1": 218,
+    "lot2": 219,
+    "prescription0": 167,
+    "prescriptionDetail0": 167,
+    "prescription1": 168,
+    "prescriptionDetail1": 168,
+    "admission": 268,
+    "vitals": 176,
+    "invoiceAppointment": 1884,
+    "transactioninvoiceAppointment": 592,
+    "invoiceMR": 1885,
+    "transactioninvoiceMR": 593,
+    "invoicePR": 1886,
+    "transactioninvoicePR": 594,
+    "reportAfterBoundary": 595,
+    "reportFailed": 596,
+    "invoiceOnline": 1887,
+    "invoicePRUnpaid": 1888,
+    "invoiceMRdraft": 1889,
+    "invoiceMRinProgress": 1890,
+    "invoiceMRlocked": 1891,
+    "invoiceMRadmission": 1892,
+    "transactionMRPartial": 597,
+    "invoiceAPTdraft": 1893,
+    "transactionAPTdraft": 598,
+    "invoiceAPTinProgress": 1894,
+    "transactionAPTinProgress": 599,
+    "invoiceAPTcompleted": 1895,
+    "transactionAPTcompleted": 600,
+    "invoiceAPTlocked": 1896,
+    "transactionAPTlocked": 601,
+    "invoiceAPTadmission": 1897,
+    "transactionAPTadmission": 602,
+    "mAccountDoctor2": 508,
+    "mDoctor2": 196,
+    "mAccountPatient2": 509,
+    "mPatient2": 690,
+    "mSchedule2": 279,
+    "mApt_detailDraft": 1863,
+    "mMR_detailDraft": 1489,
+    "mInvoice_detailDraft": 1898,
+    "mApt_updateDraftEmpty": 1864,
+    "mMR_updateDraftEmpty": 1490,
+    "mInvoice_updateDraftEmpty": 1899,
+    "mApt_completeDraftEmpty": 1865,
+    "mMR_completeDraftEmpty": 1491,
+    "mInvoice_completeDraftEmpty": 1900,
+    "mApt_completeAptAlreadyDone": 1866,
+    "mMR_completeAptAlreadyDone": 1492,
+    "mInvoice_completeAptAlreadyDone": 1901,
+    "mApt_lockDraft": 1867,
+    "mMR_lockDraft": 1493,
+    "mInvoice_lockDraft": 1902,
+    "mApt_patientOwned": 1868,
+    "mMR_patientOwned": 1494,
+    "mInvoice_patientOwned": 1903,
+    "mApt_patientOther": 1869,
+    "mMR_patientOther": 1495,
+    "mInvoice_patientOther": 1904,
+    "mApt_autoNoInvoice": 1870,
+    "mMR_autoNoInvoice": 1496,
+    "mApt_detailCompleted": 1871,
+    "mMR_detailCompleted": 1497,
+    "mInvoice_detailCompleted": 1905,
+    "mApt_detailLocked": 1872,
+    "mMR_detailLocked": 1498,
+    "mInvoice_detailLocked": 1906,
+    "mApt_updateProgressEmpty": 1873,
+    "mMR_updateProgressEmpty": 1499,
+    "mInvoice_updateProgressEmpty": 1907,
+    "mApt_updateCompleted": 1874,
+    "mMR_updateCompleted": 1500,
+    "mInvoice_updateCompleted": 1908,
+    "mApt_updateLocked": 1875,
+    "mMR_updateLocked": 1501,
+    "mInvoice_updateLocked": 1909,
+    "mApt_updateOtherDoctor": 1876,
+    "mMR_updateOtherDoctor": 1502,
+    "mInvoice_updateOtherDoctor": 1910,
+    "mApt_updateNotes": 1877,
+    "mMR_updateNotes": 1503,
+    "mInvoice_updateNotes": 1911,
+    "mReq_updateNotes_lab": 613,
+    "mApt_completeProgressEmpty": 1878,
+    "mMR_completeProgressEmpty": 1504,
+    "mInvoice_completeProgressEmpty": 1912,
+    "mApt_completeCompleted": 1879,
+    "mMR_completeCompleted": 1505,
+    "mInvoice_completeCompleted": 1913,
+    "mApt_completeLocked": 1880,
+    "mMR_completeLocked": 1506,
+    "mInvoice_completeLocked": 1914,
+    "mApt_completeLabPending": 1881,
+    "mMR_completeLabPending": 1507,
+    "mInvoice_completeLabPending": 1915,
+    "mReq_completeLabPending_lab": 614,
+    "mApt_completeServicePending": 1882,
+    "mMR_completeServicePending": 1508,
+    "mInvoice_completeServicePending": 1916,
+    "mReq_completeServicePending_service": 451,
+    "mApt_completeMixed": 1883,
+    "mMR_completeMixed": 1509,
+    "mInvoice_completeMixed": 1917,
+    "mReq_completeMixed_lab": 615,
+    "mResult_completeMixed_lab": 244,
+    "mReq_completeMixed_service": 452,
+    "mApt_completeLabDone": 1884,
+    "mMR_completeLabDone": 1510,
+    "mInvoice_completeLabDone": 1918,
+    "mReq_completeLabDone_lab": 616,
+    "mResult_completeLabDone_lab": 245,
+    "mApt_completeServiceDone": 1885,
+    "mMR_completeServiceDone": 1511,
+    "mInvoice_completeServiceDone": 1919,
+    "mReq_completeServiceDone_service": 453,
+    "mResult_completeServiceDone_service": 202,
+    "mApt_completeBothDone": 1886,
+    "mMR_completeBothDone": 1512,
+    "mInvoice_completeBothDone": 1920,
+    "mReq_completeBothDone_lab": 617,
+    "mResult_completeBothDone_lab": 246,
+    "mReq_completeBothDone_service": 454,
+    "mResult_completeBothDone_service": 203,
+    "mApt_lockProgress": 1887,
+    "mMR_lockProgress": 1513,
+    "mInvoice_lockProgress": 1921,
+    "mApt_lockCompleted": 1888,
+    "mMR_lockCompleted": 1514,
+    "mInvoice_lockCompleted": 1922,
+    "mApt_lockLocked": 1889,
+    "mMR_lockLocked": 1515,
+    "mInvoice_lockLocked": 1923,
+    "mApt_dateLower": 1890,
+    "mMR_dateLower": 1516,
+    "mInvoice_dateLower": 1924,
+    "mApt_dateLast": 1891,
+    "mMR_dateLast": 1517,
+    "mInvoice_dateLast": 1925,
+    "mApt_dateUpper": 1892,
+    "mMR_dateUpper": 1518,
+    "mInvoice_dateUpper": 1926,
+    "mApt_billingZero": 1893,
+    "mMR_billingZero": 1519,
+    "mInvoice_billingZero": 1927,
+    "mApt_billingPartial": 1894,
+    "mMR_billingPartial": 1520,
+    "mInvoice_billingPartial": 1928,
+    "mApt_billingExact": 1895,
+    "mMR_billingExact": 1521,
+    "mInvoice_billingExact": 1929,
+    "mApt_billingOver": 1896,
+    "mMR_billingOver": 1522,
+    "mInvoice_billingOver": 1930,
+    "mApt_billingMissingInvoice": 1897,
+    "mMR_billingMissingInvoice": 1523,
+    "mApt_billingMixed": 1898,
+    "mMR_billingMixed": 1524,
+    "mInvoice_billingMixed": 1931,
+    "mReq_billingMixed_lab": 618,
+    "mResult_billingMixed_lab": 247,
+    "mReq_billingMixed_service": 455,
+    "mApt_billingRollback": 1899,
+    "mMR_billingRollback": 1525,
+    "mInvoice_billingRollback": 1932,
+    "mApt_billingZeroTotal": 1900,
+    "mMR_billingZeroTotal": 1526,
+    "mInvoice_billingZeroTotal": 1933,
+    "mReq_billingZeroTotal_lab": 619,
+    "mApt_billingZeroMissing": 1901,
+    "mMR_billingZeroMissing": 1527,
+    "mApt_requestDRAFT": 1902,
+    "mMR_requestDRAFT": 1528,
+    "mInvoice_requestDRAFT": 1934,
+    "mApt_requestIN_PROGRESS": 1903,
+    "mMR_requestIN_PROGRESS": 1529,
+    "mInvoice_requestIN_PROGRESS": 1935,
+    "mApt_requestCOMPLETED": 1904,
+    "mMR_requestCOMPLETED": 1530,
+    "mInvoice_requestCOMPLETED": 1936,
+    "mApt_requestLOCKED": 1905,
+    "mMR_requestLOCKED": 1531,
+    "mInvoice_requestLOCKED": 1937,
+    "mApt_statusDraft": 1906,
+    "mMR_statusDraft": 1532,
+    "mInvoice_statusDraft": 1938,
+    "mReq_statusDraft_lab": 620,
+    "mApt_statusUnpaid": 1907,
+    "mMR_statusUnpaid": 1533,
+    "mInvoice_statusUnpaid": 1939,
+    "mReq_statusUnpaid_lab": 621,
+    "mApt_statusPartial": 1908,
+    "mMR_statusPartial": 1534,
+    "mInvoice_statusPartial": 1940,
+    "mReq_statusPartial_lab": 622,
+    "mApt_statusPaid": 1909,
+    "mMR_statusPaid": 1535,
+    "mInvoice_statusPaid": 1941,
+    "mReq_statusPaid_lab": 623,
+    "mApt_statusMissing": 1910,
+    "mMR_statusMissing": 1536,
+    "mReq_statusMissing_lab": 624,
+    "mApt_statusCompleted": 1911,
+    "mMR_statusCompleted": 1537,
+    "mInvoice_statusCompleted": 1942,
+    "mReq_statusCompleted_lab": 625,
+    "mApt_statusLocked": 1912,
+    "mMR_statusLocked": 1538,
+    "mInvoice_statusLocked": 1943,
+    "mReq_statusLocked_lab": 626,
+    "mApt_resultAutoLab": 1913,
+    "mMR_resultAutoLab": 1539,
+    "mInvoice_resultAutoLab": 1944,
+    "mReq_resultAutoLab_lab": 627,
+    "mApt_resultAutoMixed": 1914,
+    "mMR_resultAutoMixed": 1540,
+    "mInvoice_resultAutoMixed": 1945,
+    "mReq_resultAutoMixed_lab": 628,
+    "mReq_resultAutoMixed_service": 456,
+    "mResult_resultAutoMixed_service": 204,
+    "mApt_resultStillPending": 1915,
+    "mMR_resultStillPending": 1541,
+    "mInvoice_resultStillPending": 1946,
+    "mReq_resultStillPending_lab": 629,
+    "mReq_resultStillPending_service": 457,
+    "mApt_resultAutoService": 1916,
+    "mMR_resultAutoService": 1542,
+    "mInvoice_resultAutoService": 1947,
+    "mReq_resultAutoService_service": 458,
+    "mApt_createDoctor": 1917,
+    "mApt_createAdmin": 1918,
+    "mApt_createOther": 1919,
+    "mApt_createConfirmed": 1920,
+    "lLabInactive": 147,
+    "lLabZero": 148,
+    "lLabSecond": 149,
+    "lApt_page": 1921,
+    "lMR_page": 1543,
+    "lInvoice_page": 1948,
+    "lReq_page_0": 630,
+    "lReq_page_1": 631,
+    "lReq_page_2": 632,
+    "lReq_page_3": 633,
+    "lReq_page_4": 634,
+    "lResult_page_4": 248,
+    "lReq_page_5": 635,
+    "lResult_page_5": 249,
+    "lApt_snapshot": 1922,
+    "lMR_snapshot": 1544,
+    "lInvoice_snapshot": 1949,
+    "lReq_snapshot_0": 636,
+    "lApt_create": 1923,
+    "lMR_create": 1545,
+    "lInvoice_create": 1950,
+    "lApt_rollback": 1924,
+    "lMR_rollback": 1546,
+    "lInvoice_rollback": 1951,
+    "lApt_flow": 1925,
+    "lMR_flow": 1547,
+    "lInvoice_flow": 1952,
+    "lReq_flow_0": 637,
+    "lService_flow": 459,
+    "lApt_auto": 1926,
+    "lMR_auto": 1548,
+    "lInvoice_auto": 1953,
+    "lReq_auto_0": 638,
+    "lApt_duplicate": 1927,
+    "lMR_duplicate": 1549,
+    "lInvoice_duplicate": 1954,
+    "lReq_duplicate_0": 639,
+    "lResult_duplicate_0": 250,
+    "lService_duplicate": 460,
+    "lApt_missingResult": 1928,
+    "lMR_missingResult": 1550,
+    "lInvoice_missingResult": 1955,
+    "lReq_missingResult_0": 640,
+    "lApt_editUnpaid": 1929,
+    "lMR_editUnpaid": 1551,
+    "lInvoice_editUnpaid": 1956,
+    "lReq_editUnpaid_0": 641,
+    "lResult_editUnpaid_0": 251,
+    "lService_editUnpaid": 461,
+    "lApt_editPartial": 1930,
+    "lMR_editPartial": 1552,
+    "lInvoice_editPartial": 1957,
+    "lReq_editPartial_0": 642,
+    "lResult_editPartial_0": 252,
+    "lService_editPartial": 462,
+    "lApt_editMissing": 1931,
+    "lMR_editMissing": 1553,
+    "lReq_editMissing_0": 643,
+    "lResult_editMissing_0": 253,
+    "lService_editMissing": 463,
+    "lApt_editLocked": 1932,
+    "lMR_editLocked": 1554,
+    "lInvoice_editLocked": 1958,
+    "lReq_editLocked_0": 644,
+    "lResult_editLocked_0": 254,
+    "lPdfUnknown": 2140019001,
+    "lPdfMissing": 2140019002,
+    "lPdfEmpty": 2140019003,
+    "lPdfRole": 2140019004,
+    "lPdfBinary": 2140019005
+  },
+  "cases": [
+    {
+      "id": "LAB19-174-role-ADMIN",
+      "name": "LAB19-174-role-ADMIN role-ADMIN",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": "Upload PDF thành công"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-role-DOCTOR",
+      "name": "LAB19-174-role-DOCTOR role-DOCTOR",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "LAB19-174-role-PATIENT",
+      "name": "LAB19-174-role-PATIENT role-PATIENT",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "LAB19-174-role-RECEPTIONIST",
+      "name": "LAB19-174-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "LAB19-174-role-TECHNICIAN",
+      "name": "LAB19-174-role-TECHNICIAN role-TECHNICIAN",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": "Upload PDF thành công"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-role-PHARMACIST",
+      "name": "LAB19-174-role-PHARMACIST role-PHARMACIST",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "LAB19-174-role-ACCOUNTANT",
+      "name": "LAB19-174-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "LAB19-174-anonymous",
+      "name": "LAB19-174-anonymous anonymous",
+      "method": "POST",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "LAB19-175-role-ADMIN",
+      "name": "LAB19-175-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "LAB19-175-role-DOCTOR",
+      "name": "LAB19-175-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "LAB19-175-role-PATIENT",
+      "name": "LAB19-175-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "LAB19-175-role-RECEPTIONIST",
+      "name": "LAB19-175-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "LAB19-175-role-TECHNICIAN",
+      "name": "LAB19-175-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "LAB19-175-role-PHARMACIST",
+      "name": "LAB19-175-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "LAB19-175-role-ACCOUNTANT",
+      "name": "LAB19-175-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "LAB19-175-anonymous",
+      "name": "LAB19-175-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "LAB19-175-parse--api-lab-test-requests-no-id-download-pdf",
+      "name": "LAB19-175-parse--api-lab-test-requests-no-id-download-pdf parse--api-lab-test-requests-no-id-download-pdf",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Method parameter 'requestId': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"no-id\"",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAncmVxdWVzdElkJzogRmFpbGVkIHRvIGNvbnZlcnQgdmFsdWUgb2YgdHlwZSAnamF2YS5sYW5nLlN0cmluZycgdG8gcmVxdWlyZWQgdHlwZSAnamF2YS5sYW5nLkxvbmcnOyBGb3IgaW5wdXQgc3RyaW5nOiAibm8taWQi"
+      }
+    },
+    {
+      "id": "LAB19-175-missing-file-empty-404",
+      "name": "LAB19-175-missing-file-empty-404 missing-file-empty-404",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "LAB19-174-existing-request",
+      "name": "LAB19-174-existing-request existing-request",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": "Upload PDF thành công"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-download-existing",
+      "name": "LAB19-175-download-existing download-existing",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-disposition": "attachment; filename=\"lab_630.pdf\"",
+          "content-type": "application/pdf"
+        },
+        "format": "binary",
+        "body": {
+          "base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAxMDAgMTAwXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "bytes": 329,
+          "sha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b"
+        }
+      }
+    },
+    {
+      "id": "LAB19-174-denied-overwrite",
+      "name": "LAB19-174-denied-overwrite denied-overwrite",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "LAB19-175-denied-upload-preserves-bytes",
+      "name": "LAB19-175-denied-upload-preserves-bytes denied-upload-preserves-bytes",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-disposition": "attachment; filename=\"lab_630.pdf\"",
+          "content-type": "application/pdf"
+        },
+        "format": "binary",
+        "body": {
+          "base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAxMDAgMTAwXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "bytes": 329,
+          "sha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b"
+        }
+      }
+    },
+    {
+      "id": "LAB19-174-unknown-request",
+      "name": "LAB19-174-unknown-request unknown-request",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": "Upload PDF thành công"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-download-unknown",
+      "name": "LAB19-175-download-unknown download-unknown",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-disposition": "attachment; filename=\"lab_2140019001.pdf\"",
+          "content-type": "application/pdf"
+        },
+        "format": "binary",
+        "body": {
+          "base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAxMDAgMTAwXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "bytes": 329,
+          "sha256": "1608478b971ed5190557ca977aeeea08b44fabdae1646252b5f4f6d21642335b"
+        }
+      }
+    },
+    {
+      "id": "LAB19-174-overwrite",
+      "name": "LAB19-174-overwrite overwrite",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": "Upload PDF thành công"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-download-overwritten",
+      "name": "LAB19-175-download-overwritten download-overwritten",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-disposition": "attachment; filename=\"lab_2140019001.pdf\"",
+          "content-type": "application/pdf"
+        },
+        "format": "binary",
+        "body": {
+          "base64": "JVBERi0xLjUKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAxMDAgMTAwXSA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDQgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjE4NgolJUVPRgo=",
+          "bytes": 329,
+          "sha256": "b552ef7e88b05f6f24dbb9e83078a51ec2961b922d64dde6a83ae692cd0a8fdc"
+        }
+      }
+    },
+    {
+      "id": "LAB19-174-non-pdf-bytes-and-extension",
+      "name": "LAB19-174-non-pdf-bytes-and-extension non-pdf-bytes-and-extension",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": "Upload PDF thành công"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-download-non-pdf-as-pdf",
+      "name": "LAB19-175-download-non-pdf-as-pdf download-non-pdf-as-pdf",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-disposition": "attachment; filename=\"lab_2140019005.pdf\"",
+          "content-type": "application/pdf"
+        },
+        "format": "binary",
+        "body": {
+          "base64": "AP8BgA0KTEFCMTk=",
+          "bytes": 11,
+          "sha256": "02476d05f73e38b43465266d0595e9117a1a785c23811bb9c685d079db09d786"
+        }
+      }
+    },
+    {
+      "id": "LAB19-174-empty-file",
+      "name": "LAB19-174-empty-file empty-file",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": "Upload PDF thành công"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-download-empty-file",
+      "name": "LAB19-175-download-empty-file download-empty-file",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-disposition": "attachment; filename=\"lab_2140019003.pdf\"",
+          "content-type": "application/pdf"
+        },
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "LAB19-174-missing-multipart-file",
+      "name": "LAB19-174-missing-multipart-file missing-multipart-file",
+      "method": "POST",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Required part 'file' is not present.",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogUmVxdWlyZWQgcGFydCAnZmlsZScgaXMgbm90IHByZXNlbnQu"
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}
