@@ -1,0 +1,1374 @@
+{
+  "info": {
+    "name": "Issue 19 Revenue/Report",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "One Revenue #45 primary contract plus supporting MedicineLot #28 call. Java b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8; #18 framework unchanged."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(!['http://127.0.0.1:18018','http://127.0.0.1:18019','http://localhost:18018','http://localhost:18019'].includes(pm.environment.get('baseUrl')))throw new Error('Dedicated loopback required');",
+          "if(pm.environment.get('r19FixtureVersion')!=='issue19-revenue-v1'||pm.environment.get('r19Today')!=='2026-12-03'||pm.environment.get('fixtureReady')!=='true')throw new Error('Seed current Revenue19 fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "REV19-194-role-ADMIN",
+      "name": "REV19-194-role-ADMIN role-ADMIN",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":112.73,\"totalExpense\":207.33,\"netProfit\":-94.6,\"transactionCount\":8,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":10.31,\"transactionCount\":3},{\"key\":\"2030-05-02\",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":37.8,\"transactionCount\":2},{\"key\":\"2030-05-31\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"CASH\",\"totalAmount\":30.23,\"transactionCount\":2},{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1},{\"key\":\" CASH \",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"ALPHA\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"APPOINTMENT\",\"totalAmount\":60.26,\"transactionCount\":3},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":44.6,\"transactionCount\":3}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-role-DOCTOR",
+      "name": "REV19-194-role-DOCTOR role-DOCTOR",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-role-PATIENT",
+      "name": "REV19-194-role-PATIENT role-PATIENT",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-role-RECEPTIONIST",
+      "name": "REV19-194-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-role-TECHNICIAN",
+      "name": "REV19-194-role-TECHNICIAN role-TECHNICIAN",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-role-PHARMACIST",
+      "name": "REV19-194-role-PHARMACIST role-PHARMACIST",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(\"You do not have permission to perform this action\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-role-ACCOUNTANT",
+      "name": "REV19-194-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":112.73,\"totalExpense\":207.33,\"netProfit\":-94.6,\"transactionCount\":8,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":10.31,\"transactionCount\":3},{\"key\":\"2030-05-02\",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":37.8,\"transactionCount\":2},{\"key\":\"2030-05-31\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"CASH\",\"totalAmount\":30.23,\"transactionCount\":2},{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1},{\"key\":\" CASH \",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"ALPHA\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"APPOINTMENT\",\"totalAmount\":60.26,\"transactionCount\":3},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":44.6,\"transactionCount\":3}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-anonymous",
+      "name": "REV19-194-anonymous anonymous",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(\"Missing Authorization Bearer token\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-reversed-interval",
+      "name": "REV19-194-reversed-interval reversed-interval",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-06-01&toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(\"fromDate must be before or equal to toDate\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-bad-from",
+      "name": "REV19-194-bad-from bad-from",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=wrong&toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java query conversion handler\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-bad-to",
+      "name": "REV19-194-bad-to bad-to",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-13-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java query conversion handler\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-wrong-date-format",
+      "name": "REV19-194-wrong-date-format wrong-date-format",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=01%2F05%2F2030&toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java query conversion handler\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-bad-owner",
+      "name": "REV19-194-bad-owner bad-owner",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&ownerType=wrong",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java query conversion handler\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-lower-owner",
+      "name": "REV19-194-lower-owner lower-owner",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&ownerType=appointment",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java query conversion handler\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-month",
+      "name": "REV19-194-month month",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":112.73,\"totalExpense\":207.33,\"netProfit\":-94.6,\"transactionCount\":8,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":10.31,\"transactionCount\":3},{\"key\":\"2030-05-02\",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":37.8,\"transactionCount\":2},{\"key\":\"2030-05-31\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"CASH\",\"totalAmount\":30.23,\"transactionCount\":2},{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1},{\"key\":\" CASH \",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"ALPHA\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"APPOINTMENT\",\"totalAmount\":60.26,\"transactionCount\":3},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":44.6,\"transactionCount\":3}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-default-from-with-explicit-to",
+      "name": "REV19-194-default-from-with-explicit-to default-from-with-explicit-to",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":112.73,\"totalExpense\":207.33,\"netProfit\":-94.6,\"transactionCount\":8,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":10.31,\"transactionCount\":3},{\"key\":\"2030-05-02\",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":37.8,\"transactionCount\":2},{\"key\":\"2030-05-31\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"CASH\",\"totalAmount\":30.23,\"transactionCount\":2},{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1},{\"key\":\" CASH \",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"ALPHA\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"APPOINTMENT\",\"totalAmount\":60.26,\"transactionCount\":3},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":44.6,\"transactionCount\":3}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-default-to-with-explicit-from",
+      "name": "REV19-194-default-to-with-explicit-from default-to-with-explicit-from",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2026-12-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2026-12-01\",\"toDate\":\"2026-12-03\",\"totalRevenue\":52501,\"totalExpense\":23000,\"netProfit\":29501,\"transactionCount\":3,\"revenueByDate\":[{\"key\":\"2026-12-01\",\"totalAmount\":52500,\"transactionCount\":2},{\"key\":\"2026-12-02\",\"totalAmount\":1,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"SEPAY\",\"totalAmount\":52501,\"transactionCount\":3}],\"revenueByOwnerType\":[{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":50000,\"transactionCount\":1},{\"key\":\"PRESCRIPTION\",\"totalAmount\":2501,\"transactionCount\":2}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-all-defaults",
+      "name": "REV19-194-all-defaults all-defaults",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2026-12-01\",\"toDate\":\"2026-12-03\",\"totalRevenue\":52501,\"totalExpense\":23000,\"netProfit\":29501,\"transactionCount\":3,\"revenueByDate\":[{\"key\":\"2026-12-01\",\"totalAmount\":52500,\"transactionCount\":2},{\"key\":\"2026-12-02\",\"totalAmount\":1,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"SEPAY\",\"totalAmount\":52501,\"transactionCount\":3}],\"revenueByOwnerType\":[{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":50000,\"transactionCount\":1},{\"key\":\"PRESCRIPTION\",\"totalAmount\":2501,\"transactionCount\":2}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-empty-dates-default",
+      "name": "REV19-194-empty-dates-default empty-dates-default",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=&toDate=",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2026-12-01\",\"toDate\":\"2026-12-03\",\"totalRevenue\":52501,\"totalExpense\":23000,\"netProfit\":29501,\"transactionCount\":3,\"revenueByDate\":[{\"key\":\"2026-12-01\",\"totalAmount\":52500,\"transactionCount\":2},{\"key\":\"2026-12-02\",\"totalAmount\":1,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"SEPAY\",\"totalAmount\":52501,\"transactionCount\":3}],\"revenueByOwnerType\":[{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":50000,\"transactionCount\":1},{\"key\":\"PRESCRIPTION\",\"totalAmount\":2501,\"transactionCount\":2}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-empty-owner",
+      "name": "REV19-194-empty-owner empty-owner",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&ownerType=",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":112.73,\"totalExpense\":207.33,\"netProfit\":-94.6,\"transactionCount\":8,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":10.31,\"transactionCount\":3},{\"key\":\"2030-05-02\",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":37.8,\"transactionCount\":2},{\"key\":\"2030-05-31\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"CASH\",\"totalAmount\":30.23,\"transactionCount\":2},{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1},{\"key\":\" CASH \",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"ALPHA\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"APPOINTMENT\",\"totalAmount\":60.26,\"transactionCount\":3},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":44.6,\"transactionCount\":3}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-empty-gateway",
+      "name": "REV19-194-empty-gateway empty-gateway",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&gateway=",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":112.73,\"totalExpense\":207.33,\"netProfit\":-94.6,\"transactionCount\":8,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":10.31,\"transactionCount\":3},{\"key\":\"2030-05-02\",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":37.8,\"transactionCount\":2},{\"key\":\"2030-05-31\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"CASH\",\"totalAmount\":30.23,\"transactionCount\":2},{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1},{\"key\":\" CASH \",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"ALPHA\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"APPOINTMENT\",\"totalAmount\":60.26,\"transactionCount\":3},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":44.6,\"transactionCount\":3}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-blank-gateway",
+      "name": "REV19-194-blank-gateway blank-gateway",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&gateway=+++",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":112.73,\"totalExpense\":207.33,\"netProfit\":-94.6,\"transactionCount\":8,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":10.31,\"transactionCount\":3},{\"key\":\"2030-05-02\",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":37.8,\"transactionCount\":2},{\"key\":\"2030-05-31\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"CASH\",\"totalAmount\":30.23,\"transactionCount\":2},{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1},{\"key\":\" CASH \",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"ALPHA\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"APPOINTMENT\",\"totalAmount\":60.26,\"transactionCount\":3},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":44.6,\"transactionCount\":3}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-gateway-case",
+      "name": "REV19-194-gateway-case gateway-case",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&gateway=cash",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":30.23,\"totalExpense\":207.33,\"netProfit\":-177.1,\"transactionCount\":2,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":0.2,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":30.03,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"CASH\",\"totalAmount\":30.23,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"APPOINTMENT\",\"totalAmount\":0.2,\"transactionCount\":1},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":30.03,\"transactionCount\":1}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-gateway-trim",
+      "name": "REV19-194-gateway-trim gateway-trim",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&gateway=++cAsH++",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":30.23,\"totalExpense\":207.33,\"netProfit\":-177.1,\"transactionCount\":2,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":0.2,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":30.03,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"CASH\",\"totalAmount\":30.23,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"APPOINTMENT\",\"totalAmount\":0.2,\"transactionCount\":1},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":30.03,\"transactionCount\":1}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-gateway-zeta",
+      "name": "REV19-194-gateway-zeta gateway-zeta",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&gateway=ZeTa",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":7.87,\"totalExpense\":207.33,\"netProfit\":-199.46,\"transactionCount\":2,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":0.1,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":7.77,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":7.87,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":7.87,\"transactionCount\":2}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-gateway-no-match-expense-retained",
+      "name": "REV19-194-gateway-no-match-expense-retained gateway-no-match-expense-retained",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&gateway=missing-gateway",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":0,\"totalExpense\":207.33,\"netProfit\":-207.33,\"transactionCount\":0,\"revenueByDate\":[],\"revenueByGateway\":[],\"revenueByOwnerType\":[]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-owner-APPOINTMENT",
+      "name": "REV19-194-owner-APPOINTMENT owner-APPOINTMENT",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&ownerType=APPOINTMENT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":60.26,\"totalExpense\":207.33,\"netProfit\":-147.07,\"transactionCount\":3,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":0.2,\"transactionCount\":1},{\"key\":\"2030-05-02\",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"2030-05-31\",\"totalAmount\":40.04,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"CASH\",\"totalAmount\":0.2,\"transactionCount\":1},{\"key\":\" CASH \",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"ALPHA\",\"totalAmount\":40.04,\"transactionCount\":1}],\"revenueByOwnerType\":[{\"key\":\"APPOINTMENT\",\"totalAmount\":60.26,\"transactionCount\":3}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-owner-MEDICAL_RECORD",
+      "name": "REV19-194-owner-MEDICAL_RECORD owner-MEDICAL_RECORD",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&ownerType=MEDICAL_RECORD",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":44.6,\"totalExpense\":207.33,\"netProfit\":-162.73,\"transactionCount\":3,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":10.01,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":30.03,\"transactionCount\":1},{\"key\":\"2030-05-31\",\"totalAmount\":4.56,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1},{\"key\":\"CASH\",\"totalAmount\":30.03,\"transactionCount\":1},{\"key\":\"ALPHA\",\"totalAmount\":4.56,\"transactionCount\":1}],\"revenueByOwnerType\":[{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":44.6,\"transactionCount\":3}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-owner-PRESCRIPTION",
+      "name": "REV19-194-owner-PRESCRIPTION owner-PRESCRIPTION",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&ownerType=PRESCRIPTION",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":7.87,\"totalExpense\":207.33,\"netProfit\":-199.46,\"transactionCount\":2,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":0.1,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":7.77,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":7.87,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":7.87,\"transactionCount\":2}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-gateway-owner-appointment",
+      "name": "REV19-194-gateway-owner-appointment gateway-owner-appointment",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&gateway=cash&ownerType=APPOINTMENT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":0.2,\"totalExpense\":207.33,\"netProfit\":-207.13,\"transactionCount\":1,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":0.2,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"CASH\",\"totalAmount\":0.2,\"transactionCount\":1}],\"revenueByOwnerType\":[{\"key\":\"APPOINTMENT\",\"totalAmount\":0.2,\"transactionCount\":1}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-gateway-owner-medical",
+      "name": "REV19-194-gateway-owner-medical gateway-owner-medical",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&gateway=alpha&ownerType=MEDICAL_RECORD",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":4.56,\"totalExpense\":207.33,\"netProfit\":-202.77,\"transactionCount\":1,\"revenueByDate\":[{\"key\":\"2030-05-31\",\"totalAmount\":4.56,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"ALPHA\",\"totalAmount\":4.56,\"transactionCount\":1}],\"revenueByOwnerType\":[{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":4.56,\"transactionCount\":1}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-gateway-owner-prescription",
+      "name": "REV19-194-gateway-owner-prescription gateway-owner-prescription",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&gateway=zeta&ownerType=PRESCRIPTION",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":7.87,\"totalExpense\":207.33,\"netProfit\":-199.46,\"transactionCount\":2,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":0.1,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":7.77,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":7.87,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":7.87,\"transactionCount\":2}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-gateway-owner-no-match",
+      "name": "REV19-194-gateway-owner-no-match gateway-owner-no-match",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&gateway=cash&ownerType=PRESCRIPTION",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":0,\"totalExpense\":207.33,\"netProfit\":-207.33,\"transactionCount\":0,\"revenueByDate\":[],\"revenueByGateway\":[],\"revenueByOwnerType\":[]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-first-day",
+      "name": "REV19-194-first-day first-day",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-01\",\"totalRevenue\":10.31,\"totalExpense\":20.02,\"netProfit\":-9.71,\"transactionCount\":3,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":10.31,\"transactionCount\":3}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":0.1,\"transactionCount\":1},{\"key\":\"CASH\",\"totalAmount\":0.2,\"transactionCount\":1},{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":0.1,\"transactionCount\":1},{\"key\":\"APPOINTMENT\",\"totalAmount\":0.2,\"transactionCount\":1},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":10.01,\"transactionCount\":1}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-last-day",
+      "name": "REV19-194-last-day last-day",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-31&toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-31\",\"toDate\":\"2030-05-31\",\"totalRevenue\":44.6,\"totalExpense\":60.06,\"netProfit\":-15.46,\"transactionCount\":2,\"revenueByDate\":[{\"key\":\"2030-05-31\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByGateway\":[{\"key\":\"ALPHA\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"APPOINTMENT\",\"totalAmount\":40.04,\"transactionCount\":1},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":4.56,\"transactionCount\":1}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-two-days",
+      "name": "REV19-194-two-days two-days",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-02",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-02\",\"totalRevenue\":30.33,\"totalExpense\":20.02,\"netProfit\":10.31,\"transactionCount\":4,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":10.31,\"transactionCount\":3},{\"key\":\"2030-05-02\",\"totalAmount\":20.02,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":0.1,\"transactionCount\":1},{\"key\":\"CASH\",\"totalAmount\":0.2,\"transactionCount\":1},{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1},{\"key\":\" CASH \",\"totalAmount\":20.02,\"transactionCount\":1}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":0.1,\"transactionCount\":1},{\"key\":\"APPOINTMENT\",\"totalAmount\":20.22,\"transactionCount\":2},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":10.01,\"transactionCount\":1}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-lower-bound-before-and-first",
+      "name": "REV19-194-lower-bound-before-and-first lower-bound-before-and-first",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-04-30&toDate=2030-05-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-04-30\",\"toDate\":\"2030-05-01\",\"totalRevenue\":8899.19,\"totalExpense\":28.02,\"netProfit\":8871.17,\"transactionCount\":4,\"revenueByDate\":[{\"key\":\"2030-04-30\",\"totalAmount\":8888.88,\"transactionCount\":1},{\"key\":\"2030-05-01\",\"totalAmount\":10.31,\"transactionCount\":3}],\"revenueByGateway\":[{\"key\":\"ALPHA\",\"totalAmount\":8888.88,\"transactionCount\":1},{\"key\":\"ZETA\",\"totalAmount\":0.1,\"transactionCount\":1},{\"key\":\"CASH\",\"totalAmount\":0.2,\"transactionCount\":1},{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1}],\"revenueByOwnerType\":[{\"key\":\"APPOINTMENT\",\"totalAmount\":8889.08,\"transactionCount\":2},{\"key\":\"PRESCRIPTION\",\"totalAmount\":0.1,\"transactionCount\":1},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":10.01,\"transactionCount\":1}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-upper-bound-next-day-included",
+      "name": "REV19-194-upper-bound-next-day-included upper-bound-next-day-included",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-06-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-06-01\",\"totalRevenue\":1112.72,\"totalExpense\":216.33,\"netProfit\":896.39,\"transactionCount\":9,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":10.31,\"transactionCount\":3},{\"key\":\"2030-05-02\",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":37.8,\"transactionCount\":2},{\"key\":\"2030-05-31\",\"totalAmount\":44.6,\"transactionCount\":2},{\"key\":\"2030-06-01\",\"totalAmount\":999.99,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"CASH\",\"totalAmount\":30.23,\"transactionCount\":2},{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1},{\"key\":\" CASH \",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"ALPHA\",\"totalAmount\":1044.59,\"transactionCount\":3}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":1007.86,\"transactionCount\":3},{\"key\":\"APPOINTMENT\",\"totalAmount\":60.26,\"transactionCount\":3},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":44.6,\"transactionCount\":3}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-expense-only",
+      "name": "REV19-194-expense-only expense-only",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-14&toDate=2030-05-14",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-14\",\"toDate\":\"2030-05-14\",\"totalRevenue\":0,\"totalExpense\":2.25,\"netProfit\":-2.25,\"transactionCount\":0,\"revenueByDate\":[],\"revenueByGateway\":[],\"revenueByOwnerType\":[]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-null-import-price-only",
+      "name": "REV19-194-null-import-price-only null-import-price-only",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-10&toDate=2030-05-10",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-10\",\"toDate\":\"2030-05-10\",\"totalRevenue\":0,\"totalExpense\":0,\"netProfit\":0,\"transactionCount\":0,\"revenueByDate\":[],\"revenueByGateway\":[],\"revenueByOwnerType\":[]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-zero-quantity-no-revenue",
+      "name": "REV19-194-zero-quantity-no-revenue zero-quantity-no-revenue",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-20&toDate=2030-05-20",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-20\",\"toDate\":\"2030-05-20\",\"totalRevenue\":0,\"totalExpense\":0,\"netProfit\":0,\"transactionCount\":0,\"revenueByDate\":[],\"revenueByGateway\":[],\"revenueByOwnerType\":[]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-revenue-zero-cost-lot",
+      "name": "REV19-194-revenue-zero-cost-lot revenue-zero-cost-lot",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-02&toDate=2030-05-02",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-02\",\"toDate\":\"2030-05-02\",\"totalRevenue\":20.02,\"totalExpense\":0,\"netProfit\":20.02,\"transactionCount\":1,\"revenueByDate\":[{\"key\":\"2030-05-02\",\"totalAmount\":20.02,\"transactionCount\":1}],\"revenueByGateway\":[{\"key\":\" CASH \",\"totalAmount\":20.02,\"transactionCount\":1}],\"revenueByOwnerType\":[{\"key\":\"APPOINTMENT\",\"totalAmount\":20.02,\"transactionCount\":1}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-no-data",
+      "name": "REV19-194-no-data no-data",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2000-01-01&toDate=2000-01-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2000-01-01\",\"toDate\":\"2000-01-31\",\"totalRevenue\":0,\"totalExpense\":0,\"netProfit\":0,\"transactionCount\":0,\"revenueByDate\":[],\"revenueByGateway\":[],\"revenueByOwnerType\":[]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-unknown-query-ignored",
+      "name": "REV19-194-unknown-query-ignored unknown-query-ignored",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&page=99&size=1&sort=totalAmount%2Cdesc&status=FAILED",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":112.73,\"totalExpense\":207.33,\"netProfit\":-94.6,\"transactionCount\":8,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":10.31,\"transactionCount\":3},{\"key\":\"2030-05-02\",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":37.8,\"transactionCount\":2},{\"key\":\"2030-05-31\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"CASH\",\"totalAmount\":30.23,\"transactionCount\":2},{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1},{\"key\":\" CASH \",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"ALPHA\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"APPOINTMENT\",\"totalAmount\":60.26,\"transactionCount\":3},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":44.6,\"transactionCount\":3}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-064-reduce-current-quantity",
+      "name": "REV19-064-reduce-current-quantity",
+      "description": "Supporting EP-064 / implementation #28. Reduces current quantity 10 -> 3; Revenue primary count remains one.",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medicine-lots/{{rLot_reduced}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medicineId\":{{medicine}},\"lotNumber\":\"CT19-REPORT-reduced\",\"manufacturingDate\":\"2019-01-01\",\"expiryDate\":\"2040-01-01\",\"quantity\":3,\"importPrice\":12.5,\"importDate\":\"2030-05-15\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact supporting lot response and unchanged price/date\",function(){const b=pm.response.json();pm.expect(b).to.eql({medicineLotId:Number(pm.environment.get('rLot_reduced')),medicineId:Number(pm.environment.get('medicine')),medicineName:'Contract medicine',lotNumber:'CT19-REPORT-reduced',manufacturingDate:'2019-01-01',expiryDate:'2040-01-01',quantity:3,importPrice:12.5,active:true,importDate:'2030-05-15'});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-after-quantity-change",
+      "name": "REV19-194-after-quantity-change after-quantity-change",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":112.73,\"totalExpense\":119.83,\"netProfit\":-7.1,\"transactionCount\":8,\"revenueByDate\":[{\"key\":\"2030-05-01\",\"totalAmount\":10.31,\"transactionCount\":3},{\"key\":\"2030-05-02\",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"2030-05-15\",\"totalAmount\":37.8,\"transactionCount\":2},{\"key\":\"2030-05-31\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByGateway\":[{\"key\":\"ZETA\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"CASH\",\"totalAmount\":30.23,\"transactionCount\":2},{\"key\":\"UNKNOWN\",\"totalAmount\":10.01,\"transactionCount\":1},{\"key\":\" CASH \",\"totalAmount\":20.02,\"transactionCount\":1},{\"key\":\"ALPHA\",\"totalAmount\":44.6,\"transactionCount\":2}],\"revenueByOwnerType\":[{\"key\":\"PRESCRIPTION\",\"totalAmount\":7.87,\"transactionCount\":2},{\"key\":\"APPOINTMENT\",\"totalAmount\":60.26,\"transactionCount\":3},{\"key\":\"MEDICAL_RECORD\",\"totalAmount\":44.6,\"transactionCount\":3}]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "REV19-194-after-quantity-change-filtered",
+      "name": "REV19-194-after-quantity-change-filtered after-quantity-change-filtered",
+      "description": "Issue #19 / implementation #45 / EP-194. Expected from independent fixture ledger, never learned from target responses.",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/revenue?fromDate=2030-05-01&toDate=2030-05-31&gateway=missing-gateway&ownerType=APPOINTMENT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact unwrapped report, amounts/counts, dates, keys and group order\",function(){pm.expect(pm.response.json()).to.eql({\"fromDate\":\"2030-05-01\",\"toDate\":\"2030-05-31\",\"totalRevenue\":0,\"totalExpense\":119.83,\"netProfit\":-119.83,\"transactionCount\":0,\"revenueByDate\":[],\"revenueByGateway\":[],\"revenueByOwnerType\":[]});});",
+              "pm.test(\"numeric amounts/counts including breakdowns\",function(){const b=pm.response.json();for(const k of ['totalRevenue','totalExpense','netProfit','transactionCount'])pm.expect(b[k],k).to.be.a('number');for(const k of ['revenueByDate','revenueByGateway','revenueByOwnerType'])for(const g of b[k]){pm.expect(g).to.have.all.keys('key','totalAmount','transactionCount');pm.expect(g.totalAmount).to.be.a('number');pm.expect(g.transactionCount).to.be.a('number');}});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

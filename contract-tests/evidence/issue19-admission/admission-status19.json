@@ -1,0 +1,107 @@
+{
+  "issue": 19,
+  "implementationIssue": 42,
+  "scope": "Admission requests, lifecycle/current bed pricing and vital records",
+  "newPrimaryEndpoints": 8,
+  "previousPrimaryEndpoints": 40,
+  "preparedAtOriginalDelivery": 48,
+  "preparedPrimaryEndpoints": 49,
+  "contractPreparationComplete": true,
+  "totalIssueEndpoints": 49,
+  "remainingPrimaryEndpoints": 0,
+  "supportingEndpoints": [
+    {
+      "id": "EP-032",
+      "method": "GET",
+      "path": "/api/rooms/{roomId}/beds",
+      "issue": 24
+    },
+    {
+      "id": "EP-034",
+      "method": "PUT",
+      "path": "/api/beds/{id}",
+      "issue": 24
+    }
+  ],
+  "cases": 187,
+  "primaryCases": 183,
+  "javaVerified": true,
+  "phpParityPassed": false,
+  "fullIssue19Complete": false,
+  "branch": "feat/19-contract-test",
+  "mainPreservedAt": "e186612d962f4269f8a24771866db1906778d67c",
+  "uncommitted": true,
+  "rows": [
+    {
+      "target": "java",
+      "responses": 187,
+      "assertions": 672,
+      "assertionFailures": 0,
+      "runtimeFailures": 0,
+      "transportErrors": 0,
+      "redactions": 0,
+      "httpPassed": true,
+      "dbPassed": 56,
+      "dbTotal": 56,
+      "databasePassed": true,
+      "fixtureRows": 131,
+      "fixtureValuesChecked": 1053,
+      "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+      "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+      "collectionHash": "e159b5a17deedebeed6fee87e35e4c1d86160c3a00b2d6f2a687764796e55b27",
+      "manifestHash": "5da7c641fd312f00d1499b3a051e5a7e417eadcb9fe434acdc5da03b1074ce30",
+      "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+      "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+      "startedAt": "2026-12-03T09:03:50.485Z",
+      "finishedAt": "2026-12-03T09:04:25.398Z"
+    },
+    {
+      "target": "local",
+      "responses": 187,
+      "assertions": 672,
+      "assertionFailures": 567,
+      "runtimeFailures": 567,
+      "transportErrors": 0,
+      "redactions": 0,
+      "httpPassed": false,
+      "dbPassed": 13,
+      "dbTotal": 55,
+      "databasePassed": false,
+      "fixtureRows": 131,
+      "fixtureValuesChecked": 1053,
+      "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+      "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+      "collectionHash": "e159b5a17deedebeed6fee87e35e4c1d86160c3a00b2d6f2a687764796e55b27",
+      "manifestHash": "5da7c641fd312f00d1499b3a051e5a7e417eadcb9fe434acdc5da03b1074ce30",
+      "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+      "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+      "startedAt": "2026-12-03T09:04:30.625Z",
+      "finishedAt": "2026-12-03T09:05:34.286Z"
+    }
+  ],
+  "comparison": {
+    "compared": 187,
+    "mismatches": 187,
+    "headerOnly": 8,
+    "pendingImplementation": 179,
+    "pendingPrimary": 175,
+    "pendingSupporting": 4,
+    "pass": false
+  },
+  "frameworkTests": {
+    "source": "node-test-runner",
+    "capturedAt": "2026-12-03T09:11:28.653Z",
+    "node": "v24.15.0",
+    "tests": 89,
+    "failed": 0,
+    "exitCode": 0,
+    "pass": true,
+    "scope": "Framework/unit harness only; not Java/PHP parity"
+  },
+  "checkedAt": "2026-12-03T09:11:32.462Z",
+  "pending": [
+    "PHP Admission #42 and supporting implementation parity; retain real route-not-found/mismatches",
+    "MySQL lifecycle/locking/concurrency integration #14/#48 is independent; sequential contract checks do not establish race acceptance",
+    "No primary endpoint remains; PHP parity/integration pending"
+  ]
+}

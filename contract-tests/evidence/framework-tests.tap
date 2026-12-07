@@ -1,0 +1,240 @@
+TAP version 13
+# Subtest: ISO-8859-1 bytes decode distinctly and are preserved
+ok 1 - ISO-8859-1 bytes decode distinctly and are preserved
+  ---
+  duration_ms: 4.8955
+  type: 'test'
+  ...
+# Subtest: invalid UTF-8 fails closed rather than replacing bytes
+ok 2 - invalid UTF-8 fails closed rather than replacing bytes
+  ---
+  duration_ms: 0.4508
+  type: 'test'
+  ...
+# Subtest: fixture MR prices, invoices and paid requests are coherent
+ok 3 - fixture MR prices, invoices and paid requests are coherent
+  ---
+  duration_ms: 1.6937
+  type: 'test'
+  ...
+# Subtest: readback canonical model keeps every row/field and symbolic FKs
+ok 4 - readback canonical model keeps every row/field and symbolic FKs
+  ---
+  duration_ms: 2.2149
+  type: 'test'
+  ...
+# Subtest: JWT projection verifies signature, claims, TTL and account relation
+ok 5 - JWT projection verifies signature, claims, TTL and account relation
+  ---
+  duration_ms: 2.6702
+  type: 'test'
+  ...
+# Subtest: JWT unknown claims remain compared; unprojected values cannot normalize
+ok 6 - JWT unknown claims remain compared; unprojected values cannot normalize
+  ---
+  duration_ms: 1.3247
+  type: 'test'
+  ...
+# Subtest: now timestamps check format/window/calendar and preserve fractional precision
+ok 7 - now timestamps check format/window/calendar and preserve fractional precision
+  ---
+  duration_ms: 2.5117
+  type: 'test'
+  ...
+# Subtest: UUID and request codes enforce formats and repeated-value relationships
+ok 8 - UUID and request codes enforce formats and repeated-value relationships
+  ---
+  duration_ms: 0.7653
+  type: 'test'
+  ...
+# Subtest: volatile policies do not blanket-normalize unlisted fields
+ok 9 - volatile policies do not blanket-normalize unlisted fields
+  ---
+  duration_ms: 0.9907
+  type: 'test'
+  ...
+# Subtest: Google positive fixture is explicitly blocked, not passed
+ok 10 - Google positive fixture is explicitly blocked, not passed
+  ---
+  duration_ms: 7.9417
+  type: 'test'
+  ...
+# Subtest: JAR binding rejects stale source/archive/artifact
+ok 11 - JAR binding rejects stale source/archive/artifact
+  ---
+  duration_ms: 0.7355
+  type: 'test'
+  ...
+# Subtest: redaction also removes encoded copies of text secrets
+ok 12 - redaction also removes encoded copies of text secrets
+  ---
+  duration_ms: 0.8688
+  type: 'test'
+  ...
+# Subtest: volatile timestamps enforce declared ordering; future nbf is rejected
+ok 13 - volatile timestamps enforce declared ordering; future nbf is rejected
+  ---
+  duration_ms: 0.7621
+  type: 'test'
+  ...
+# Subtest: timestamp ordering rejects backwards microseconds and nanoseconds within one millisecond
+ok 14 - timestamp ordering rejects backwards microseconds and nanoseconds within one millisecond
+  ---
+  duration_ms: 0.8091
+  type: 'test'
+  ...
+# Subtest: timestamp ordering accepts equal instants with different widths and forward nanoseconds
+ok 15 - timestamp ordering accepts equal instants with different widths and forward nanoseconds
+  ---
+  duration_ms: 0.3026
+  type: 'test'
+  ...
+# Subtest: unported endpoint errors are captured without JWT projection failure
+ok 16 - unported endpoint errors are captured without JWT projection failure
+  ---
+  duration_ms: 0.2509
+  type: 'test'
+  ...
+# Subtest: Oracle decimal text without leading zero remains exact
+ok 17 - Oracle decimal text without leading zero remains exact
+  ---
+  duration_ms: 0.4639
+  type: 'test'
+  ...
+# (node:28972) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: adjacent large numbers and fine decimals remain distinguishable
+ok 18 - adjacent large numbers and fine decimals remain distinguishable
+  ---
+  duration_ms: 2.2445
+  type: 'test'
+  ...
+# Subtest: equivalent JSON decimal notations compare equally
+ok 19 - equivalent JSON decimal notations compare equally
+  ---
+  duration_ms: 0.2818
+  type: 'test'
+  ...
+# Subtest: numeric token cannot collide with user JSON object or string
+ok 20 - numeric token cannot collide with user JSON object or string
+  ---
+  duration_ms: 0.2952
+  type: 'test'
+  ...
+# Subtest: null, missing keys, array order, extra fields remain significant
+ok 21 - null, missing keys, array order, extra fields remain significant
+  ---
+  duration_ms: 2.7726
+  type: 'test'
+  ...
+# Subtest: only whitelisted fixture IDs normalize; numeric type stays checked
+ok 22 - only whitelisted fixture IDs normalize; numeric type stays checked
+  ---
+  duration_ms: 0.8385
+  type: 'test'
+  ...
+# Subtest: headers include CORS credentials and disposition
+ok 23 - headers include CORS credentials and disposition
+  ---
+  duration_ms: 0.2662
+  type: 'test'
+  ...
+# Subtest: PDF bytes and HTML are retained without text conversion
+ok 24 - PDF bytes and HTML are retained without text conversion
+  ---
+  duration_ms: 0.6249
+  type: 'test'
+  ...
+# Subtest: PDF filename normalization replaces only the known fixture ID
+ok 25 - PDF filename normalization replaces only the known fixture ID
+  ---
+  duration_ms: 0.4603
+  type: 'test'
+  ...
+# Subtest: redacted JWT captures fail closed instead of producing false parity
+ok 26 - redacted JWT captures fail closed instead of producing false parity
+  ---
+  duration_ms: 0.7481
+  type: 'test'
+  ...
+# Subtest: transport errors, non-live provenance and incomplete captures are rejected
+ok 27 - transport errors, non-live provenance and incomplete captures are rejected
+  ---
+  duration_ms: 0.5186
+  type: 'test'
+  ...
+# Subtest: runtime/assertion failures never pass comparison
+ok 28 - runtime/assertion failures never pass comparison
+  ---
+  duration_ms: 0.1895
+  type: 'test'
+  ...
+# Subtest: loopback origin rejects remote hosts and URL credentials
+ok 29 - loopback origin rejects remote hosts and URL credentials
+  ---
+  duration_ms: 0.2152
+  type: 'test'
+  ...
+# Subtest: fixture aliases are unique and references resolve in insertion order
+ok 30 - fixture aliases are unique and references resolve in insertion order
+  ---
+  duration_ms: 15.485
+  type: 'test'
+  ...
+# Subtest: fixtures have seven roles, correct lab date and four report boundaries
+ok 31 - fixtures have seven roles, correct lab date and four report boundaries
+  ---
+  duration_ms: 0.4092
+  type: 'test'
+  ...
+# Subtest: generated collections match files, compile and have unique IDs
+ok 32 - generated collections match files, compile and have unique IDs
+  ---
+  duration_ms: 12.1381
+  type: 'test'
+  ...
+# Subtest: Newman propagates a failed assertion (local harness only, no Java parity claim)
+ok 33 - Newman propagates a failed assertion (local harness only, no Java parity claim)
+  ---
+  duration_ms: 310.2572
+  type: 'test'
+  ...
+# Subtest: setup audit accepts default and new dedicated project names with real-shape provenance
+ok 34 - setup audit accepts default and new dedicated project names with real-shape provenance
+  ---
+  duration_ms: 4.0983
+  type: 'test'
+  ...
+# Subtest: project name and legacy setup evidence alone never prove fresh volumes
+ok 35 - project name and legacy setup evidence alone never prove fresh volumes
+  ---
+  duration_ms: 0.6433
+  type: 'test'
+  ...
+# Subtest: reused volumes remain explicitly reused even when the project name looks clean
+ok 36 - reused volumes remain explicitly reused even when the project name looks clean
+  ---
+  duration_ms: 0.6523
+  type: 'test'
+  ...
+# Subtest: setup evidence rejects missing volumes, foreign ownership and preexisting creation times
+ok 37 - setup evidence rejects missing volumes, foreign ownership and preexisting creation times
+  ---
+  duration_ms: 2.9963
+  type: 'test'
+  ...
+# Subtest: setup audit binds all captures to the pinned source archive and built JAR
+ok 38 - setup audit binds all captures to the pinned source archive and built JAR
+  ---
+  duration_ms: 1.5909
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2567.3845

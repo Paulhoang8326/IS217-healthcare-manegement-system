@@ -1,0 +1,3548 @@
+{
+  "info": {
+    "name": "Issue 19 medical-record",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Pinned b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8; #39 with real Billing/Workflow callers #22/#23; no added endpoint."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):1801[89]$/.test(pm.environment.get('baseUrl')||''))throw new Error('Dedicated loopback contract18 origin required');",
+          "if(pm.environment.get('m19FixtureVersion')!=='issue19-medical-record-v1'||pm.environment.get('fixtureReady')!=='true')throw new Error('Seed MedicalRecord fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "MR19-161-role-ADMIN",
+      "name": "MR19-161-role-ADMIN role-ADMIN",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"Synthetic guard\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Appointment not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-role-DOCTOR",
+      "name": "MR19-161-role-DOCTOR role-DOCTOR",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"Synthetic guard\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Appointment not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-role-PATIENT",
+      "name": "MR19-161-role-PATIENT role-PATIENT",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"Synthetic guard\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-role-RECEPTIONIST",
+      "name": "MR19-161-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"Synthetic guard\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-role-TECHNICIAN",
+      "name": "MR19-161-role-TECHNICIAN role-TECHNICIAN",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"Synthetic guard\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-role-PHARMACIST",
+      "name": "MR19-161-role-PHARMACIST role-PHARMACIST",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"Synthetic guard\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-role-ACCOUNTANT",
+      "name": "MR19-161-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"Synthetic guard\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-anonymous",
+      "name": "MR19-161-anonymous anonymous",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/2140000002",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"Synthetic guard\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-162-role-ADMIN",
+      "name": "MR19-162-role-ADMIN role-ADMIN",
+      "description": "Issue #19; EP-162 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-162-role-DOCTOR",
+      "name": "MR19-162-role-DOCTOR role-DOCTOR",
+      "description": "Issue #19; EP-162 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-162-role-PATIENT",
+      "name": "MR19-162-role-PATIENT role-PATIENT",
+      "description": "Issue #19; EP-162 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-162-role-RECEPTIONIST",
+      "name": "MR19-162-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "Issue #19; EP-162 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-162-role-TECHNICIAN",
+      "name": "MR19-162-role-TECHNICIAN role-TECHNICIAN",
+      "description": "Issue #19; EP-162 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-162-role-PHARMACIST",
+      "name": "MR19-162-role-PHARMACIST role-PHARMACIST",
+      "description": "Issue #19; EP-162 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-162-role-ACCOUNTANT",
+      "name": "MR19-162-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "Issue #19; EP-162 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-162-anonymous",
+      "name": "MR19-162-anonymous anonymous",
+      "description": "Issue #19; EP-162 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-role-ADMIN",
+      "name": "MR19-163-role-ADMIN role-ADMIN",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Patient profile not found for account: admin@contract18.test\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-role-DOCTOR",
+      "name": "MR19-163-role-DOCTOR role-DOCTOR",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-role-PATIENT",
+      "name": "MR19-163-role-PATIENT role-PATIENT",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-role-RECEPTIONIST",
+      "name": "MR19-163-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-role-TECHNICIAN",
+      "name": "MR19-163-role-TECHNICIAN role-TECHNICIAN",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-role-PHARMACIST",
+      "name": "MR19-163-role-PHARMACIST role-PHARMACIST",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-role-ACCOUNTANT",
+      "name": "MR19-163-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-anonymous",
+      "name": "MR19-163-anonymous anonymous",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-role-ADMIN",
+      "name": "MR19-164-role-ADMIN role-ADMIN",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-role-DOCTOR",
+      "name": "MR19-164-role-DOCTOR role-DOCTOR",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-role-PATIENT",
+      "name": "MR19-164-role-PATIENT role-PATIENT",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-role-RECEPTIONIST",
+      "name": "MR19-164-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-role-TECHNICIAN",
+      "name": "MR19-164-role-TECHNICIAN role-TECHNICIAN",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-role-PHARMACIST",
+      "name": "MR19-164-role-PHARMACIST role-PHARMACIST",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-role-ACCOUNTANT",
+      "name": "MR19-164-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-anonymous",
+      "name": "MR19-164-anonymous anonymous",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/2140000002",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-role-ADMIN",
+      "name": "MR19-165-role-ADMIN role-ADMIN",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-role-DOCTOR",
+      "name": "MR19-165-role-DOCTOR role-DOCTOR",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-role-PATIENT",
+      "name": "MR19-165-role-PATIENT role-PATIENT",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-role-RECEPTIONIST",
+      "name": "MR19-165-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-role-TECHNICIAN",
+      "name": "MR19-165-role-TECHNICIAN role-TECHNICIAN",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-role-PHARMACIST",
+      "name": "MR19-165-role-PHARMACIST role-PHARMACIST",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-role-ACCOUNTANT",
+      "name": "MR19-165-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-anonymous",
+      "name": "MR19-165-anonymous anonymous",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/complete",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-166-role-ADMIN",
+      "name": "MR19-166-role-ADMIN role-ADMIN",
+      "description": "Issue #19; EP-166 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/lock",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-166-role-DOCTOR",
+      "name": "MR19-166-role-DOCTOR role-DOCTOR",
+      "description": "Issue #19; EP-166 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/lock",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record not found with id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-166-role-PATIENT",
+      "name": "MR19-166-role-PATIENT role-PATIENT",
+      "description": "Issue #19; EP-166 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/lock",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-166-role-RECEPTIONIST",
+      "name": "MR19-166-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "Issue #19; EP-166 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/lock",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-166-role-TECHNICIAN",
+      "name": "MR19-166-role-TECHNICIAN role-TECHNICIAN",
+      "description": "Issue #19; EP-166 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/lock",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-166-role-PHARMACIST",
+      "name": "MR19-166-role-PHARMACIST role-PHARMACIST",
+      "description": "Issue #19; EP-166 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/lock",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-166-role-ACCOUNTANT",
+      "name": "MR19-166-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "Issue #19; EP-166 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/lock",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-166-anonymous",
+      "name": "MR19-166-anonymous anonymous",
+      "description": "Issue #19; EP-166 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/2140000002/lock",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-required",
+      "name": "MR19-161-required required",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/{{mApt_createDoctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact constraint map\",function(){pm.expect(pm.response.json()).to.eql({\"initialDiagnosis\":\"Initial diagnosis must not be blank\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-malformed",
+      "name": "MR19-161-malformed malformed",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/{{mApt_createDoctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-wrong-type",
+      "name": "MR19-161-wrong-type wrong-type",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/{{mApt_createDoctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":[]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-array-body",
+      "name": "MR19-161-array-body array-body",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/{{mApt_createDoctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[]"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-diagnosis-long",
+      "name": "MR19-161-diagnosis-long diagnosis-long",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/{{mApt_createDoctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact constraint map\",function(){pm.expect(pm.response.json()).to.eql({\"initialDiagnosis\":\"Initial diagnosis must not exceed 1000 characters\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-required",
+      "name": "MR19-164-required required",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateNotes}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact constraint map\",function(){pm.expect(pm.response.json()).to.eql({\"version\":\"Version must not be null\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-malformed",
+      "name": "MR19-164-malformed malformed",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateNotes}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-wrong-type",
+      "name": "MR19-164-wrong-type wrong-type",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateNotes}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":\"wrong\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-array-body",
+      "name": "MR19-164-array-body array-body",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateNotes}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[]"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-diagnosis-long",
+      "name": "MR19-164-diagnosis-long diagnosis-long",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateNotes}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0,\"initialDiagnosis\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact constraint map\",function(){pm.expect(pm.response.json()).to.eql({\"initialDiagnosis\":\"Initial diagnosis must not exceed 1000 characters\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-blank",
+      "name": "MR19-161-blank blank",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/{{mApt_createDoctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"   \"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact constraint map\",function(){pm.expect(pm.response.json()).to.eql({\"initialDiagnosis\":\"Initial diagnosis must not be blank\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-enum-invalid",
+      "name": "MR19-164-enum-invalid enum-invalid",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateNotes}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0,\"conclusionType\":\"INVALID\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-parse--api-medical-records-from-appointment-not-id",
+      "name": "MR19-161-parse--api-medical-records-from-appointment-not-id parse--api-medical-records-from-appointment-not-id",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/not-id",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"Valid\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-162-parse--api-medical-records-not-id",
+      "name": "MR19-162-parse--api-medical-records-not-id parse--api-medical-records-not-id",
+      "description": "Issue #19; EP-162 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/not-id",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-date",
+      "name": "MR19-163-parse--api-medical-records-date parse--api-medical-records-date",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records?date=bad-date",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-status",
+      "name": "MR19-163-parse--api-medical-records-status parse--api-medical-records-status",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records?status=draft",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-parse--api-medical-records-doctorId",
+      "name": "MR19-163-parse--api-medical-records-doctorId parse--api-medical-records-doctorId",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records?doctorId=not-id",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-state",
+      "name": "MR19-161-state state",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/{{mApt_createConfirmed}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"Synthetic diagnosis\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record can only be created for appointments in progress\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-duplicate",
+      "name": "MR19-161-duplicate duplicate",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/{{appointmentdraft}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"Synthetic diagnosis\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(409);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record already exists for appointment id: {{appointmentdraft}}\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-other-doctor",
+      "name": "MR19-161-other-doctor other-doctor",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/{{mApt_createOther}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"Synthetic diagnosis\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Doctor is not allowed to access this appointment\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-162-patient-cross-owner",
+      "name": "MR19-162-patient-cross-owner patient-cross-owner",
+      "description": "Issue #19; EP-162 implementation #39. getById deliberately has no ownership check (QN-06).",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_patientOther}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"DRAFT\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-162-doctor-cross-owner",
+      "name": "MR19-162-doctor-cross-owner doctor-cross-owner",
+      "description": "Issue #19; EP-162 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateOtherDoctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-patient-scoped",
+      "name": "MR19-163-patient-scoped patient-scoped",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"only current patient records\",function(){const b=pm.response.json();pm.expect(b).to.have.length(1);pm.expect(b[0].medicalRecordId).to.eql(Number(pm.environment.get('mMR_patientOwned')));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-patient-filter-denied",
+      "name": "MR19-163-patient-filter-denied patient-filter-denied",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records?patientId={{mPatient2}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Patient is not allowed to access other patients' medical records\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-filter-date-boundaries",
+      "name": "MR19-163-filter-date-boundaries filter-date-boundaries",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records?date=2028-05-01",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact aliases and order\",function(){pm.expect(pm.response.json().map(x=>x.medicalRecordId)).to.eql([\"mMR_dateLast\",\"mMR_dateLower\"].map(x=>Number(pm.environment.get(x))));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-filter-doctor",
+      "name": "MR19-163-filter-doctor filter-doctor",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records?doctorId={{mDoctor2}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact aliases and order\",function(){pm.expect(pm.response.json().map(x=>x.medicalRecordId)).to.eql([\"mMR_updateOtherDoctor\"].map(x=>Number(pm.environment.get(x))));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-filter-AND",
+      "name": "MR19-163-filter-AND filter-AND",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records?doctorId={{mDoctor2}}&status=COMPLETED",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact aliases and order\",function(){pm.expect(pm.response.json().map(x=>x.medicalRecordId)).to.eql([].map(x=>Number(pm.environment.get(x))));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-filter-empty",
+      "name": "MR19-163-filter-empty filter-empty",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records?patientId=2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact aliases and order\",function(){pm.expect(pm.response.json().map(x=>x.medicalRecordId)).to.eql([].map(x=>Number(pm.environment.get(x))));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-combined",
+      "name": "MR19-163-combined combined",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records?patientId={{mPatient2}}&doctorId={{doctor}}&status=DRAFT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"AND filter and createdAt DESC\",function(){const b=pm.response.json();pm.expect(b.length).to.be.above(1);for(const r of b){pm.expect(r.patientId).to.eql(Number(pm.environment.get('mPatient2')));pm.expect(r.doctorId).to.eql(Number(pm.environment.get('doctor')));pm.expect(r.status).to.eql('DRAFT');}pm.expect(b.map(x=>x.createdAt)).to.eql(b.map(x=>x.createdAt).slice().sort().reverse());});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-163-doctor-can-list-other-doctor",
+      "name": "MR19-163-doctor-can-list-other-doctor doctor-can-list-other-doctor",
+      "description": "Issue #19; EP-163 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records?doctorId={{mDoctor2}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"not auto scoped to current doctor\",function(){pm.expect(pm.response.json()[0].doctorId).to.eql(Number(pm.environment.get('mDoctor2')));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-create-doctor",
+      "name": "MR19-161-create-doctor create-doctor",
+      "description": "Issue #19; EP-161 implementation #39. Billing.initializePaymentRecord verified through database readback.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/{{mApt_createDoctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"  Synthetic created diagnosis  \",\"clinicalNotes\":\"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\",\"treatmentPlan\":null,\"ignoredField\":\"discard\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(201);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"DRAFT\");});",
+              "pm.test(\"version\",function(){pm.expect(pm.response.json()[\"version\"]).to.eql(0);});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json()[\"totalPrice\"]).to.eql(0);});",
+              "pm.test(\"initialDiagnosis\",function(){pm.expect(pm.response.json()[\"initialDiagnosis\"]).to.eql(\"  Synthetic created diagnosis  \");});",
+              "pm.test(\"clinicalConclusion\",function(){pm.expect(pm.response.json()[\"clinicalConclusion\"]).to.eql(null);});",
+              "pm.test(\"conclusionType\",function(){pm.expect(pm.response.json()[\"conclusionType\"]).to.eql(null);});",
+              "pm.test(\"treatmentPlan\",function(){pm.expect(pm.response.json()[\"treatmentPlan\"]).to.eql(null);});",
+              "pm.test(\"updatedAt\",function(){pm.expect(pm.response.json()[\"updatedAt\"]).to.eql(null);});",
+              "pm.test(\"completedAt\",function(){pm.expect(pm.response.json()[\"completedAt\"]).to.eql(null);});",
+              "pm.test(\"lockedAt\",function(){pm.expect(pm.response.json()[\"lockedAt\"]).to.eql(null);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.medicalRecordId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedDoctor',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-create-admin",
+      "name": "MR19-161-create-admin create-admin",
+      "description": "Issue #19; EP-161 implementation #39. Billing.initializePaymentRecord verified through database readback.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/{{mApt_createAdmin}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"  Synthetic created diagnosis  \",\"clinicalNotes\":\"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\",\"treatmentPlan\":null,\"ignoredField\":\"discard\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(201);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"DRAFT\");});",
+              "pm.test(\"version\",function(){pm.expect(pm.response.json()[\"version\"]).to.eql(0);});",
+              "pm.test(\"totalPrice\",function(){pm.expect(pm.response.json()[\"totalPrice\"]).to.eql(0);});",
+              "pm.test(\"initialDiagnosis\",function(){pm.expect(pm.response.json()[\"initialDiagnosis\"]).to.eql(\"  Synthetic created diagnosis  \");});",
+              "pm.test(\"clinicalConclusion\",function(){pm.expect(pm.response.json()[\"clinicalConclusion\"]).to.eql(null);});",
+              "pm.test(\"conclusionType\",function(){pm.expect(pm.response.json()[\"conclusionType\"]).to.eql(null);});",
+              "pm.test(\"treatmentPlan\",function(){pm.expect(pm.response.json()[\"treatmentPlan\"]).to.eql(null);});",
+              "pm.test(\"updatedAt\",function(){pm.expect(pm.response.json()[\"updatedAt\"]).to.eql(null);});",
+              "pm.test(\"completedAt\",function(){pm.expect(pm.response.json()[\"completedAt\"]).to.eql(null);});",
+              "pm.test(\"lockedAt\",function(){pm.expect(pm.response.json()[\"lockedAt\"]).to.eql(null);});",
+              "pm.test(\"bind returned identifier\",function(){const b=pm.response.json();const v=b.medicalRecordId;pm.expect(v).to.be.a('number').above(0);pm.environment.set('mCreatedAdmin',String(v));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-161-create-repeat",
+      "name": "MR19-161-create-repeat create-repeat",
+      "description": "Issue #19; EP-161 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/{{mApt_createDoctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"initialDiagnosis\":\"Repeat\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(409);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record already exists for appointment id: {{mApt_createDoctor}}\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-other-owner-before-version",
+      "name": "MR19-164-other-owner-before-version other-owner-before-version",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateOtherDoctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":99,\"clinicalNotes\":\"Denied\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Doctor is not allowed to access this medical record\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-locked-before-version",
+      "name": "MR19-164-locked-before-version locked-before-version",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateLocked}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":99,\"clinicalNotes\":\"Denied\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record is not editable\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-stale--1",
+      "name": "MR19-164-stale--1 stale--1",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateNotes}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":-1,\"clinicalNotes\":\"Denied\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(409);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Data was changed by another transaction, please try again\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-stale-1",
+      "name": "MR19-164-stale-1 stale-1",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateNotes}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":1,\"clinicalNotes\":\"Denied\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(409);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Data was changed by another transaction, please try again\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-stale-99",
+      "name": "MR19-164-stale-99 stale-99",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateNotes}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":99,\"clinicalNotes\":\"Denied\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(409);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Data was changed by another transaction, please try again\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-edit-with-pending-request",
+      "name": "MR19-164-edit-with-pending-request edit-with-pending-request",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateNotes}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0,\"clinicalNotes\":\"Edited notes\",\"initialDiagnosis\":null,\"treatmentPlan\":null}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"DRAFT\");});",
+              "pm.test(\"clinicalNotes\",function(){pm.expect(pm.response.json()[\"clinicalNotes\"]).to.eql(\"Edited notes\");});",
+              "pm.test(\"initialDiagnosis\",function(){pm.expect(pm.response.json()[\"initialDiagnosis\"]).to.eql(\"  Synthetic diagnosis  \");});",
+              "pm.test(\"treatmentPlan\",function(){pm.expect(pm.response.json()[\"treatmentPlan\"]).to.eql(\"Original plan\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-stale-after-success",
+      "name": "MR19-164-stale-after-success stale-after-success",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateNotes}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0,\"clinicalNotes\":\"Stale overwrite\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(409);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Data was changed by another transaction, please try again\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-162-version-read-after-update",
+      "name": "MR19-162-version-read-after-update version-read-after-update",
+      "description": "Issue #19; EP-162 implementation #39. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateNotes}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"version\",function(){pm.expect(pm.response.json()[\"version\"]).to.eql(1);});",
+              "pm.test(\"clinicalNotes\",function(){pm.expect(pm.response.json()[\"clinicalNotes\"]).to.eql(\"Edited notes\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-null-noop",
+      "name": "MR19-164-null-noop null-noop",
+      "description": "Issue #19; EP-164 implementation #39. Null optional fields do not clear values; no dirty update.",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateNotes}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":1,\"initialDiagnosis\":null,\"clinicalNotes\":null,\"treatmentPlan\":null,\"clinicalConclusion\":null,\"conclusionType\":null}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"version\",function(){pm.expect(pm.response.json()[\"version\"]).to.eql(1);});",
+              "pm.test(\"clinicalNotes\",function(){pm.expect(pm.response.json()[\"clinicalNotes\"]).to.eql(\"Edited notes\");});",
+              "pm.test(\"treatmentPlan\",function(){pm.expect(pm.response.json()[\"treatmentPlan\"]).to.eql(\"Original plan\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-auto-complete-draft",
+      "name": "MR19-164-auto-complete-draft auto-complete-draft",
+      "description": "Issue #19; EP-164 implementation #39. Empty requests are ready; no invoice/payment/conclusion requirement.",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateDraftEmpty}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0,\"clinicalNotes\":\"Auto completion edit\",\"initialDiagnosis\":\"\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"COMPLETED\");});",
+              "pm.test(\"initialDiagnosis\",function(){pm.expect(pm.response.json()[\"initialDiagnosis\"]).to.eql(\"\");});",
+              "pm.test(\"clinicalConclusion\",function(){pm.expect(pm.response.json()[\"clinicalConclusion\"]).to.eql(null);});",
+              "pm.test(\"conclusionType\",function(){pm.expect(pm.response.json()[\"conclusionType\"]).to.eql(null);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-auto-complete-inprogress",
+      "name": "MR19-164-auto-complete-inprogress auto-complete-inprogress",
+      "description": "Issue #19; EP-164 implementation #39. Empty requests are ready; no invoice/payment/conclusion requirement.",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateProgressEmpty}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0,\"clinicalNotes\":\"Auto completion edit\",\"initialDiagnosis\":\"\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"COMPLETED\");});",
+              "pm.test(\"initialDiagnosis\",function(){pm.expect(pm.response.json()[\"initialDiagnosis\"]).to.eql(\"\");});",
+              "pm.test(\"clinicalConclusion\",function(){pm.expect(pm.response.json()[\"clinicalConclusion\"]).to.eql(null);});",
+              "pm.test(\"conclusionType\",function(){pm.expect(pm.response.json()[\"conclusionType\"]).to.eql(null);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-auto-complete-missing-invoice",
+      "name": "MR19-164-auto-complete-missing-invoice auto-complete-missing-invoice",
+      "description": "Issue #19; EP-164 implementation #39. Empty requests are ready; no invoice/payment/conclusion requirement.",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_autoNoInvoice}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0,\"clinicalNotes\":\"Auto completion edit\",\"initialDiagnosis\":\"\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"COMPLETED\");});",
+              "pm.test(\"initialDiagnosis\",function(){pm.expect(pm.response.json()[\"initialDiagnosis\"]).to.eql(\"\");});",
+              "pm.test(\"clinicalConclusion\",function(){pm.expect(pm.response.json()[\"clinicalConclusion\"]).to.eql(null);});",
+              "pm.test(\"conclusionType\",function(){pm.expect(pm.response.json()[\"conclusionType\"]).to.eql(null);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-completed-editable",
+      "name": "MR19-164-completed-editable completed-editable",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_updateCompleted}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":0,\"clinicalConclusion\":\"Edited completed conclusion\",\"conclusionType\":\"ADMISSION_REQUIRED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"COMPLETED\");});",
+              "pm.test(\"clinicalConclusion\",function(){pm.expect(pm.response.json()[\"clinicalConclusion\"]).to.eql(\"Edited completed conclusion\");});",
+              "pm.test(\"conclusionType\",function(){pm.expect(pm.response.json()[\"conclusionType\"]).to.eql(\"ADMISSION_REQUIRED\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-state-completeCompleted",
+      "name": "MR19-165-state-completeCompleted state-completeCompleted",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_completeCompleted}}/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Only in-progress or draft medical records can be completed\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-state-completeLocked",
+      "name": "MR19-165-state-completeLocked state-completeLocked",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_completeLocked}}/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record is not editable\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-state-completeLabPending",
+      "name": "MR19-165-state-completeLabPending state-completeLabPending",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_completeLabPending}}/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"All lab test and medical service requests must have results before completion\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-state-completeServicePending",
+      "name": "MR19-165-state-completeServicePending state-completeServicePending",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_completeServicePending}}/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"All lab test and medical service requests must have results before completion\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-state-completeMixed",
+      "name": "MR19-165-state-completeMixed state-completeMixed",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_completeMixed}}/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"All lab test and medical service requests must have results before completion\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-complete-completeDraftEmpty",
+      "name": "MR19-165-complete-completeDraftEmpty complete-completeDraftEmpty",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_completeDraftEmpty}}/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"COMPLETED\");});",
+              "pm.test(\"clinicalConclusion\",function(){pm.expect(pm.response.json()[\"clinicalConclusion\"]).to.eql(null);});",
+              "pm.test(\"conclusionType\",function(){pm.expect(pm.response.json()[\"conclusionType\"]).to.eql(null);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-complete-completeProgressEmpty",
+      "name": "MR19-165-complete-completeProgressEmpty complete-completeProgressEmpty",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_completeProgressEmpty}}/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"COMPLETED\");});",
+              "pm.test(\"clinicalConclusion\",function(){pm.expect(pm.response.json()[\"clinicalConclusion\"]).to.eql(null);});",
+              "pm.test(\"conclusionType\",function(){pm.expect(pm.response.json()[\"conclusionType\"]).to.eql(null);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-complete-completeAptAlreadyDone",
+      "name": "MR19-165-complete-completeAptAlreadyDone complete-completeAptAlreadyDone",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_completeAptAlreadyDone}}/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"COMPLETED\");});",
+              "pm.test(\"clinicalConclusion\",function(){pm.expect(pm.response.json()[\"clinicalConclusion\"]).to.eql(null);});",
+              "pm.test(\"conclusionType\",function(){pm.expect(pm.response.json()[\"conclusionType\"]).to.eql(null);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-complete-completeLabDone",
+      "name": "MR19-165-complete-completeLabDone complete-completeLabDone",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_completeLabDone}}/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"COMPLETED\");});",
+              "pm.test(\"clinicalConclusion\",function(){pm.expect(pm.response.json()[\"clinicalConclusion\"]).to.eql(null);});",
+              "pm.test(\"conclusionType\",function(){pm.expect(pm.response.json()[\"conclusionType\"]).to.eql(null);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-complete-completeServiceDone",
+      "name": "MR19-165-complete-completeServiceDone complete-completeServiceDone",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_completeServiceDone}}/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"COMPLETED\");});",
+              "pm.test(\"clinicalConclusion\",function(){pm.expect(pm.response.json()[\"clinicalConclusion\"]).to.eql(null);});",
+              "pm.test(\"conclusionType\",function(){pm.expect(pm.response.json()[\"conclusionType\"]).to.eql(null);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-165-complete-completeBothDone",
+      "name": "MR19-165-complete-completeBothDone complete-completeBothDone",
+      "description": "Issue #19; EP-165 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_completeBothDone}}/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"COMPLETED\");});",
+              "pm.test(\"clinicalConclusion\",function(){pm.expect(pm.response.json()[\"clinicalConclusion\"]).to.eql(null);});",
+              "pm.test(\"conclusionType\",function(){pm.expect(pm.response.json()[\"conclusionType\"]).to.eql(null);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-166-state-lockDraft",
+      "name": "MR19-166-state-lockDraft state-lockDraft",
+      "description": "Issue #19; EP-166 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_lockDraft}}/lock",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Only completed medical records can be locked\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-166-state-lockProgress",
+      "name": "MR19-166-state-lockProgress state-lockProgress",
+      "description": "Issue #19; EP-166 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_lockProgress}}/lock",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Only completed medical records can be locked\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-166-state-lockLocked",
+      "name": "MR19-166-state-lockLocked state-lockLocked",
+      "description": "Issue #19; EP-166 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_lockLocked}}/lock",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Only completed medical records can be locked\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-166-lock-completed",
+      "name": "MR19-166-lock-completed lock-completed",
+      "description": "Issue #19; EP-166 implementation #39. No invented conclusion requirement.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_lockCompleted}}/lock",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact MedicalRecord DTO and numeric/date/null types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"medicalRecordId\",\"appointmentId\",\"patientId\",\"patientName\",\"doctorId\",\"doctorName\",\"specialtyName\",\"doctorScheduleId\",\"appointmentDate\",\"initialDiagnosis\",\"clinicalConclusion\",\"conclusionType\",\"clinicalNotes\",\"treatmentPlan\",\"status\",\"totalPrice\",\"createdAt\",\"updatedAt\",\"completedAt\",\"lockedAt\",\"version\"]);for(const k of ['medicalRecordId','appointmentId','patientId','doctorId','doctorScheduleId','totalPrice','version'])pm.expect(b[k],k).to.be.a('number');pm.expect(b.appointmentDate).to.match(/^\\d{4}-\\d\\d-\\d\\d$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"status\",function(){pm.expect(pm.response.json()[\"status\"]).to.eql(\"LOCKED\");});",
+              "pm.test(\"clinicalConclusion\",function(){pm.expect(pm.response.json()[\"clinicalConclusion\"]).to.eql(null);});",
+              "pm.test(\"conclusionType\",function(){pm.expect(pm.response.json()[\"conclusionType\"]).to.eql(null);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-166-lock-repeat",
+      "name": "MR19-166-lock-repeat lock-repeat",
+      "description": "Issue #19; EP-166 implementation #39. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_lockCompleted}}/lock",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Only completed medical records can be locked\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "MR19-164-edit-after-lock",
+      "name": "MR19-164-edit-after-lock edit-after-lock",
+      "description": "Issue #19; EP-164 implementation #39. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-records/{{mMR_lockCompleted}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"version\":1,\"clinicalNotes\":\"Denied\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical record is not editable\"));});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

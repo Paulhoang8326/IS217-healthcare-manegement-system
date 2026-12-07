@@ -1,0 +1,9 @@
+{
+  "source": "live-database",
+  "target": "java",
+  "observedAt": "2026-12-02T17:54:41.659Z",
+  "fixtureAlias": "doctorInactive",
+  "initialFixtureActive": 0,
+  "afterGetByIdActive": 0,
+  "note": "Run after runtime-probes and before another seed; observes persistence, not just response."
+}

@@ -1,0 +1,8 @@
+{
+  "target": "java",
+  "source": "live-database-readback",
+  "rows": 123,
+  "declaredValuesChecked": 866,
+  "extensionVersion": "issue19-medical-service-pdf-v1",
+  "pass": true
+}

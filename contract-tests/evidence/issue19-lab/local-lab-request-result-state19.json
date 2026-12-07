@@ -1,0 +1,387 @@
+{
+  "target": "local",
+  "suite": "lab-request-result",
+  "source": "live-database-and-http-bytes",
+  "checkedAt": "2026-12-03T09:01:04.635Z",
+  "collectionHash": "a8741585cb18bfe59caa33843565fa55a945d11f8c6712f16744a8b43057098b",
+  "manifestHash": "9244715740fa26bef95d0be8cc753913da9cb19d8203e44b41421426a9f3e8b4",
+  "checks": [
+    {
+      "name": "inactive/zero/decimal request snapshots create exactly one request with billing sync",
+      "expected": [
+        [
+          1263,
+          "NOT_COLLECTED",
+          "UNPAID",
+          1263,
+          1,
+          1263,
+          "UNPAID"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     1263,\n-     'NOT_COLLECTED',\n-     'UNPAID',\n-     1263,\n-     1,\n-     1263,\n-     'UNPAID'\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "snapshot lLabInactive",
+      "expected": [
+        [
+          12.5
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     12.5\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "snapshot lLabZero",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     0\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "snapshot lLabSecond",
+      "expected": [
+        [
+          1250.5
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     1250.5\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "failed item/duplicate/note writes leave no request rows",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "nested create failure retains MR/invoice total/version",
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      0,\n      0,\n-     0\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "no partial composite-key items escape rollback",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "result/status workflow with pending service retains MR/appointment/version",
+      "expected": [
+        [
+          "RESULT_AVAILABLE",
+          "IN_PROGRESS",
+          0,
+          "IN_PROGRESS",
+          0,
+          "PAID",
+          50000
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n-     'RESULT_AVAILABLE',\n      'IN_PROGRESS',\n      0,\n-     'IN_PROGRESS',\n-     0,\n      'PAID',\n      50000\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "duplicate result does not create a second row",
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     0\n-     1\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "allowed result update persists full unclipped content",
+      "expected": [
+        [
+          "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR'\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "existing duplicate fixture result remains intact",
+      "expected": [
+        [
+          "Synthetic existing lab result"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic existing lab result"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "result auto-completion updates MR and appointment versions atomically",
+      "expected": [
+        [
+          "RESULT_AVAILABLE",
+          "COMPLETED",
+          1,
+          "COMPLETED",
+          1
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n+     'IN_PROGRESS',\n+     0\n-     'RESULT_AVAILABLE',\n-     'COMPLETED',\n-     1,\n-     'COMPLETED',\n-     1\n    ]\n  ]\n",
+      "pass": false
+    },
+    {
+      "name": "edit/replay after auto-completion cannot overwrite result or insert duplicate",
+      "expected": [
+        [
+          "Auto completed result"
+        ]
+      ],
+      "error": "ERR_ASSERTION",
+      "details": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   [\n-     'Auto completed result'\n-   ]\n- ]\n",
+      "pass": false
+    },
+    {
+      "name": "missing-result query is read-only",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rejected workflow Draft retains request state",
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rejected workflow Unpaid retains request state",
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rejected workflow Partial retains request state",
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rejected workflow Missing retains request state",
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rejected workflow Completed retains request state",
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "rejected workflow Locked retains request state",
+      "expected": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "actual": [
+        [
+          "NOT_COLLECTED"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "missing invoice is not invented by rejected update",
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "page fixture still has all six paid/unpaid states",
+      "expected": [
+        [
+          6
+        ]
+      ],
+      "actual": [
+        [
+          6
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "old snapshot total remains independent of current catalog price",
+      "expected": [
+        [
+          11005.25
+        ]
+      ],
+      "actual": [
+        [
+          11005.25
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "blocked result update preserves content: editUnpaid",
+      "expected": [
+        [
+          "Synthetic existing lab result"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic existing lab result"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "blocked result update preserves content: editPartial",
+      "expected": [
+        [
+          "Synthetic existing lab result"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic existing lab result"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "blocked result update preserves content: editMissing",
+      "expected": [
+        [
+          "Synthetic existing lab result"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic existing lab result"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "blocked result update preserves content: editLocked",
+      "expected": [
+        [
+          "Synthetic existing lab result"
+        ]
+      ],
+      "actual": [
+        [
+          "Synthetic existing lab result"
+        ]
+      ],
+      "pass": true
+    }
+  ],
+  "passed": 17,
+  "total": 27,
+  "databasePassed": false,
+  "pdf": {
+    "source": "real-http-response-bytes-and-headers",
+    "checks": [],
+    "passed": 0,
+    "total": 0,
+    "pass": true
+  },
+  "pass": false
+}

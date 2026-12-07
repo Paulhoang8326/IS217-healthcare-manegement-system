@@ -1,0 +1,7 @@
+{
+  "target": "java",
+  "extensionVersion": "issue19-admission-v1",
+  "rows": 131,
+  "declaredValuesChecked": 1053,
+  "pass": true
+}

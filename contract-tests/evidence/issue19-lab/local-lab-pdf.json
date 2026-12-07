@@ -1,0 +1,1339 @@
+{
+  "metadata": {
+    "target": "local",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "9244715740fa26bef95d0be8cc753913da9cb19d8203e44b41421426a9f3e8b4",
+    "collectionHash": "a2f76c84a3b20235a7d99f38ef87af1fa43a406d2158a02f2d5928411f78ab25",
+    "startedAt": "2026-12-03T09:01:23.513Z",
+    "finishedAt": "2026-12-03T09:01:35.789Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-03T09:01:20.672Z",
+    "assertions": 95,
+    "assertionFailures": 77,
+    "transportErrors": 0,
+    "runtimeFailures": 77,
+    "expectedCaseIds": [
+      "LAB19-174-role-ADMIN",
+      "LAB19-174-role-DOCTOR",
+      "LAB19-174-role-PATIENT",
+      "LAB19-174-role-RECEPTIONIST",
+      "LAB19-174-role-TECHNICIAN",
+      "LAB19-174-role-PHARMACIST",
+      "LAB19-174-role-ACCOUNTANT",
+      "LAB19-174-anonymous",
+      "LAB19-175-role-ADMIN",
+      "LAB19-175-role-DOCTOR",
+      "LAB19-175-role-PATIENT",
+      "LAB19-175-role-RECEPTIONIST",
+      "LAB19-175-role-TECHNICIAN",
+      "LAB19-175-role-PHARMACIST",
+      "LAB19-175-role-ACCOUNTANT",
+      "LAB19-175-anonymous",
+      "LAB19-175-parse--api-lab-test-requests-no-id-download-pdf",
+      "LAB19-175-missing-file-empty-404",
+      "LAB19-174-existing-request",
+      "LAB19-175-download-existing",
+      "LAB19-174-denied-overwrite",
+      "LAB19-175-denied-upload-preserves-bytes",
+      "LAB19-174-unknown-request",
+      "LAB19-175-download-unknown",
+      "LAB19-174-overwrite",
+      "LAB19-175-download-overwritten",
+      "LAB19-174-non-pdf-bytes-and-extension",
+      "LAB19-175-download-non-pdf-as-pdf",
+      "LAB19-174-empty-file",
+      "LAB19-175-download-empty-file",
+      "LAB19-174-missing-multipart-file"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 156,
+    "accountADMIN": 248,
+    "roleDOCTOR": 157,
+    "accountDOCTOR": 249,
+    "rolePATIENT": 158,
+    "accountPATIENT": 250,
+    "roleRECEPTIONIST": 159,
+    "accountRECEPTIONIST": 251,
+    "roleTECHNICIAN": 160,
+    "accountTECHNICIAN": 252,
+    "rolePHARMACIST": 161,
+    "accountPHARMACIST": 253,
+    "roleACCOUNTANT": 162,
+    "accountACCOUNTANT": 254,
+    "accountVerify": 255,
+    "profileADMIN": 23,
+    "profileRECEPTIONIST": 23,
+    "profileTECHNICIAN": 23,
+    "profilePHARMACIST": 23,
+    "profileACCOUNTANT": 23,
+    "specialtyActive": 45,
+    "specialtyInactive": 46,
+    "doctor": 82,
+    "inactiveAccount": 256,
+    "doctorInactive": 83,
+    "patient": 381,
+    "patientWalkIn": 382,
+    "patientInactive": 383,
+    "insurance": 23,
+    "branch": 23,
+    "roomType": 23,
+    "room": 32,
+    "bed": 55,
+    "fee": 53,
+    "feeInactive": 54,
+    "schedule": 103,
+    "scheduleLastSlot": 104,
+    "appointmentonline": 1076,
+    "appointmentwalkIn": 1077,
+    "patientdraft": 384,
+    "appointmentdraft": 1078,
+    "recorddraft": 843,
+    "patientinProgress": 385,
+    "appointmentinProgress": 1079,
+    "recordinProgress": 844,
+    "patientcompleted": 386,
+    "appointmentcompleted": 1080,
+    "recordcompleted": 845,
+    "patientlocked": 387,
+    "appointmentlocked": 1081,
+    "recordlocked": 846,
+    "patientadmission": 388,
+    "appointmentadmission": 1082,
+    "recordadmission": 847,
+    "lab": 38,
+    "service": 29,
+    "labRequest0": 349,
+    "serviceRequest0": 224,
+    "labRequest1": 350,
+    "serviceRequest1": 225,
+    "labRequest2": 351,
+    "serviceRequest2": 226,
+    "labResult": 102,
+    "serviceResult": 72,
+    "medicine": 23,
+    "lot0": 85,
+    "lot1": 86,
+    "lot2": 87,
+    "prescription0": 45,
+    "prescriptionDetail0": 45,
+    "prescription1": 46,
+    "prescriptionDetail1": 46,
+    "admission": 50,
+    "vitals": 27,
+    "invoiceAppointment": 1101,
+    "transactioninvoiceAppointment": 297,
+    "invoiceMR": 1102,
+    "transactioninvoiceMR": 298,
+    "invoicePR": 1103,
+    "transactioninvoicePR": 299,
+    "reportAfterBoundary": 300,
+    "reportFailed": 301,
+    "invoiceOnline": 1104,
+    "invoicePRUnpaid": 1105,
+    "invoiceMRdraft": 1106,
+    "invoiceMRinProgress": 1107,
+    "invoiceMRlocked": 1108,
+    "invoiceMRadmission": 1109,
+    "transactionMRPartial": 302,
+    "invoiceAPTdraft": 1110,
+    "transactionAPTdraft": 303,
+    "invoiceAPTinProgress": 1111,
+    "transactionAPTinProgress": 304,
+    "invoiceAPTcompleted": 1112,
+    "transactionAPTcompleted": 305,
+    "invoiceAPTlocked": 1113,
+    "transactionAPTlocked": 306,
+    "invoiceAPTadmission": 1114,
+    "transactionAPTadmission": 307,
+    "mAccountDoctor2": 257,
+    "mDoctor2": 84,
+    "mAccountPatient2": 258,
+    "mPatient2": 389,
+    "mSchedule2": 105,
+    "mApt_detailDraft": 1083,
+    "mMR_detailDraft": 848,
+    "mInvoice_detailDraft": 1115,
+    "mApt_updateDraftEmpty": 1084,
+    "mMR_updateDraftEmpty": 849,
+    "mInvoice_updateDraftEmpty": 1116,
+    "mApt_completeDraftEmpty": 1085,
+    "mMR_completeDraftEmpty": 850,
+    "mInvoice_completeDraftEmpty": 1117,
+    "mApt_completeAptAlreadyDone": 1086,
+    "mMR_completeAptAlreadyDone": 851,
+    "mInvoice_completeAptAlreadyDone": 1118,
+    "mApt_lockDraft": 1087,
+    "mMR_lockDraft": 852,
+    "mInvoice_lockDraft": 1119,
+    "mApt_patientOwned": 1088,
+    "mMR_patientOwned": 853,
+    "mInvoice_patientOwned": 1120,
+    "mApt_patientOther": 1089,
+    "mMR_patientOther": 854,
+    "mInvoice_patientOther": 1121,
+    "mApt_autoNoInvoice": 1090,
+    "mMR_autoNoInvoice": 855,
+    "mApt_detailCompleted": 1091,
+    "mMR_detailCompleted": 856,
+    "mInvoice_detailCompleted": 1122,
+    "mApt_detailLocked": 1092,
+    "mMR_detailLocked": 857,
+    "mInvoice_detailLocked": 1123,
+    "mApt_updateProgressEmpty": 1093,
+    "mMR_updateProgressEmpty": 858,
+    "mInvoice_updateProgressEmpty": 1124,
+    "mApt_updateCompleted": 1094,
+    "mMR_updateCompleted": 859,
+    "mInvoice_updateCompleted": 1125,
+    "mApt_updateLocked": 1095,
+    "mMR_updateLocked": 860,
+    "mInvoice_updateLocked": 1126,
+    "mApt_updateOtherDoctor": 1096,
+    "mMR_updateOtherDoctor": 861,
+    "mInvoice_updateOtherDoctor": 1127,
+    "mApt_updateNotes": 1097,
+    "mMR_updateNotes": 862,
+    "mInvoice_updateNotes": 1128,
+    "mReq_updateNotes_lab": 352,
+    "mApt_completeProgressEmpty": 1098,
+    "mMR_completeProgressEmpty": 863,
+    "mInvoice_completeProgressEmpty": 1129,
+    "mApt_completeCompleted": 1099,
+    "mMR_completeCompleted": 864,
+    "mInvoice_completeCompleted": 1130,
+    "mApt_completeLocked": 1100,
+    "mMR_completeLocked": 865,
+    "mInvoice_completeLocked": 1131,
+    "mApt_completeLabPending": 1101,
+    "mMR_completeLabPending": 866,
+    "mInvoice_completeLabPending": 1132,
+    "mReq_completeLabPending_lab": 353,
+    "mApt_completeServicePending": 1102,
+    "mMR_completeServicePending": 867,
+    "mInvoice_completeServicePending": 1133,
+    "mReq_completeServicePending_service": 227,
+    "mApt_completeMixed": 1103,
+    "mMR_completeMixed": 868,
+    "mInvoice_completeMixed": 1134,
+    "mReq_completeMixed_lab": 354,
+    "mResult_completeMixed_lab": 103,
+    "mReq_completeMixed_service": 228,
+    "mApt_completeLabDone": 1104,
+    "mMR_completeLabDone": 869,
+    "mInvoice_completeLabDone": 1135,
+    "mReq_completeLabDone_lab": 355,
+    "mResult_completeLabDone_lab": 104,
+    "mApt_completeServiceDone": 1105,
+    "mMR_completeServiceDone": 870,
+    "mInvoice_completeServiceDone": 1136,
+    "mReq_completeServiceDone_service": 229,
+    "mResult_completeServiceDone_service": 73,
+    "mApt_completeBothDone": 1106,
+    "mMR_completeBothDone": 871,
+    "mInvoice_completeBothDone": 1137,
+    "mReq_completeBothDone_lab": 356,
+    "mResult_completeBothDone_lab": 105,
+    "mReq_completeBothDone_service": 230,
+    "mResult_completeBothDone_service": 74,
+    "mApt_lockProgress": 1107,
+    "mMR_lockProgress": 872,
+    "mInvoice_lockProgress": 1138,
+    "mApt_lockCompleted": 1108,
+    "mMR_lockCompleted": 873,
+    "mInvoice_lockCompleted": 1139,
+    "mApt_lockLocked": 1109,
+    "mMR_lockLocked": 874,
+    "mInvoice_lockLocked": 1140,
+    "mApt_dateLower": 1110,
+    "mMR_dateLower": 875,
+    "mInvoice_dateLower": 1141,
+    "mApt_dateLast": 1111,
+    "mMR_dateLast": 876,
+    "mInvoice_dateLast": 1142,
+    "mApt_dateUpper": 1112,
+    "mMR_dateUpper": 877,
+    "mInvoice_dateUpper": 1143,
+    "mApt_billingZero": 1113,
+    "mMR_billingZero": 878,
+    "mInvoice_billingZero": 1144,
+    "mApt_billingPartial": 1114,
+    "mMR_billingPartial": 879,
+    "mInvoice_billingPartial": 1145,
+    "mApt_billingExact": 1115,
+    "mMR_billingExact": 880,
+    "mInvoice_billingExact": 1146,
+    "mApt_billingOver": 1116,
+    "mMR_billingOver": 881,
+    "mInvoice_billingOver": 1147,
+    "mApt_billingMissingInvoice": 1117,
+    "mMR_billingMissingInvoice": 882,
+    "mApt_billingMixed": 1118,
+    "mMR_billingMixed": 883,
+    "mInvoice_billingMixed": 1148,
+    "mReq_billingMixed_lab": 357,
+    "mResult_billingMixed_lab": 106,
+    "mReq_billingMixed_service": 231,
+    "mApt_billingRollback": 1119,
+    "mMR_billingRollback": 884,
+    "mInvoice_billingRollback": 1149,
+    "mApt_billingZeroTotal": 1120,
+    "mMR_billingZeroTotal": 885,
+    "mInvoice_billingZeroTotal": 1150,
+    "mReq_billingZeroTotal_lab": 358,
+    "mApt_billingZeroMissing": 1121,
+    "mMR_billingZeroMissing": 886,
+    "mApt_requestDRAFT": 1122,
+    "mMR_requestDRAFT": 887,
+    "mInvoice_requestDRAFT": 1151,
+    "mApt_requestIN_PROGRESS": 1123,
+    "mMR_requestIN_PROGRESS": 888,
+    "mInvoice_requestIN_PROGRESS": 1152,
+    "mApt_requestCOMPLETED": 1124,
+    "mMR_requestCOMPLETED": 889,
+    "mInvoice_requestCOMPLETED": 1153,
+    "mApt_requestLOCKED": 1125,
+    "mMR_requestLOCKED": 890,
+    "mInvoice_requestLOCKED": 1154,
+    "mApt_statusDraft": 1126,
+    "mMR_statusDraft": 891,
+    "mInvoice_statusDraft": 1155,
+    "mReq_statusDraft_lab": 359,
+    "mApt_statusUnpaid": 1127,
+    "mMR_statusUnpaid": 892,
+    "mInvoice_statusUnpaid": 1156,
+    "mReq_statusUnpaid_lab": 360,
+    "mApt_statusPartial": 1128,
+    "mMR_statusPartial": 893,
+    "mInvoice_statusPartial": 1157,
+    "mReq_statusPartial_lab": 361,
+    "mApt_statusPaid": 1129,
+    "mMR_statusPaid": 894,
+    "mInvoice_statusPaid": 1158,
+    "mReq_statusPaid_lab": 362,
+    "mApt_statusMissing": 1130,
+    "mMR_statusMissing": 895,
+    "mReq_statusMissing_lab": 363,
+    "mApt_statusCompleted": 1131,
+    "mMR_statusCompleted": 896,
+    "mInvoice_statusCompleted": 1159,
+    "mReq_statusCompleted_lab": 364,
+    "mApt_statusLocked": 1132,
+    "mMR_statusLocked": 897,
+    "mInvoice_statusLocked": 1160,
+    "mReq_statusLocked_lab": 365,
+    "mApt_resultAutoLab": 1133,
+    "mMR_resultAutoLab": 898,
+    "mInvoice_resultAutoLab": 1161,
+    "mReq_resultAutoLab_lab": 366,
+    "mApt_resultAutoMixed": 1134,
+    "mMR_resultAutoMixed": 899,
+    "mInvoice_resultAutoMixed": 1162,
+    "mReq_resultAutoMixed_lab": 367,
+    "mReq_resultAutoMixed_service": 232,
+    "mResult_resultAutoMixed_service": 75,
+    "mApt_resultStillPending": 1135,
+    "mMR_resultStillPending": 900,
+    "mInvoice_resultStillPending": 1163,
+    "mReq_resultStillPending_lab": 368,
+    "mReq_resultStillPending_service": 233,
+    "mApt_resultAutoService": 1136,
+    "mMR_resultAutoService": 901,
+    "mInvoice_resultAutoService": 1164,
+    "mReq_resultAutoService_service": 234,
+    "mApt_createDoctor": 1137,
+    "mApt_createAdmin": 1138,
+    "mApt_createOther": 1139,
+    "mApt_createConfirmed": 1140,
+    "lLabInactive": 39,
+    "lLabZero": 40,
+    "lLabSecond": 41,
+    "lApt_page": 1141,
+    "lMR_page": 902,
+    "lInvoice_page": 1165,
+    "lReq_page_0": 369,
+    "lReq_page_1": 370,
+    "lReq_page_2": 371,
+    "lReq_page_3": 372,
+    "lReq_page_4": 373,
+    "lResult_page_4": 107,
+    "lReq_page_5": 374,
+    "lResult_page_5": 108,
+    "lApt_snapshot": 1142,
+    "lMR_snapshot": 903,
+    "lInvoice_snapshot": 1166,
+    "lReq_snapshot_0": 375,
+    "lApt_create": 1143,
+    "lMR_create": 904,
+    "lInvoice_create": 1167,
+    "lApt_rollback": 1144,
+    "lMR_rollback": 905,
+    "lInvoice_rollback": 1168,
+    "lApt_flow": 1145,
+    "lMR_flow": 906,
+    "lInvoice_flow": 1169,
+    "lReq_flow_0": 376,
+    "lService_flow": 235,
+    "lApt_auto": 1146,
+    "lMR_auto": 907,
+    "lInvoice_auto": 1170,
+    "lReq_auto_0": 377,
+    "lApt_duplicate": 1147,
+    "lMR_duplicate": 908,
+    "lInvoice_duplicate": 1171,
+    "lReq_duplicate_0": 378,
+    "lResult_duplicate_0": 109,
+    "lService_duplicate": 236,
+    "lApt_missingResult": 1148,
+    "lMR_missingResult": 909,
+    "lInvoice_missingResult": 1172,
+    "lReq_missingResult_0": 379,
+    "lApt_editUnpaid": 1149,
+    "lMR_editUnpaid": 910,
+    "lInvoice_editUnpaid": 1173,
+    "lReq_editUnpaid_0": 380,
+    "lResult_editUnpaid_0": 110,
+    "lService_editUnpaid": 237,
+    "lApt_editPartial": 1150,
+    "lMR_editPartial": 911,
+    "lInvoice_editPartial": 1174,
+    "lReq_editPartial_0": 381,
+    "lResult_editPartial_0": 111,
+    "lService_editPartial": 238,
+    "lApt_editMissing": 1151,
+    "lMR_editMissing": 912,
+    "lReq_editMissing_0": 382,
+    "lResult_editMissing_0": 112,
+    "lService_editMissing": 239,
+    "lApt_editLocked": 1152,
+    "lMR_editLocked": 913,
+    "lInvoice_editLocked": 1175,
+    "lReq_editLocked_0": 383,
+    "lResult_editLocked_0": 113,
+    "lPdfUnknown": 2140019001,
+    "lPdfMissing": 2140019002,
+    "lPdfEmpty": 2140019003,
+    "lPdfRole": 2140019004,
+    "lPdfBinary": 2140019005
+  },
+  "cases": [
+    {
+      "id": "LAB19-174-role-ADMIN",
+      "name": "LAB19-174-role-ADMIN role-ADMIN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-role-DOCTOR",
+      "name": "LAB19-174-role-DOCTOR role-DOCTOR",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-role-PATIENT",
+      "name": "LAB19-174-role-PATIENT role-PATIENT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-role-RECEPTIONIST",
+      "name": "LAB19-174-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-role-TECHNICIAN",
+      "name": "LAB19-174-role-TECHNICIAN role-TECHNICIAN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-role-PHARMACIST",
+      "name": "LAB19-174-role-PHARMACIST role-PHARMACIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-role-ACCOUNTANT",
+      "name": "LAB19-174-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019004/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-anonymous",
+      "name": "LAB19-174-anonymous anonymous",
+      "method": "POST",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "LAB19-175-role-ADMIN",
+      "name": "LAB19-175-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-role-DOCTOR",
+      "name": "LAB19-175-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-role-PATIENT",
+      "name": "LAB19-175-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-role-RECEPTIONIST",
+      "name": "LAB19-175-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-role-TECHNICIAN",
+      "name": "LAB19-175-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-role-PHARMACIST",
+      "name": "LAB19-175-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-role-ACCOUNTANT",
+      "name": "LAB19-175-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-anonymous",
+      "name": "LAB19-175-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "access-control-allow-origin": "*"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "LAB19-175-parse--api-lab-test-requests-no-id-download-pdf",
+      "name": "LAB19-175-parse--api-lab-test-requests-no-id-download-pdf parse--api-lab-test-requests-no-id-download-pdf",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/no-id/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-missing-file-empty-404",
+      "name": "LAB19-175-missing-file-empty-404 missing-file-empty-404",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019002/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-existing-request",
+      "name": "LAB19-174-existing-request existing-request",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/369/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-download-existing",
+      "name": "LAB19-175-download-existing download-existing",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/369/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-denied-overwrite",
+      "name": "LAB19-174-denied-overwrite denied-overwrite",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/369/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-denied-upload-preserves-bytes",
+      "name": "LAB19-175-denied-upload-preserves-bytes denied-upload-preserves-bytes",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/369/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-unknown-request",
+      "name": "LAB19-174-unknown-request unknown-request",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019001/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-download-unknown",
+      "name": "LAB19-175-download-unknown download-unknown",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019001/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-overwrite",
+      "name": "LAB19-174-overwrite overwrite",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019001/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-download-overwritten",
+      "name": "LAB19-175-download-overwritten download-overwritten",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019001/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-non-pdf-bytes-and-extension",
+      "name": "LAB19-174-non-pdf-bytes-and-extension non-pdf-bytes-and-extension",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019005/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-download-non-pdf-as-pdf",
+      "name": "LAB19-175-download-non-pdf-as-pdf download-non-pdf-as-pdf",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019005/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-empty-file",
+      "name": "LAB19-174-empty-file empty-file",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019003/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-175-download-empty-file",
+      "name": "LAB19-175-download-empty-file download-empty-file",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019003/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "LAB19-174-missing-multipart-file",
+      "name": "LAB19-174-missing-multipart-file missing-multipart-file",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/2140019001/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "LAB19-174-role-ADMIN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-174-role-ADMIN",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-174-role-ADMIN",
+      "assertion": "upload success",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "LAB19-174-role-DOCTOR",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-174-role-DOCTOR",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-174-role-DOCTOR",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-174-role-PATIENT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-174-role-PATIENT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-174-role-PATIENT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-174-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-174-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-174-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-174-role-TECHNICIAN",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-174-role-TECHNICIAN",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-174-role-TECHNICIAN",
+      "assertion": "upload success",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "LAB19-174-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-174-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-174-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-174-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-174-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-174-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-175-role-ADMIN",
+      "assertion": "empty missing PDF response",
+      "message": "expected 96 to deeply equal +0"
+    },
+    {
+      "id": "LAB19-175-role-DOCTOR",
+      "assertion": "empty missing PDF response",
+      "message": "expected 96 to deeply equal +0"
+    },
+    {
+      "id": "LAB19-175-role-PATIENT",
+      "assertion": "empty missing PDF response",
+      "message": "expected 96 to deeply equal +0"
+    },
+    {
+      "id": "LAB19-175-role-RECEPTIONIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-175-role-RECEPTIONIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-175-role-RECEPTIONIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-175-role-TECHNICIAN",
+      "assertion": "empty missing PDF response",
+      "message": "expected 96 to deeply equal +0"
+    },
+    {
+      "id": "LAB19-175-role-PHARMACIST",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-175-role-PHARMACIST",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-175-role-PHARMACIST",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-175-role-ACCOUNTANT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-175-role-ACCOUNTANT",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-175-role-ACCOUNTANT",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-175-parse--api-lab-test-requests-no-id-download-pdf",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "LAB19-175-parse--api-lab-test-requests-no-id-download-pdf",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-175-parse--api-lab-test-requests-no-id-download-pdf",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to match /^An unexpected error occurred: /"
+    },
+    {
+      "id": "LAB19-175-missing-file-empty-404",
+      "assertion": "empty missing PDF response",
+      "message": "expected 96 to deeply equal +0"
+    },
+    {
+      "id": "LAB19-174-existing-request",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-174-existing-request",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-174-existing-request",
+      "assertion": "exact upload payload",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "LAB19-175-download-existing",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-175-download-existing",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^application\\/pdf(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-175-download-existing",
+      "assertion": "exact filename and binary byte length",
+      "message": "expected undefined to deeply equal 'attachment; filename=\"lab_369.pdf\"'"
+    },
+    {
+      "id": "LAB19-174-denied-overwrite",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 403"
+    },
+    {
+      "id": "LAB19-174-denied-overwrite",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-174-denied-overwrite",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'You do not have permission to perform…'"
+    },
+    {
+      "id": "LAB19-175-denied-upload-preserves-bytes",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-175-denied-upload-preserves-bytes",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^application\\/pdf(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-175-denied-upload-preserves-bytes",
+      "assertion": "exact filename and binary byte length",
+      "message": "expected undefined to deeply equal 'attachment; filename=\"lab_369.pdf\"'"
+    },
+    {
+      "id": "LAB19-174-unknown-request",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-174-unknown-request",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-174-unknown-request",
+      "assertion": "exact upload payload",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "LAB19-175-download-unknown",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-175-download-unknown",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^application\\/pdf(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-175-download-unknown",
+      "assertion": "exact filename and binary byte length",
+      "message": "expected undefined to deeply equal 'attachment; filename=\"lab_2140019001.…'"
+    },
+    {
+      "id": "LAB19-174-overwrite",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-174-overwrite",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-174-overwrite",
+      "assertion": "exact upload payload",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "LAB19-175-download-overwritten",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-175-download-overwritten",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^application\\/pdf(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-175-download-overwritten",
+      "assertion": "exact filename and binary byte length",
+      "message": "expected undefined to deeply equal 'attachment; filename=\"lab_2140019001.…'"
+    },
+    {
+      "id": "LAB19-174-non-pdf-bytes-and-extension",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-174-non-pdf-bytes-and-extension",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-174-non-pdf-bytes-and-extension",
+      "assertion": "exact upload payload",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "LAB19-175-download-non-pdf-as-pdf",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-175-download-non-pdf-as-pdf",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^application\\/pdf(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-175-download-non-pdf-as-pdf",
+      "assertion": "exact filename and binary byte length",
+      "message": "expected undefined to deeply equal 'attachment; filename=\"lab_2140019005.…'"
+    },
+    {
+      "id": "LAB19-174-empty-file",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-174-empty-file",
+      "assertion": "exact Success wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "LAB19-174-empty-file",
+      "assertion": "exact upload payload",
+      "message": "expected undefined to deeply equal 'Upload PDF thành công'"
+    },
+    {
+      "id": "LAB19-175-download-empty-file",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "LAB19-175-download-empty-file",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^application\\/pdf(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-175-download-empty-file",
+      "assertion": "exact filename and binary byte length",
+      "message": "expected undefined to deeply equal 'attachment; filename=\"lab_2140019003.…'"
+    },
+    {
+      "id": "LAB19-174-missing-multipart-file",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 500"
+    },
+    {
+      "id": "LAB19-174-missing-multipart-file",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "LAB19-174-missing-multipart-file",
+      "assertion": "Java conversion/multipart exception",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to match /^An unexpected error occurred: /"
+    }
+  ],
+  "transportErrors": []
+}

@@ -1,0 +1,2205 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "458dfd194ec28e682e4bbd9cb45376d863ed2a9debe88eec7bc0b25718867b5b",
+    "collectionHash": "cbe4fbee4221dee139deec1f95dca96d3216950500ae88198f1ada929b78d55b",
+    "startedAt": "2026-12-03T09:08:12.972Z",
+    "finishedAt": "2026-12-03T09:08:24.223Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-03T09:08:11.080Z",
+    "assertions": 195,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "MR19-SVC-can-create-DRAFT",
+      "MR19-SVC-can-create-IN_PROGRESS",
+      "MR19-SVC-can-create-COMPLETED",
+      "MR19-SVC-can-create-LOCKED",
+      "MR19-SVC-can-update-Draft",
+      "MR19-SVC-can-update-Unpaid",
+      "MR19-SVC-can-update-Partial",
+      "MR19-SVC-can-update-Missing",
+      "MR19-SVC-can-update-Completed",
+      "MR19-SVC-can-update-Locked",
+      "MR19-SVC-can-update-Paid",
+      "MR19-SVC-bill-lab-billingZero",
+      "MR19-SVC-bill-service-billingZero",
+      "MR19-SVC-read-billingZero-billing-total",
+      "MR19-SVC-bill-lab-billingPartial",
+      "MR19-SVC-bill-service-billingPartial",
+      "MR19-SVC-read-billingPartial-billing-total",
+      "MR19-SVC-bill-lab-billingExact",
+      "MR19-SVC-bill-service-billingExact",
+      "MR19-SVC-read-billingExact-billing-total",
+      "MR19-SVC-bill-lab-billingOver",
+      "MR19-SVC-bill-service-billingOver",
+      "MR19-SVC-read-billingOver-billing-total",
+      "MR19-SVC-bill-lab-billingMissingInvoice",
+      "MR19-SVC-bill-service-billingMissingInvoice",
+      "MR19-SVC-read-billingMissingInvoice-billing-total",
+      "MR19-SVC-bill-snapshot-statuses",
+      "MR19-SVC-read-billingMixed-all-status-snapshot-sum",
+      "MR19-SVC-bill-rollback-missing-item",
+      "MR19-SVC-bill-rollback-after-sync",
+      "MR19-SVC-bill-rollback-created-invoice",
+      "MR19-SVC-bill-zero-even-received",
+      "MR19-SVC-bill-paid-noop",
+      "MR19-SVC-cash-pay-after-billing",
+      "MR19-SVC-read-billingZero-paid-state",
+      "MR19-SVC-result-resultAutoLab",
+      "MR19-SVC-read-resultAutoLab-auto-state",
+      "MR19-SVC-result-edit-after-auto-resultAutoLab",
+      "MR19-SVC-result-resultAutoMixed",
+      "MR19-SVC-read-resultAutoMixed-auto-state",
+      "MR19-SVC-result-edit-after-auto-resultAutoMixed",
+      "MR19-SVC-result-resultStillPending",
+      "MR19-SVC-read-resultStillPending-auto-state",
+      "MR19-SVC-service-result-auto",
+      "MR19-SVC-read-resultAutoService-auto-state"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 376,
+    "accountADMIN": 562,
+    "roleDOCTOR": 377,
+    "accountDOCTOR": 563,
+    "rolePATIENT": 378,
+    "accountPATIENT": 564,
+    "roleRECEPTIONIST": 379,
+    "accountRECEPTIONIST": 565,
+    "roleTECHNICIAN": 380,
+    "accountTECHNICIAN": 566,
+    "rolePHARMACIST": 381,
+    "accountPHARMACIST": 567,
+    "roleACCOUNTANT": 382,
+    "accountACCOUNTANT": 568,
+    "accountVerify": 569,
+    "profileADMIN": 131,
+    "profileRECEPTIONIST": 131,
+    "profileTECHNICIAN": 131,
+    "profilePHARMACIST": 131,
+    "profileACCOUNTANT": 131,
+    "specialtyActive": 161,
+    "specialtyInactive": 162,
+    "doctor": 210,
+    "inactiveAccount": 570,
+    "doctorInactive": 211,
+    "patient": 735,
+    "patientWalkIn": 736,
+    "patientInactive": 737,
+    "insurance": 131,
+    "branch": 131,
+    "roomType": 131,
+    "room": 139,
+    "bed": 291,
+    "fee": 182,
+    "feeInactive": 183,
+    "schedule": 293,
+    "scheduleLastSlot": 294,
+    "appointmentonline": 2212,
+    "appointmentwalkIn": 2213,
+    "patientdraft": 738,
+    "appointmentdraft": 2214,
+    "recorddraft": 1814,
+    "patientinProgress": 739,
+    "appointmentinProgress": 2215,
+    "recordinProgress": 1815,
+    "patientcompleted": 740,
+    "appointmentcompleted": 2216,
+    "recordcompleted": 1816,
+    "patientlocked": 741,
+    "appointmentlocked": 2217,
+    "recordlocked": 1817,
+    "patientadmission": 742,
+    "appointmentadmission": 2218,
+    "recordadmission": 1818,
+    "lab": 155,
+    "service": 149,
+    "labRequest0": 723,
+    "serviceRequest0": 553,
+    "labRequest1": 724,
+    "serviceRequest1": 554,
+    "labRequest2": 725,
+    "serviceRequest2": 555,
+    "labResult": 272,
+    "serviceResult": 237,
+    "medicine": 150,
+    "lot0": 244,
+    "lot1": 245,
+    "lot2": 246,
+    "prescription0": 179,
+    "prescriptionDetail0": 179,
+    "prescription1": 180,
+    "prescriptionDetail1": 180,
+    "admission": 305,
+    "vitals": 190,
+    "invoiceAppointment": 2215,
+    "transactioninvoiceAppointment": 670,
+    "invoiceMR": 2216,
+    "transactioninvoiceMR": 671,
+    "invoicePR": 2217,
+    "transactioninvoicePR": 672,
+    "reportAfterBoundary": 673,
+    "reportFailed": 674,
+    "invoiceOnline": 2218,
+    "invoicePRUnpaid": 2219,
+    "invoiceMRdraft": 2220,
+    "invoiceMRinProgress": 2221,
+    "invoiceMRlocked": 2222,
+    "invoiceMRadmission": 2223,
+    "transactionMRPartial": 675,
+    "invoiceAPTdraft": 2224,
+    "transactionAPTdraft": 676,
+    "invoiceAPTinProgress": 2225,
+    "transactionAPTinProgress": 677,
+    "invoiceAPTcompleted": 2226,
+    "transactionAPTcompleted": 678,
+    "invoiceAPTlocked": 2227,
+    "transactionAPTlocked": 679,
+    "invoiceAPTadmission": 2228,
+    "transactionAPTadmission": 680,
+    "mAccountDoctor2": 571,
+    "mDoctor2": 212,
+    "mAccountPatient2": 572,
+    "mPatient2": 743,
+    "mSchedule2": 295,
+    "mApt_detailDraft": 2219,
+    "mMR_detailDraft": 1819,
+    "mInvoice_detailDraft": 2229,
+    "mApt_updateDraftEmpty": 2220,
+    "mMR_updateDraftEmpty": 1820,
+    "mInvoice_updateDraftEmpty": 2230,
+    "mApt_completeDraftEmpty": 2221,
+    "mMR_completeDraftEmpty": 1821,
+    "mInvoice_completeDraftEmpty": 2231,
+    "mApt_completeAptAlreadyDone": 2222,
+    "mMR_completeAptAlreadyDone": 1822,
+    "mInvoice_completeAptAlreadyDone": 2232,
+    "mApt_lockDraft": 2223,
+    "mMR_lockDraft": 1823,
+    "mInvoice_lockDraft": 2233,
+    "mApt_patientOwned": 2224,
+    "mMR_patientOwned": 1824,
+    "mInvoice_patientOwned": 2234,
+    "mApt_patientOther": 2225,
+    "mMR_patientOther": 1825,
+    "mInvoice_patientOther": 2235,
+    "mApt_autoNoInvoice": 2226,
+    "mMR_autoNoInvoice": 1826,
+    "mApt_detailCompleted": 2227,
+    "mMR_detailCompleted": 1827,
+    "mInvoice_detailCompleted": 2236,
+    "mApt_detailLocked": 2228,
+    "mMR_detailLocked": 1828,
+    "mInvoice_detailLocked": 2237,
+    "mApt_updateProgressEmpty": 2229,
+    "mMR_updateProgressEmpty": 1829,
+    "mInvoice_updateProgressEmpty": 2238,
+    "mApt_updateCompleted": 2230,
+    "mMR_updateCompleted": 1830,
+    "mInvoice_updateCompleted": 2239,
+    "mApt_updateLocked": 2231,
+    "mMR_updateLocked": 1831,
+    "mInvoice_updateLocked": 2240,
+    "mApt_updateOtherDoctor": 2232,
+    "mMR_updateOtherDoctor": 1832,
+    "mInvoice_updateOtherDoctor": 2241,
+    "mApt_updateNotes": 2233,
+    "mMR_updateNotes": 1833,
+    "mInvoice_updateNotes": 2242,
+    "mReq_updateNotes_lab": 726,
+    "mApt_completeProgressEmpty": 2234,
+    "mMR_completeProgressEmpty": 1834,
+    "mInvoice_completeProgressEmpty": 2243,
+    "mApt_completeCompleted": 2235,
+    "mMR_completeCompleted": 1835,
+    "mInvoice_completeCompleted": 2244,
+    "mApt_completeLocked": 2236,
+    "mMR_completeLocked": 1836,
+    "mInvoice_completeLocked": 2245,
+    "mApt_completeLabPending": 2237,
+    "mMR_completeLabPending": 1837,
+    "mInvoice_completeLabPending": 2246,
+    "mReq_completeLabPending_lab": 727,
+    "mApt_completeServicePending": 2238,
+    "mMR_completeServicePending": 1838,
+    "mInvoice_completeServicePending": 2247,
+    "mReq_completeServicePending_service": 556,
+    "mApt_completeMixed": 2239,
+    "mMR_completeMixed": 1839,
+    "mInvoice_completeMixed": 2248,
+    "mReq_completeMixed_lab": 728,
+    "mResult_completeMixed_lab": 273,
+    "mReq_completeMixed_service": 557,
+    "mApt_completeLabDone": 2240,
+    "mMR_completeLabDone": 1840,
+    "mInvoice_completeLabDone": 2249,
+    "mReq_completeLabDone_lab": 729,
+    "mResult_completeLabDone_lab": 274,
+    "mApt_completeServiceDone": 2241,
+    "mMR_completeServiceDone": 1841,
+    "mInvoice_completeServiceDone": 2250,
+    "mReq_completeServiceDone_service": 558,
+    "mResult_completeServiceDone_service": 238,
+    "mApt_completeBothDone": 2242,
+    "mMR_completeBothDone": 1842,
+    "mInvoice_completeBothDone": 2251,
+    "mReq_completeBothDone_lab": 730,
+    "mResult_completeBothDone_lab": 275,
+    "mReq_completeBothDone_service": 559,
+    "mResult_completeBothDone_service": 239,
+    "mApt_lockProgress": 2243,
+    "mMR_lockProgress": 1843,
+    "mInvoice_lockProgress": 2252,
+    "mApt_lockCompleted": 2244,
+    "mMR_lockCompleted": 1844,
+    "mInvoice_lockCompleted": 2253,
+    "mApt_lockLocked": 2245,
+    "mMR_lockLocked": 1845,
+    "mInvoice_lockLocked": 2254,
+    "mApt_dateLower": 2246,
+    "mMR_dateLower": 1846,
+    "mInvoice_dateLower": 2255,
+    "mApt_dateLast": 2247,
+    "mMR_dateLast": 1847,
+    "mInvoice_dateLast": 2256,
+    "mApt_dateUpper": 2248,
+    "mMR_dateUpper": 1848,
+    "mInvoice_dateUpper": 2257,
+    "mApt_billingZero": 2249,
+    "mMR_billingZero": 1849,
+    "mInvoice_billingZero": 2258,
+    "mApt_billingPartial": 2250,
+    "mMR_billingPartial": 1850,
+    "mInvoice_billingPartial": 2259,
+    "mApt_billingExact": 2251,
+    "mMR_billingExact": 1851,
+    "mInvoice_billingExact": 2260,
+    "mApt_billingOver": 2252,
+    "mMR_billingOver": 1852,
+    "mInvoice_billingOver": 2261,
+    "mApt_billingMissingInvoice": 2253,
+    "mMR_billingMissingInvoice": 1853,
+    "mApt_billingMixed": 2254,
+    "mMR_billingMixed": 1854,
+    "mInvoice_billingMixed": 2262,
+    "mReq_billingMixed_lab": 731,
+    "mResult_billingMixed_lab": 276,
+    "mReq_billingMixed_service": 560,
+    "mApt_billingRollback": 2255,
+    "mMR_billingRollback": 1855,
+    "mInvoice_billingRollback": 2263,
+    "mApt_billingZeroTotal": 2256,
+    "mMR_billingZeroTotal": 1856,
+    "mInvoice_billingZeroTotal": 2264,
+    "mReq_billingZeroTotal_lab": 732,
+    "mApt_billingZeroMissing": 2257,
+    "mMR_billingZeroMissing": 1857,
+    "mApt_requestDRAFT": 2258,
+    "mMR_requestDRAFT": 1858,
+    "mInvoice_requestDRAFT": 2265,
+    "mApt_requestIN_PROGRESS": 2259,
+    "mMR_requestIN_PROGRESS": 1859,
+    "mInvoice_requestIN_PROGRESS": 2266,
+    "mApt_requestCOMPLETED": 2260,
+    "mMR_requestCOMPLETED": 1860,
+    "mInvoice_requestCOMPLETED": 2267,
+    "mApt_requestLOCKED": 2261,
+    "mMR_requestLOCKED": 1861,
+    "mInvoice_requestLOCKED": 2268,
+    "mApt_statusDraft": 2262,
+    "mMR_statusDraft": 1862,
+    "mInvoice_statusDraft": 2269,
+    "mReq_statusDraft_lab": 733,
+    "mApt_statusUnpaid": 2263,
+    "mMR_statusUnpaid": 1863,
+    "mInvoice_statusUnpaid": 2270,
+    "mReq_statusUnpaid_lab": 734,
+    "mApt_statusPartial": 2264,
+    "mMR_statusPartial": 1864,
+    "mInvoice_statusPartial": 2271,
+    "mReq_statusPartial_lab": 735,
+    "mApt_statusPaid": 2265,
+    "mMR_statusPaid": 1865,
+    "mInvoice_statusPaid": 2272,
+    "mReq_statusPaid_lab": 736,
+    "mApt_statusMissing": 2266,
+    "mMR_statusMissing": 1866,
+    "mReq_statusMissing_lab": 737,
+    "mApt_statusCompleted": 2267,
+    "mMR_statusCompleted": 1867,
+    "mInvoice_statusCompleted": 2273,
+    "mReq_statusCompleted_lab": 738,
+    "mApt_statusLocked": 2268,
+    "mMR_statusLocked": 1868,
+    "mInvoice_statusLocked": 2274,
+    "mReq_statusLocked_lab": 739,
+    "mApt_resultAutoLab": 2269,
+    "mMR_resultAutoLab": 1869,
+    "mInvoice_resultAutoLab": 2275,
+    "mReq_resultAutoLab_lab": 740,
+    "mApt_resultAutoMixed": 2270,
+    "mMR_resultAutoMixed": 1870,
+    "mInvoice_resultAutoMixed": 2276,
+    "mReq_resultAutoMixed_lab": 741,
+    "mReq_resultAutoMixed_service": 561,
+    "mResult_resultAutoMixed_service": 240,
+    "mApt_resultStillPending": 2271,
+    "mMR_resultStillPending": 1871,
+    "mInvoice_resultStillPending": 2277,
+    "mReq_resultStillPending_lab": 742,
+    "mReq_resultStillPending_service": 562,
+    "mApt_resultAutoService": 2272,
+    "mMR_resultAutoService": 1872,
+    "mInvoice_resultAutoService": 2278,
+    "mReq_resultAutoService_service": 563,
+    "mApt_createDoctor": 2273,
+    "mApt_createAdmin": 2274,
+    "mApt_createOther": 2275,
+    "mApt_createConfirmed": 2276
+  },
+  "cases": [
+    {
+      "id": "MR19-SVC-can-create-DRAFT",
+      "name": "MR19-SVC-can-create-DRAFT can-create-DRAFT",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "743e0"
+            },
+            "medRecordId": {
+              "$number": "1858e0"
+            },
+            "requestCode": "LTR-A0A1B20A",
+            "status": "NOT_COLLECTED",
+            "paymentStatus": "UNPAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-12-03T09:08:13.719255",
+            "updatedAt": null,
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "155e0"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "743e0",
+          "/data/medRecordId": "1858e0",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "155e0",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-can-create-IN_PROGRESS",
+      "name": "MR19-SVC-can-create-IN_PROGRESS can-create-IN_PROGRESS",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Requests can only be created while medical record is DRAFT",
+        "rawTextBase64": "UmVxdWVzdHMgY2FuIG9ubHkgYmUgY3JlYXRlZCB3aGlsZSBtZWRpY2FsIHJlY29yZCBpcyBEUkFGVA=="
+      }
+    },
+    {
+      "id": "MR19-SVC-can-create-COMPLETED",
+      "name": "MR19-SVC-can-create-COMPLETED can-create-COMPLETED",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Requests can only be created while medical record is DRAFT",
+        "rawTextBase64": "UmVxdWVzdHMgY2FuIG9ubHkgYmUgY3JlYXRlZCB3aGlsZSBtZWRpY2FsIHJlY29yZCBpcyBEUkFGVA=="
+      }
+    },
+    {
+      "id": "MR19-SVC-can-create-LOCKED",
+      "name": "MR19-SVC-can-create-LOCKED can-create-LOCKED",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Requests can only be created while medical record is DRAFT",
+        "rawTextBase64": "UmVxdWVzdHMgY2FuIG9ubHkgYmUgY3JlYXRlZCB3aGlsZSBtZWRpY2FsIHJlY29yZCBpcyBEUkFGVA=="
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Draft",
+      "name": "MR19-SVC-can-update-Draft can-update-Draft",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Requests can only be updated after medical record payment is recorded",
+        "rawTextBase64": "UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk"
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Unpaid",
+      "name": "MR19-SVC-can-update-Unpaid can-update-Unpaid",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Medical record must be fully paid before updating requests",
+        "rawTextBase64": "TWVkaWNhbCByZWNvcmQgbXVzdCBiZSBmdWxseSBwYWlkIGJlZm9yZSB1cGRhdGluZyByZXF1ZXN0cw=="
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Partial",
+      "name": "MR19-SVC-can-update-Partial can-update-Partial",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Medical record must be fully paid before updating requests",
+        "rawTextBase64": "TWVkaWNhbCByZWNvcmQgbXVzdCBiZSBmdWxseSBwYWlkIGJlZm9yZSB1cGRhdGluZyByZXF1ZXN0cw=="
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Missing",
+      "name": "MR19-SVC-can-update-Missing can-update-Missing",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Medical record payment record not found for id: 1866",
+        "rawTextBase64": "TWVkaWNhbCByZWNvcmQgcGF5bWVudCByZWNvcmQgbm90IGZvdW5kIGZvciBpZDogMTg2Ng=="
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Completed",
+      "name": "MR19-SVC-can-update-Completed can-update-Completed",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Requests can only be updated after medical record payment is recorded",
+        "rawTextBase64": "UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk"
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Locked",
+      "name": "MR19-SVC-can-update-Locked can-update-Locked",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Requests can only be updated after medical record payment is recorded",
+        "rawTextBase64": "UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk"
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Paid",
+      "name": "MR19-SVC-can-update-Paid can-update-Paid",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "736e0"
+            },
+            "medRecordId": {
+              "$number": "1865e0"
+            },
+            "requestCode": "M19-47-lab",
+            "status": "SAMPLE_COLLECTED",
+            "paymentStatus": "PAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-11-01T10:00:00",
+            "updatedAt": "2026-12-03T09:08:15.979491",
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "155e0"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "736e0",
+          "/data/medRecordId": "1865e0",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "155e0",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingZero",
+      "name": "MR19-SVC-bill-lab-billingZero bill-lab-billingZero",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "744e0"
+            },
+            "medRecordId": {
+              "$number": "1849e0"
+            },
+            "requestCode": "LTR-6DF8AD21",
+            "status": "NOT_COLLECTED",
+            "paymentStatus": "UNPAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-12-03T09:08:16.2284439",
+            "updatedAt": null,
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "155e0"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "744e0",
+          "/data/medRecordId": "1849e0",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "155e0",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingZero",
+      "name": "MR19-SVC-bill-service-billingZero bill-service-billingZero",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "cancelledAt": null,
+            "confirmedAt": null,
+            "createdAt": "2026-12-03T09:08:16.4720327",
+            "currency": "VND",
+            "items": [
+              {
+                "medServiceId": {
+                  "$number": "149e0"
+                },
+                "medicalServiceName": "Contract service",
+                "snapshotPrice": {
+                  "$number": "2e4"
+                }
+              }
+            ],
+            "medRecordId": {
+              "$number": "1849e0"
+            },
+            "medServiceRequestId": {
+              "$number": "564e0"
+            },
+            "note": null,
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "paymentStatus": "UNPAID",
+            "requestCode": "96688346-3",
+            "status": "NOT_COLLECTED",
+            "totalPrice": {
+              "$number": "2e4"
+            },
+            "updatedAt": "2026-12-03T09:08:16.4980451"
+          }
+        },
+        "numbers": {
+          "/data/items/0/medServiceId": "149e0",
+          "/data/items/0/snapshotPrice": "2e4",
+          "/data/medRecordId": "1849e0",
+          "/data/medServiceRequestId": "564e0",
+          "/data/totalPrice": "2e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-billing-total",
+      "name": "MR19-SVC-read-billingZero-billing-total read-billingZero-billing-total",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "1849e0"
+          },
+          "appointmentId": {
+            "$number": "2249e0"
+          },
+          "patientId": {
+            "$number": "743e0"
+          },
+          "patientName": "Medical Other Patient",
+          "doctorId": {
+            "$number": "21e1"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "293e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "  Synthetic diagnosis  ",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": "Original notes",
+          "treatmentPlan": "Original plan",
+          "status": "DRAFT",
+          "totalPrice": {
+            "$number": "5e4"
+          },
+          "createdAt": "2026-11-15T10:00:31",
+          "updatedAt": "2026-12-03T09:08:16.515839",
+          "completedAt": null,
+          "lockedAt": null,
+          "version": {
+            "$number": "2e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "1849e0",
+          "/appointmentId": "2249e0",
+          "/patientId": "743e0",
+          "/doctorId": "21e1",
+          "/doctorScheduleId": "293e0",
+          "/totalPrice": "5e4",
+          "/version": "2e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingPartial",
+      "name": "MR19-SVC-bill-lab-billingPartial bill-lab-billingPartial",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "745e0"
+            },
+            "medRecordId": {
+              "$number": "185e1"
+            },
+            "requestCode": "LTR-FAC0A90B",
+            "status": "NOT_COLLECTED",
+            "paymentStatus": "UNPAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-12-03T09:08:16.9692653",
+            "updatedAt": null,
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "155e0"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "745e0",
+          "/data/medRecordId": "185e1",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "155e0",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingPartial",
+      "name": "MR19-SVC-bill-service-billingPartial bill-service-billingPartial",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "cancelledAt": null,
+            "confirmedAt": null,
+            "createdAt": "2026-12-03T09:08:17.2095299",
+            "currency": "VND",
+            "items": [
+              {
+                "medServiceId": {
+                  "$number": "149e0"
+                },
+                "medicalServiceName": "Contract service",
+                "snapshotPrice": {
+                  "$number": "2e4"
+                }
+              }
+            ],
+            "medRecordId": {
+              "$number": "185e1"
+            },
+            "medServiceRequestId": {
+              "$number": "565e0"
+            },
+            "note": null,
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "paymentStatus": "UNPAID",
+            "requestCode": "E76CE570-2",
+            "status": "NOT_COLLECTED",
+            "totalPrice": {
+              "$number": "2e4"
+            },
+            "updatedAt": "2026-12-03T09:08:17.2350909"
+          }
+        },
+        "numbers": {
+          "/data/items/0/medServiceId": "149e0",
+          "/data/items/0/snapshotPrice": "2e4",
+          "/data/medRecordId": "185e1",
+          "/data/medServiceRequestId": "565e0",
+          "/data/totalPrice": "2e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingPartial-billing-total",
+      "name": "MR19-SVC-read-billingPartial-billing-total read-billingPartial-billing-total",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "185e1"
+          },
+          "appointmentId": {
+            "$number": "225e1"
+          },
+          "patientId": {
+            "$number": "743e0"
+          },
+          "patientName": "Medical Other Patient",
+          "doctorId": {
+            "$number": "21e1"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "293e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "  Synthetic diagnosis  ",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": "Original notes",
+          "treatmentPlan": "Original plan",
+          "status": "DRAFT",
+          "totalPrice": {
+            "$number": "5e4"
+          },
+          "createdAt": "2026-11-15T10:00:32",
+          "updatedAt": "2026-12-03T09:08:17.254415",
+          "completedAt": null,
+          "lockedAt": null,
+          "version": {
+            "$number": "2e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "185e1",
+          "/appointmentId": "225e1",
+          "/patientId": "743e0",
+          "/doctorId": "21e1",
+          "/doctorScheduleId": "293e0",
+          "/totalPrice": "5e4",
+          "/version": "2e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingExact",
+      "name": "MR19-SVC-bill-lab-billingExact bill-lab-billingExact",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "746e0"
+            },
+            "medRecordId": {
+              "$number": "1851e0"
+            },
+            "requestCode": "LTR-9B4A56EC",
+            "status": "NOT_COLLECTED",
+            "paymentStatus": "UNPAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-12-03T09:08:17.6218088",
+            "updatedAt": null,
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "155e0"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "746e0",
+          "/data/medRecordId": "1851e0",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "155e0",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingExact",
+      "name": "MR19-SVC-bill-service-billingExact bill-service-billingExact",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "cancelledAt": null,
+            "confirmedAt": null,
+            "createdAt": "2026-12-03T09:08:17.8735354",
+            "currency": "VND",
+            "items": [
+              {
+                "medServiceId": {
+                  "$number": "149e0"
+                },
+                "medicalServiceName": "Contract service",
+                "snapshotPrice": {
+                  "$number": "2e4"
+                }
+              }
+            ],
+            "medRecordId": {
+              "$number": "1851e0"
+            },
+            "medServiceRequestId": {
+              "$number": "566e0"
+            },
+            "note": null,
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "paymentStatus": "UNPAID",
+            "requestCode": "3530BBBA-D",
+            "status": "NOT_COLLECTED",
+            "totalPrice": {
+              "$number": "2e4"
+            },
+            "updatedAt": "2026-12-03T09:08:17.8989637"
+          }
+        },
+        "numbers": {
+          "/data/items/0/medServiceId": "149e0",
+          "/data/items/0/snapshotPrice": "2e4",
+          "/data/medRecordId": "1851e0",
+          "/data/medServiceRequestId": "566e0",
+          "/data/totalPrice": "2e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingExact-billing-total",
+      "name": "MR19-SVC-read-billingExact-billing-total read-billingExact-billing-total",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "1851e0"
+          },
+          "appointmentId": {
+            "$number": "2251e0"
+          },
+          "patientId": {
+            "$number": "743e0"
+          },
+          "patientName": "Medical Other Patient",
+          "doctorId": {
+            "$number": "21e1"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "293e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "  Synthetic diagnosis  ",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": "Original notes",
+          "treatmentPlan": "Original plan",
+          "status": "DRAFT",
+          "totalPrice": {
+            "$number": "5e4"
+          },
+          "createdAt": "2026-11-15T10:00:33",
+          "updatedAt": "2026-12-03T09:08:17.92387",
+          "completedAt": null,
+          "lockedAt": null,
+          "version": {
+            "$number": "2e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "1851e0",
+          "/appointmentId": "2251e0",
+          "/patientId": "743e0",
+          "/doctorId": "21e1",
+          "/doctorScheduleId": "293e0",
+          "/totalPrice": "5e4",
+          "/version": "2e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingOver",
+      "name": "MR19-SVC-bill-lab-billingOver bill-lab-billingOver",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "747e0"
+            },
+            "medRecordId": {
+              "$number": "1852e0"
+            },
+            "requestCode": "LTR-9D1AAC32",
+            "status": "NOT_COLLECTED",
+            "paymentStatus": "UNPAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-12-03T09:08:18.3079936",
+            "updatedAt": null,
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "155e0"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "747e0",
+          "/data/medRecordId": "1852e0",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "155e0",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingOver",
+      "name": "MR19-SVC-bill-service-billingOver bill-service-billingOver",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "cancelledAt": null,
+            "confirmedAt": null,
+            "createdAt": "2026-12-03T09:08:18.5726526",
+            "currency": "VND",
+            "items": [
+              {
+                "medServiceId": {
+                  "$number": "149e0"
+                },
+                "medicalServiceName": "Contract service",
+                "snapshotPrice": {
+                  "$number": "2e4"
+                }
+              }
+            ],
+            "medRecordId": {
+              "$number": "1852e0"
+            },
+            "medServiceRequestId": {
+              "$number": "567e0"
+            },
+            "note": null,
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "paymentStatus": "UNPAID",
+            "requestCode": "085E5209-0",
+            "status": "NOT_COLLECTED",
+            "totalPrice": {
+              "$number": "2e4"
+            },
+            "updatedAt": "2026-12-03T09:08:18.6002873"
+          }
+        },
+        "numbers": {
+          "/data/items/0/medServiceId": "149e0",
+          "/data/items/0/snapshotPrice": "2e4",
+          "/data/medRecordId": "1852e0",
+          "/data/medServiceRequestId": "567e0",
+          "/data/totalPrice": "2e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingOver-billing-total",
+      "name": "MR19-SVC-read-billingOver-billing-total read-billingOver-billing-total",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "1852e0"
+          },
+          "appointmentId": {
+            "$number": "2252e0"
+          },
+          "patientId": {
+            "$number": "743e0"
+          },
+          "patientName": "Medical Other Patient",
+          "doctorId": {
+            "$number": "21e1"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "293e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "  Synthetic diagnosis  ",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": "Original notes",
+          "treatmentPlan": "Original plan",
+          "status": "DRAFT",
+          "totalPrice": {
+            "$number": "5e4"
+          },
+          "createdAt": "2026-11-15T10:00:34",
+          "updatedAt": "2026-12-03T09:08:18.618473",
+          "completedAt": null,
+          "lockedAt": null,
+          "version": {
+            "$number": "2e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "1852e0",
+          "/appointmentId": "2252e0",
+          "/patientId": "743e0",
+          "/doctorId": "21e1",
+          "/doctorScheduleId": "293e0",
+          "/totalPrice": "5e4",
+          "/version": "2e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingMissingInvoice",
+      "name": "MR19-SVC-bill-lab-billingMissingInvoice bill-lab-billingMissingInvoice",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "748e0"
+            },
+            "medRecordId": {
+              "$number": "1853e0"
+            },
+            "requestCode": "LTR-8039540A",
+            "status": "NOT_COLLECTED",
+            "paymentStatus": "UNPAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-12-03T09:08:19.0536982",
+            "updatedAt": null,
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "155e0"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "748e0",
+          "/data/medRecordId": "1853e0",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "155e0",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingMissingInvoice",
+      "name": "MR19-SVC-bill-service-billingMissingInvoice bill-service-billingMissingInvoice",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "cancelledAt": null,
+            "confirmedAt": null,
+            "createdAt": "2026-12-03T09:08:19.3043565",
+            "currency": "VND",
+            "items": [
+              {
+                "medServiceId": {
+                  "$number": "149e0"
+                },
+                "medicalServiceName": "Contract service",
+                "snapshotPrice": {
+                  "$number": "2e4"
+                }
+              }
+            ],
+            "medRecordId": {
+              "$number": "1853e0"
+            },
+            "medServiceRequestId": {
+              "$number": "568e0"
+            },
+            "note": null,
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "paymentStatus": "UNPAID",
+            "requestCode": "E5C8B758-B",
+            "status": "NOT_COLLECTED",
+            "totalPrice": {
+              "$number": "2e4"
+            },
+            "updatedAt": "2026-12-03T09:08:19.3297957"
+          }
+        },
+        "numbers": {
+          "/data/items/0/medServiceId": "149e0",
+          "/data/items/0/snapshotPrice": "2e4",
+          "/data/medRecordId": "1853e0",
+          "/data/medServiceRequestId": "568e0",
+          "/data/totalPrice": "2e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingMissingInvoice-billing-total",
+      "name": "MR19-SVC-read-billingMissingInvoice-billing-total read-billingMissingInvoice-billing-total",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "1853e0"
+          },
+          "appointmentId": {
+            "$number": "2253e0"
+          },
+          "patientId": {
+            "$number": "743e0"
+          },
+          "patientName": "Medical Other Patient",
+          "doctorId": {
+            "$number": "21e1"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "293e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "  Synthetic diagnosis  ",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": "Original notes",
+          "treatmentPlan": "Original plan",
+          "status": "DRAFT",
+          "totalPrice": {
+            "$number": "5e4"
+          },
+          "createdAt": "2026-11-15T10:00:35",
+          "updatedAt": "2026-12-03T09:08:19.352487",
+          "completedAt": null,
+          "lockedAt": null,
+          "version": {
+            "$number": "2e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "1853e0",
+          "/appointmentId": "2253e0",
+          "/patientId": "743e0",
+          "/doctorId": "21e1",
+          "/doctorScheduleId": "293e0",
+          "/totalPrice": "5e4",
+          "/version": "2e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-snapshot-statuses",
+      "name": "MR19-SVC-bill-snapshot-statuses bill-snapshot-statuses",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "749e0"
+            },
+            "medRecordId": {
+              "$number": "1854e0"
+            },
+            "requestCode": "LTR-ACD2C05E",
+            "status": "NOT_COLLECTED",
+            "paymentStatus": "UNPAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-12-03T09:08:19.8166414",
+            "updatedAt": null,
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "155e0"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "749e0",
+          "/data/medRecordId": "1854e0",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "155e0",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingMixed-all-status-snapshot-sum",
+      "name": "MR19-SVC-read-billingMixed-all-status-snapshot-sum read-billingMixed-all-status-snapshot-sum",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "1854e0"
+          },
+          "appointmentId": {
+            "$number": "2254e0"
+          },
+          "patientId": {
+            "$number": "743e0"
+          },
+          "patientName": "Medical Other Patient",
+          "doctorId": {
+            "$number": "21e1"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "293e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "  Synthetic diagnosis  ",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": "Original notes",
+          "treatmentPlan": "Original plan",
+          "status": "DRAFT",
+          "totalPrice": {
+            "$number": "63e3"
+          },
+          "createdAt": "2026-11-15T10:00:36",
+          "updatedAt": "2026-12-03T09:08:19.848319",
+          "completedAt": null,
+          "lockedAt": null,
+          "version": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "1854e0",
+          "/appointmentId": "2254e0",
+          "/patientId": "743e0",
+          "/doctorId": "21e1",
+          "/doctorScheduleId": "293e0",
+          "/totalPrice": "63e3",
+          "/version": "1e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-missing-item",
+      "name": "MR19-SVC-bill-rollback-missing-item bill-rollback-missing-item",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lab Test not found with id: 2140000002",
+        "rawTextBase64": "TGFiIFRlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDIxNDAwMDAwMDI="
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-after-sync",
+      "name": "MR19-SVC-bill-rollback-after-sync bill-rollback-after-sync",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Medical record has no payable requests",
+        "rawTextBase64": "TWVkaWNhbCByZWNvcmQgaGFzIG5vIHBheWFibGUgcmVxdWVzdHM="
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-created-invoice",
+      "name": "MR19-SVC-bill-rollback-created-invoice bill-rollback-created-invoice",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Medical record has no payable requests",
+        "rawTextBase64": "TWVkaWNhbCByZWNvcmQgaGFzIG5vIHBheWFibGUgcmVxdWVzdHM="
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-zero-even-received",
+      "name": "MR19-SVC-bill-zero-even-received bill-zero-even-received",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "732e0"
+            },
+            "medRecordId": {
+              "$number": "1856e0"
+            },
+            "requestCode": "M19-38-lab",
+            "status": "SAMPLE_COLLECTED",
+            "paymentStatus": "PAID",
+            "totalPrice": {
+              "$number": "0e0"
+            },
+            "note": null,
+            "createdAt": "2026-11-01T10:00:00",
+            "updatedAt": "2026-12-03T09:08:20.9748973",
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "155e0"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "0e0"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "732e0",
+          "/data/medRecordId": "1856e0",
+          "/data/totalPrice": "0e0",
+          "/data/items/0/labTestId": "155e0",
+          "/data/items/0/snapshotPrice": "0e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-paid-noop",
+      "name": "MR19-SVC-bill-paid-noop bill-paid-noop",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "736e0"
+            },
+            "medRecordId": {
+              "$number": "1865e0"
+            },
+            "requestCode": "M19-47-lab",
+            "status": "SAMPLE_COLLECTED",
+            "paymentStatus": "PAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-11-01T10:00:00",
+            "updatedAt": "2026-12-03T09:08:15.979491",
+            "paidAt": null,
+            "patientName": "Medical Other Patient",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "155e0"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "736e0",
+          "/data/medRecordId": "1865e0",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "155e0",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-cash-pay-after-billing",
+      "name": "MR19-SVC-cash-pay-after-billing cash-pay-after-billing",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentCode": null,
+          "appointmentId": null,
+          "createdAt": "2026-11-01T10:00:00",
+          "medicalRecordId": {
+            "$number": "1849e0"
+          },
+          "paidAt": "2026-12-03T09:08:21.4942651",
+          "paymentRecordId": {
+            "$number": "2258e0"
+          },
+          "paymentStatus": "PAID",
+          "prescriptionId": null,
+          "receivedAmount": {
+            "$number": "5e4"
+          },
+          "requestCode": "MR-1849",
+          "totalPrice": {
+            "$number": "5e4"
+          },
+          "transactions": [
+            {
+              "accountNumber": null,
+              "confirmedByAccountId": {
+                "$number": "565e0"
+              },
+              "confirmedByEmail": "receptionist@contract18.test",
+              "content": "Synthetic medical cash",
+              "description": "Synthetic medical cash",
+              "gateway": "CASH",
+              "processStatus": "SUCCESS",
+              "receiptNumber": "MR19-CASH",
+              "referenceCode": null,
+              "sepayTransactionId": null,
+              "transactionDate": "2026-12-03T09:08:21.4942651",
+              "transactionId": {
+                "$number": "681e0"
+              },
+              "transferAmount": {
+                "$number": "5e4"
+              },
+              "transferType": "cash"
+            }
+          ],
+          "updatedAt": "2026-12-03T09:08:21.5111158"
+        },
+        "numbers": {
+          "/medicalRecordId": "1849e0",
+          "/paymentRecordId": "2258e0",
+          "/receivedAmount": "5e4",
+          "/totalPrice": "5e4",
+          "/transactions/0/confirmedByAccountId": "565e0",
+          "/transactions/0/transactionId": "681e0",
+          "/transactions/0/transferAmount": "5e4"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-paid-state",
+      "name": "MR19-SVC-read-billingZero-paid-state read-billingZero-paid-state",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "1849e0"
+          },
+          "appointmentId": {
+            "$number": "2249e0"
+          },
+          "patientId": {
+            "$number": "743e0"
+          },
+          "patientName": "Medical Other Patient",
+          "doctorId": {
+            "$number": "21e1"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "293e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "  Synthetic diagnosis  ",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": "Original notes",
+          "treatmentPlan": "Original plan",
+          "status": "IN_PROGRESS",
+          "totalPrice": {
+            "$number": "5e4"
+          },
+          "createdAt": "2026-11-15T10:00:31",
+          "updatedAt": "2026-12-03T09:08:21.516108",
+          "completedAt": null,
+          "lockedAt": null,
+          "version": {
+            "$number": "3e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "1849e0",
+          "/appointmentId": "2249e0",
+          "/patientId": "743e0",
+          "/doctorId": "21e1",
+          "/doctorScheduleId": "293e0",
+          "/totalPrice": "5e4",
+          "/version": "3e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoLab",
+      "name": "MR19-SVC-result-resultAutoLab result-resultAutoLab",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestResultId": {
+              "$number": "277e0"
+            },
+            "labTestRequestId": {
+              "$number": "74e1"
+            },
+            "resultData": "Synthetic completed lab result",
+            "resultDate": "2026-12-03T09:08:21.9486718"
+          }
+        },
+        "numbers": {
+          "/data/labTestResultId": "277e0",
+          "/data/labTestRequestId": "74e1"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoLab-auto-state",
+      "name": "MR19-SVC-read-resultAutoLab-auto-state read-resultAutoLab-auto-state",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "1869e0"
+          },
+          "appointmentId": {
+            "$number": "2269e0"
+          },
+          "patientId": {
+            "$number": "743e0"
+          },
+          "patientName": "Medical Other Patient",
+          "doctorId": {
+            "$number": "21e1"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "293e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "  Synthetic diagnosis  ",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": "Original notes",
+          "treatmentPlan": "Original plan",
+          "status": "COMPLETED",
+          "totalPrice": {
+            "$number": "3e4"
+          },
+          "createdAt": "2026-11-15T10:00:51",
+          "updatedAt": "2026-12-03T09:08:21.982322",
+          "completedAt": "2026-12-03T09:08:21.976045",
+          "lockedAt": null,
+          "version": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "1869e0",
+          "/appointmentId": "2269e0",
+          "/patientId": "743e0",
+          "/doctorId": "21e1",
+          "/doctorScheduleId": "293e0",
+          "/totalPrice": "3e4",
+          "/version": "1e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoLab",
+      "name": "MR19-SVC-result-edit-after-auto-resultAutoLab result-edit-after-auto-resultAutoLab",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Requests can only be updated after medical record payment is recorded",
+        "rawTextBase64": "UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk"
+      }
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoMixed",
+      "name": "MR19-SVC-result-resultAutoMixed result-resultAutoMixed",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestResultId": {
+              "$number": "278e0"
+            },
+            "labTestRequestId": {
+              "$number": "741e0"
+            },
+            "resultData": "Synthetic completed lab result",
+            "resultDate": "2026-12-03T09:08:22.6776153"
+          }
+        },
+        "numbers": {
+          "/data/labTestResultId": "278e0",
+          "/data/labTestRequestId": "741e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoMixed-auto-state",
+      "name": "MR19-SVC-read-resultAutoMixed-auto-state read-resultAutoMixed-auto-state",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "187e1"
+          },
+          "appointmentId": {
+            "$number": "227e1"
+          },
+          "patientId": {
+            "$number": "743e0"
+          },
+          "patientName": "Medical Other Patient",
+          "doctorId": {
+            "$number": "21e1"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "293e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "  Synthetic diagnosis  ",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": "Original notes",
+          "treatmentPlan": "Original plan",
+          "status": "COMPLETED",
+          "totalPrice": {
+            "$number": "5e4"
+          },
+          "createdAt": "2026-11-15T10:00:52",
+          "updatedAt": "2026-12-03T09:08:22.705923",
+          "completedAt": "2026-12-03T09:08:22.698151",
+          "lockedAt": null,
+          "version": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "187e1",
+          "/appointmentId": "227e1",
+          "/patientId": "743e0",
+          "/doctorId": "21e1",
+          "/doctorScheduleId": "293e0",
+          "/totalPrice": "5e4",
+          "/version": "1e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoMixed",
+      "name": "MR19-SVC-result-edit-after-auto-resultAutoMixed result-edit-after-auto-resultAutoMixed",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Requests can only be updated after medical record payment is recorded",
+        "rawTextBase64": "UmVxdWVzdHMgY2FuIG9ubHkgYmUgdXBkYXRlZCBhZnRlciBtZWRpY2FsIHJlY29yZCBwYXltZW50IGlzIHJlY29yZGVk"
+      }
+    },
+    {
+      "id": "MR19-SVC-result-resultStillPending",
+      "name": "MR19-SVC-result-resultStillPending result-resultStillPending",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestResultId": {
+              "$number": "279e0"
+            },
+            "labTestRequestId": {
+              "$number": "742e0"
+            },
+            "resultData": "Synthetic completed lab result",
+            "resultDate": "2026-12-03T09:08:23.2827311"
+          }
+        },
+        "numbers": {
+          "/data/labTestResultId": "279e0",
+          "/data/labTestRequestId": "742e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-read-resultStillPending-auto-state",
+      "name": "MR19-SVC-read-resultStillPending-auto-state read-resultStillPending-auto-state",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "1871e0"
+          },
+          "appointmentId": {
+            "$number": "2271e0"
+          },
+          "patientId": {
+            "$number": "743e0"
+          },
+          "patientName": "Medical Other Patient",
+          "doctorId": {
+            "$number": "21e1"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "293e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "  Synthetic diagnosis  ",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": "Original notes",
+          "treatmentPlan": "Original plan",
+          "status": "IN_PROGRESS",
+          "totalPrice": {
+            "$number": "5e4"
+          },
+          "createdAt": "2026-11-15T10:00:53",
+          "updatedAt": null,
+          "completedAt": null,
+          "lockedAt": null,
+          "version": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "1871e0",
+          "/appointmentId": "2271e0",
+          "/patientId": "743e0",
+          "/doctorId": "21e1",
+          "/doctorScheduleId": "293e0",
+          "/totalPrice": "5e4",
+          "/version": "0e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-service-result-auto",
+      "name": "MR19-SVC-service-result-auto service-result-auto",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "createdAt": "2026-12-03T09:08:23.7620024",
+            "medServiceRequestId": {
+              "$number": "563e0"
+            },
+            "medServiceResultId": {
+              "$number": "241e0"
+            },
+            "resultData": "Synthetic completed service result"
+          }
+        },
+        "numbers": {
+          "/data/medServiceRequestId": "563e0",
+          "/data/medServiceResultId": "241e0"
+        }
+      }
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoService-auto-state",
+      "name": "MR19-SVC-read-resultAutoService-auto-state read-resultAutoService-auto-state",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "1872e0"
+          },
+          "appointmentId": {
+            "$number": "2272e0"
+          },
+          "patientId": {
+            "$number": "743e0"
+          },
+          "patientName": "Medical Other Patient",
+          "doctorId": {
+            "$number": "21e1"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "293e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "  Synthetic diagnosis  ",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": "Original notes",
+          "treatmentPlan": "Original plan",
+          "status": "COMPLETED",
+          "totalPrice": {
+            "$number": "2e4"
+          },
+          "createdAt": "2026-11-15T10:00:54",
+          "updatedAt": "2026-12-03T09:08:23.80464",
+          "completedAt": "2026-12-03T09:08:23.786979",
+          "lockedAt": null,
+          "version": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "1872e0",
+          "/appointmentId": "2272e0",
+          "/patientId": "743e0",
+          "/doctorId": "21e1",
+          "/doctorScheduleId": "293e0",
+          "/totalPrice": "2e4",
+          "/version": "1e0"
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}

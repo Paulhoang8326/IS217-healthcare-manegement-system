@@ -1,0 +1,3 @@
+# PDF xref whitespace and raw upload bytes are part of the byte contract.
+*.pdf binary
+*.bin binary

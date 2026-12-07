@@ -1,0 +1,1950 @@
+{
+  "metadata": {
+    "target": "local",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "458dfd194ec28e682e4bbd9cb45376d863ed2a9debe88eec7bc0b25718867b5b",
+    "collectionHash": "cbe4fbee4221dee139deec1f95dca96d3216950500ae88198f1ada929b78d55b",
+    "startedAt": "2026-12-03T09:08:29.148Z",
+    "finishedAt": "2026-12-03T09:08:45.667Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-03T09:08:27.392Z",
+    "assertions": 195,
+    "assertionFailures": 162,
+    "transportErrors": 0,
+    "runtimeFailures": 162,
+    "expectedCaseIds": [
+      "MR19-SVC-can-create-DRAFT",
+      "MR19-SVC-can-create-IN_PROGRESS",
+      "MR19-SVC-can-create-COMPLETED",
+      "MR19-SVC-can-create-LOCKED",
+      "MR19-SVC-can-update-Draft",
+      "MR19-SVC-can-update-Unpaid",
+      "MR19-SVC-can-update-Partial",
+      "MR19-SVC-can-update-Missing",
+      "MR19-SVC-can-update-Completed",
+      "MR19-SVC-can-update-Locked",
+      "MR19-SVC-can-update-Paid",
+      "MR19-SVC-bill-lab-billingZero",
+      "MR19-SVC-bill-service-billingZero",
+      "MR19-SVC-read-billingZero-billing-total",
+      "MR19-SVC-bill-lab-billingPartial",
+      "MR19-SVC-bill-service-billingPartial",
+      "MR19-SVC-read-billingPartial-billing-total",
+      "MR19-SVC-bill-lab-billingExact",
+      "MR19-SVC-bill-service-billingExact",
+      "MR19-SVC-read-billingExact-billing-total",
+      "MR19-SVC-bill-lab-billingOver",
+      "MR19-SVC-bill-service-billingOver",
+      "MR19-SVC-read-billingOver-billing-total",
+      "MR19-SVC-bill-lab-billingMissingInvoice",
+      "MR19-SVC-bill-service-billingMissingInvoice",
+      "MR19-SVC-read-billingMissingInvoice-billing-total",
+      "MR19-SVC-bill-snapshot-statuses",
+      "MR19-SVC-read-billingMixed-all-status-snapshot-sum",
+      "MR19-SVC-bill-rollback-missing-item",
+      "MR19-SVC-bill-rollback-after-sync",
+      "MR19-SVC-bill-rollback-created-invoice",
+      "MR19-SVC-bill-zero-even-received",
+      "MR19-SVC-bill-paid-noop",
+      "MR19-SVC-cash-pay-after-billing",
+      "MR19-SVC-read-billingZero-paid-state",
+      "MR19-SVC-result-resultAutoLab",
+      "MR19-SVC-read-resultAutoLab-auto-state",
+      "MR19-SVC-result-edit-after-auto-resultAutoLab",
+      "MR19-SVC-result-resultAutoMixed",
+      "MR19-SVC-read-resultAutoMixed-auto-state",
+      "MR19-SVC-result-edit-after-auto-resultAutoMixed",
+      "MR19-SVC-result-resultStillPending",
+      "MR19-SVC-read-resultStillPending-auto-state",
+      "MR19-SVC-service-result-auto",
+      "MR19-SVC-read-resultAutoService-auto-state"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 199,
+    "accountADMIN": 311,
+    "roleDOCTOR": 200,
+    "accountDOCTOR": 312,
+    "rolePATIENT": 201,
+    "accountPATIENT": 313,
+    "roleRECEPTIONIST": 202,
+    "accountRECEPTIONIST": 314,
+    "roleTECHNICIAN": 203,
+    "accountTECHNICIAN": 315,
+    "rolePHARMACIST": 204,
+    "accountPHARMACIST": 316,
+    "roleACCOUNTANT": 205,
+    "accountACCOUNTANT": 317,
+    "accountVerify": 318,
+    "profileADMIN": 29,
+    "profileRECEPTIONIST": 29,
+    "profileTECHNICIAN": 29,
+    "profilePHARMACIST": 29,
+    "profileACCOUNTANT": 29,
+    "specialtyActive": 57,
+    "specialtyInactive": 58,
+    "doctor": 98,
+    "inactiveAccount": 319,
+    "doctorInactive": 99,
+    "patient": 434,
+    "patientWalkIn": 435,
+    "patientInactive": 436,
+    "insurance": 29,
+    "branch": 29,
+    "roomType": 29,
+    "room": 39,
+    "bed": 93,
+    "fee": 65,
+    "feeInactive": 66,
+    "schedule": 119,
+    "scheduleLastSlot": 120,
+    "appointmentonline": 1432,
+    "appointmentwalkIn": 1433,
+    "patientdraft": 437,
+    "appointmentdraft": 1434,
+    "recorddraft": 1171,
+    "patientinProgress": 438,
+    "appointmentinProgress": 1435,
+    "recordinProgress": 1172,
+    "patientcompleted": 439,
+    "appointmentcompleted": 1436,
+    "recordcompleted": 1173,
+    "patientlocked": 440,
+    "appointmentlocked": 1437,
+    "recordlocked": 1174,
+    "patientadmission": 441,
+    "appointmentadmission": 1438,
+    "recordadmission": 1175,
+    "lab": 47,
+    "service": 41,
+    "labRequest0": 462,
+    "serviceRequest0": 323,
+    "labRequest1": 463,
+    "serviceRequest1": 324,
+    "labRequest2": 464,
+    "serviceRequest2": 325,
+    "labResult": 131,
+    "serviceResult": 106,
+    "medicine": 29,
+    "lot0": 112,
+    "lot1": 113,
+    "lot2": 114,
+    "prescription0": 57,
+    "prescriptionDetail0": 57,
+    "prescription1": 58,
+    "prescriptionDetail1": 58,
+    "admission": 83,
+    "vitals": 37,
+    "invoiceAppointment": 1430,
+    "transactioninvoiceAppointment": 375,
+    "invoiceMR": 1431,
+    "transactioninvoiceMR": 376,
+    "invoicePR": 1432,
+    "transactioninvoicePR": 377,
+    "reportAfterBoundary": 378,
+    "reportFailed": 379,
+    "invoiceOnline": 1433,
+    "invoicePRUnpaid": 1434,
+    "invoiceMRdraft": 1435,
+    "invoiceMRinProgress": 1436,
+    "invoiceMRlocked": 1437,
+    "invoiceMRadmission": 1438,
+    "transactionMRPartial": 380,
+    "invoiceAPTdraft": 1439,
+    "transactionAPTdraft": 381,
+    "invoiceAPTinProgress": 1440,
+    "transactionAPTinProgress": 382,
+    "invoiceAPTcompleted": 1441,
+    "transactionAPTcompleted": 383,
+    "invoiceAPTlocked": 1442,
+    "transactionAPTlocked": 384,
+    "invoiceAPTadmission": 1443,
+    "transactionAPTadmission": 385,
+    "mAccountDoctor2": 320,
+    "mDoctor2": 100,
+    "mAccountPatient2": 321,
+    "mPatient2": 442,
+    "mSchedule2": 121,
+    "mApt_detailDraft": 1439,
+    "mMR_detailDraft": 1176,
+    "mInvoice_detailDraft": 1444,
+    "mApt_updateDraftEmpty": 1440,
+    "mMR_updateDraftEmpty": 1177,
+    "mInvoice_updateDraftEmpty": 1445,
+    "mApt_completeDraftEmpty": 1441,
+    "mMR_completeDraftEmpty": 1178,
+    "mInvoice_completeDraftEmpty": 1446,
+    "mApt_completeAptAlreadyDone": 1442,
+    "mMR_completeAptAlreadyDone": 1179,
+    "mInvoice_completeAptAlreadyDone": 1447,
+    "mApt_lockDraft": 1443,
+    "mMR_lockDraft": 1180,
+    "mInvoice_lockDraft": 1448,
+    "mApt_patientOwned": 1444,
+    "mMR_patientOwned": 1181,
+    "mInvoice_patientOwned": 1449,
+    "mApt_patientOther": 1445,
+    "mMR_patientOther": 1182,
+    "mInvoice_patientOther": 1450,
+    "mApt_autoNoInvoice": 1446,
+    "mMR_autoNoInvoice": 1183,
+    "mApt_detailCompleted": 1447,
+    "mMR_detailCompleted": 1184,
+    "mInvoice_detailCompleted": 1451,
+    "mApt_detailLocked": 1448,
+    "mMR_detailLocked": 1185,
+    "mInvoice_detailLocked": 1452,
+    "mApt_updateProgressEmpty": 1449,
+    "mMR_updateProgressEmpty": 1186,
+    "mInvoice_updateProgressEmpty": 1453,
+    "mApt_updateCompleted": 1450,
+    "mMR_updateCompleted": 1187,
+    "mInvoice_updateCompleted": 1454,
+    "mApt_updateLocked": 1451,
+    "mMR_updateLocked": 1188,
+    "mInvoice_updateLocked": 1455,
+    "mApt_updateOtherDoctor": 1452,
+    "mMR_updateOtherDoctor": 1189,
+    "mInvoice_updateOtherDoctor": 1456,
+    "mApt_updateNotes": 1453,
+    "mMR_updateNotes": 1190,
+    "mInvoice_updateNotes": 1457,
+    "mReq_updateNotes_lab": 465,
+    "mApt_completeProgressEmpty": 1454,
+    "mMR_completeProgressEmpty": 1191,
+    "mInvoice_completeProgressEmpty": 1458,
+    "mApt_completeCompleted": 1455,
+    "mMR_completeCompleted": 1192,
+    "mInvoice_completeCompleted": 1459,
+    "mApt_completeLocked": 1456,
+    "mMR_completeLocked": 1193,
+    "mInvoice_completeLocked": 1460,
+    "mApt_completeLabPending": 1457,
+    "mMR_completeLabPending": 1194,
+    "mInvoice_completeLabPending": 1461,
+    "mReq_completeLabPending_lab": 466,
+    "mApt_completeServicePending": 1458,
+    "mMR_completeServicePending": 1195,
+    "mInvoice_completeServicePending": 1462,
+    "mReq_completeServicePending_service": 326,
+    "mApt_completeMixed": 1459,
+    "mMR_completeMixed": 1196,
+    "mInvoice_completeMixed": 1463,
+    "mReq_completeMixed_lab": 467,
+    "mResult_completeMixed_lab": 132,
+    "mReq_completeMixed_service": 327,
+    "mApt_completeLabDone": 1460,
+    "mMR_completeLabDone": 1197,
+    "mInvoice_completeLabDone": 1464,
+    "mReq_completeLabDone_lab": 468,
+    "mResult_completeLabDone_lab": 133,
+    "mApt_completeServiceDone": 1461,
+    "mMR_completeServiceDone": 1198,
+    "mInvoice_completeServiceDone": 1465,
+    "mReq_completeServiceDone_service": 328,
+    "mResult_completeServiceDone_service": 107,
+    "mApt_completeBothDone": 1462,
+    "mMR_completeBothDone": 1199,
+    "mInvoice_completeBothDone": 1466,
+    "mReq_completeBothDone_lab": 469,
+    "mResult_completeBothDone_lab": 134,
+    "mReq_completeBothDone_service": 329,
+    "mResult_completeBothDone_service": 108,
+    "mApt_lockProgress": 1463,
+    "mMR_lockProgress": 1200,
+    "mInvoice_lockProgress": 1467,
+    "mApt_lockCompleted": 1464,
+    "mMR_lockCompleted": 1201,
+    "mInvoice_lockCompleted": 1468,
+    "mApt_lockLocked": 1465,
+    "mMR_lockLocked": 1202,
+    "mInvoice_lockLocked": 1469,
+    "mApt_dateLower": 1466,
+    "mMR_dateLower": 1203,
+    "mInvoice_dateLower": 1470,
+    "mApt_dateLast": 1467,
+    "mMR_dateLast": 1204,
+    "mInvoice_dateLast": 1471,
+    "mApt_dateUpper": 1468,
+    "mMR_dateUpper": 1205,
+    "mInvoice_dateUpper": 1472,
+    "mApt_billingZero": 1469,
+    "mMR_billingZero": 1206,
+    "mInvoice_billingZero": 1473,
+    "mApt_billingPartial": 1470,
+    "mMR_billingPartial": 1207,
+    "mInvoice_billingPartial": 1474,
+    "mApt_billingExact": 1471,
+    "mMR_billingExact": 1208,
+    "mInvoice_billingExact": 1475,
+    "mApt_billingOver": 1472,
+    "mMR_billingOver": 1209,
+    "mInvoice_billingOver": 1476,
+    "mApt_billingMissingInvoice": 1473,
+    "mMR_billingMissingInvoice": 1210,
+    "mApt_billingMixed": 1474,
+    "mMR_billingMixed": 1211,
+    "mInvoice_billingMixed": 1477,
+    "mReq_billingMixed_lab": 470,
+    "mResult_billingMixed_lab": 135,
+    "mReq_billingMixed_service": 330,
+    "mApt_billingRollback": 1475,
+    "mMR_billingRollback": 1212,
+    "mInvoice_billingRollback": 1478,
+    "mApt_billingZeroTotal": 1476,
+    "mMR_billingZeroTotal": 1213,
+    "mInvoice_billingZeroTotal": 1479,
+    "mReq_billingZeroTotal_lab": 471,
+    "mApt_billingZeroMissing": 1477,
+    "mMR_billingZeroMissing": 1214,
+    "mApt_requestDRAFT": 1478,
+    "mMR_requestDRAFT": 1215,
+    "mInvoice_requestDRAFT": 1480,
+    "mApt_requestIN_PROGRESS": 1479,
+    "mMR_requestIN_PROGRESS": 1216,
+    "mInvoice_requestIN_PROGRESS": 1481,
+    "mApt_requestCOMPLETED": 1480,
+    "mMR_requestCOMPLETED": 1217,
+    "mInvoice_requestCOMPLETED": 1482,
+    "mApt_requestLOCKED": 1481,
+    "mMR_requestLOCKED": 1218,
+    "mInvoice_requestLOCKED": 1483,
+    "mApt_statusDraft": 1482,
+    "mMR_statusDraft": 1219,
+    "mInvoice_statusDraft": 1484,
+    "mReq_statusDraft_lab": 472,
+    "mApt_statusUnpaid": 1483,
+    "mMR_statusUnpaid": 1220,
+    "mInvoice_statusUnpaid": 1485,
+    "mReq_statusUnpaid_lab": 473,
+    "mApt_statusPartial": 1484,
+    "mMR_statusPartial": 1221,
+    "mInvoice_statusPartial": 1486,
+    "mReq_statusPartial_lab": 474,
+    "mApt_statusPaid": 1485,
+    "mMR_statusPaid": 1222,
+    "mInvoice_statusPaid": 1487,
+    "mReq_statusPaid_lab": 475,
+    "mApt_statusMissing": 1486,
+    "mMR_statusMissing": 1223,
+    "mReq_statusMissing_lab": 476,
+    "mApt_statusCompleted": 1487,
+    "mMR_statusCompleted": 1224,
+    "mInvoice_statusCompleted": 1488,
+    "mReq_statusCompleted_lab": 477,
+    "mApt_statusLocked": 1488,
+    "mMR_statusLocked": 1225,
+    "mInvoice_statusLocked": 1489,
+    "mReq_statusLocked_lab": 478,
+    "mApt_resultAutoLab": 1489,
+    "mMR_resultAutoLab": 1226,
+    "mInvoice_resultAutoLab": 1490,
+    "mReq_resultAutoLab_lab": 479,
+    "mApt_resultAutoMixed": 1490,
+    "mMR_resultAutoMixed": 1227,
+    "mInvoice_resultAutoMixed": 1491,
+    "mReq_resultAutoMixed_lab": 480,
+    "mReq_resultAutoMixed_service": 331,
+    "mResult_resultAutoMixed_service": 109,
+    "mApt_resultStillPending": 1491,
+    "mMR_resultStillPending": 1228,
+    "mInvoice_resultStillPending": 1492,
+    "mReq_resultStillPending_lab": 481,
+    "mReq_resultStillPending_service": 332,
+    "mApt_resultAutoService": 1492,
+    "mMR_resultAutoService": 1229,
+    "mInvoice_resultAutoService": 1493,
+    "mReq_resultAutoService_service": 333,
+    "mApt_createDoctor": 1493,
+    "mApt_createAdmin": 1494,
+    "mApt_createOther": 1495,
+    "mApt_createConfirmed": 1496
+  },
+  "cases": [
+    {
+      "id": "MR19-SVC-can-create-DRAFT",
+      "name": "MR19-SVC-can-create-DRAFT can-create-DRAFT",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-can-create-IN_PROGRESS",
+      "name": "MR19-SVC-can-create-IN_PROGRESS can-create-IN_PROGRESS",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-can-create-COMPLETED",
+      "name": "MR19-SVC-can-create-COMPLETED can-create-COMPLETED",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-can-create-LOCKED",
+      "name": "MR19-SVC-can-create-LOCKED can-create-LOCKED",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Draft",
+      "name": "MR19-SVC-can-update-Draft can-update-Draft",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/472/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Unpaid",
+      "name": "MR19-SVC-can-update-Unpaid can-update-Unpaid",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/473/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Partial",
+      "name": "MR19-SVC-can-update-Partial can-update-Partial",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/474/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Missing",
+      "name": "MR19-SVC-can-update-Missing can-update-Missing",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/476/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Completed",
+      "name": "MR19-SVC-can-update-Completed can-update-Completed",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/477/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Locked",
+      "name": "MR19-SVC-can-update-Locked can-update-Locked",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/478/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-can-update-Paid",
+      "name": "MR19-SVC-can-update-Paid can-update-Paid",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/475/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingZero",
+      "name": "MR19-SVC-bill-lab-billingZero bill-lab-billingZero",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingZero",
+      "name": "MR19-SVC-bill-service-billingZero bill-service-billingZero",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-billing-total",
+      "name": "MR19-SVC-read-billingZero-billing-total read-billingZero-billing-total",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1206 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingPartial",
+      "name": "MR19-SVC-bill-lab-billingPartial bill-lab-billingPartial",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingPartial",
+      "name": "MR19-SVC-bill-service-billingPartial bill-service-billingPartial",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingPartial-billing-total",
+      "name": "MR19-SVC-read-billingPartial-billing-total read-billingPartial-billing-total",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1207 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingExact",
+      "name": "MR19-SVC-bill-lab-billingExact bill-lab-billingExact",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingExact",
+      "name": "MR19-SVC-bill-service-billingExact bill-service-billingExact",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingExact-billing-total",
+      "name": "MR19-SVC-read-billingExact-billing-total read-billingExact-billing-total",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1208 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingOver",
+      "name": "MR19-SVC-bill-lab-billingOver bill-lab-billingOver",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingOver",
+      "name": "MR19-SVC-bill-service-billingOver bill-service-billingOver",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingOver-billing-total",
+      "name": "MR19-SVC-read-billingOver-billing-total read-billingOver-billing-total",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1209 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingMissingInvoice",
+      "name": "MR19-SVC-bill-lab-billingMissingInvoice bill-lab-billingMissingInvoice",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingMissingInvoice",
+      "name": "MR19-SVC-bill-service-billingMissingInvoice bill-service-billingMissingInvoice",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingMissingInvoice-billing-total",
+      "name": "MR19-SVC-read-billingMissingInvoice-billing-total read-billingMissingInvoice-billing-total",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1210 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-snapshot-statuses",
+      "name": "MR19-SVC-bill-snapshot-statuses bill-snapshot-statuses",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingMixed-all-status-snapshot-sum",
+      "name": "MR19-SVC-read-billingMixed-all-status-snapshot-sum read-billingMixed-all-status-snapshot-sum",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1211 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-missing-item",
+      "name": "MR19-SVC-bill-rollback-missing-item bill-rollback-missing-item",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-after-sync",
+      "name": "MR19-SVC-bill-rollback-after-sync bill-rollback-after-sync",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/payment-records/medical-records/1212/cash could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-created-invoice",
+      "name": "MR19-SVC-bill-rollback-created-invoice bill-rollback-created-invoice",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/payment-records/medical-records/1214/cash could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-zero-even-received",
+      "name": "MR19-SVC-bill-zero-even-received bill-zero-even-received",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/471/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-bill-paid-noop",
+      "name": "MR19-SVC-bill-paid-noop bill-paid-noop",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/475/status could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-cash-pay-after-billing",
+      "name": "MR19-SVC-cash-pay-after-billing cash-pay-after-billing",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/payment-records/medical-records/1206/cash could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-paid-state",
+      "name": "MR19-SVC-read-billingZero-paid-state read-billingZero-paid-state",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1206 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoLab",
+      "name": "MR19-SVC-result-resultAutoLab result-resultAutoLab",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/479/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoLab-auto-state",
+      "name": "MR19-SVC-read-resultAutoLab-auto-state read-resultAutoLab-auto-state",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1226 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoLab",
+      "name": "MR19-SVC-result-edit-after-auto-resultAutoLab result-edit-after-auto-resultAutoLab",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/%7B%7BmCreatedResult_resultAutoLab%7D%7D could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoMixed",
+      "name": "MR19-SVC-result-resultAutoMixed result-resultAutoMixed",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/480/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoMixed-auto-state",
+      "name": "MR19-SVC-read-resultAutoMixed-auto-state read-resultAutoMixed-auto-state",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1227 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoMixed",
+      "name": "MR19-SVC-result-edit-after-auto-resultAutoMixed result-edit-after-auto-resultAutoMixed",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-results/%7B%7BmCreatedResult_resultAutoMixed%7D%7D could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-result-resultStillPending",
+      "name": "MR19-SVC-result-resultStillPending result-resultStillPending",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/481/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-read-resultStillPending-auto-state",
+      "name": "MR19-SVC-read-resultStillPending-auto-state read-resultStillPending-auto-state",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1228 could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-service-result-auto",
+      "name": "MR19-SVC-service-result-auto service-result-auto",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-service-requests/333/results could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoService-auto-state",
+      "name": "MR19-SVC-read-resultAutoService-auto-state read-resultAutoService-auto-state",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/medical-records/1229 could not be found."
+        },
+        "numbers": {}
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "MR19-SVC-can-create-DRAFT",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-can-create-DRAFT",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-can-create-DRAFT",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "MR19-SVC-can-create-DRAFT",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'labTestRequestId')"
+    },
+    {
+      "id": "MR19-SVC-can-create-IN_PROGRESS",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-SVC-can-create-IN_PROGRESS",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-can-create-IN_PROGRESS",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be created while me…'"
+    },
+    {
+      "id": "MR19-SVC-can-create-COMPLETED",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-SVC-can-create-COMPLETED",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-can-create-COMPLETED",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be created while me…'"
+    },
+    {
+      "id": "MR19-SVC-can-create-LOCKED",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-SVC-can-create-LOCKED",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-can-create-LOCKED",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be created while me…'"
+    },
+    {
+      "id": "MR19-SVC-can-update-Draft",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-SVC-can-update-Draft",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-can-update-Draft",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "MR19-SVC-can-update-Unpaid",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-SVC-can-update-Unpaid",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-can-update-Unpaid",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "MR19-SVC-can-update-Partial",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-SVC-can-update-Partial",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-can-update-Partial",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical record must be fully paid bef…'"
+    },
+    {
+      "id": "MR19-SVC-can-update-Missing",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-can-update-Missing",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Medical record payment record not fou…'"
+    },
+    {
+      "id": "MR19-SVC-can-update-Completed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-SVC-can-update-Completed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-can-update-Completed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "MR19-SVC-can-update-Locked",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-SVC-can-update-Locked",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-can-update-Locked",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "MR19-SVC-can-update-Paid",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-can-update-Paid",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-can-update-Paid",
+      "assertion": "status",
+      "message": "Cannot read properties of undefined (reading 'status')"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingZero",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingZero",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingZero",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingZero",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'labTestRequestId')"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingZero",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingZero",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingZero",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingZero",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'medServiceRequestId')"
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-billing-total",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-billing-total",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-billing-total",
+      "assertion": "totalPrice",
+      "message": "expected undefined to deeply equal 50000"
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-billing-total",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'DRAFT'"
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-billing-total",
+      "assertion": "version",
+      "message": "expected undefined to deeply equal 2"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingPartial",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingPartial",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingPartial",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingPartial",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'labTestRequestId')"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingPartial",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingPartial",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingPartial",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingPartial",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'medServiceRequestId')"
+    },
+    {
+      "id": "MR19-SVC-read-billingPartial-billing-total",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-read-billingPartial-billing-total",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-SVC-read-billingPartial-billing-total",
+      "assertion": "totalPrice",
+      "message": "expected undefined to deeply equal 50000"
+    },
+    {
+      "id": "MR19-SVC-read-billingPartial-billing-total",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'DRAFT'"
+    },
+    {
+      "id": "MR19-SVC-read-billingPartial-billing-total",
+      "assertion": "version",
+      "message": "expected undefined to deeply equal 2"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingExact",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingExact",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingExact",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingExact",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'labTestRequestId')"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingExact",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingExact",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingExact",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingExact",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'medServiceRequestId')"
+    },
+    {
+      "id": "MR19-SVC-read-billingExact-billing-total",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-read-billingExact-billing-total",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-SVC-read-billingExact-billing-total",
+      "assertion": "totalPrice",
+      "message": "expected undefined to deeply equal 50000"
+    },
+    {
+      "id": "MR19-SVC-read-billingExact-billing-total",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'DRAFT'"
+    },
+    {
+      "id": "MR19-SVC-read-billingExact-billing-total",
+      "assertion": "version",
+      "message": "expected undefined to deeply equal 2"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingOver",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingOver",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingOver",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingOver",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'labTestRequestId')"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingOver",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingOver",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingOver",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingOver",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'medServiceRequestId')"
+    },
+    {
+      "id": "MR19-SVC-read-billingOver-billing-total",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-read-billingOver-billing-total",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-SVC-read-billingOver-billing-total",
+      "assertion": "totalPrice",
+      "message": "expected undefined to deeply equal 50000"
+    },
+    {
+      "id": "MR19-SVC-read-billingOver-billing-total",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'DRAFT'"
+    },
+    {
+      "id": "MR19-SVC-read-billingOver-billing-total",
+      "assertion": "version",
+      "message": "expected undefined to deeply equal 2"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingMissingInvoice",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingMissingInvoice",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingMissingInvoice",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "MR19-SVC-bill-lab-billingMissingInvoice",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'labTestRequestId')"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingMissingInvoice",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingMissingInvoice",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingMissingInvoice",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "MR19-SVC-bill-service-billingMissingInvoice",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'medServiceRequestId')"
+    },
+    {
+      "id": "MR19-SVC-read-billingMissingInvoice-billing-total",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-read-billingMissingInvoice-billing-total",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-SVC-read-billingMissingInvoice-billing-total",
+      "assertion": "totalPrice",
+      "message": "expected undefined to deeply equal 50000"
+    },
+    {
+      "id": "MR19-SVC-read-billingMissingInvoice-billing-total",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'DRAFT'"
+    },
+    {
+      "id": "MR19-SVC-read-billingMissingInvoice-billing-total",
+      "assertion": "version",
+      "message": "expected undefined to deeply equal 2"
+    },
+    {
+      "id": "MR19-SVC-bill-snapshot-statuses",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-bill-snapshot-statuses",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-bill-snapshot-statuses",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "MR19-SVC-bill-snapshot-statuses",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'labTestRequestId')"
+    },
+    {
+      "id": "MR19-SVC-read-billingMixed-all-status-snapshot-sum",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-read-billingMixed-all-status-snapshot-sum",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-SVC-read-billingMixed-all-status-snapshot-sum",
+      "assertion": "totalPrice",
+      "message": "expected undefined to deeply equal 63000"
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-missing-item",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-missing-item",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Lab Test not found with id: 2140000002'"
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-after-sync",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-after-sync",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-after-sync",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/paym…' to deeply equal 'Medical record has no payable requests'"
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-created-invoice",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-created-invoice",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-bill-rollback-created-invoice",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/paym…' to deeply equal 'Medical record has no payable requests'"
+    },
+    {
+      "id": "MR19-SVC-bill-zero-even-received",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-bill-zero-even-received",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-bill-zero-even-received",
+      "assertion": "totalPrice",
+      "message": "Cannot read properties of undefined (reading 'totalPrice')"
+    },
+    {
+      "id": "MR19-SVC-bill-paid-noop",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-bill-paid-noop",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-bill-paid-noop",
+      "assertion": "status",
+      "message": "Cannot read properties of undefined (reading 'status')"
+    },
+    {
+      "id": "MR19-SVC-cash-pay-after-billing",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-cash-pay-after-billing",
+      "assertion": "paymentStatus",
+      "message": "expected undefined to deeply equal 'PAID'"
+    },
+    {
+      "id": "MR19-SVC-cash-pay-after-billing",
+      "assertion": "totalPrice",
+      "message": "expected undefined to deeply equal 50000"
+    },
+    {
+      "id": "MR19-SVC-cash-pay-after-billing",
+      "assertion": "receivedAmount",
+      "message": "expected undefined to deeply equal 50000"
+    },
+    {
+      "id": "MR19-SVC-cash-pay-after-billing",
+      "assertion": "one real payment transaction",
+      "message": "Target cannot be null or undefined."
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-paid-state",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-paid-state",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-paid-state",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'IN_PROGRESS'"
+    },
+    {
+      "id": "MR19-SVC-read-billingZero-paid-state",
+      "assertion": "totalPrice",
+      "message": "expected undefined to deeply equal 50000"
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoLab",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoLab",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoLab",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoLab",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'labTestResultId')"
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoLab-auto-state",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoLab-auto-state",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoLab-auto-state",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'COMPLETED'"
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoLab",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoLab",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoLab",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoMixed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoMixed",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoMixed",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "MR19-SVC-result-resultAutoMixed",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'labTestResultId')"
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoMixed-auto-state",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoMixed-auto-state",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoMixed-auto-state",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'COMPLETED'"
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoMixed",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 400"
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoMixed",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/plain(?:;|$)/i"
+    },
+    {
+      "id": "MR19-SVC-result-edit-after-auto-resultAutoMixed",
+      "assertion": "exact Java message",
+      "message": "expected '{\\n    \"message\": \"The route api/lab-…' to deeply equal 'Requests can only be updated after me…'"
+    },
+    {
+      "id": "MR19-SVC-result-resultStillPending",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-result-resultStillPending",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-result-resultStillPending",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "MR19-SVC-result-resultStillPending",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'labTestResultId')"
+    },
+    {
+      "id": "MR19-SVC-read-resultStillPending-auto-state",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-read-resultStillPending-auto-state",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-SVC-read-resultStillPending-auto-state",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'IN_PROGRESS'"
+    },
+    {
+      "id": "MR19-SVC-service-result-auto",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-service-result-auto",
+      "assertion": "exact ApiResponse wrapper",
+      "message": "expected { Object (message) } to have keys 'success', 'message', and 'data'"
+    },
+    {
+      "id": "MR19-SVC-service-result-auto",
+      "assertion": "resultData",
+      "message": "Cannot read properties of undefined (reading 'resultData')"
+    },
+    {
+      "id": "MR19-SVC-service-result-auto",
+      "assertion": "bind returned identifier",
+      "message": "Cannot read properties of undefined (reading 'medServiceResultId')"
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoService-auto-state",
+      "assertion": "HTTP status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoService-auto-state",
+      "assertion": "exact MedicalRecord DTO and numeric/date/null types",
+      "message": "expected { Object (message) } to have keys 'medicalRecordId', 'appointmentId', 'patientId', 'patientName', 'doctorId', 'doctorName', 'specialtyName', 'doctorScheduleId', 'appointmentDate', 'initialDiagnosis', 'clinicalConclusion', 'conclusionType', 'clinicalNotes', 'treatmentPlan', 'status', 'totalPrice', 'createdAt', 'updatedAt', 'completedAt', 'lockedAt', and 'version'"
+    },
+    {
+      "id": "MR19-SVC-read-resultAutoService-auto-state",
+      "assertion": "status",
+      "message": "expected undefined to deeply equal 'COMPLETED'"
+    }
+  ],
+  "transportErrors": []
+}

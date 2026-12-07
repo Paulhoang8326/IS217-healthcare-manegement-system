@@ -1,0 +1,296 @@
+{
+  "metadata": {
+    "target": "local",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "e186612d962f4269f8a24771866db1906778d67c",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "0d4172a4a7b0d73e9157ad421e45a57e913140f5b7f20769ee8c7762baef62eb",
+    "startedAt": "2026-12-02T17:54:53.558Z",
+    "finishedAt": "2026-12-02T17:54:55.396Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ef305686b92e83c98bab41bc12535c9d7aa77f1cdf5ba827d6b3b9aed628b75d",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-02T17:53:35.920Z",
+    "assertions": 17,
+    "assertionFailures": 9,
+    "transportErrors": 0,
+    "runtimeFailures": 9,
+    "expectedCaseIds": [
+      "SMOKE-login",
+      "SMOKE-html",
+      "SMOKE-pdf-upload",
+      "SMOKE-pdf-download",
+      "SMOKE-sepay",
+      "SMOKE-sepay-duplicate"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 8,
+    "accountADMIN": 10,
+    "roleDOCTOR": 9,
+    "accountDOCTOR": 11,
+    "rolePATIENT": 10,
+    "accountPATIENT": 12,
+    "roleRECEPTIONIST": 11,
+    "accountRECEPTIONIST": 13,
+    "roleTECHNICIAN": 12,
+    "accountTECHNICIAN": 14,
+    "rolePHARMACIST": 13,
+    "accountPHARMACIST": 15,
+    "roleACCOUNTANT": 14,
+    "accountACCOUNTANT": 16,
+    "accountVerify": 17,
+    "profileADMIN": 2,
+    "profileRECEPTIONIST": 2,
+    "profileTECHNICIAN": 2,
+    "profilePHARMACIST": 2,
+    "profileACCOUNTANT": 2,
+    "specialtyActive": 3,
+    "specialtyInactive": 4,
+    "doctor": 3,
+    "inactiveAccount": 18,
+    "doctorInactive": 4,
+    "patient": 9,
+    "patientWalkIn": 10,
+    "patientInactive": 11,
+    "insurance": 2,
+    "branch": 2,
+    "roomType": 2,
+    "room": 2,
+    "bed": 2,
+    "fee": 3,
+    "feeInactive": 4,
+    "schedule": 3,
+    "scheduleLastSlot": 4,
+    "appointmentonline": 8,
+    "appointmentwalkIn": 9,
+    "patientdraft": 12,
+    "appointmentdraft": 10,
+    "recorddraft": 6,
+    "patientinProgress": 13,
+    "appointmentinProgress": 11,
+    "recordinProgress": 7,
+    "patientcompleted": 14,
+    "appointmentcompleted": 12,
+    "recordcompleted": 8,
+    "patientlocked": 15,
+    "appointmentlocked": 13,
+    "recordlocked": 9,
+    "patientadmission": 16,
+    "appointmentadmission": 14,
+    "recordadmission": 10,
+    "lab": 2,
+    "service": 2,
+    "labRequest0": 4,
+    "serviceRequest0": 4,
+    "labRequest1": 5,
+    "serviceRequest1": 5,
+    "labRequest2": 6,
+    "serviceRequest2": 6,
+    "labResult": 2,
+    "serviceResult": 2,
+    "medicine": 2,
+    "lot0": 4,
+    "lot1": 5,
+    "lot2": 6,
+    "prescription0": 3,
+    "prescriptionDetail0": 3,
+    "prescription1": 4,
+    "prescriptionDetail1": 4,
+    "admission": 2,
+    "vitals": 2,
+    "invoiceAppointment": 15,
+    "transactioninvoiceAppointment": 12,
+    "invoiceMR": 16,
+    "transactioninvoiceMR": 13,
+    "invoicePR": 17,
+    "transactioninvoicePR": 14,
+    "reportAfterBoundary": 15,
+    "reportFailed": 16,
+    "invoiceOnline": 18,
+    "invoicePRUnpaid": 19,
+    "invoiceMRdraft": 20,
+    "invoiceMRinProgress": 21,
+    "invoiceMRlocked": 22,
+    "invoiceMRadmission": 23,
+    "transactionMRPartial": 17,
+    "invoiceAPTdraft": 24,
+    "transactionAPTdraft": 18,
+    "invoiceAPTinProgress": 25,
+    "transactionAPTinProgress": 19,
+    "invoiceAPTcompleted": 26,
+    "transactionAPTcompleted": 20,
+    "invoiceAPTlocked": 27,
+    "transactionAPTlocked": 21,
+    "invoiceAPTadmission": 28,
+    "transactionAPTadmission": 22
+  },
+  "cases": [
+    {
+      "id": "SMOKE-login",
+      "name": "SMOKE-login BCrypt and JWT semantic fixture smoke",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/auth/login could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SMOKE-html",
+      "name": "SMOKE-html synthetic email verification HTML",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/auth/register/verification-email could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SMOKE-pdf-upload",
+      "name": "SMOKE-pdf-upload synthetic PDF upload",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/6/upload-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SMOKE-pdf-download",
+      "name": "SMOKE-pdf-download PDF bytes and headers",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "message": "The route api/lab-test-requests/6/download-pdf could not be found."
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SMOKE-sepay",
+      "name": "SMOKE-sepay synthetic SePay callback (no bank transfer)",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "appointmentId": {
+            "$number": "8e0"
+          },
+          "appointmentCode": "APT-CT180001"
+        },
+        "numbers": {
+          "/appointmentId": "8e0"
+        }
+      }
+    },
+    {
+      "id": "SMOKE-sepay-duplicate",
+      "name": "SMOKE-sepay-duplicate synthetic SePay callback (no bank transfer)",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "appointmentId": {
+            "$number": "8e0"
+          },
+          "appointmentCode": "APT-CT180001"
+        },
+        "numbers": {
+          "/appointmentId": "8e0"
+        }
+      }
+    }
+  ],
+  "failures": [
+    {
+      "id": "SMOKE-login",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SMOKE-login",
+      "assertion": "Auth response shape",
+      "message": "expected { Object (message) } to have keys 'accessToken', and 'role'"
+    },
+    {
+      "id": "SMOKE-html",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SMOKE-html",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^text\\/html(?:;|$)/i"
+    },
+    {
+      "id": "SMOKE-html",
+      "assertion": "HTML document",
+      "message": "expected '{\\n    \"message\": \"The route api/auth…' to include '<!DOCTYPE html>'"
+    },
+    {
+      "id": "SMOKE-pdf-upload",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SMOKE-pdf-download",
+      "assertion": "status",
+      "message": "expected 404 to deeply equal 200"
+    },
+    {
+      "id": "SMOKE-pdf-download",
+      "assertion": "Content-Type",
+      "message": "expected 'application/json' to match /^application\\/pdf(?:;|$)/i"
+    },
+    {
+      "id": "SMOKE-pdf-download",
+      "assertion": "PDF signature",
+      "message": "expected '{\\n   ' to deeply equal '%PDF-'"
+    }
+  ],
+  "transportErrors": []
+}
