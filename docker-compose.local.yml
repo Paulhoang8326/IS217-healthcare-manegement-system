@@ -1,0 +1,11 @@
+services:
+  backend:
+    volumes:
+      - backend_vendor:/var/www/html/vendor
+      - composer_cache:/root/.composer/cache
+
+volumes:
+  backend_vendor:
+    name: hms_backend_vendor
+  composer_cache:
+    name: hms_composer_cache
