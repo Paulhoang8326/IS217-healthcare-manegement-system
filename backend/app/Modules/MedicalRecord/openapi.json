@@ -1,0 +1,878 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Healthcare API — MedicalRecord",
+    "version": "1.0.0",
+    "description": "The six MedicalRecord endpoints implemented in issue #39. Other modules are not yet documented here. Use Authorize with a valid JWT (without the Bearer prefix). For local demo data/token run scripts/start-local.ps1 -PrepareDemo. No login endpoint is added by this documentation."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Current app"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "MedicalRecord"
+    }
+  ],
+  "paths": {
+    "/api/medical-records/from-appointment/{appointmentId}": {
+      "post": {
+        "tags": [
+          "MedicalRecord"
+        ],
+        "operationId": "createFromAppointment",
+        "summary": "Create from an in-progress appointment",
+        "description": "DOCTOR (ADMIN inherits DOCTOR). Must own the appointment unless ADMIN. Creates a DRAFT record and its real billing payment record.",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MedicalRecordResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Business rule or malformed body. Validation errors are a field/message JSON map.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Bearer token",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You do not have permission to perform this action",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or optimistic locking conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred: <message>. Invalid path/query conversion also returns 500.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "appointmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMedicalRecordRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/medical-records": {
+      "get": {
+        "tags": [
+          "MedicalRecord"
+        ],
+        "operationId": "getAll",
+        "summary": "List medical records",
+        "description": "DOCTOR, ADMIN, RECEPTIONIST, PATIENT, PHARMACIST, TECHNICIAN. Returns an array ordered by createdAt descending. PATIENT authority restricts to own profile; ADMIN inherits PATIENT and also enters this filter. Date filters createdAt within the local calendar day.",
+        "responses": {
+          "200": {
+            "description": "Unpaginated array",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MedicalRecordResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Business rule or malformed body. Validation errors are a field/message JSON map.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Bearer token",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You do not have permission to perform this action",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or optimistic locking conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred: <message>. Invalid path/query conversion also returns 500.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "patientId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "doctorId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/MedicalRecordStatus"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ]
+      }
+    },
+    "/api/medical-records/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "MedicalRecord"
+        ],
+        "operationId": "getById",
+        "summary": "Get a medical record",
+        "description": "DOCTOR, ADMIN, RECEPTIONIST, PATIENT, PHARMACIST, TECHNICIAN. Java does not check ownership for this detail read.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MedicalRecordResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Business rule or malformed body. Validation errors are a field/message JSON map.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Bearer token",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You do not have permission to perform this action",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or optimistic locking conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred: <message>. Invalid path/query conversion also returns 500.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "MedicalRecord"
+        ],
+        "operationId": "update",
+        "summary": "Update a medical record",
+        "description": "DOCTOR (or ADMIN via inherited authority). Version is required. Null and omitted fields are ignored. LOCKED records cannot be edited; COMPLETED records can. Workflow may automatically complete the record and appointment. Java maps response version and updatedAt before the workflow's final commit flush, so they can precede the persisted values. GET the record again before the next PUT to obtain its current version.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MedicalRecordResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Business rule or malformed body. Validation errors are a field/message JSON map.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Bearer token",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You do not have permission to perform this action",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or optimistic locking conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred: <message>. Invalid path/query conversion also returns 500.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMedicalRecordRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/medical-records/{id}/complete": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "post": {
+        "tags": [
+          "MedicalRecord"
+        ],
+        "operationId": "complete",
+        "summary": "Complete a medical record",
+        "description": "DOCTOR (or ADMIN). Accepts DRAFT or IN_PROGRESS; all lab/service requests must have results. Zero requests also satisfies this condition; Java does not require payment here. Completes the appointment in the same transaction. As in Java, response version and updatedAt are mapped before commit and retain their previous values. GET the record again before the next PUT to obtain the persisted version.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MedicalRecordResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Business rule or malformed body. Validation errors are a field/message JSON map.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Bearer token",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You do not have permission to perform this action",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or optimistic locking conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred: <message>. Invalid path/query conversion also returns 500.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/medical-records/{id}/lock": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "post": {
+        "tags": [
+          "MedicalRecord"
+        ],
+        "operationId": "lock",
+        "summary": "Lock a completed medical record",
+        "description": "DOCTOR (or ADMIN). Requires COMPLETED and changes status to LOCKED. As in Java, response version and updatedAt are mapped before commit and retain their previous values. GET the record to observe the persisted metadata.",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MedicalRecordResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Business rule or malformed body. Validation errors are a field/message JSON map.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Bearer token",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You do not have permission to perform this action",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate record or optimistic locking conflict",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred: <message>. Invalid path/query conversion also returns 500.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "MedicalRecordStatus": {
+        "type": "string",
+        "enum": [
+          "DRAFT",
+          "IN_PROGRESS",
+          "COMPLETED",
+          "LOCKED"
+        ]
+      },
+      "MedicalRecordResponse": {
+        "type": "object",
+        "required": [
+          "medicalRecordId",
+          "appointmentId",
+          "patientId",
+          "doctorId",
+          "doctorScheduleId",
+          "version",
+          "patientName",
+          "doctorName",
+          "specialtyName",
+          "initialDiagnosis",
+          "clinicalConclusion",
+          "clinicalNotes",
+          "treatmentPlan",
+          "appointmentDate",
+          "createdAt",
+          "updatedAt",
+          "completedAt",
+          "lockedAt",
+          "status",
+          "conclusionType",
+          "totalPrice"
+        ],
+        "properties": {
+          "medicalRecordId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "appointmentId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "patientId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "doctorId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "doctorScheduleId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "patientName": {
+            "type": "string",
+            "nullable": true
+          },
+          "doctorName": {
+            "type": "string",
+            "nullable": true
+          },
+          "specialtyName": {
+            "type": "string",
+            "nullable": true
+          },
+          "initialDiagnosis": {
+            "type": "string",
+            "nullable": true
+          },
+          "clinicalConclusion": {
+            "type": "string",
+            "nullable": true
+          },
+          "clinicalNotes": {
+            "type": "string",
+            "nullable": true
+          },
+          "treatmentPlan": {
+            "type": "string",
+            "nullable": true
+          },
+          "appointmentDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "nullable": true,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$",
+            "example": "2026-12-07T09:00:00",
+            "description": "Local date/time without timezone."
+          },
+          "updatedAt": {
+            "type": "string",
+            "nullable": true,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$",
+            "example": "2026-12-07T09:00:00",
+            "description": "Local date/time without timezone."
+          },
+          "completedAt": {
+            "type": "string",
+            "nullable": true,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$",
+            "example": "2026-12-07T09:00:00",
+            "description": "Local date/time without timezone."
+          },
+          "lockedAt": {
+            "type": "string",
+            "nullable": true,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$",
+            "example": "2026-12-07T09:00:00",
+            "description": "Local date/time without timezone."
+          },
+          "status": {
+            "$ref": "#/components/schemas/MedicalRecordStatus"
+          },
+          "conclusionType": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "COMPLETED",
+              "ADMISSION_REQUIRED"
+            ]
+          },
+          "totalPrice": {
+            "type": "number",
+            "nullable": true,
+            "example": 150000
+          }
+        }
+      },
+      "CreateMedicalRecordRequest": {
+        "type": "object",
+        "required": [
+          "initialDiagnosis"
+        ],
+        "properties": {
+          "initialDiagnosis": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Must not be blank",
+            "example": "Headache"
+          },
+          "clinicalNotes": {
+            "type": "string",
+            "nullable": true
+          },
+          "treatmentPlan": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "UpdateMedicalRecordRequest": {
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "example": 0
+          },
+          "initialDiagnosis": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true
+          },
+          "clinicalConclusion": {
+            "type": "string",
+            "nullable": true
+          },
+          "conclusionType": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "COMPLETED",
+              "ADMISSION_REQUIRED"
+            ]
+          },
+          "clinicalNotes": {
+            "type": "string",
+            "nullable": true
+          },
+          "treatmentPlan": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      }
+    }
+  }
+}
