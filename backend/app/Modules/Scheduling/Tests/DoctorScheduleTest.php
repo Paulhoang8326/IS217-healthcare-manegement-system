@@ -47,6 +47,36 @@ class DoctorScheduleTest extends PersonOneModuleTestCase
         $this->getJson('/api/doctor-schedules', $this->auth('TECHNICIAN'))->assertForbidden();
     }
 
+    public function test_jwt_then_argument_resolution_then_method_authorization(): void
+    {
+        $url = '/api/doctor-schedules';
+        $wrongRole = $this->auth('TECHNICIAN');
+        $json = ['CONTENT_TYPE' => 'application/json'];
+        $syntaxError = '{';
+        $bodyError = 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd';
+
+        $this->call('POST', $url, [], [], [], $json, $syntaxError)
+            ->assertUnauthorized()->assertContent('Missing Authorization Bearer token');
+        $this->call('POST', $url, [], [], [], $json + ['HTTP_AUTHORIZATION' => 'Bearer invalid'], $syntaxError)
+            ->assertUnauthorized()->assertContent('Invalid or expired token');
+        $this->call('POST', $url, [], [], [], $json + ['HTTP_AUTHORIZATION' => $wrongRole['Authorization']], $syntaxError)
+            ->assertBadRequest()->assertContent($bodyError);
+        $this->postJson($url, $this->payload(['doctorId' => 'invalid']), $wrongRole)
+            ->assertBadRequest()->assertContent($bodyError);
+        $this->postJson($url, $this->payload(['doctorId' => null]), $wrongRole)
+            ->assertBadRequest()->assertExactJson(['doctorId' => 'Bác sĩ không được để trống']);
+        $this->getJson($url.'?date=not-a-date', $wrongRole)
+            ->assertStatus(500)->assertSee("Method parameter 'date'", false);
+        $this->getJson($url.'/not-a-long', $wrongRole)
+            ->assertStatus(500)->assertSee("Method parameter 'id'", false);
+        $this->putJson($url.'/not-a-long', $this->payload(['doctorId' => null]), $wrongRole)
+            ->assertStatus(500)->assertSee("Method parameter 'id'", false);
+        $this->postJson($url, $this->payload(), $wrongRole)
+            ->assertForbidden()->assertContent('You do not have permission to perform this action');
+        $this->assertDatabaseCount('doctor_schedule', 0);
+        $this->postJson($url, $this->payload(), $this->auth())->assertCreated();
+    }
+
     public function test_validation_and_parse_errors_keep_java_messages(): void
     {
         $this->postJson('/api/doctor-schedules', $this->payload(['doctorId' => null]), $this->auth())
