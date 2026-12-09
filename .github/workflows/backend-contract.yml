@@ -1,0 +1,84 @@
+name: Backend contract snapshots
+
+on:
+  push:
+    paths:
+      - 'backend/**'
+      - 'contract-tests/**'
+      - '.github/scripts/check-contract-snapshots.mjs'
+      - '.github/workflows/backend-contract.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'contract-tests/**'
+      - '.github/scripts/check-contract-snapshots.mjs'
+      - '.github/workflows/backend-contract.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: contract-tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: contract-tests/package-lock.json
+      - name: Install contract dependencies
+        id: npm
+        run: npm ci --ignore-scripts
+      - name: Prepare Laravel and synthetic fixture
+        id: fixture
+        run: |
+          node scripts/fixtures.mjs prepare
+          docker compose --env-file .runtime/compose.env up -d --wait --wait-timeout 120 mysql
+          docker compose --env-file .runtime/compose.env build php
+          docker compose --env-file .runtime/compose.env run --rm --no-deps php composer install --no-interaction --prefer-dist --no-progress --no-scripts
+          docker compose --env-file .runtime/compose.env run --rm --no-deps php php artisan migrate --force --no-interaction
+          node scripts/fixtures.mjs seed local
+          docker compose --env-file .runtime/compose.env up -d php
+      - name: Check Laravel readiness
+        id: readiness
+        run: node scripts/readiness.mjs local
+      - name: Compare PHP with pinned Java HTTP snapshots
+        id: newman
+        run: node ../.github/scripts/check-contract-snapshots.mjs "$RUNNER_TEMP/contract-snapshots.json"
+      - name: Test contract framework
+        id: framework
+        if: ${{ !cancelled() && steps.npm.outcome == 'success' }}
+        run: node scripts/test-report.mjs
+      - name: Summarize contract checks
+        if: always()
+        run: |
+          {
+            echo '## PHP regression against recorded Java snapshots'
+            echo '- Contract framework: ${{ steps.framework.outcome }}'
+            echo '- Schema and fixture: ${{ steps.fixture.outcome }}'
+            echo '- HTTP readiness: ${{ steps.readiness.outcome }}'
+            echo '- Newman and snapshot comparison: ${{ steps.newman.outcome }}'
+            echo '- Java/Oracle live comparison: run separately using the contract-tests runbook.'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload contract summaries
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-contract-summaries
+          path: |
+            contract-tests/reports/framework-tests.json
+            ${{ runner.temp }}/contract-snapshots.json
+          if-no-files-found: ignore
+      - name: Stop isolated services
+        if: always() && steps.fixture.outcome != 'skipped'
+        run: |
+          if test -f .runtime/compose.env; then
+            docker compose --env-file .runtime/compose.env down --volumes
+          fi
