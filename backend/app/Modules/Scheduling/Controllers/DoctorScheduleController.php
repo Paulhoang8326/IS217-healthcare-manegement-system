@@ -31,7 +31,9 @@ class DoctorScheduleController
     public function getAll(Request $request): JsonResponse
     {
         return response()->json($this->doctorScheduleService->getAll(
-            SpringParameters::queryDate($request, 'date'), SpringParameters::queryDate($request, 'startDate'), SpringParameters::queryDate($request, 'endDate'),
+            SpringParameters::queryDate($request, 'date', requestParam: true),
+            SpringParameters::queryDate($request, 'startDate', requestParam: true),
+            SpringParameters::queryDate($request, 'endDate', requestParam: true),
             SpringParameters::queryLong($request, 'doctorId'), SpringParameters::queryLong($request, 'roomId'),
         ));
     }

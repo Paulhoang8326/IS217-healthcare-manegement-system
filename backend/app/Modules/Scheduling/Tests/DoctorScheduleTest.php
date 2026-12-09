@@ -9,6 +9,7 @@ use App\Modules\Scheduling\Repositories\DoctorScheduleRepository;
 use App\Shared\Exceptions\OptimisticLockException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Tests\Shared\PersonOneModuleTestCase;
 
 class DoctorScheduleTest extends PersonOneModuleTestCase
@@ -54,6 +55,31 @@ class DoctorScheduleTest extends PersonOneModuleTestCase
             ->assertStatus(400)->assertContent('Invalid request body. Please check JSON syntax and date format yyyy-MM-dd');
         $this->postJson('/api/doctor-schedules', $this->payload(['maxCapacity' => 100000]), $this->auth())
             ->assertStatus(400)->assertExactJson(['maxCapacity' => 'Sức chứa tối đa không được vượt quá 99999']);
+    }
+
+    public function test_list_keeps_java_request_param_annotation_on_invalid_dates(): void
+    {
+        foreach (['date', 'startDate', 'endDate'] as $field) {
+            $this->getJson('/api/doctor-schedules?'.$field.'=not-a-date', $this->auth())
+                ->assertInternalServerError()
+                ->assertContent("An unexpected error occurred: Method parameter '$field': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [not-a-date]");
+        }
+    }
+
+    public function test_schedule_reads_keep_stored_fractional_seconds(): void
+    {
+        $id = $this->schedule()->doctor_schedule_id;
+        DB::table('doctor_schedule')->where('doctor_schedule_id', $id)->update([
+            'created_at' => '2026-11-17 09:00:30.123456',
+            'updated_at' => '2026-11-17 10:00:30.100000',
+        ]);
+
+        $this->getJson('/api/doctor-schedules/'.$id, $this->auth())
+            ->assertOk()->assertJsonPath('createdAt', '2026-11-17T09:00:30.123456')
+            ->assertJsonPath('updatedAt', '2026-11-17T10:00:30.1');
+        $this->getJson('/api/doctor-schedules?doctorId='.$this->doctor->doctor_id, $this->auth())
+            ->assertOk()->assertJsonPath('0.createdAt', '2026-11-17T09:00:30.123456')
+            ->assertJsonPath('0.updatedAt', '2026-11-17T10:00:30.1');
     }
 
     public function test_duplicate_doctor_and_room_messages_are_preserved(): void

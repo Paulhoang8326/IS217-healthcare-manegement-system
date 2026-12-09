@@ -78,7 +78,7 @@ final class SpringParameters
         return (int) (($negative ? '-' : '').$ascii);
     }
 
-    public static function queryDate(Request $request, string $name): ?string
+    public static function queryDate(Request $request, string $name, bool $requestParam = false): ?string
     {
         $value = self::queryValue($request, $name);
         if ($value === null || $value === '') {
@@ -100,7 +100,8 @@ final class SpringParameters
                 return $formattedYear.sprintf('-%02d-%02d', $month, $day);
             }
         }
-        throw self::mismatch($name, 'java.time.LocalDate', 'Failed to convert from type [java.lang.String] to type [@org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value ['.$value.']');
+        $annotations = ($requestParam ? '@org.springframework.web.bind.annotation.RequestParam ' : '').'@org.springframework.format.annotation.DateTimeFormat';
+        throw self::mismatch($name, 'java.time.LocalDate', 'Failed to convert from type [java.lang.String] to type ['.$annotations.' java.time.LocalDate] for value ['.$value.']');
     }
 
     public static function queryEnum(Request $request, string $name, string $javaType, array $values): ?string
