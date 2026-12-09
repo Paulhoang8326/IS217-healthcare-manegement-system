@@ -20,12 +20,12 @@ class OptimisticLockTest extends TestCase
         parent::setUp();
         $this->beforeApplicationDestroyed(function (): void {
             foreach (self::entities() as [$table]) {
-                DB::statement("DROP TABLE IF EXISTS $table");
+                DB::statement("DROP TEMPORARY TABLE IF EXISTS $table");
             }
         });
 
         foreach (self::entities() as [$table, $key, $field]) {
-            DB::statement("CREATE TABLE $table ($key INTEGER PRIMARY KEY, $field TEXT, created_at TEXT, updated_at TEXT, version_number BIGINT NOT NULL DEFAULT 0)");
+            DB::statement("CREATE TEMPORARY TABLE $table ($key INTEGER PRIMARY KEY, $field TEXT, created_at TEXT, updated_at TEXT, version_number BIGINT NOT NULL DEFAULT 0)");
             DB::table($table)->insert([
                 [$key => 1, $field => 'original', 'created_at' => '2026-11-15 08:00:00'],
                 [$key => 2, $field => 'other', 'created_at' => '2026-11-15 08:00:00'],
