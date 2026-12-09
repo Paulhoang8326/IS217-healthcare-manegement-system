@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { baseline, environmentValues, hash, loopbackOrigin, readJson, root, runtime, writeJson } from '../../contract-tests/scripts/common.mjs';
-import { captureResponse, compareRuns } from '../../contract-tests/scripts/snapshot.mjs';
+import { captureResponse, compareRuns, meaningfulHeaders, normalize } from '../../contract-tests/scripts/snapshot.mjs';
 import { projectResponse } from '../../contract-tests/scripts/volatile.mjs';
 
 const newman = createRequire(path.join(root, 'package.json'))('newman');
@@ -21,6 +22,25 @@ const report = {
   pass: false,
   collections: [],
 };
+
+function mismatchDetails(id, expected, actual, policy) {
+  const java = expected.cases.find(item => item.id === id).response;
+  const php = actual.cases.find(item => item.id === id).response;
+  const details = { id, javaStatus: java.status, phpStatus: php.status };
+
+  try {
+    const rules = policy.cases[id] ?? [];
+    const { status: javaStatus, headers: javaHeaders, ...javaPayload } = normalize(java, rules, expected.aliases);
+    const { status: phpStatus, headers: phpHeaders, ...phpPayload } = normalize(php, rules, actual.aliases);
+    details.headers = meaningfulHeaders.filter(header => javaHeaders[header] !== phpHeaders[header]);
+    details.payloadDiffers = !isDeepStrictEqual(javaPayload, phpPayload);
+  } catch {
+    details.normalizationFailed = true;
+    details.headers = meaningfulHeaders.filter(header => java.headers[header] !== php.headers[header]);
+  }
+
+  return details;
+}
 
 try {
   const environment = readJson(path.join(root, 'env/local.json'));
@@ -106,6 +126,7 @@ try {
       const comparison = compareRuns(snapshot, local, policy);
       result.mismatches = comparison.differences.length;
       result.mismatchedCases = comparison.differences.map(({ id }) => id);
+      result.mismatchDetails = result.mismatchedCases.map(id => mismatchDetails(id, snapshot, local, policy));
       result.pass = comparison.pass && result.assertions === snapshot.metadata.assertions;
     } catch {
       // Reports contain counts and pinned provenance only. Errors can embed HTTP payloads or secrets.
