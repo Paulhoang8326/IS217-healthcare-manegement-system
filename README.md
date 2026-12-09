@@ -100,6 +100,7 @@ dừng tại lệnh đó và đọc lỗi trước khi tiếp tục.
 cd contract-tests
 npm.cmd ci --ignore-scripts
 node scripts/fixtures.mjs prepare
+New-Item -ItemType Directory -Force ../backend/vendor | Out-Null
 $compose = @('-p', 'healthcare-contract18-clean-ci-local', '--env-file', '.runtime/compose.env')
 docker compose @compose up -d --wait --wait-timeout 120 mysql
 docker compose @compose build php

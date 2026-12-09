@@ -40,6 +40,7 @@ jobs:
         id: fixture
         run: |
           node scripts/fixtures.mjs prepare
+          mkdir -p ../backend/vendor
           docker compose --env-file .runtime/compose.env up -d --wait --wait-timeout 120 mysql
           docker compose --env-file .runtime/compose.env build php
           docker compose --env-file .runtime/compose.env run --rm --no-deps php composer install --no-interaction --prefer-dist --no-progress --no-scripts
