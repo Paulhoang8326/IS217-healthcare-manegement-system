@@ -5,6 +5,7 @@ namespace App\Modules\Staff\Controllers;
 use App\Modules\Staff\Requests\PharmacistRequest;
 use App\Modules\Staff\Services\PharmacistService;
 use App\Shared\Auth\CurrentUser;
+use App\Shared\Http\Middleware\RoleMiddleware;
 use App\Shared\Http\Requests\SpringParameters;
 use App\Shared\Support\SpringPage;
 use Illuminate\Http\JsonResponse;
@@ -13,16 +14,23 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PharmacistController
 {
-    public function __construct(private PharmacistService $service) {}
+    public function __construct(
+        private PharmacistService $service,
+        private RoleMiddleware $roles,
+    ) {}
 
-    public function getAllPharmacists(Request $request): JsonResponse
+    public function getAllPharmacists(Request $request): Response
     {
-        return response()->json($this->service->getAll(SpringPage::fromRequest($request)));
+        $page = SpringPage::fromRequest($request);
+
+        return $this->roles->handle($request, fn () => response()->json($this->service->getAll($page)), 'ADMIN');
     }
 
-    public function getPharmacistById(string $id): JsonResponse
+    public function getPharmacistById(Request $request, string $id): Response
     {
-        return response()->json($this->service->getById(SpringParameters::pathLong($id, 'id')));
+        $profileId = SpringParameters::pathLong($id, 'id');
+
+        return $this->roles->handle($request, fn () => response()->json($this->service->getById($profileId)), 'ADMIN');
     }
 
     public function getMe(Request $request): JsonResponse
@@ -30,25 +38,37 @@ class PharmacistController
         return response()->json($this->service->getMe(CurrentUser::fromRequest($request)?->email));
     }
 
-    public function updateMe(PharmacistRequest $request): JsonResponse
+    public function updateMe(PharmacistRequest $request): Response
     {
-        return response()->json($this->service->updateMe(CurrentUser::fromRequest($request)?->email, $request->validated()));
+        $email = CurrentUser::fromRequest($request)?->email;
+        $body = $request->validated();
+
+        return $this->roles->handle($request, fn () => response()->json($this->service->updateMe($email, $body)), 'PHARMACIST');
     }
 
-    public function createPharmacist(PharmacistRequest $request): JsonResponse
+    public function createPharmacist(PharmacistRequest $request): Response
     {
-        return response()->json($this->service->create($request->validated()), 201);
+        $body = $request->validated();
+
+        return $this->roles->handle($request, fn () => response()->json($this->service->create($body), 201), 'ADMIN');
     }
 
-    public function updatePharmacist(string $id, PharmacistRequest $request): JsonResponse
+    public function updatePharmacist(Request $request, string $id): Response
     {
-        return response()->json($this->service->update(SpringParameters::pathLong($id, 'id'), $request->validated()));
+        $profileId = SpringParameters::pathLong($id, 'id');
+        $body = app(PharmacistRequest::class)->validated();
+
+        return $this->roles->handle($request, fn () => response()->json($this->service->update($profileId, $body)), 'ADMIN');
     }
 
-    public function deletePharmacist(string $id): Response
+    public function deletePharmacist(Request $request, string $id): Response
     {
-        $this->service->delete(SpringParameters::pathLong($id, 'id'));
+        $profileId = SpringParameters::pathLong($id, 'id');
 
-        return response()->noContent();
+        return $this->roles->handle($request, function () use ($profileId): Response {
+            $this->service->delete($profileId);
+
+            return response()->noContent();
+        }, 'ADMIN');
     }
 }

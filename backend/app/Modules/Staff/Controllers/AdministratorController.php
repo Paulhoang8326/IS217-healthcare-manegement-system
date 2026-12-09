@@ -5,6 +5,7 @@ namespace App\Modules\Staff\Controllers;
 use App\Modules\Staff\Requests\AdministratorRequest;
 use App\Modules\Staff\Services\AdministratorService;
 use App\Shared\Auth\CurrentUser;
+use App\Shared\Http\Middleware\RoleMiddleware;
 use App\Shared\Http\Requests\SpringParameters;
 use App\Shared\Support\SpringPage;
 use Illuminate\Http\JsonResponse;
@@ -13,16 +14,23 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AdministratorController
 {
-    public function __construct(private AdministratorService $service) {}
+    public function __construct(
+        private AdministratorService $service,
+        private RoleMiddleware $roles,
+    ) {}
 
-    public function getAll(Request $request): JsonResponse
+    public function getAll(Request $request): Response
     {
-        return response()->json($this->service->getAll(SpringPage::fromRequest($request)));
+        $page = SpringPage::fromRequest($request);
+
+        return $this->roles->handle($request, fn () => response()->json($this->service->getAll($page)), 'ADMIN');
     }
 
-    public function getById(string $adminId): JsonResponse
+    public function getById(Request $request, string $adminId): Response
     {
-        return response()->json($this->service->getById(SpringParameters::pathLong($adminId, 'adminId')));
+        $profileId = SpringParameters::pathLong($adminId, 'adminId');
+
+        return $this->roles->handle($request, fn () => response()->json($this->service->getById($profileId)), 'ADMIN');
     }
 
     public function getMe(Request $request): JsonResponse
@@ -30,25 +38,37 @@ class AdministratorController
         return response()->json($this->service->getMe(CurrentUser::fromRequest($request)?->email));
     }
 
-    public function updateMe(AdministratorRequest $request): JsonResponse
+    public function updateMe(AdministratorRequest $request): Response
     {
-        return response()->json($this->service->updateMe(CurrentUser::fromRequest($request)?->email, $request->validated()));
+        $email = CurrentUser::fromRequest($request)?->email;
+        $body = $request->validated();
+
+        return $this->roles->handle($request, fn () => response()->json($this->service->updateMe($email, $body)), 'ADMIN');
     }
 
-    public function create(AdministratorRequest $request): JsonResponse
+    public function create(AdministratorRequest $request): Response
     {
-        return response()->json($this->service->create($request->validated()), 201);
+        $body = $request->validated();
+
+        return $this->roles->handle($request, fn () => response()->json($this->service->create($body), 201), 'ADMIN');
     }
 
-    public function update(string $adminId, AdministratorRequest $request): JsonResponse
+    public function update(Request $request, string $adminId): Response
     {
-        return response()->json($this->service->update(SpringParameters::pathLong($adminId, 'adminId'), $request->validated()));
+        $profileId = SpringParameters::pathLong($adminId, 'adminId');
+        $body = app(AdministratorRequest::class)->validated();
+
+        return $this->roles->handle($request, fn () => response()->json($this->service->update($profileId, $body)), 'ADMIN');
     }
 
-    public function delete(string $adminId): Response
+    public function delete(Request $request, string $adminId): Response
     {
-        $this->service->delete(SpringParameters::pathLong($adminId, 'adminId'));
+        $profileId = SpringParameters::pathLong($adminId, 'adminId');
 
-        return response()->noContent();
+        return $this->roles->handle($request, function () use ($profileId): Response {
+            $this->service->delete($profileId);
+
+            return response()->noContent();
+        }, 'ADMIN');
     }
 }
