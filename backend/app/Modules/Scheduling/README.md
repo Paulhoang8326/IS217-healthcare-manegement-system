@@ -58,8 +58,9 @@ roomId roomCode branchId branchName scheduleDate shift shiftStartTime shiftEndTi
 maxCapacity currentBookingCount lastQueueNumber note createdAt updatedAt
 ```
 
-Body không bọc ApiResponse. Field null vẫn có mặt. JavaDate trả ngày `yyyy-MM-dd`, datetime
-`yyyy-MM-ddTHH:mm:ss`, không timezone/microseconds. Giờ ca: MORNING `07:00`–`11:00`,
+Body không bọc ApiResponse. Field null vẫn có mặt. `scheduleDate` có dạng `yyyy-MM-dd`.
+`createdAt` và `updatedAt` có dạng `yyyy-MM-ddTHH:mm:ss` và giữ phần giây lẻ đã lưu nếu có,
+bỏ các chữ số 0 cuối theo Jackson. Timestamp không có timezone. Giờ ca: MORNING `07:00`–`11:00`,
 AFTERNOON `13:00`–`17:00`. Cột `version_number` không được thêm vào response.
 
 Validation DTO trả 400 JSON map field/message. JSON, enum hoặc kiểu body sai trả 400 text
