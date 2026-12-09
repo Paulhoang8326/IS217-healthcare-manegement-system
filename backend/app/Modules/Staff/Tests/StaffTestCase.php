@@ -5,13 +5,13 @@ namespace App\Modules\Staff\Tests;
 use App\Models\Account;
 use App\Models\Role;
 use App\Shared\Auth\JwtServiceImpl;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseMigrations;
 use RuntimeException;
 use Tests\TestCase;
 
 abstract class StaffTestCase extends TestCase
 {
-    use RefreshDatabase;
+    use DatabaseMigrations;
 
     protected const CONSTRAINT = 'Request violates database constraints. Please check unique fields, enum values and data types';
 
