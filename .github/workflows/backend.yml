@@ -4,9 +4,11 @@ on:
   push:
     paths:
       - 'backend/**'
+      - '.github/workflows/backend.yml'
   pull_request:
     paths:
       - 'backend/**'
+      - '.github/workflows/backend.yml'
 
 permissions:
   contents: read
@@ -14,6 +16,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     services:
       mysql:
         image: mysql:8.0
@@ -34,6 +37,8 @@ jobs:
         working-directory: backend
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -41,10 +46,20 @@ jobs:
           coverage: none
           tools: composer:v2
       - run: cp .env.example .env
-      - run: composer install --no-interaction --prefer-dist --no-progress
-      - run: vendor/bin/pint --test
-      - run: vendor/bin/phpstan analyse --no-progress
-      - run: php artisan test
+      - name: Install PHP dependencies
+        id: composer
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Check formatting with Pint
+        id: pint
+        run: vendor/bin/pint --test
+      - name: Analyze PHP with PHPStan
+        id: phpstan
+        if: ${{ !cancelled() && steps.composer.outcome == 'success' }}
+        run: vendor/bin/phpstan analyse --no-progress
+      - name: Run full PHP suite on MySQL
+        id: phpunit
+        if: ${{ !cancelled() && steps.composer.outcome == 'success' }}
+        run: php artisan test
         env:
           DB_CONNECTION: mysql
           DB_HOST: 127.0.0.1
@@ -52,7 +67,10 @@ jobs:
           DB_DATABASE: healthcare_test
           DB_USERNAME: healthcare
           DB_PASSWORD: ci_only
+          DB_URL: ''
       - name: Check HTTP concurrency
+        id: http
+        if: ${{ !cancelled() && steps.phpunit.outcome == 'success' }}
         env:
           APP_NAME: Healthcare
           APP_ENV: testing
@@ -114,3 +132,14 @@ jobs:
             fi
           done
           php app/Modules/Appointment/Tests/http-concurrency.php --base-url=http://127.0.0.1:8000 --secondary-base-url=http://127.0.0.1:8001 --iterations=3
+      - name: Summarize backend checks
+        if: always()
+        run: |
+          {
+            echo '## PHP checks'
+            echo '- PHP dependencies: ${{ steps.composer.outcome }}'
+            echo '- Pint: ${{ steps.pint.outcome }}'
+            echo '- PHPStan: ${{ steps.phpstan.outcome }}'
+            echo '- Full PHP suite on MySQL: ${{ steps.phpunit.outcome }}'
+            echo '- HTTP concurrency: ${{ steps.http.outcome }}'
+          } >> "$GITHUB_STEP_SUMMARY"
