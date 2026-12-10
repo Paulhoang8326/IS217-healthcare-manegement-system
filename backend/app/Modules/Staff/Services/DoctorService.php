@@ -30,13 +30,16 @@ class DoctorService
         return $page->toArray($profiles->map(DoctorResponse::fromModel(...))->all(), $total);
     }
 
-    public function getById(int $id): array
+    public function getById(int $doctorId): array
     {
-        return DoctorResponse::fromModel($this->findOrThrow($id));
+        // QUIRK-NEW: Java calls save in findOrThrow, but getById's read-only transaction does not flush it.
+        // Baseline: contract-tests/evidence/runtime-findings.json, doctorReadOnlyPersistence.
+        return DoctorResponse::fromModel($this->findOrThrow($doctorId));
     }
 
     public function getMe(?string $email): array
     {
+        // Java's read-only /me lookup uses account.email and preserves the profile's active state.
         return DoctorResponse::fromModel($this->findByEmailOrThrow($email));
     }
 
@@ -60,31 +63,34 @@ class DoctorService
                 throw new DuplicateResourceException('Số CCCD đã tồn tại: '.$request['identityNum']);
             }
 
+            // Java create always resolves specialtyId, although the DTO has no NotNull constraint.
             $specialty = $this->findActiveSpecialtyOrThrow($request['specialtyId']);
             $doctor = new Doctor($this->attributes($request));
             $doctor->account()->associate($account);
             $doctor->specialty()->associate($specialty);
             $doctor->specialization = $specialty->specialty_name;
+            $doctor->is_active = 1;
 
             return DoctorResponse::fromModel($this->repository->save($doctor));
         });
     }
 
-    public function update(int $id, array $request): array
+    public function update(int $doctorId, array $request): array
     {
-        return DB::transaction(function () use ($id, $request): array {
-            $doctor = $this->findOrThrow($id);
+        return DB::transaction(function () use ($doctorId, $request): array {
+            $doctor = $this->findOrThrow($doctorId);
+            // Unlike updateMe, Java update always resolves specialtyId before duplicate checks.
             $specialty = $this->findActiveSpecialtyOrThrow($request['specialtyId']);
 
             // QUIRK-NEW: The duplicate query excludes the path ID, even if lookup fell back to account ID.
-            if ($this->repository->existsByLicenseNumAndDoctorIdNot($request['licenseNum'], $id)) {
+            if ($this->repository->existsByLicenseNumAndDoctorIdNot($request['licenseNum'], $doctorId)) {
                 throw new DuplicateResourceException('Số giấy phép hành nghề đã tồn tại: '.$request['licenseNum']);
             }
-            if ($request['identityNum'] !== null && $this->repository->existsByIdentityNumAndDoctorIdNot($request['identityNum'], $id)) {
+            if ($request['identityNum'] !== null && $this->repository->existsByIdentityNumAndDoctorIdNot($request['identityNum'], $doctorId)) {
                 throw new DuplicateResourceException('Số CCCD đã tồn tại: '.$request['identityNum']);
             }
 
-            $doctor->fill(array_filter($this->attributes($request), fn ($value) => $value !== null));
+            $this->updateEntityFromRequest($request, $doctor);
             $doctor->specialty()->associate($specialty);
             $doctor->specialization = $specialty->specialty_name;
 
@@ -102,23 +108,26 @@ class DoctorService
                 $doctor->specialization = $specialty->specialty_name;
             }
 
-            if (! Sepay::isBlank($request['licenseNum']) && $this->repository->existsByLicenseNumAndDoctorIdNot($request['licenseNum'], $doctor->doctor_id)) {
+            if ($request['licenseNum'] !== null && ! Sepay::isBlank($request['licenseNum'])
+                && $this->repository->existsByLicenseNumAndDoctorIdNot($request['licenseNum'], $doctor->doctor_id)) {
                 throw new DuplicateResourceException('Số giấy phép hành nghề đã tồn tại: '.$request['licenseNum']);
             }
-            if (! Sepay::isBlank($request['identityNum']) && $this->repository->existsByIdentityNumAndDoctorIdNot($request['identityNum'], $doctor->doctor_id)) {
+            if ($request['identityNum'] !== null && ! Sepay::isBlank($request['identityNum'])
+                && $this->repository->existsByIdentityNumAndDoctorIdNot($request['identityNum'], $doctor->doctor_id)) {
                 throw new DuplicateResourceException('Số CCCD đã tồn tại: '.$request['identityNum']);
             }
 
-            $doctor->fill(array_filter($this->attributes($request), fn ($value) => $value !== null));
+            $this->updateEntityFromRequest($request, $doctor);
 
             return DoctorResponse::fromModel($this->repository->save($doctor));
         });
     }
 
-    public function delete(int $id): void
+    public function delete(int $doctorId): void
     {
-        DB::transaction(function () use ($id): void {
-            $doctor = $this->findOrThrow($id);
+        DB::transaction(function () use ($doctorId): void {
+            $doctor = $this->findOrThrow($doctorId);
+            // Java deactivates the doctor profile independently of its linked account.
             $doctor->is_active = 0;
             $this->repository->save($doctor);
         });
@@ -129,7 +138,7 @@ class DoctorService
         $doctor = $this->repository->findById($id) ?? $this->repository->findByAccount_AccountId($id)
             ?? throw new ResourceNotFoundException('[SVC] Không tìm thấy bác sĩ với id: '.$id);
 
-        // QUIRK-NEW: getById reports active in its read-only transaction without persisting the change.
+        // QUIRK-NEW: Reactivate in memory: getById does not flush; update/delete save in their own transactions.
         if (! $doctor->isActive()) {
             $doctor->is_active = 1;
         }
@@ -151,6 +160,18 @@ class DoctorService
         }
 
         return $specialty;
+    }
+
+    private function updateEntityFromRequest(array $request, Doctor $doctor): void
+    {
+        // Match DoctorMapper: null fields are unchanged; only fullName/licenseNum also skip blank strings.
+        foreach ($this->attributes($request) as $attribute => $value) {
+            if ($value === null || (in_array($attribute, ['full_name', 'license_num'], true) && Sepay::isBlank($value))) {
+                continue;
+            }
+
+            $doctor->setAttribute($attribute, $value);
+        }
     }
 
     private function attributes(array $request): array

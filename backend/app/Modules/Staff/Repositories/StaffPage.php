@@ -6,7 +6,6 @@ use App\Shared\Support\SpringPage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
 use InvalidArgumentException;
 
 final class StaffPage
@@ -22,7 +21,7 @@ final class StaffPage
     public static function select(Builder $query, SpringPage $page, array $columns, array $textColumns): array
     {
         if ($page->getOffset() > 2147483647) {
-            throw new InvalidArgumentException('Page offset cannot exceed 2147483647');
+            throw new InvalidArgumentException('Page offset exceeds Integer.MAX_VALUE (2147483647)');
         }
 
         $table = $query->getModel()->getTable();
@@ -55,18 +54,10 @@ final class StaffPage
             $textColumns = [...$textColumns, 'specialty.specialty_code', 'specialty.specialty_name'];
         }
 
-        $aliases = $columns;
-        foreach ($columns as $property => $column) {
-            if (str_contains($property, '.')) {
-                $aliases[Str::camel(str_replace('.', '_', $property))] = $column;
-                $aliases[str_replace('.', '_', $property)] = $column;
-            }
-        }
-
         $joined = [];
         foreach ($page->getSort() as $order) {
-            $property = $order['property'];
-            $column = $aliases[$property] ?? throw new InvalidArgumentException("No property '$property' found for type '$profile'");
+            $property = self::propertyPath($order['property'], $columns, $profile);
+            $column = $columns[$property];
             $relation = explode('.', $column)[0];
             if (in_array($relation, ['account', 'role'], true) && ! isset($joined['account'])) {
                 $query->leftJoin('account', 'account.account_id', '=', $table.'.account_id');
@@ -91,5 +82,62 @@ final class StaffPage
         }
 
         return [$query->select($table.'.*')->offset($page->getOffset())->limit($page->getPageSize())->get(), $total];
+    }
+
+    /** @param array<string, string> $columns */
+    private static function propertyPath(string $property, array $columns, string $profile, string $path = ''): string
+    {
+        $parts = explode('.', str_replace('_', '.', $property), 2);
+        $name = lcfirst($parts[0]);
+        $tail = $parts[1] ?? null;
+        $prefix = $path === '' ? '' : $path.'.';
+        $children = [];
+        foreach (array_keys($columns) as $candidate) {
+            if (str_starts_with($candidate, $prefix)) {
+                $children[] = explode('.', substr($candidate, strlen($prefix)))[0];
+            }
+        }
+        $children = array_values(array_unique($children));
+
+        if (in_array($name, $children, true)) {
+            return $tail === null ? $prefix.$name : self::propertyPath($tail, $columns, $profile, $prefix.$name);
+        }
+
+        // Spring PropertyPath tries the longest matching camelCase prefix before traversing a relation.
+        usort($children, fn (string $a, string $b) => strlen($b) <=> strlen($a));
+        foreach ($children as $child) {
+            $suffix = substr($name, strlen($child));
+            if (str_starts_with($name, $child) && $suffix !== '' && ctype_upper($suffix[0])) {
+                return self::propertyPath($suffix.($tail === null ? '' : '.'.$tail), $columns, $profile, $prefix.$child);
+            }
+        }
+
+        // QUIRK-NEW: Doctor.isActive() exposes a bean property named active, but JPA cannot sort by it.
+        if ($profile === 'Doctor' && $name === 'active' && in_array($path, ['', 'specialty'], true)) {
+            throw new InvalidArgumentException("Could not resolve attribute 'active' of 'com.healthcare.backend.entity.Doctor'");
+        }
+
+        $segments = explode('.', $path);
+        $leaf = $segments[array_key_last($segments)];
+        $type = match (true) {
+            $path === '' => $profile,
+            in_array($leaf, ['account', 'role', 'specialty'], true) => ucfirst($leaf),
+            str_ends_with($leaf, 'Id') => 'Long',
+            $leaf === 'isActive' => 'Integer',
+            in_array($leaf, ['dateOfBirth', 'hireDate'], true) => 'LocalDate',
+            in_array($leaf, ['createdAt', 'updatedAt'], true) => 'LocalDateTime',
+            default => 'String',
+        };
+        $suggestions = array_values(array_filter($children, fn (string $child) => levenshtein($name, $child) <= 2));
+        sort($suggestions);
+        $message = "No property '$name' found for type '$type'";
+        if ($suggestions !== []) {
+            $message .= "; Did you mean '".implode("', '", $suggestions)."'";
+        }
+        if ($path !== '') {
+            $message .= '; Traversed path: '.$profile.'.'.$path;
+        }
+
+        throw new InvalidArgumentException($message);
     }
 }

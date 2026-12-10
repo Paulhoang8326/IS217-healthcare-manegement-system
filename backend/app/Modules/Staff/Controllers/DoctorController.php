@@ -23,34 +23,41 @@ class DoctorController
     {
         $page = SpringPage::fromRequest($request);
 
-        return $this->roles->handle($request, fn () => response()->json($this->service->getAll($page)), 'ADMIN', 'RECEPTIONIST');
+        return $this->roles->handle($request, fn () => response()->json($this->service->getAll($page)),
+            'hasAnyAuthority', 'ROLE_ADMIN', 'ROLE_RECEPTIONIST');
     }
 
     public function getById(Request $request, string $doctorId): Response
     {
         $profileId = SpringParameters::pathLong($doctorId, 'doctorId');
 
-        return $this->roles->handle($request, fn () => response()->json($this->service->getById($profileId)), 'ADMIN', 'RECEPTIONIST');
+        return $this->roles->handle($request, fn () => response()->json($this->service->getById($profileId)),
+            'hasAnyAuthority', 'ROLE_ADMIN', 'ROLE_RECEPTIONIST');
     }
 
     public function getMe(Request $request): JsonResponse
     {
-        return response()->json($this->service->getMe(CurrentUser::fromRequest($request)?->email));
+        $userPrincipal = CurrentUser::fromRequest($request);
+
+        return response()->json($this->service->getMe($userPrincipal?->email));
     }
 
     public function updateMe(DoctorRequest $request): Response
     {
-        $email = CurrentUser::fromRequest($request)?->email;
+        $userPrincipal = CurrentUser::fromRequest($request);
+        $email = $userPrincipal?->email;
         $body = $request->validated();
 
-        return $this->roles->handle($request, fn () => response()->json($this->service->updateMe($email, $body)), 'DOCTOR');
+        return $this->roles->handle($request, fn () => response()->json($this->service->updateMe($email, $body)),
+            'hasAuthority', 'ROLE_DOCTOR');
     }
 
     public function create(DoctorRequest $request): Response
     {
         $body = $request->validated();
 
-        return $this->roles->handle($request, fn () => response()->json($this->service->create($body), 201), 'ADMIN');
+        return $this->roles->handle($request, fn () => response()->json($this->service->create($body), 201),
+            'hasAuthority', 'ROLE_ADMIN');
     }
 
     public function update(Request $request, string $doctorId): Response
@@ -58,7 +65,8 @@ class DoctorController
         $profileId = SpringParameters::pathLong($doctorId, 'doctorId');
         $body = app(DoctorRequest::class)->validated();
 
-        return $this->roles->handle($request, fn () => response()->json($this->service->update($profileId, $body)), 'ADMIN');
+        return $this->roles->handle($request, fn () => response()->json($this->service->update($profileId, $body)),
+            'hasAuthority', 'ROLE_ADMIN');
     }
 
     public function delete(Request $request, string $doctorId): Response
@@ -69,6 +77,6 @@ class DoctorController
             $this->service->delete($profileId);
 
             return response()->noContent();
-        }, 'ADMIN');
+        }, 'hasAuthority', 'ROLE_ADMIN');
     }
 }
