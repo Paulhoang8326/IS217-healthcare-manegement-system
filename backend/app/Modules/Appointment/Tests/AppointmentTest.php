@@ -134,10 +134,17 @@ class AppointmentTest extends PersonOneModuleTestCase
         $data = $this->createBooking();
         Carbon::setTestNow(Carbon::parse('2026-11-17 09:11:00'));
         $url = '/api/appointments/'.$data['appointmentId'].'/confirm-payment-manual';
+        $receptionist = $this->auth('RECEPTIONIST');
         $this->postJson($url, ['receiptNumber' => 'R1'], $this->auth('DOCTOR'))->assertForbidden();
-        $this->postJson($url, ['receiptNumber' => 'R1', 'note' => 'collected'], $this->auth('RECEPTIONIST'))
-            ->assertOk()->assertJsonPath('status', 'CONFIRMED')->assertJsonPath('paymentStatus', 'PAID');
+        $this->postJson($url, ['receiptNumber' => '  '], $receptionist)
+            ->assertBadRequest()->assertExactJson(['receiptNumber' => 'Receipt number is required']);
+        $this->assertDatabaseCount('payment_transaction', 0);
+
+        $this->postJson($url, ['receiptNumber' => 'R1', 'note' => 'collected', 'receivedAmount' => 1], $receptionist)
+            ->assertOk()->assertJsonPath('status', 'CONFIRMED')->assertJsonPath('paymentStatus', 'PAID')
+            ->assertJsonPath('receivedPaymentAmount', 150000);
         $transaction = PaymentTransaction::first();
+        $this->assertSame('R1', $transaction->receipt_number);
         $this->assertSame('manual', $transaction->content);
         $this->assertSame('Manual payment confirmed by receptionist: collected', $transaction->description);
     }
@@ -162,11 +169,18 @@ class AppointmentTest extends PersonOneModuleTestCase
         $data = $this->createBooking();
         $body = $this->webhook($data);
         $this->postJson('/api/appointments/sepay/webhook', $body)->assertStatus(400)->assertContent('Invalid SePay webhook secret');
+        $this->postJson('/api/appointments/sepay/webhook', $body, [
+            'X-Secret-Key' => 'wrong', 'Authorization' => 'Apikey webhook-test-secret',
+        ])->assertBadRequest()->assertContent('Invalid SePay webhook secret');
         $headers = ['X-Secret-Key' => 'webhook-test-secret'];
         $this->postJson('/api/appointments/sepay/webhook', array_replace($body, ['transferType' => 'out']), $headers)
             ->assertStatus(400)->assertContent('Only incoming transfers can confirm appointments');
         $this->postJson('/api/appointments/sepay/webhook', array_replace($body, ['transferAmount' => 100]), $headers)
-            ->assertStatus(400)->assertContent('Transfer amount does not match expected appointment amount: 150000.00');
+            ->assertStatus(400)->assertContent('Transfer amount does not match expected appointment amount: 150000');
+        $this->postJson('/api/appointments/sepay/webhook', array_replace($body, ['accountNumber' => 'wrong', 'transferAmount' => null]), $headers)
+            ->assertBadRequest()->assertContent('Webhook account number does not match configured SePay account');
+        $this->postJson('/api/appointments/sepay/webhook', array_replace($body, ['transferAmount' => null]), $headers)
+            ->assertBadRequest()->assertContent('Webhook transfer amount must be greater than zero');
         $this->postJson('/api/appointments/sepay/webhook', array_replace($body, ['id' => 'bad']), $headers)
             ->assertStatus(400)->assertContent('Invalid request body. Please check JSON syntax and date format yyyy-MM-dd');
         $this->assertSame(0, PaymentTransaction::count());
@@ -181,6 +195,19 @@ class AppointmentTest extends PersonOneModuleTestCase
         $this->postJson('/api/appointments/sepay/webhook', $body, ['X-Secret-Key' => 'webhook-test-secret'])
             ->assertStatus(400)->assertContent('Appointment payment reservation has expired');
         $this->assertSame(0, PaymentTransaction::count());
+    }
+
+    public function test_sepay_confirms_dk_from_the_code_field(): void
+    {
+        $data = $this->createBooking();
+        $body = $this->webhook($data, ['content' => 'bank memo', 'code' => 'dk'.$data['appointmentId']]);
+        $response = $this->postJson('/api/appointments/sepay/webhook', $body, [
+            'X-Secret-Key' => 'webhook-test-secret', 'Authorization' => 'Apikey wrong',
+        ]);
+        $response->assertOk()->assertExactJson([
+            'success' => true, 'appointmentId' => $data['appointmentId'], 'appointmentCode' => $data['appointmentCode'],
+        ]);
+        $this->assertDatabaseCount('payment_transaction', 1);
     }
 
     public function test_check_in_and_start_keep_state_transitions_and_reject_paid_cancellation(): void
@@ -242,16 +269,16 @@ class AppointmentTest extends PersonOneModuleTestCase
 
             public function confirmMedicalRecordPaymentFromSepayWebhook(array $request, ?string $secret): array
             {
-                $this->calls[] = ['MR', $secret];
+                $this->calls[] = ['MR', $request, $secret];
 
                 return ['medicalRecordId' => 12, 'requestCode' => 'MR-12'];
             }
 
             public function confirmPrescriptionPaymentFromSepayWebhook(array $request, ?string $secret): array
             {
-                $this->calls[] = ['PR', $secret];
+                $this->calls[] = ['PR', $request, $secret];
 
-                return ['prescriptionId' => 7, 'requestCode' => 'PR-7'];
+                return ['prescriptionId' => $request['code'] === 'PR-18' ? null : 7, 'requestCode' => 'PR-7'];
             }
         };
         $this->app->instance('App\\Modules\\Payment\\Services\\PaymentRecordService', $service);
@@ -260,7 +287,20 @@ class AppointmentTest extends PersonOneModuleTestCase
             ->assertOk()->assertExactJson(['success' => true, 'medicalRecordId' => 12, 'requestCode' => 'MR-12']);
         $this->postJson('/api/appointments/sepay/webhook', ['content' => 'PR-7', 'description' => 'MR-12'], $headers)
             ->assertOk()->assertExactJson(['success' => true, 'prescriptionId' => 7, 'requestCode' => 'PR-7']);
-        $this->assertSame([['MR', 'webhook-test-secret'], ['PR', 'webhook-test-secret']], $service->calls);
+        $this->postJson('/api/appointments/sepay/webhook', [
+            'content' => 'bank memo', 'description' => 'MR-12', 'code' => 'PR-7', 'transferAmount' => 17, 'unused' => true,
+        ], $headers)->assertOk()->assertExactJson(['success' => true, 'medicalRecordId' => 12, 'requestCode' => 'MR-12']);
+        $this->postJson('/api/appointments/sepay/webhook', ['code' => 'PR-18'], $headers)
+            ->assertOk()->assertExactJson(['success' => true, 'prescriptionId' => 0, 'requestCode' => 'PR-7']);
+
+        $this->assertSame(['MR', 'PR', 'MR', 'PR'], array_column($service->calls, 0));
+        $this->assertSame(array_fill(0, 4, 'webhook-test-secret'), array_column($service->calls, 2));
+        $forwarded = $service->calls[2][1];
+        $this->assertSame('bank memo', $forwarded['content']);
+        $this->assertSame('MR-12', $forwarded['description']);
+        $this->assertSame('PR-7', $forwarded['code']);
+        $this->assertSame(17, $forwarded['transferAmount']);
+        $this->assertArrayNotHasKey('unused', $forwarded);
     }
 
     public function test_invalid_path_and_status_keep_java_conversion_errors(): void
