@@ -133,6 +133,9 @@ class DoctorScheduleTest extends PersonOneModuleTestCase
         $file = $this->spreadsheet([['Doctor', 'Room', 'Date', 'Shift']]);
         $this->post('/api/doctor-schedules/import', ['file' => $file], $this->auth())
             ->assertCreated()->assertExactJson(['createdCount' => 0, 'schedules' => []]);
+        $file = UploadedFile::fake()->createWithContent('corrupt.xlsx', 'not an Excel file');
+        $this->post('/api/doctor-schedules/import', ['file' => $file], $this->auth())
+            ->assertBadRequest()->assertContent("Lỗi khi đọc file Excel: Can't open workbook - unsupported file type: UNKNOWN");
     }
 
     public function test_excel_import_keeps_zero_capacity_quirk_and_rolls_back_on_database_check(): void
@@ -169,16 +172,19 @@ class DoctorScheduleTest extends PersonOneModuleTestCase
 
     public function test_excel_date_uses_java_smart_month_end_resolution(): void
     {
+        $this->doctor->update(['full_name' => 'Contract Doctor']);
+        $this->room->update(['room_code' => 'CT18-ROOM']);
         $repository = $this->createMock(DoctorScheduleRepository::class);
         $repository->method('saveAndFlush')->willReturnCallback(function (DoctorSchedule $schedule) {
-            $this->assertSame('2028-02-29', $schedule->getAttribute('schedule_date')->format('Y-m-d'));
+            $this->assertSame('2032-02-29', $schedule->getAttribute('schedule_date')->format('Y-m-d'));
             $this->assertSame(0, $schedule->max_capacity);
 
             return $schedule;
         });
         $this->app->instance(DoctorScheduleRepository::class, $repository);
-        $file = $this->spreadsheet([['Doctor', 'Room', 'Date', 'Shift'], ['Doctor One', 'TEST-ROOM', '31/02/2028', 'morning']]);
+        $path = dirname(__DIR__, 5).'/contract-tests/fixtures/import19/smart-date.xlsx';
+        $file = new UploadedFile($path, 'smart-date.xlsx', null, null, true);
         $this->post('/api/doctor-schedules/import', ['file' => $file], $this->auth())
-            ->assertCreated()->assertJsonPath('createdCount', 1)->assertJsonPath('schedules.0.scheduleDate', '2028-02-29');
+            ->assertCreated()->assertJsonPath('createdCount', 1)->assertJsonPath('schedules.0.scheduleDate', '2032-02-29');
     }
 }

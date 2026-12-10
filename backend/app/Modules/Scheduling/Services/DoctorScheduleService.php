@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\DB;
 use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Reader\Exception as ReaderException;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use Throwable;
 
@@ -99,7 +100,13 @@ class DoctorScheduleService
             $saved = [];
             $workbook = null;
             try {
-                $workbook = IOFactory::load($file->getPathname());
+                $filename = $file->getPathname();
+                try {
+                    $reader = IOFactory::createReaderForFile($filename, [IOFactory::READER_XLSX, IOFactory::READER_XLS]);
+                } catch (ReaderException $e) {
+                    throw new BusinessException("Lỗi khi đọc file Excel: Can't open workbook - unsupported file type: UNKNOWN", previous: $e);
+                }
+                $workbook = $reader->load($filename);
                 $sheet = $workbook->getSheet(0);
                 for ($row = 2; $row <= $sheet->getHighestRow(); $row++) {
                     $doctorName = $this->getCellValueAsString($sheet->getCell('A'.$row));
@@ -161,7 +168,7 @@ class DoctorScheduleService
         if ($cell->getDataType() === DataType::TYPE_NUMERIC && Date::isDateTime($cell)) {
             return Date::excelToDateTimeObject($cell->getValue())->format('Y-m-d');
         }
-        if ($cell->getDataType() !== DataType::TYPE_STRING) {
+        if (! in_array($cell->getDataType(), [DataType::TYPE_STRING, DataType::TYPE_INLINE], true)) {
             return null;
         }
         $text = trim((string) $cell->getValue(), "\x00..\x20");
