@@ -30,8 +30,15 @@ class AccountantApiTest extends StaffTestCase
         $this->putJson('/api/accountants/'.$id, ['fullName' => 'New name', 'phone' => null] + $body, $admin)
             ->assertOk()->assertJsonPath('fullName', 'New name')->assertJsonPath('phone', '001');
         $this->deleteJson('/api/accountants/'.$id, [], $admin)->assertNoContent();
-        $this->getJson('/api/accountants?size=1&sort=fullName,desc&sort=accountantId,asc', $admin)->assertOk()
-            ->assertJsonPath('content.0.isActive', 0)->assertJsonPath('totalElements', 1);
+        $otherProfile = Accountant::create([
+            'account_id' => $other->account_id, 'full_name' => 'ZZZ Active', 'identity_num' => 'OTHER',
+        ]);
+        $list = '/api/accountants?size=1&sort=fullName,desc&sort=accountantId,asc';
+        $this->getJson($list, $admin)->assertOk()
+            ->assertJsonPath('content.0.accountantId', $otherProfile->accountant_id)
+            ->assertJsonPath('totalElements', 2)->assertJsonPath('totalPages', 2);
+        $this->getJson($list.'&page=1', $admin)->assertOk()
+            ->assertJsonPath('content.0.accountantId', $id)->assertJsonPath('content.0.isActive', 0);
         $this->getJson('/api/accountants/me', $self)->assertOk()->assertJsonPath('isActive', 0);
     }
 

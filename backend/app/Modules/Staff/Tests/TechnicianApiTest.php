@@ -26,8 +26,16 @@ class TechnicianApiTest extends StaffTestCase
         $this->putJson('/api/technicians/'.$id, ['fullName' => 'New name', 'phone' => null] + $body, $admin)
             ->assertOk()->assertJsonPath('fullName', 'New name')->assertJsonPath('phone', '001');
         $this->deleteJson('/api/technicians/'.$id, [], $admin)->assertNoContent();
-        $this->getJson('/api/technicians?size=1&sort=fullName,desc&sort=technicianId,asc', $admin)->assertOk()
-            ->assertJsonPath('content.0.isActive', 0)->assertJsonPath('totalElements', 1);
+        $otherProfile = Technician::create([
+            'account_id' => $other->account_id, 'full_name' => 'ZZZ Active', 'identity_num' => 'OTHER',
+            'license_num' => 'OTHER-LIC',
+        ]);
+        $list = '/api/technicians?size=1&sort=fullName,desc&sort=technicianId,asc';
+        $this->getJson($list, $admin)->assertOk()
+            ->assertJsonPath('content.0.technicianId', $otherProfile->technician_id)
+            ->assertJsonPath('totalElements', 2)->assertJsonPath('totalPages', 2);
+        $this->getJson($list.'&page=1', $admin)->assertOk()
+            ->assertJsonPath('content.0.technicianId', $id)->assertJsonPath('content.0.isActive', 0);
         $this->getJson('/api/technicians/me', $self)->assertOk()->assertJsonPath('isActive', 0);
     }
 
