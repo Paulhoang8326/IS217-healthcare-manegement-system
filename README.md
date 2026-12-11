@@ -3,7 +3,7 @@
 ## Cấu trúc
 
 - `backend/`: Laravel API, module trong `app/Modules/`, hạ tầng trong `app/Shared/`.
-- `frontend/`: sẽ bổ sung ở giai đoạn frontend.
+- `frontend/`: React + Vite + TypeScript frontend (Tailwind CSS, Axios, React Router).
 - `contract-tests/`: sẽ bổ sung khung Newman riêng.
 
 ## Chạy backend
@@ -64,6 +64,19 @@ docker compose --env-file backend/.env exec mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_
 
 Kết nối `mysql` luôn đặt `READ COMMITTED` (`isolation_level` trong `config/database.php`),
 không phụ thuộc cấu hình server.
+
+## Chạy frontend
+
+Cần Node.js 20 trở lên và backend Laravel chạy ở `http://localhost:8000`.
+
+```sh
+cd frontend
+npm ci
+cp .env.example .env
+npm run dev
+```
+
+Mở `http://localhost:5173` trên trình duyệt. Biến `VITE_API_URL` trong `frontend/.env` mặc định trỏ tới `http://localhost:8000`.
 
 ## Kiểm tra
 
