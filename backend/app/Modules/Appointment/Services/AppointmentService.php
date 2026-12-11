@@ -365,8 +365,10 @@ class AppointmentService
         if ($request['transferAmount'] === null) {
             throw new BusinessException('Transfer amount is required');
         }
-        if (BigDecimal::of($payment->getAttribute('total_price'))->compareTo($request['transferAmount']) !== 0) {
-            throw new BusinessException('Transfer amount does not match expected appointment amount: '.$payment->total_price);
+        $expectedAmount = BigDecimal::of($payment->getAttribute('total_price'));
+        if ($expectedAmount->compareTo($request['transferAmount']) !== 0) {
+            // QUIRK-NEW: Oracle NUMBER returns the value without MySQL DECIMAL padding in this message.
+            throw new BusinessException('Transfer amount does not match expected appointment amount: '.$expectedAmount->strippedOfTrailingZeros());
         }
         $this->validateScheduleNotExpired($schedule);
         $appointment->status = AppointmentStatus::CONFIRMED->value;
