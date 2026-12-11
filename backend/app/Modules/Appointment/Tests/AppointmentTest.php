@@ -111,6 +111,20 @@ class AppointmentTest extends PersonOneModuleTestCase
             ->assertStatus(400)->assertContent('Appointment is already cancelled');
     }
 
+    public function test_payment_arguments_are_resolved_before_method_authorization(): void
+    {
+        $wrongRole = $this->auth('DOCTOR');
+        $this->postJson('/api/appointments/walk-in', [], $wrongRole)->assertBadRequest();
+
+        $url = '/api/appointments/1/confirm-payment-manual';
+        $this->postJson($url, ['receiptNumber' => ''], $wrongRole)
+            ->assertBadRequest()->assertExactJson(['receiptNumber' => 'Receipt number is required']);
+        $this->postJson('/api/appointments/not-a-long/confirm-payment-manual', [], $wrongRole)
+            ->assertStatus(500)->assertSee("Method parameter 'id'", false);
+        $this->postJson($url, ['receiptNumber' => 'R1'], $wrongRole)->assertForbidden();
+        $this->assertDatabaseCount('appointment', 0);
+    }
+
     public function test_walk_in_payment_requires_receptionist_and_exact_amount(): void
     {
         $schedule = $this->schedule();

@@ -8,23 +8,30 @@ use App\Modules\Appointment\Requests\CreateAppointmentRequest;
 use App\Modules\Appointment\Requests\CreateWalkInAppointmentRequest;
 use App\Modules\Appointment\Requests\SepayWebhookRequest;
 use App\Modules\Appointment\Services\AppointmentService;
+use App\Shared\Http\Middleware\RoleMiddleware;
 use App\Shared\Http\Requests\SpringParameters;
 use App\Shared\Support\Sepay;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class AppointmentController
 {
-    public function __construct(private AppointmentService $appointmentService) {}
+    public function __construct(
+        private AppointmentService $appointmentService,
+        private RoleMiddleware $roles,
+    ) {}
 
     public function create(CreateAppointmentRequest $request): JsonResponse
     {
         return response()->json($this->appointmentService->create($request->validated()), 201);
     }
 
-    public function createWalkInPaidAppointment(CreateWalkInAppointmentRequest $request): JsonResponse
+    public function createWalkInPaidAppointment(CreateWalkInAppointmentRequest $request): Response
     {
-        return response()->json($this->appointmentService->createWalkInPaidAppointment($request->validated()), 201);
+        return $this->roles->handle($request, fn () => response()->json(
+            $this->appointmentService->createWalkInPaidAppointment($request->validated()), 201,
+        ), 'RECEPTIONIST');
     }
 
     public function getById(string $id): JsonResponse
@@ -56,9 +63,14 @@ class AppointmentController
         return response()->json($this->appointmentService->cancel(SpringParameters::pathLong($id)));
     }
 
-    public function confirmManualPayment(string $id, ConfirmManualPaymentRequest $request): JsonResponse
+    public function confirmManualPayment(Request $request, string $id): Response
     {
-        return response()->json($this->appointmentService->confirmManualPayment(SpringParameters::pathLong($id), $request->validated()));
+        $appointmentId = SpringParameters::pathLong($id);
+        $body = app(ConfirmManualPaymentRequest::class)->validated();
+
+        return $this->roles->handle($request, fn () => response()->json(
+            $this->appointmentService->confirmManualPayment($appointmentId, $body),
+        ), 'RECEPTIONIST');
     }
 
     public function handleSepayWebhook(SepayWebhookRequest $request): JsonResponse

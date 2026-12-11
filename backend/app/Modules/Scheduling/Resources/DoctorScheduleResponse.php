@@ -4,6 +4,7 @@ namespace App\Modules\Scheduling\Resources;
 
 use App\Models\DoctorSchedule;
 use App\Shared\Support\JavaDate;
+use DateTimeInterface;
 
 final class DoctorScheduleResponse
 {
@@ -32,8 +33,20 @@ final class DoctorScheduleResponse
             'currentBookingCount' => $schedule->current_booking_count,
             'lastQueueNumber' => $schedule->last_queue_number,
             'note' => $schedule->note,
-            'createdAt' => JavaDate::localDateTime($schedule->getAttribute('created_at')),
-            'updatedAt' => JavaDate::localDateTime($schedule->getAttribute('updated_at')),
+            'createdAt' => self::timestamp($schedule->getAttribute('created_at')),
+            'updatedAt' => self::timestamp($schedule->getAttribute('updated_at')),
         ];
+    }
+
+    private static function timestamp(?DateTimeInterface $value): ?string
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        // Jackson includes the stored fraction and omits its trailing zeroes.
+        $fraction = rtrim($value->format('u'), '0');
+
+        return JavaDate::localDateTime($value).($fraction === '' ? '' : '.'.$fraction);
     }
 }

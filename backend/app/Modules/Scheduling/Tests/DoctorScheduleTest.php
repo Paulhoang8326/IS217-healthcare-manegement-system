@@ -9,6 +9,7 @@ use App\Modules\Scheduling\Repositories\DoctorScheduleRepository;
 use App\Shared\Exceptions\OptimisticLockException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Tests\Shared\PersonOneModuleTestCase;
 
 class DoctorScheduleTest extends PersonOneModuleTestCase
@@ -46,6 +47,36 @@ class DoctorScheduleTest extends PersonOneModuleTestCase
         $this->getJson('/api/doctor-schedules', $this->auth('TECHNICIAN'))->assertForbidden();
     }
 
+    public function test_jwt_then_argument_resolution_then_method_authorization(): void
+    {
+        $url = '/api/doctor-schedules';
+        $wrongRole = $this->auth('TECHNICIAN');
+        $json = ['CONTENT_TYPE' => 'application/json'];
+        $syntaxError = '{';
+        $bodyError = 'Invalid request body. Please check JSON syntax and date format yyyy-MM-dd';
+
+        $this->call('POST', $url, [], [], [], $json, $syntaxError)
+            ->assertUnauthorized()->assertContent('Missing Authorization Bearer token');
+        $this->call('POST', $url, [], [], [], $json + ['HTTP_AUTHORIZATION' => 'Bearer invalid'], $syntaxError)
+            ->assertUnauthorized()->assertContent('Invalid or expired token');
+        $this->call('POST', $url, [], [], [], $json + ['HTTP_AUTHORIZATION' => $wrongRole['Authorization']], $syntaxError)
+            ->assertBadRequest()->assertContent($bodyError);
+        $this->postJson($url, $this->payload(['doctorId' => 'invalid']), $wrongRole)
+            ->assertBadRequest()->assertContent($bodyError);
+        $this->postJson($url, $this->payload(['doctorId' => null]), $wrongRole)
+            ->assertBadRequest()->assertExactJson(['doctorId' => 'Bác sĩ không được để trống']);
+        $this->getJson($url.'?date=not-a-date', $wrongRole)
+            ->assertStatus(500)->assertSee("Method parameter 'date'", false);
+        $this->getJson($url.'/not-a-long', $wrongRole)
+            ->assertStatus(500)->assertSee("Method parameter 'id'", false);
+        $this->putJson($url.'/not-a-long', $this->payload(['doctorId' => null]), $wrongRole)
+            ->assertStatus(500)->assertSee("Method parameter 'id'", false);
+        $this->postJson($url, $this->payload(), $wrongRole)
+            ->assertForbidden()->assertContent('You do not have permission to perform this action');
+        $this->assertDatabaseCount('doctor_schedule', 0);
+        $this->postJson($url, $this->payload(), $this->auth())->assertCreated();
+    }
+
     public function test_validation_and_parse_errors_keep_java_messages(): void
     {
         $this->postJson('/api/doctor-schedules', $this->payload(['doctorId' => null]), $this->auth())
@@ -54,6 +85,31 @@ class DoctorScheduleTest extends PersonOneModuleTestCase
             ->assertStatus(400)->assertContent('Invalid request body. Please check JSON syntax and date format yyyy-MM-dd');
         $this->postJson('/api/doctor-schedules', $this->payload(['maxCapacity' => 100000]), $this->auth())
             ->assertStatus(400)->assertExactJson(['maxCapacity' => 'Sức chứa tối đa không được vượt quá 99999']);
+    }
+
+    public function test_list_keeps_java_request_param_annotation_on_invalid_dates(): void
+    {
+        foreach (['date', 'startDate', 'endDate'] as $field) {
+            $this->getJson('/api/doctor-schedules?'.$field.'=not-a-date', $this->auth())
+                ->assertInternalServerError()
+                ->assertContent("An unexpected error occurred: Method parameter '$field': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [not-a-date]");
+        }
+    }
+
+    public function test_schedule_reads_keep_stored_fractional_seconds(): void
+    {
+        $id = $this->schedule()->doctor_schedule_id;
+        DB::table('doctor_schedule')->where('doctor_schedule_id', $id)->update([
+            'created_at' => '2026-11-17 09:00:30.123456',
+            'updated_at' => '2026-11-17 10:00:30.100000',
+        ]);
+
+        $this->getJson('/api/doctor-schedules/'.$id, $this->auth())
+            ->assertOk()->assertJsonPath('createdAt', '2026-11-17T09:00:30.123456')
+            ->assertJsonPath('updatedAt', '2026-11-17T10:00:30.1');
+        $this->getJson('/api/doctor-schedules?doctorId='.$this->doctor->doctor_id, $this->auth())
+            ->assertOk()->assertJsonPath('0.createdAt', '2026-11-17T09:00:30.123456')
+            ->assertJsonPath('0.updatedAt', '2026-11-17T10:00:30.1');
     }
 
     public function test_duplicate_doctor_and_room_messages_are_preserved(): void
