@@ -37,15 +37,12 @@ class DoctorController
 
     public function getMe(Request $request): JsonResponse
     {
-        $userPrincipal = CurrentUser::fromRequest($request);
-
-        return response()->json($this->service->getMe($userPrincipal?->email));
+        return response()->json($this->service->getMe(CurrentUser::fromRequest($request)?->email));
     }
 
     public function updateMe(DoctorRequest $request): Response
     {
-        $userPrincipal = CurrentUser::fromRequest($request);
-        $email = $userPrincipal?->email;
+        $email = CurrentUser::fromRequest($request)?->email;
         $body = $request->validated();
 
         return $this->roles->handle($request, fn () => response()->json($this->service->updateMe($email, $body)),

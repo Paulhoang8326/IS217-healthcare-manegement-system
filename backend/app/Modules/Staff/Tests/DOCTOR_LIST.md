@@ -1,7 +1,8 @@
 # GET /api/doctors — issue #31
 
-Phạm vi: hoàn thiện và kiểm thử endpoint danh sách trên module Staff đã merge ở
-`5cf0e1a` (PR #68). Chỉ sửa `backend/app/Modules/Staff/`; không commit/push/PR.
+Báo cáo lượt hoàn thiện GET list ban đầu trên module Staff đã merge ở `5cf0e1a` (PR #68).
+Phạm vi lượt đó chỉ `backend/app/Modules/Staff/`; không commit/push/PR. Kết quả cuối cho
+7 endpoint và phần sửa Shared 401 tiếp theo xem [DOCTOR_API.md](DOCTOR_API.md).
 
 ## Hợp đồng đã đối chiếu
 
@@ -21,7 +22,7 @@ Không thêm filter, validation body, transaction ghi hoặc thay đổi DTO/mod
 ## Thay đổi
 
 - Controller khai báo đúng `hasAnyAuthority`, `ROLE_ADMIN`, `ROLE_RECEPTIONIST` sau khi bind Pageable.
-- `StaffPage` resolve thuộc tính Java dạng dotted/underscore/camelCase và chữ đầu viết hoa;
+- `StaffPage` chỉ bật resolver mới cho Doctor: thuộc tính Java dạng dotted/underscore/camelCase và chữ đầu viết hoa;
   giữ JOIN, null order và ignorecase. Khớp lỗi property traversal, gợi ý tên thuộc tính và offset overflow.
 - `QUIRK-NEW` tại `StaffPage::propertyPath`: `active` là bean property từ `Doctor.isActive()` nhưng
   không phải persistent attribute để JPA sort. Java baseline thực tế trả 500
@@ -57,7 +58,11 @@ giới hạn 128 MB (PHPUnit dừng tại test Excel của Scheduling); chạy l
 HTTP server test cần `APP_MAINTENANCE_DRIVER=file`, locale `en` và các biến môi trường theo README;
 không sửa config ứng dụng để khắc phục cấu hình test thiếu biến.
 
-### Khác biệt Shared cần owner xử lý
+### Khác biệt Shared ở lượt kiểm tra ban đầu
+
+**Cập nhật 2026-12-10:** charset và byte của phản hồi 401 đã được sửa trong Shared JwtFilter
+theo yêu cầu xử lý tiếp. Kết quả mới cho cả 7 endpoint ở [DOCTOR_API.md](DOCTOR_API.md).
+Các số liệu và hai mismatch dưới đây là evidence lịch sử của lượt GET list ban đầu.
 
 `missing JWT` và `invalid JWT` cùng trả đúng 401 và message trên Java/PHP, nhưng charset khác nhau:
 
@@ -88,6 +93,6 @@ node backend/app/Modules/Staff/Tests/run-doctor-list-contract.cjs
 
 Runner lưu snapshot Java/PHP và report vào thư mục tạm, in đường dẫn ra stdout; có thể đặt
 `DOCTOR_LIST_REPORT_DIR` để chọn nơi lưu. Report không chứa token hay request Authorization.
-Exit code 1 khi assertion/transport thất bại hoặc có bất kỳ mismatch; hai charset mismatch
-đã ghi nhận cũng giữ exit code 1. Có thể import collection trực tiếp vào Postman/Newman và
+Exit code 1 khi assertion/transport thất bại hoặc có bất kỳ mismatch. Ở lượt ban đầu, hai charset
+mismatch đã ghi nhận cũng giữ exit code 1. Có thể import collection trực tiếp vào Postman/Newman và
 cung cấp `baseUrl`, `token_ADMIN`, `token_RECEPTIONIST`, cùng token các role trong collection.

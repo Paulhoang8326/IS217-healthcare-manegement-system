@@ -6,6 +6,7 @@ use App\Shared\Support\SpringPage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use InvalidArgumentException;
 
 final class StaffPage
@@ -20,11 +21,13 @@ final class StaffPage
      */
     public static function select(Builder $query, SpringPage $page, array $columns, array $textColumns): array
     {
+        $table = $query->getModel()->getTable();
         if ($page->getOffset() > 2147483647) {
-            throw new InvalidArgumentException('Page offset exceeds Integer.MAX_VALUE (2147483647)');
+            throw new InvalidArgumentException($table === 'doctor'
+                ? 'Page offset exceeds Integer.MAX_VALUE (2147483647)'
+                : 'Page offset cannot exceed 2147483647');
         }
 
-        $table = $query->getModel()->getTable();
         $profile = class_basename($query->getModel());
         $total = (clone $query)->count();
         $columns += [
@@ -54,10 +57,23 @@ final class StaffPage
             $textColumns = [...$textColumns, 'specialty.specialty_code', 'specialty.specialty_name'];
         }
 
+        // Keep the existing aliases for other Staff endpoints; issue #31 only changes Doctor sorting.
+        $aliases = $columns;
+        if ($table !== 'doctor') {
+            foreach ($columns as $property => $column) {
+                if (str_contains($property, '.')) {
+                    $aliases[Str::camel(str_replace('.', '_', $property))] = $column;
+                    $aliases[str_replace('.', '_', $property)] = $column;
+                }
+            }
+        }
+
         $joined = [];
         foreach ($page->getSort() as $order) {
-            $property = self::propertyPath($order['property'], $columns, $profile);
-            $column = $columns[$property];
+            $property = $table === 'doctor'
+                ? self::propertyPath($order['property'], $columns, $profile)
+                : $order['property'];
+            $column = $aliases[$property] ?? throw new InvalidArgumentException("No property '$property' found for type '$profile'");
             $relation = explode('.', $column)[0];
             if (in_array($relation, ['account', 'role'], true) && ! isset($joined['account'])) {
                 $query->leftJoin('account', 'account.account_id', '=', $table.'.account_id');

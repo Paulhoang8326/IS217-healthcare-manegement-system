@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const {createRequire} = require('node:module');
 const deps = createRequire(path.resolve(__dirname, '../../../../../contract-tests/package.json'));
 const newman = deps('newman');
+const {compareDoctorResponse} = require('./compare-doctor-contract.cjs');
 
 function origin(value) {
     const u = new URL(value);
@@ -13,10 +14,10 @@ function origin(value) {
         || u.username || u.password || u.pathname !== '/' || u.search || u.hash) throw Error('Use loopback test origins only');
     return u.origin;
 }
-function jwt(role, secret, email) {
+function jwt(role, secret, email, claims = {}) {
     const now = Math.floor(Date.now() / 1000);
     const input = Buffer.from(JSON.stringify({alg: 'HS256'})).toString('base64url') + '.'
-        + Buffer.from(JSON.stringify({sub: email, accountId: 993131, roleName: role, iat: now, exp: now + 3600})).toString('base64url');
+        + Buffer.from(JSON.stringify({sub: email, accountId: 993131, roleName: role, iat: now, exp: now + 3600, ...claims})).toString('base64url');
     return input + '.' + crypto.createHmac('sha256', crypto.createHash('sha256').update(secret).digest()).update(input).digest('base64url');
 }
 function collectionFor(f) {
@@ -41,6 +42,7 @@ function collectionFor(f) {
         items.push({name, request, event: [{listen: 'test', script: {type: 'text/javascript', exec: tests}}]});
     };
     const state = name => add(name, 'GET', '?size=2000&sort=doctorId,asc', 'ADMIN', 200);
+    add('JWT servlet charset and non-Latin characters', 'GET', '', 'badAccountId', 401);
     const ops = [
         ['list', 'GET', '', undefined, ['ADMIN', 'RECEPTIONIST'], 200],
         ['detail', 'GET', '/' + d.doctor_id, undefined, ['ADMIN', 'RECEPTIONIST'], 200],
@@ -121,26 +123,41 @@ function collectionFor(f) {
             'if(pm.response.code===204)pm.test("No content",()=>pm.expect(pm.response.text()).to.eql(""));',
         ]}}]};
 }
-async function run(collection, baseUrl, secret, email) {
+async function run(collection, baseUrl, secret, email, capturePath) {
     const environment = {values: [{key: 'baseUrl', value: baseUrl}, ...['ADMIN','ROLE_ADMIN','RECEPTIONIST','ROLE_RECEPTIONIST','DOCTOR','PATIENT','TECHNICIAN','PHARMACIST','ACCOUNTANT','NURSE'].map(role=>({key:'token_'+role,value:jwt(role,secret,role==='DOCTOR'?email:'actor-'+role+'@ct31.test')}))]};
+    environment.values.push({key: 'token_badAccountId', value: jwt('DOCTOR', secret, 'actor@ct31.test', {accountId: 'é€😀'})});
     const responses = {};
+    fs.writeFileSync(capturePath, '');
     const summary = await new Promise((resolve,reject)=>newman.run({collection,environment,reporters:[],timeoutRequest:20000},(error,result)=>error?reject(error):resolve(result))
-        .on('request',(error,args)=>{if(error)return;let body=args.response.stream.toString();try{body=JSON.parse(body);}catch{}responses[args.item.name]={status:args.response.code,contentType:args.response.headers.get('Content-Type'),body};}));
+        .on('request',(error,args)=>{if(error)return;let body=args.response.stream.toString();try{body=JSON.parse(body);}catch{}responses[args.item.name]={status:args.response.code,contentType:args.response.headers.get('Content-Type'),body,bodyBase64:args.response.stream.toString('base64')};fs.appendFileSync(capturePath,JSON.stringify({case:args.item.name,...responses[args.item.name]})+'\n');}));
     return {responses,requests:summary.run.stats.requests.total,assertions:summary.run.stats.assertions.total,failures:summary.run.failures.map(f=>({case:f.source?.name,error:f.error.message}))};
 }
 (async()=>{
     if (!process.env.DOCTOR_CONTRACT_FIXTURE || !process.env.DOCTOR_CONTRACT_JWT_SECRET) throw Error('Set DOCTOR_CONTRACT_FIXTURE and DOCTOR_CONTRACT_JWT_SECRET');
+    const policy=process.env.DOCTOR_CONTRACT_DB_ERROR_POLICY||'strict';
+    if(!['strict','doctor-data-too-long-v1'].includes(policy))throw Error('Unknown DB error comparison policy');
     const fixture=JSON.parse(fs.readFileSync(process.env.DOCTOR_CONTRACT_FIXTURE));
     const collection=collectionFor(fixture);
     const directory=process.env.DOCTOR_CONTRACT_REPORT_DIR||fs.mkdtempSync(path.join(os.tmpdir(),'doctor-contract-'));
     fs.mkdirSync(directory,{recursive:true});
     fs.writeFileSync(path.join(directory,'doctor.postman_collection.json'),JSON.stringify(collection,null,2)+'\n');
-    const java=await run(collection,origin(process.env.DOCTOR_CONTRACT_JAVA_URL||'http://127.0.0.1:18032'),process.env.DOCTOR_CONTRACT_JWT_SECRET,fixture.account.find(a=>a.account_id===fixture.doctor[0].account_id).email);
-    const php=await run(collection,origin(process.env.DOCTOR_CONTRACT_PHP_URL||'http://127.0.0.1:18033'),process.env.DOCTOR_CONTRACT_JWT_SECRET,fixture.account.find(a=>a.account_id===fixture.doctor[0].account_id).email);
-    const differences=[];let bodiesMatched=0;
-    for(const item of collection.item){const j=java.responses[item.name],p=php.responses[item.name];try{assert.ok(j&&p);assert.deepStrictEqual({status:p.status,body:p.body},{status:j.status,body:j.body});bodiesMatched++;}catch{}try{assert.ok(j&&p);assert.deepStrictEqual(p,j);}catch{differences.push({case:item.name,java:j,php:p});}}
-    const report={baseline:'b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8',java:{requests:java.requests,assertions:java.assertions,failures:java.failures},php:{requests:php.requests,assertions:php.assertions,failures:php.failures},total:collection.item.length,bodiesMatched,strictMatched:collection.item.length-differences.length,differences};
+    const java=await run(collection,origin(process.env.DOCTOR_CONTRACT_JAVA_URL||'http://127.0.0.1:18032'),process.env.DOCTOR_CONTRACT_JWT_SECRET,fixture.account.find(a=>a.account_id===fixture.doctor[0].account_id).email,path.join(directory,'java.events.jsonl'));
+    const php=await run(collection,origin(process.env.DOCTOR_CONTRACT_PHP_URL||'http://127.0.0.1:18033'),process.env.DOCTOR_CONTRACT_JWT_SECRET,fixture.account.find(a=>a.account_id===fixture.doctor[0].account_id).email,path.join(directory,'php.events.jsonl'));
+    const differences=[],equivalences=[],unresolvedDifferences=[];let bodiesMatched=0,statusesMatched=0,rawBytesMatched=0;
+    for(const item of collection.item){
+        const j=java.responses[item.name],p=php.responses[item.name];
+        if(j&&p&&j.status===p.status)statusesMatched++;
+        if(j&&p&&j.bodyBase64===p.bodyBase64)rawBytesMatched++;
+        try{assert.ok(j&&p);assert.deepStrictEqual({status:p.status,body:p.body},{status:j.status,body:j.body});bodiesMatched++;}catch{}
+        const comparison=compareDoctorResponse(item.request,j,p);
+        if(comparison.match==='strict')continue;
+        const difference={case:item.name,java:j,php:p};
+        differences.push(difference);
+        if(policy==='doctor-data-too-long-v1'&&comparison.match==='equivalent')equivalences.push({case:item.name,...comparison.evidence});
+        else unresolvedDifferences.push(difference);
+    }
+    const report={baseline:'b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8',comparisonPolicy:policy,java:{requests:java.requests,assertions:java.assertions,failures:java.failures},php:{requests:php.requests,assertions:php.assertions,failures:php.failures},total:collection.item.length,statusesMatched,bodiesMatched,rawBytesMatched,strictMatched:collection.item.length-differences.length,acceptedMatched:collection.item.length-unresolvedDifferences.length,equivalences,unresolvedDifferences,differences};
     for(const [name,value] of Object.entries({java:java.responses,php:php.responses,report}))fs.writeFileSync(path.join(directory,name+'.json'),JSON.stringify(value,null,2)+'\n');
-    console.log(JSON.stringify({...report,differences:differences.map(d=>({case:d.case,java:typeof d.java?.body==='string'?d.java.body:'JSON',php:typeof d.php?.body==='string'?d.php.body:'JSON'}))},null,2));
-    if(differences.length||java.failures.length||php.failures.length)process.exitCode=1;
+    console.log(JSON.stringify({...report,differences:differences.map(d=>d.case),unresolvedDifferences:unresolvedDifferences.map(d=>d.case)},null,2));
+    if(unresolvedDifferences.length||java.failures.length||php.failures.length)process.exitCode=1;
 })().catch(e=>{console.error(e.message);process.exitCode=1;});

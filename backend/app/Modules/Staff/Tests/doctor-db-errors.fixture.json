@@ -1,0 +1,99 @@
+{
+  "baseline": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+  "source": "live HTTP, previous unmodified raw run",
+  "records": [
+    {
+      "case": "create database length constraint",
+      "java": {
+        "status": 500,
+        "contentType": "text/plain;charset=UTF-8",
+        "body": "An unexpected error occurred: could not execute statement [ORA-12899: value too large for column \"STAFF31_LIST_20261210\".\"DOCTOR\".\"FULL_NAME\" (actual: 201, maximum: 200)\n\r\nhttps://docs.oracle.com/error-help/db/ora-12899/] [insert into doctor (account_id,address,date_of_birth,experience,full_name,gender,hire_date,identity_num,is_active,license_num,phone,qualification,specialization,specialty_id,doctor_id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,default)]"
+      },
+      "php": {
+        "status": 500,
+        "contentType": "text/plain;charset=UTF-8",
+        "body": "An unexpected error occurred: Data too long for column 'full_name' at row 1"
+      },
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctors",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_ADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fullName\":\"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\",\"licenseNum\":\"CT31-TOO-LONG\",\"specialtyId\":1,\"accountId\":29}"
+        }
+      }
+    },
+    {
+      "case": "update database length constraint",
+      "java": {
+        "status": 500,
+        "contentType": "text/plain;charset=UTF-8",
+        "body": "An unexpected error occurred: could not execute statement [ORA-12899: value too large for column \"STAFF31_LIST_20261210\".\"DOCTOR\".\"FULL_NAME\" (actual: 201, maximum: 200)\n\r\nhttps://docs.oracle.com/error-help/db/ora-12899/] [update doctor set account_id=?,address=?,date_of_birth=?,experience=?,full_name=?,gender=?,hire_date=?,identity_num=?,is_active=?,license_num=?,phone=?,qualification=?,specialization=?,specialty_id=? where doctor_id=?]"
+      },
+      "php": {
+        "status": 500,
+        "contentType": "text/plain;charset=UTF-8",
+        "body": "An unexpected error occurred: Data too long for column 'full_name' at row 1"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctors/1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_ADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fullName\":\"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\",\"licenseNum\":\"CT31-001\",\"specialtyId\":1}"
+        }
+      }
+    },
+    {
+      "case": "updateMe database length constraint",
+      "java": {
+        "status": 500,
+        "contentType": "text/plain;charset=UTF-8",
+        "body": "An unexpected error occurred: could not execute statement [ORA-12899: value too large for column \"STAFF31_LIST_20261210\".\"DOCTOR\".\"FULL_NAME\" (actual: 201, maximum: 200)\n\r\nhttps://docs.oracle.com/error-help/db/ora-12899/] [update doctor set account_id=?,address=?,date_of_birth=?,experience=?,full_name=?,gender=?,hire_date=?,identity_num=?,is_active=?,license_num=?,phone=?,qualification=?,specialization=?,specialty_id=? where doctor_id=?]"
+      },
+      "php": {
+        "status": 500,
+        "contentType": "text/plain;charset=UTF-8",
+        "body": "An unexpected error occurred: Data too long for column 'full_name' at row 1"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctors/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token_DOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fullName\":\"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\",\"licenseNum\":\"CT31-001\",\"specialtyId\":1}"
+        }
+      }
+    }
+  ]
+}
