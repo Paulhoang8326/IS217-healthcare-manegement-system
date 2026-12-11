@@ -6,13 +6,18 @@ use App\Enums\MedicalRecordStatus;
 use App\Modules\MedicalRecord\Requests\CreateMedicalRecordRequest;
 use App\Modules\MedicalRecord\Requests\UpdateMedicalRecordRequest;
 use App\Modules\MedicalRecord\Services\MedicalRecordService;
+use App\Shared\Http\Middleware\RoleMiddleware;
 use App\Shared\Http\Requests\SpringParameters;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class MedicalRecordController
 {
-    public function __construct(private MedicalRecordService $service) {}
+    public function __construct(
+        private MedicalRecordService $service,
+        private RoleMiddleware $roles,
+    ) {}
 
     public function createFromAppointment(string $appointmentId, CreateMedicalRecordRequest $request): JsonResponse
     {
@@ -34,9 +39,14 @@ class MedicalRecordController
             $doctorId, $status === null ? null : MedicalRecordStatus::from($status), SpringParameters::queryDate($request, 'date')));
     }
 
-    public function update(string $id, UpdateMedicalRecordRequest $request): JsonResponse
+    public function update(string $id, Request $request): Response
     {
-        return response()->json($this->service->update(SpringParameters::pathLong($id), $request->validated()));
+        // Spring binds the path ID before resolving and validating the request body.
+        $medicalRecordId = SpringParameters::pathLong($id);
+        $body = app(UpdateMedicalRecordRequest::class)->validated();
+
+        return $this->roles->handle($request, fn () => response()->json($this->service->update($medicalRecordId, $body)),
+            'hasAuthority', 'ROLE_DOCTOR');
     }
 
     public function complete(string $id): JsonResponse

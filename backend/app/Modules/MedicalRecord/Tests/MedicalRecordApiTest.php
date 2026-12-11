@@ -325,6 +325,28 @@ class MedicalRecordApiTest extends PersonOneModuleTestCase
             ->assertStatus(400)->assertContent('Invalid request body. Please check JSON syntax and date format yyyy-MM-dd');
     }
 
+    public function test_update_binds_id_and_validates_body_before_authorization(): void
+    {
+        $service = $this->createMock(MedicalRecordService::class);
+        $service->expects($this->never())->method('update');
+        $this->app->instance(MedicalRecordService::class, $service);
+
+        $url = '/api/medical-records/';
+        $headers = ['HTTP_AUTHORIZATION' => $this->auth('TECHNICIAN')['Authorization'], 'CONTENT_TYPE' => 'application/json'];
+
+        $this->call('PUT', $url.'not-a-long', [], [], [], ['CONTENT_TYPE' => 'application/json'], '{')
+            ->assertUnauthorized()->assertContent('Missing Authorization Bearer token');
+        $this->call('PUT', $url.'not-a-long', [], [], [], $headers, '{')
+            ->assertStatus(500)
+            ->assertContent("An unexpected error occurred: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"not-a-long\"");
+        $this->call('PUT', $url.'1', [], [], [], $headers, '{')
+            ->assertBadRequest()->assertContent('Invalid request body. Please check JSON syntax and date format yyyy-MM-dd');
+        $this->putJson($url.'1', ['version' => null], $this->auth('TECHNICIAN'))
+            ->assertBadRequest()->assertExactJson(['version' => 'Version must not be null']);
+        $this->putJson($url.'1', ['version' => 0], $this->auth('TECHNICIAN'))
+            ->assertForbidden()->assertContent('You do not have permission to perform this action');
+    }
+
     #[DataProvider('roleCases')]
     public function test_each_route_requires_token_and_preserves_role_matrix(string $role, bool $canRead, bool $canWrite): void
     {
