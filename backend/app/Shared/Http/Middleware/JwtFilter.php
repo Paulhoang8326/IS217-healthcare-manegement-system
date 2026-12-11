@@ -72,7 +72,9 @@ class JwtFilter
             .'; authorizationHeaderPresent='.($request->headers->has('Authorization') ? 'true' : 'false')
             .'; securityContextAuthentication=false';
 
-        return response($message, 401, ['Content-Type' => 'text/plain;charset=UTF-8']);
+        // QUIRK-NEW: Java SecurityConfig writes through the servlet's default ISO-8859-1 writer.
+        return response(mb_convert_encoding($message, 'ISO-8859-1', 'UTF-8'), 401,
+            ['Content-Type' => 'text/plain;charset=ISO-8859-1']);
     }
 
     private function normalizeToken(string $token): string
