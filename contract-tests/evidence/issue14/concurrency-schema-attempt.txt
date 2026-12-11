@@ -1,0 +1,1367 @@
+PHPUnit 12.5.43 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: /app/contract-tests/issue14/phpunit.xml
+
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                                 33 / 33 (100%)
+
+Time: 00:21.794, Memory: 75.50 MB
+
+There were 33 errors:
+
+1) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@last-slot #1 with data ('last-slot', 1)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+2) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@same-patient #1 with data ('same-patient', 1)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+3) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@duplicate-webhook #1 with data ('duplicate-webhook', 1)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+4) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@transaction-conflict #1 with data ('transaction-conflict', 1)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+5) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@payment-expiry #1 with data ('payment-expiry', 1)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+6) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@expiry-payment #1 with data ('expiry-payment', 1)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+7) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@payment-cancel #1 with data ('payment-cancel', 1)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+8) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@cancel-payment #1 with data ('cancel-payment', 1)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+9) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@update-booking #1 with data ('update-booking', 1)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+10) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@booking-update-stale #1 with data ('booking-update-stale', 1)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+11) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@rollback-booking #1 with data ('rollback-booking', 1)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+12) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@last-slot #2 with data ('last-slot', 2)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+13) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@same-patient #2 with data ('same-patient', 2)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+14) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@duplicate-webhook #2 with data ('duplicate-webhook', 2)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+15) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@transaction-conflict #2 with data ('transaction-conflict', 2)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+16) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@payment-expiry #2 with data ('payment-expiry', 2)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+17) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@expiry-payment #2 with data ('expiry-payment', 2)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+18) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@payment-cancel #2 with data ('payment-cancel', 2)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+19) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@cancel-payment #2 with data ('cancel-payment', 2)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+20) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@update-booking #2 with data ('update-booking', 2)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+21) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@booking-update-stale #2 with data ('booking-update-stale', 2)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+22) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@rollback-booking #2 with data ('rollback-booking', 2)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+23) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@last-slot #3 with data ('last-slot', 3)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+24) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@same-patient #3 with data ('same-patient', 3)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+25) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@duplicate-webhook #3 with data ('duplicate-webhook', 3)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+26) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@transaction-conflict #3 with data ('transaction-conflict', 3)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+27) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@payment-expiry #3 with data ('payment-expiry', 3)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+28) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@expiry-payment #3 with data ('expiry-payment', 3)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+29) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@payment-cancel #3 with data ('payment-cancel', 3)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+30) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@cancel-payment #3 with data ('cancel-payment', 3)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+31) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@update-booking #3 with data ('update-booking', 3)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+32) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@booking-update-stale #3 with data ('booking-update-stale', 3)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+33) Issue14ConcurrencyTest::test_committed_state_after_independent_process_races@rollback-booking #3 with data ('rollback-booking', 3)
+Illuminate\Database\QueryException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_test, SQL: insert into `specialty` (`is_active`, `specialty_code`, `specialty_name`, `created_at`) values (1, TEST, Test specialty, 2026-11-17 09:00:00))
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:864
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+Caused by
+PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'healthcare_test.specialty' doesn't exist
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:49
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:853
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:820
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/MySqlConnection.php:44
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MySqlProcessor.php:35
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4324
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2360
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1726
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1638
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1440
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1280
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1279
+/app/backend/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2925
+/app/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2941
+/app/backend/tests/Shared/PersonOneModuleTestCase.php:54
+
+ERRORS!
+Tests: 33, Assertions: 0, Errors: 33.
+

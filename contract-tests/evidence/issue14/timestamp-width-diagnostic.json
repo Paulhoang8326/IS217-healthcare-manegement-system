@@ -1,0 +1,59 @@
+{
+  "issue": 14,
+  "source": "two-independent-live-java-captures",
+  "checkedAt": "2026-12-11T15:56:49.531Z",
+  "normalizationChanged": false,
+  "notes": [
+    "Same pinned JVM/collection can serialize different fraction widths at independent instants because trailing zeros are omitted.",
+    "PHP/MySQL retain six decimal places; Java DTOs returned before refresh can carry seven digits on this host.",
+    "Strict mismatches remain failures; no generated digits or fabricated Oracle diagnostic are emitted to satisfy the comparator."
+  ],
+  "reports": [
+    {
+      "suite": "scheduling",
+      "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+      "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+      "beforeStartedAt": "2026-12-11T14:34:20.075Z",
+      "afterStartedAt": "2026-12-11T15:52:27.455Z",
+      "beforeCaptureSha256": "df47fdb176b9c6e4895910ecb85290eaec83c7c84c04d55e3f9eb4a76b5a3c52",
+      "afterCaptureSha256": "baf67db54d19c801923ee137549ae80cf3474d4bd0d8578c9f06cf4038516284",
+      "changes": [
+        {
+          "id": "SA19-150-update",
+          "field": "createdAt",
+          "before": "2026-12-11T14:34:28.751339",
+          "after": "2026-12-11T15:52:40.05294",
+          "beforeFractionDigits": 6,
+          "afterFractionDigits": 5
+        },
+        {
+          "id": "SA19-149-updated-read",
+          "field": "createdAt",
+          "before": "2026-12-11T14:34:28.751339",
+          "after": "2026-12-11T15:52:40.05294",
+          "beforeFractionDigits": 6,
+          "afterFractionDigits": 5
+        }
+      ]
+    },
+    {
+      "suite": "appointment",
+      "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+      "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+      "beforeStartedAt": "2026-12-11T14:35:06.495Z",
+      "afterStartedAt": "2026-12-11T15:53:35.819Z",
+      "beforeCaptureSha256": "8cb1d363c43858683088990b301d125536792f0678a847c97668200566307736",
+      "afterCaptureSha256": "ff98b91ee3cd7a14bebbfd901d3321745b6c16b4b7e6fc9b7cade934e8d0bf75",
+      "changes": [
+        {
+          "id": "SA19-157-start",
+          "field": "checkedInAt",
+          "before": "2026-12-11T14:35:21.8785",
+          "after": "2026-12-11T15:53:56.31142",
+          "beforeFractionDigits": 4,
+          "afterFractionDigits": 5
+        }
+      ]
+    }
+  ]
+}

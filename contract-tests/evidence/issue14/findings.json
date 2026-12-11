@@ -1,0 +1,1775 @@
+{
+  "issue": 14,
+  "count": 18,
+  "findings": [
+    {
+      "suite": "scheduling",
+      "id": "SA19-146-create",
+      "owner": "Shared date/parameter handling + #11/#12/#13",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "java": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "418e0"
+          },
+          "doctorId": {
+            "$number": "283e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-22",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": "CT19-created",
+          "createdAt": "2026-12-11T15:52:40.0529396",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "418e0",
+          "/doctorId": "283e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      },
+      "php": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "51e0"
+          },
+          "doctorId": {
+            "$number": "31e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "11e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "11e0"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "6e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-22",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": "CT19-created",
+          "createdAt": "2026-12-11T15:53:24.888654",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "51e0",
+          "/doctorId": "31e0",
+          "/specialtyId": "11e0",
+          "/roomId": "11e0",
+          "/branchId": "6e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "suite": "scheduling",
+      "id": "SA19-150-update",
+      "owner": "Shared date/parameter handling + #11/#12/#13",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits",
+        "/body/updatedAt/$now/fractionDigits"
+      ],
+      "java": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "418e0"
+          },
+          "doctorId": {
+            "$number": "283e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-22",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "6e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": null,
+          "createdAt": "2026-12-11T15:52:40.05294",
+          "updatedAt": "2026-12-11T15:52:40.2468029"
+        },
+        "numbers": {
+          "/doctorScheduleId": "418e0",
+          "/doctorId": "283e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "6e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      },
+      "php": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "51e0"
+          },
+          "doctorId": {
+            "$number": "31e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "11e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "11e0"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "6e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-22",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "6e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": null,
+          "createdAt": "2026-12-11T15:53:24.888654",
+          "updatedAt": "2026-12-11T15:53:25.127856"
+        },
+        "numbers": {
+          "/doctorScheduleId": "51e0",
+          "/doctorId": "31e0",
+          "/specialtyId": "11e0",
+          "/roomId": "11e0",
+          "/branchId": "6e0",
+          "/maxCapacity": "6e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "suite": "scheduling",
+      "id": "SA19-149-updated-read",
+      "owner": "Shared date/parameter handling + #11/#12/#13",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "java": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "418e0"
+          },
+          "doctorId": {
+            "$number": "283e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-22",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "6e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": null,
+          "createdAt": "2026-12-11T15:52:40.05294",
+          "updatedAt": "2026-12-11T15:52:40.246803"
+        },
+        "numbers": {
+          "/doctorScheduleId": "418e0",
+          "/doctorId": "283e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "6e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      },
+      "php": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "51e0"
+          },
+          "doctorId": {
+            "$number": "31e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "11e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "11e0"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "6e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-22",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "6e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": null,
+          "createdAt": "2026-12-11T15:53:24.888654",
+          "updatedAt": "2026-12-11T15:53:25.127856"
+        },
+        "numbers": {
+          "/doctorScheduleId": "51e0",
+          "/doctorId": "31e0",
+          "/specialtyId": "11e0",
+          "/roomId": "11e0",
+          "/branchId": "6e0",
+          "/maxCapacity": "6e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "suite": "scheduling",
+      "id": "SA19-146-today-inclusive",
+      "owner": "Shared date/parameter handling + #11/#12/#13",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "java": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "419e0"
+          },
+          "doctorId": {
+            "$number": "283e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2026-12-11",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": "CT19-today",
+          "createdAt": "2026-12-11T15:52:40.5255691",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "419e0",
+          "/doctorId": "283e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      },
+      "php": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "52e0"
+          },
+          "doctorId": {
+            "$number": "31e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "11e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "11e0"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "6e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2026-12-11",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": "CT19-today",
+          "createdAt": "2026-12-11T15:53:25.633695",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "52e0",
+          "/doctorId": "31e0",
+          "/specialtyId": "11e0",
+          "/roomId": "11e0",
+          "/branchId": "6e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "suite": "scheduling",
+      "id": "SA19-146-inactive-doctor-reactivates",
+      "owner": "Shared date/parameter handling + #11/#12/#13",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "java": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "42e1"
+          },
+          "doctorId": {
+            "$number": "284e0"
+          },
+          "doctorName": "Contract Inactive Doctor",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-24",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": null,
+          "createdAt": "2026-12-11T15:52:40.6789326",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "42e1",
+          "/doctorId": "284e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      },
+      "php": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "53e0"
+          },
+          "doctorId": {
+            "$number": "32e0"
+          },
+          "doctorName": "Contract Inactive Doctor",
+          "specialtyId": {
+            "$number": "11e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "11e0"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "6e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-24",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": null,
+          "createdAt": "2026-12-11T15:53:25.885617",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "53e0",
+          "/doctorId": "32e0",
+          "/specialtyId": "11e0",
+          "/roomId": "11e0",
+          "/branchId": "6e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "suite": "scheduling",
+      "id": "SA19-146-account-id-fallback",
+      "owner": "Shared date/parameter handling + #11/#12/#13",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "java": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "421e0"
+          },
+          "doctorId": {
+            "$number": "288e0"
+          },
+          "doctorName": "Contract account fallback",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-25",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": null,
+          "createdAt": "2026-12-11T15:52:40.8670766",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "421e0",
+          "/doctorId": "288e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      },
+      "php": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "54e0"
+          },
+          "doctorId": {
+            "$number": "36e0"
+          },
+          "doctorName": "Contract account fallback",
+          "specialtyId": {
+            "$number": "11e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "11e0"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "6e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-25",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": null,
+          "createdAt": "2026-12-11T15:53:26.360138",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "54e0",
+          "/doctorId": "36e0",
+          "/specialtyId": "11e0",
+          "/roomId": "11e0",
+          "/branchId": "6e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "suite": "scheduling",
+      "id": "SA19-150-update-account-id-fallback",
+      "owner": "Shared date/parameter handling + #11/#12/#13",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body/updatedAt/$now/fractionDigits"
+      ],
+      "java": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "421e0"
+          },
+          "doctorId": {
+            "$number": "288e0"
+          },
+          "doctorName": "Contract account fallback",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-25",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "45e0"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": "CT19-fallback-updated",
+          "createdAt": "2026-12-11T15:52:40.867077",
+          "updatedAt": "2026-12-11T15:52:41.0389342"
+        },
+        "numbers": {
+          "/doctorScheduleId": "421e0",
+          "/doctorId": "288e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "45e0",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      },
+      "php": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "54e0"
+          },
+          "doctorId": {
+            "$number": "36e0"
+          },
+          "doctorName": "Contract account fallback",
+          "specialtyId": {
+            "$number": "11e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "11e0"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "6e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-25",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "45e0"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": "CT19-fallback-updated",
+          "createdAt": "2026-12-11T15:53:26.360138",
+          "updatedAt": "2026-12-11T15:53:26.640031"
+        },
+        "numbers": {
+          "/doctorScheduleId": "54e0",
+          "/doctorId": "36e0",
+          "/specialtyId": "11e0",
+          "/roomId": "11e0",
+          "/branchId": "6e0",
+          "/maxCapacity": "45e0",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "suite": "scheduling",
+      "id": "SA19-147-import-iso-capacity-zero",
+      "owner": "Scheduling / #11",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "java": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\n\r\nhttps://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ=="
+      },
+      "php": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: SQLSTATE[HY000]: General error: 3819 Check constraint 'chk_schedule_capacity' is violated. (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_contract18, SQL: insert into `doctor_schedule` (`version_number`, `doctor_id`, `room_id`, `schedule_date`, `shift`, `max_capacity`, `current_booking_count`, `last_queue_number`, `note`, `created_at`) values (0, 31, 11, 2032-02-23 00:00:00.000000, MORNING, 0, 0, 0, ?, 2026-12-11 15:53:30.841086))",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBTUUxTVEFURVtIWTAwMF06IEdlbmVyYWwgZXJyb3I6IDM4MTkgQ2hlY2sgY29uc3RyYWludCAnY2hrX3NjaGVkdWxlX2NhcGFjaXR5JyBpcyB2aW9sYXRlZC4gKENvbm5lY3Rpb246IG15c3FsLCBIb3N0OiBteXNxbCwgUG9ydDogMzMwNiwgRGF0YWJhc2U6IGhlYWx0aGNhcmVfY29udHJhY3QxOCwgU1FMOiBpbnNlcnQgaW50byBgZG9jdG9yX3NjaGVkdWxlYCAoYHZlcnNpb25fbnVtYmVyYCwgYGRvY3Rvcl9pZGAsIGByb29tX2lkYCwgYHNjaGVkdWxlX2RhdGVgLCBgc2hpZnRgLCBgbWF4X2NhcGFjaXR5YCwgYGN1cnJlbnRfYm9va2luZ19jb3VudGAsIGBsYXN0X3F1ZXVlX251bWJlcmAsIGBub3RlYCwgYGNyZWF0ZWRfYXRgKSB2YWx1ZXMgKDAsIDMxLCAxMSwgMjAzMi0wMi0yMyAwMDowMDowMC4wMDAwMDAsIE1PUk5JTkcsIDAsIDAsIDAsID8sIDIwMjYtMTItMTEgMTU6NTM6MzAuODQxMDg2KSk="
+      }
+    },
+    {
+      "suite": "scheduling",
+      "id": "SA19-147-import-dmy-capacity-zero",
+      "owner": "Scheduling / #11",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "java": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\n\r\nhttps://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ=="
+      },
+      "php": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: SQLSTATE[HY000]: General error: 3819 Check constraint 'chk_schedule_capacity' is violated. (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_contract18, SQL: insert into `doctor_schedule` (`version_number`, `doctor_id`, `room_id`, `schedule_date`, `shift`, `max_capacity`, `current_booking_count`, `last_queue_number`, `note`, `created_at`) values (0, 31, 11, 2032-02-23 00:00:00.000000, MORNING, 0, 0, 0, ?, 2026-12-11 15:53:31.194068))",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBTUUxTVEFURVtIWTAwMF06IEdlbmVyYWwgZXJyb3I6IDM4MTkgQ2hlY2sgY29uc3RyYWludCAnY2hrX3NjaGVkdWxlX2NhcGFjaXR5JyBpcyB2aW9sYXRlZC4gKENvbm5lY3Rpb246IG15c3FsLCBIb3N0OiBteXNxbCwgUG9ydDogMzMwNiwgRGF0YWJhc2U6IGhlYWx0aGNhcmVfY29udHJhY3QxOCwgU1FMOiBpbnNlcnQgaW50byBgZG9jdG9yX3NjaGVkdWxlYCAoYHZlcnNpb25fbnVtYmVyYCwgYGRvY3Rvcl9pZGAsIGByb29tX2lkYCwgYHNjaGVkdWxlX2RhdGVgLCBgc2hpZnRgLCBgbWF4X2NhcGFjaXR5YCwgYGN1cnJlbnRfYm9va2luZ19jb3VudGAsIGBsYXN0X3F1ZXVlX251bWJlcmAsIGBub3RlYCwgYGNyZWF0ZWRfYXRgKSB2YWx1ZXMgKDAsIDMxLCAxMSwgMjAzMi0wMi0yMyAwMDowMDowMC4wMDAwMDAsIE1PUk5JTkcsIDAsIDAsIDAsID8sIDIwMjYtMTItMTEgMTU6NTM6MzEuMTk0MDY4KSk="
+      }
+    },
+    {
+      "suite": "scheduling",
+      "id": "SA19-147-import-excel-date-capacity-zero",
+      "owner": "Scheduling / #11",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "java": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\n\r\nhttps://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ=="
+      },
+      "php": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: SQLSTATE[HY000]: General error: 3819 Check constraint 'chk_schedule_capacity' is violated. (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_contract18, SQL: insert into `doctor_schedule` (`version_number`, `doctor_id`, `room_id`, `schedule_date`, `shift`, `max_capacity`, `current_booking_count`, `last_queue_number`, `note`, `created_at`) values (0, 31, 11, 2032-02-23 00:00:00.000000, MORNING, 0, 0, 0, ?, 2026-12-11 15:53:31.696150))",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBTUUxTVEFURVtIWTAwMF06IEdlbmVyYWwgZXJyb3I6IDM4MTkgQ2hlY2sgY29uc3RyYWludCAnY2hrX3NjaGVkdWxlX2NhcGFjaXR5JyBpcyB2aW9sYXRlZC4gKENvbm5lY3Rpb246IG15c3FsLCBIb3N0OiBteXNxbCwgUG9ydDogMzMwNiwgRGF0YWJhc2U6IGhlYWx0aGNhcmVfY29udHJhY3QxOCwgU1FMOiBpbnNlcnQgaW50byBgZG9jdG9yX3NjaGVkdWxlYCAoYHZlcnNpb25fbnVtYmVyYCwgYGRvY3Rvcl9pZGAsIGByb29tX2lkYCwgYHNjaGVkdWxlX2RhdGVgLCBgc2hpZnRgLCBgbWF4X2NhcGFjaXR5YCwgYGN1cnJlbnRfYm9va2luZ19jb3VudGAsIGBsYXN0X3F1ZXVlX251bWJlcmAsIGBub3RlYCwgYGNyZWF0ZWRfYXRgKSB2YWx1ZXMgKDAsIDMxLCAxMSwgMjAzMi0wMi0yMyAwMDowMDowMC4wMDAwMDAsIE1PUk5JTkcsIDAsIDAsIDAsID8sIDIwMjYtMTItMTEgMTU6NTM6MzEuNjk2MTUwKSk="
+      }
+    },
+    {
+      "suite": "scheduling",
+      "id": "SA19-147-import-smart-date-capacity-zero",
+      "owner": "Scheduling / #11",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "java": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\n\r\nhttps://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ=="
+      },
+      "php": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: SQLSTATE[HY000]: General error: 3819 Check constraint 'chk_schedule_capacity' is violated. (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_contract18, SQL: insert into `doctor_schedule` (`version_number`, `doctor_id`, `room_id`, `schedule_date`, `shift`, `max_capacity`, `current_booking_count`, `last_queue_number`, `note`, `created_at`) values (0, 31, 11, 2032-02-29 00:00:00.000000, MORNING, 0, 0, 0, ?, 2026-12-11 15:53:32.056566))",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBTUUxTVEFURVtIWTAwMF06IEdlbmVyYWwgZXJyb3I6IDM4MTkgQ2hlY2sgY29uc3RyYWludCAnY2hrX3NjaGVkdWxlX2NhcGFjaXR5JyBpcyB2aW9sYXRlZC4gKENvbm5lY3Rpb246IG15c3FsLCBIb3N0OiBteXNxbCwgUG9ydDogMzMwNiwgRGF0YWJhc2U6IGhlYWx0aGNhcmVfY29udHJhY3QxOCwgU1FMOiBpbnNlcnQgaW50byBgZG9jdG9yX3NjaGVkdWxlYCAoYHZlcnNpb25fbnVtYmVyYCwgYGRvY3Rvcl9pZGAsIGByb29tX2lkYCwgYHNjaGVkdWxlX2RhdGVgLCBgc2hpZnRgLCBgbWF4X2NhcGFjaXR5YCwgYGN1cnJlbnRfYm9va2luZ19jb3VudGAsIGBsYXN0X3F1ZXVlX251bWJlcmAsIGBub3RlYCwgYGNyZWF0ZWRfYXRgKSB2YWx1ZXMgKDAsIDMxLCAxMSwgMjAzMi0wMi0yOSAwMDowMDowMC4wMDAwMDAsIE1PUk5JTkcsIDAsIDAsIDAsID8sIDIwMjYtMTItMTEgMTU6NTM6MzIuMDU2NTY2KSk="
+      }
+    },
+    {
+      "suite": "scheduling",
+      "id": "SA19-147-import-duplicate-name-capacity-zero",
+      "owner": "Scheduling / #11",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "java": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\n\r\nhttps://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ=="
+      },
+      "php": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: SQLSTATE[HY000]: General error: 3819 Check constraint 'chk_schedule_capacity' is violated. (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_contract18, SQL: insert into `doctor_schedule` (`version_number`, `doctor_id`, `room_id`, `schedule_date`, `shift`, `max_capacity`, `current_booking_count`, `last_queue_number`, `note`, `created_at`) values (0, 34, 11, 2032-02-23 00:00:00.000000, MORNING, 0, 0, 0, ?, 2026-12-11 15:53:32.661135))",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBTUUxTVEFURVtIWTAwMF06IEdlbmVyYWwgZXJyb3I6IDM4MTkgQ2hlY2sgY29uc3RyYWludCAnY2hrX3NjaGVkdWxlX2NhcGFjaXR5JyBpcyB2aW9sYXRlZC4gKENvbm5lY3Rpb246IG15c3FsLCBIb3N0OiBteXNxbCwgUG9ydDogMzMwNiwgRGF0YWJhc2U6IGhlYWx0aGNhcmVfY29udHJhY3QxOCwgU1FMOiBpbnNlcnQgaW50byBgZG9jdG9yX3NjaGVkdWxlYCAoYHZlcnNpb25fbnVtYmVyYCwgYGRvY3Rvcl9pZGAsIGByb29tX2lkYCwgYHNjaGVkdWxlX2RhdGVgLCBgc2hpZnRgLCBgbWF4X2NhcGFjaXR5YCwgYGN1cnJlbnRfYm9va2luZ19jb3VudGAsIGBsYXN0X3F1ZXVlX251bWJlcmAsIGBub3RlYCwgYGNyZWF0ZWRfYXRgKSB2YWx1ZXMgKDAsIDM0LCAxMSwgMjAzMi0wMi0yMyAwMDowMDowMC4wMDAwMDAsIE1PUk5JTkcsIDAsIDAsIDAsID8sIDIwMjYtMTItMTEgMTU6NTM6MzIuNjYxMTM1KSk="
+      }
+    },
+    {
+      "suite": "scheduling",
+      "id": "SA19-147-import-rollback",
+      "owner": "Scheduling / #11",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "java": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\n\r\nhttps://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ=="
+      },
+      "php": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: SQLSTATE[HY000]: General error: 3819 Check constraint 'chk_schedule_capacity' is violated. (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_contract18, SQL: insert into `doctor_schedule` (`version_number`, `doctor_id`, `room_id`, `schedule_date`, `shift`, `max_capacity`, `current_booking_count`, `last_queue_number`, `note`, `created_at`) values (0, 31, 11, 2032-02-23 00:00:00.000000, MORNING, 0, 0, 0, ?, 2026-12-11 15:53:33.280409))",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBTUUxTVEFURVtIWTAwMF06IEdlbmVyYWwgZXJyb3I6IDM4MTkgQ2hlY2sgY29uc3RyYWludCAnY2hrX3NjaGVkdWxlX2NhcGFjaXR5JyBpcyB2aW9sYXRlZC4gKENvbm5lY3Rpb246IG15c3FsLCBIb3N0OiBteXNxbCwgUG9ydDogMzMwNiwgRGF0YWJhc2U6IGhlYWx0aGNhcmVfY29udHJhY3QxOCwgU1FMOiBpbnNlcnQgaW50byBgZG9jdG9yX3NjaGVkdWxlYCAoYHZlcnNpb25fbnVtYmVyYCwgYGRvY3Rvcl9pZGAsIGByb29tX2lkYCwgYHNjaGVkdWxlX2RhdGVgLCBgc2hpZnRgLCBgbWF4X2NhcGFjaXR5YCwgYGN1cnJlbnRfYm9va2luZ19jb3VudGAsIGBsYXN0X3F1ZXVlX251bWJlcmAsIGBub3RlYCwgYGNyZWF0ZWRfYXRgKSB2YWx1ZXMgKDAsIDMxLCAxMSwgMjAzMi0wMi0yMyAwMDowMDowMC4wMDAwMDAsIE1PUk5JTkcsIDAsIDAsIDAsID8sIDIwMjYtMTItMTEgMTU6NTM6MzMuMjgwNDA5KSk="
+      }
+    },
+    {
+      "suite": "appointment",
+      "id": "SA19-158-cancel-online",
+      "owner": "Shared date/parameter handling + #11/#12/#13",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body/cancelledAt/$now/fractionDigits"
+      ],
+      "java": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentId": {
+            "$number": "2602e0"
+          },
+          "patientId": {
+            "$number": "1106e0"
+          },
+          "patientName": "Contract19 online",
+          "doctorScheduleId": {
+            "$number": "43e1"
+          },
+          "doctorId": {
+            "$number": "289e0"
+          },
+          "doctorName": "Contract Doctor",
+          "feeId": {
+            "$number": "222e0"
+          },
+          "feeName": "Contract fee",
+          "feePrice": {
+            "$number": "15e4"
+          },
+          "scheduleDate": "2032-02-20",
+          "shift": "MORNING",
+          "appointmentCode": "APT-457A2F8E",
+          "queueNum": {
+            "$number": "18e0"
+          },
+          "status": "CANCELLED",
+          "initialSymptoms": "Synthetic symptoms",
+          "visitReason": "Contract19 booking",
+          "createdAt": "2026-12-11T15:53:53.616179",
+          "updatedAt": null,
+          "paidAt": null,
+          "paymentExpiresAt": "2026-12-11T16:03:53.615654",
+          "expectedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "receivedPaymentAmount": {
+            "$number": "0e0"
+          },
+          "paymentStatus": "UNPAID",
+          "sepayTransactionId": null,
+          "paymentReferenceCode": null,
+          "paymentContent": null,
+          "checkedInAt": null,
+          "cancelledAt": "2026-12-11T15:53:53.7776322",
+          "roomCode": "CT18-ROOM",
+          "appointmentTime": "07:00 - 11:00"
+        },
+        "numbers": {
+          "/appointmentId": "2602e0",
+          "/patientId": "1106e0",
+          "/doctorScheduleId": "43e1",
+          "/doctorId": "289e0",
+          "/feeId": "222e0",
+          "/feePrice": "15e4",
+          "/queueNum": "18e0",
+          "/expectedPaymentAmount": "15e4",
+          "/receivedPaymentAmount": "0e0"
+        }
+      },
+      "php": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentId": {
+            "$number": "186e0"
+          },
+          "patientId": {
+            "$number": "203e0"
+          },
+          "patientName": "Contract19 online",
+          "doctorScheduleId": {
+            "$number": "57e0"
+          },
+          "doctorId": {
+            "$number": "37e0"
+          },
+          "doctorName": "Contract Doctor",
+          "feeId": {
+            "$number": "19e0"
+          },
+          "feeName": "Contract fee",
+          "feePrice": {
+            "$number": "15e4"
+          },
+          "scheduleDate": "2032-02-20",
+          "shift": "MORNING",
+          "appointmentCode": "APT-A7E9567A",
+          "queueNum": {
+            "$number": "18e0"
+          },
+          "status": "CANCELLED",
+          "initialSymptoms": "Synthetic symptoms",
+          "visitReason": "Contract19 booking",
+          "createdAt": "2026-12-11T15:54:44.695284",
+          "updatedAt": null,
+          "paidAt": null,
+          "paymentExpiresAt": "2026-12-11T16:04:44.694155",
+          "expectedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "receivedPaymentAmount": {
+            "$number": "0e0"
+          },
+          "paymentStatus": "UNPAID",
+          "sepayTransactionId": null,
+          "paymentReferenceCode": null,
+          "paymentContent": null,
+          "checkedInAt": null,
+          "cancelledAt": "2026-12-11T15:54:45.140555",
+          "roomCode": "CT18-ROOM",
+          "appointmentTime": "07:00 - 11:00"
+        },
+        "numbers": {
+          "/appointmentId": "186e0",
+          "/patientId": "203e0",
+          "/doctorScheduleId": "57e0",
+          "/doctorId": "37e0",
+          "/feeId": "19e0",
+          "/feePrice": "15e4",
+          "/queueNum": "18e0",
+          "/expectedPaymentAmount": "15e4",
+          "/receivedPaymentAmount": "0e0"
+        }
+      }
+    },
+    {
+      "suite": "appointment",
+      "id": "SA19-153-walk-in",
+      "owner": "Shared date/parameter handling + #11/#12/#13",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body/paidAt/$now/fractionDigits",
+        "/body/checkedInAt/$now/fractionDigits"
+      ],
+      "java": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentId": {
+            "$number": "2604e0"
+          },
+          "patientId": {
+            "$number": "1105e0"
+          },
+          "patientName": "Contract19 walk",
+          "doctorScheduleId": {
+            "$number": "43e1"
+          },
+          "doctorId": {
+            "$number": "289e0"
+          },
+          "doctorName": "Contract Doctor",
+          "feeId": {
+            "$number": "222e0"
+          },
+          "feeName": "Contract fee",
+          "feePrice": {
+            "$number": "15e4"
+          },
+          "scheduleDate": "2032-02-20",
+          "shift": "MORNING",
+          "appointmentCode": "APT-92FFD937",
+          "queueNum": {
+            "$number": "2e1"
+          },
+          "status": "CHECKED_IN",
+          "initialSymptoms": "Synthetic symptoms",
+          "visitReason": "Contract19 booking",
+          "createdAt": "2026-12-11T15:53:54.357721",
+          "updatedAt": null,
+          "paidAt": "2026-12-11T15:53:54.357217",
+          "paymentExpiresAt": null,
+          "expectedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "receivedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "paymentStatus": "PAID",
+          "sepayTransactionId": null,
+          "paymentReferenceCode": null,
+          "paymentContent": null,
+          "checkedInAt": "2026-12-11T15:53:54.357217",
+          "cancelledAt": null,
+          "roomCode": "CT18-ROOM",
+          "appointmentTime": "07:00 - 11:00"
+        },
+        "numbers": {
+          "/appointmentId": "2604e0",
+          "/patientId": "1105e0",
+          "/doctorScheduleId": "43e1",
+          "/doctorId": "289e0",
+          "/feeId": "222e0",
+          "/feePrice": "15e4",
+          "/queueNum": "2e1",
+          "/expectedPaymentAmount": "15e4",
+          "/receivedPaymentAmount": "15e4"
+        }
+      },
+      "php": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentId": {
+            "$number": "188e0"
+          },
+          "patientId": {
+            "$number": "202e0"
+          },
+          "patientName": "Contract19 walk",
+          "doctorScheduleId": {
+            "$number": "57e0"
+          },
+          "doctorId": {
+            "$number": "37e0"
+          },
+          "doctorName": "Contract Doctor",
+          "feeId": {
+            "$number": "19e0"
+          },
+          "feeName": "Contract fee",
+          "feePrice": {
+            "$number": "15e4"
+          },
+          "scheduleDate": "2032-02-20",
+          "shift": "MORNING",
+          "appointmentCode": "APT-77610650",
+          "queueNum": {
+            "$number": "2e1"
+          },
+          "status": "CHECKED_IN",
+          "initialSymptoms": "Synthetic symptoms",
+          "visitReason": "Contract19 booking",
+          "createdAt": "2026-12-11T15:54:46.722685",
+          "updatedAt": null,
+          "paidAt": "2026-12-11T15:54:46.72255",
+          "paymentExpiresAt": null,
+          "expectedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "receivedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "paymentStatus": "PAID",
+          "sepayTransactionId": null,
+          "paymentReferenceCode": null,
+          "paymentContent": null,
+          "checkedInAt": "2026-12-11T15:54:46.72255",
+          "cancelledAt": null,
+          "roomCode": "CT18-ROOM",
+          "appointmentTime": "07:00 - 11:00"
+        },
+        "numbers": {
+          "/appointmentId": "188e0",
+          "/patientId": "202e0",
+          "/doctorScheduleId": "57e0",
+          "/doctorId": "37e0",
+          "/feeId": "19e0",
+          "/feePrice": "15e4",
+          "/queueNum": "2e1",
+          "/expectedPaymentAmount": "15e4",
+          "/receivedPaymentAmount": "15e4"
+        }
+      }
+    },
+    {
+      "suite": "appointment",
+      "id": "SA19-157-walk-start",
+      "owner": "Shared date/parameter handling + #11/#12/#13",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body/paidAt/$now/fractionDigits",
+        "/body/checkedInAt/$now/fractionDigits"
+      ],
+      "java": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentId": {
+            "$number": "2604e0"
+          },
+          "patientId": {
+            "$number": "1105e0"
+          },
+          "patientName": "Contract19 walk",
+          "doctorScheduleId": {
+            "$number": "43e1"
+          },
+          "doctorId": {
+            "$number": "289e0"
+          },
+          "doctorName": "Contract Doctor",
+          "feeId": {
+            "$number": "222e0"
+          },
+          "feeName": "Contract fee",
+          "feePrice": {
+            "$number": "15e4"
+          },
+          "scheduleDate": "2032-02-20",
+          "shift": "MORNING",
+          "appointmentCode": "APT-92FFD937",
+          "queueNum": {
+            "$number": "2e1"
+          },
+          "status": "IN_PROGRESS",
+          "initialSymptoms": "Synthetic symptoms",
+          "visitReason": "Contract19 booking",
+          "createdAt": "2026-12-11T15:53:54.357721",
+          "updatedAt": null,
+          "paidAt": "2026-12-11T15:53:54.357217",
+          "paymentExpiresAt": null,
+          "expectedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "receivedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "paymentStatus": "PAID",
+          "sepayTransactionId": null,
+          "paymentReferenceCode": null,
+          "paymentContent": null,
+          "checkedInAt": "2026-12-11T15:53:54.357217",
+          "cancelledAt": null,
+          "roomCode": "CT18-ROOM",
+          "appointmentTime": "07:00 - 11:00"
+        },
+        "numbers": {
+          "/appointmentId": "2604e0",
+          "/patientId": "1105e0",
+          "/doctorScheduleId": "43e1",
+          "/doctorId": "289e0",
+          "/feeId": "222e0",
+          "/feePrice": "15e4",
+          "/queueNum": "2e1",
+          "/expectedPaymentAmount": "15e4",
+          "/receivedPaymentAmount": "15e4"
+        }
+      },
+      "php": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentId": {
+            "$number": "188e0"
+          },
+          "patientId": {
+            "$number": "202e0"
+          },
+          "patientName": "Contract19 walk",
+          "doctorScheduleId": {
+            "$number": "57e0"
+          },
+          "doctorId": {
+            "$number": "37e0"
+          },
+          "doctorName": "Contract Doctor",
+          "feeId": {
+            "$number": "19e0"
+          },
+          "feeName": "Contract fee",
+          "feePrice": {
+            "$number": "15e4"
+          },
+          "scheduleDate": "2032-02-20",
+          "shift": "MORNING",
+          "appointmentCode": "APT-77610650",
+          "queueNum": {
+            "$number": "2e1"
+          },
+          "status": "IN_PROGRESS",
+          "initialSymptoms": "Synthetic symptoms",
+          "visitReason": "Contract19 booking",
+          "createdAt": "2026-12-11T15:54:46.722685",
+          "updatedAt": null,
+          "paidAt": "2026-12-11T15:54:46.72255",
+          "paymentExpiresAt": null,
+          "expectedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "receivedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "paymentStatus": "PAID",
+          "sepayTransactionId": null,
+          "paymentReferenceCode": null,
+          "paymentContent": null,
+          "checkedInAt": "2026-12-11T15:54:46.72255",
+          "cancelledAt": null,
+          "roomCode": "CT18-ROOM",
+          "appointmentTime": "07:00 - 11:00"
+        },
+        "numbers": {
+          "/appointmentId": "188e0",
+          "/patientId": "202e0",
+          "/doctorScheduleId": "57e0",
+          "/doctorId": "37e0",
+          "/feeId": "19e0",
+          "/feePrice": "15e4",
+          "/queueNum": "2e1",
+          "/expectedPaymentAmount": "15e4",
+          "/receivedPaymentAmount": "15e4"
+        }
+      }
+    },
+    {
+      "suite": "appointment",
+      "id": "SA19-156-check-in",
+      "owner": "Shared date/parameter handling + #11/#12/#13",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body/checkedInAt/$now/fractionDigits"
+      ],
+      "java": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentId": {
+            "$number": "2584e0"
+          },
+          "patientId": {
+            "$number": "1112e0"
+          },
+          "patientName": "Contract19 manual",
+          "doctorScheduleId": {
+            "$number": "43e1"
+          },
+          "doctorId": {
+            "$number": "289e0"
+          },
+          "doctorName": "Contract Doctor",
+          "feeId": {
+            "$number": "224e0"
+          },
+          "feeName": "Historical fee",
+          "feePrice": {
+            "$number": "15e4"
+          },
+          "scheduleDate": "2032-02-20",
+          "shift": "MORNING",
+          "appointmentCode": "APT-C1900001",
+          "queueNum": {
+            "$number": "1e0"
+          },
+          "status": "CHECKED_IN",
+          "initialSymptoms": "Synthetic symptoms",
+          "visitReason": "Contract19 baseline",
+          "createdAt": "2026-12-01T10:00:00",
+          "updatedAt": "2026-12-11T15:53:55.973811",
+          "paidAt": "2026-12-11T15:53:55.968987",
+          "paymentExpiresAt": "2032-02-20T23:59:59",
+          "expectedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "receivedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "paymentStatus": "PAID",
+          "sepayTransactionId": null,
+          "paymentReferenceCode": "CT19-manual",
+          "paymentContent": "Manual payment confirmed at counter",
+          "checkedInAt": "2026-12-11T15:53:56.3114202",
+          "cancelledAt": null,
+          "roomCode": "CT18-ROOM",
+          "appointmentTime": "07:00 - 11:00"
+        },
+        "numbers": {
+          "/appointmentId": "2584e0",
+          "/patientId": "1112e0",
+          "/doctorScheduleId": "43e1",
+          "/doctorId": "289e0",
+          "/feeId": "224e0",
+          "/feePrice": "15e4",
+          "/queueNum": "1e0",
+          "/expectedPaymentAmount": "15e4",
+          "/receivedPaymentAmount": "15e4"
+        }
+      },
+      "php": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentId": {
+            "$number": "168e0"
+          },
+          "patientId": {
+            "$number": "209e0"
+          },
+          "patientName": "Contract19 manual",
+          "doctorScheduleId": {
+            "$number": "57e0"
+          },
+          "doctorId": {
+            "$number": "37e0"
+          },
+          "doctorName": "Contract Doctor",
+          "feeId": {
+            "$number": "21e0"
+          },
+          "feeName": "Historical fee",
+          "feePrice": {
+            "$number": "15e4"
+          },
+          "scheduleDate": "2032-02-20",
+          "shift": "MORNING",
+          "appointmentCode": "APT-C1900001",
+          "queueNum": {
+            "$number": "1e0"
+          },
+          "status": "CHECKED_IN",
+          "initialSymptoms": "Synthetic symptoms",
+          "visitReason": "Contract19 baseline",
+          "createdAt": "2026-12-01T10:00:00",
+          "updatedAt": "2026-12-11T15:54:50.766072",
+          "paidAt": "2026-12-11T15:54:50.727746",
+          "paymentExpiresAt": "2032-02-20T23:59:59",
+          "expectedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "receivedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "paymentStatus": "PAID",
+          "sepayTransactionId": null,
+          "paymentReferenceCode": "CT19-manual",
+          "paymentContent": "Manual payment confirmed at counter",
+          "checkedInAt": "2026-12-11T15:54:51.486114",
+          "cancelledAt": null,
+          "roomCode": "CT18-ROOM",
+          "appointmentTime": "07:00 - 11:00"
+        },
+        "numbers": {
+          "/appointmentId": "168e0",
+          "/patientId": "209e0",
+          "/doctorScheduleId": "57e0",
+          "/doctorId": "37e0",
+          "/feeId": "21e0",
+          "/feePrice": "15e4",
+          "/queueNum": "1e0",
+          "/expectedPaymentAmount": "15e4",
+          "/receivedPaymentAmount": "15e4"
+        }
+      }
+    },
+    {
+      "suite": "appointment",
+      "id": "SA19-157-start",
+      "owner": "Shared date/parameter handling + #11/#12/#13",
+      "resolution": "open-owner-handoff",
+      "headerOnly": false,
+      "statusDifference": false,
+      "headerDifferences": [],
+      "payloadDifferences": [
+        "/body/checkedInAt/$now/fractionDigits"
+      ],
+      "java": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentId": {
+            "$number": "2584e0"
+          },
+          "patientId": {
+            "$number": "1112e0"
+          },
+          "patientName": "Contract19 manual",
+          "doctorScheduleId": {
+            "$number": "43e1"
+          },
+          "doctorId": {
+            "$number": "289e0"
+          },
+          "doctorName": "Contract Doctor",
+          "feeId": {
+            "$number": "224e0"
+          },
+          "feeName": "Historical fee",
+          "feePrice": {
+            "$number": "15e4"
+          },
+          "scheduleDate": "2032-02-20",
+          "shift": "MORNING",
+          "appointmentCode": "APT-C1900001",
+          "queueNum": {
+            "$number": "1e0"
+          },
+          "status": "IN_PROGRESS",
+          "initialSymptoms": "Synthetic symptoms",
+          "visitReason": "Contract19 baseline",
+          "createdAt": "2026-12-01T10:00:00",
+          "updatedAt": "2026-12-11T15:53:56.319559",
+          "paidAt": "2026-12-11T15:53:55.968987",
+          "paymentExpiresAt": "2032-02-20T23:59:59",
+          "expectedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "receivedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "paymentStatus": "PAID",
+          "sepayTransactionId": null,
+          "paymentReferenceCode": "CT19-manual",
+          "paymentContent": "Manual payment confirmed at counter",
+          "checkedInAt": "2026-12-11T15:53:56.31142",
+          "cancelledAt": null,
+          "roomCode": "CT18-ROOM",
+          "appointmentTime": "07:00 - 11:00"
+        },
+        "numbers": {
+          "/appointmentId": "2584e0",
+          "/patientId": "1112e0",
+          "/doctorScheduleId": "43e1",
+          "/doctorId": "289e0",
+          "/feeId": "224e0",
+          "/feePrice": "15e4",
+          "/queueNum": "1e0",
+          "/expectedPaymentAmount": "15e4",
+          "/receivedPaymentAmount": "15e4"
+        }
+      },
+      "php": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentId": {
+            "$number": "168e0"
+          },
+          "patientId": {
+            "$number": "209e0"
+          },
+          "patientName": "Contract19 manual",
+          "doctorScheduleId": {
+            "$number": "57e0"
+          },
+          "doctorId": {
+            "$number": "37e0"
+          },
+          "doctorName": "Contract Doctor",
+          "feeId": {
+            "$number": "21e0"
+          },
+          "feeName": "Historical fee",
+          "feePrice": {
+            "$number": "15e4"
+          },
+          "scheduleDate": "2032-02-20",
+          "shift": "MORNING",
+          "appointmentCode": "APT-C1900001",
+          "queueNum": {
+            "$number": "1e0"
+          },
+          "status": "IN_PROGRESS",
+          "initialSymptoms": "Synthetic symptoms",
+          "visitReason": "Contract19 baseline",
+          "createdAt": "2026-12-01T10:00:00",
+          "updatedAt": "2026-12-11T15:54:51.486228",
+          "paidAt": "2026-12-11T15:54:50.727746",
+          "paymentExpiresAt": "2032-02-20T23:59:59",
+          "expectedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "receivedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "paymentStatus": "PAID",
+          "sepayTransactionId": null,
+          "paymentReferenceCode": "CT19-manual",
+          "paymentContent": "Manual payment confirmed at counter",
+          "checkedInAt": "2026-12-11T15:54:51.486114",
+          "cancelledAt": null,
+          "roomCode": "CT18-ROOM",
+          "appointmentTime": "07:00 - 11:00"
+        },
+        "numbers": {
+          "/appointmentId": "168e0",
+          "/patientId": "209e0",
+          "/doctorScheduleId": "57e0",
+          "/doctorId": "37e0",
+          "/feeId": "21e0",
+          "/feePrice": "15e4",
+          "/queueNum": "1e0",
+          "/expectedPaymentAmount": "15e4",
+          "/receivedPaymentAmount": "15e4"
+        }
+      }
+    }
+  ]
+}

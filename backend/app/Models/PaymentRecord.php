@@ -17,6 +17,8 @@ class PaymentRecord extends Model
 
     public $timestamps = false;
 
+    protected $dateFormat = 'Y-m-d H:i:s.u';
+
     protected $fillable = [
         'appointment_id',
         'med_record_id',

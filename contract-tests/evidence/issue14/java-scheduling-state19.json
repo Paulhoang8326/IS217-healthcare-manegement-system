@@ -1,0 +1,137 @@
+{
+  "target": "java",
+  "suite": "scheduling",
+  "source": "live-database-readback",
+  "collectionHash": "666fe52a1ef1aa15c9289332ea41dcfbf3fda4d18a153a65a77aec87a21ab70b",
+  "manifestHash": "e3347e7d71cca92e8b2530cb4d5f437c587e7c4f1813a079d1cfdbe960143c8f",
+  "checkedAt": "2026-12-11T15:52:44.850Z",
+  "checks": [
+    {
+      "name": "import CHECK and duplicate failures rollback every data row",
+      "pass": true,
+      "expected": [
+        [
+          11
+        ]
+      ],
+      "actual": [
+        [
+          11
+        ]
+      ]
+    },
+    {
+      "name": "doctor/account activation persists: doctorInactive",
+      "pass": true,
+      "expected": [
+        [
+          1,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "doctor/account activation persists: s19DoctorFallback",
+      "pass": true,
+      "expected": [
+        [
+          1,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "account lookup is not an accidental doctor-ID match",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "account fallback create/update preserves counters and versions",
+      "pass": true,
+      "expected": [
+        [
+          45,
+          0,
+          0,
+          1,
+          "CT19-fallback-updated"
+        ]
+      ],
+      "actual": [
+        [
+          45,
+          0,
+          0,
+          1,
+          "CT19-fallback-updated"
+        ]
+      ]
+    },
+    {
+      "name": "failed update/delete preserve booked schedule",
+      "pass": true,
+      "expected": [
+        [
+          50,
+          17,
+          17,
+          0
+        ]
+      ],
+      "actual": [
+        [
+          50,
+          17,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "create then update preserve identity and commit note=null",
+      "pass": true,
+      "expected": [
+        [
+          60,
+          0,
+          0,
+          null,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          60,
+          0,
+          0,
+          null,
+          1
+        ]
+      ]
+    }
+  ],
+  "passed": 7,
+  "failed": 0,
+  "pass": true
+}

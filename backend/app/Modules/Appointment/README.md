@@ -58,7 +58,13 @@ paymentReferenceCode paymentContent checkedInAt cancelledAt roomCode appointment
 ```
 
 Tên/giá phí lấy từ snapshot của appointment. Số tiền JSON là số, enum là tên, field null vẫn giữ.
-Ngày trả `yyyy-MM-dd`, datetime `yyyy-MM-ddTHH:mm:ss`, không timezone hoặc microseconds.
+Ngày trả `yyyy-MM-dd`, datetime `yyyy-MM-ddTHH:mm:ss` với giây lẻ nếu khác 0,
+không timezone. Model giữ microsecond khi ghi/đọc MySQL; JavaDate bỏ số 0 cuối.
+PHP/MySQL có tối đa 6 chữ số, trong khi DTO Java trước refresh có thể có 7 chữ số
+trên máy baseline. Strict mismatch này được giữ trong báo cáo #14.
+
+Check-in/start/cancel giữ snapshot `updatedAt` trước flush trong response như Java;
+DB vẫn commit timestamp mới và tăng version. GET sau đó trả timestamp đã commit.
 appointmentTime ghép giờ bắt đầu/kết thúc của ShiftType, ví dụ `07:00 - 11:00`.
 version_number là chi tiết lưu trữ nội bộ, không xuất ra DTO này.
 
@@ -183,7 +189,8 @@ và AppointmentPaymentConcurrencyTest dùng các process riêng để kiểm tra
 tự payment/expiry. Runner HTTP gửi request tới server thật, quan sát SQL lock barrier, chỉ nhận
 loopback/healthcare_test và kiểm tra fixture trên từng origin trước khi gửi request ghi.
 Xem [cách chạy HTTP và cấu hình CI](../../../../README.md) cho Nginx/PHP-FPM hoặc hai server độc lập.
-Không coi test này là kết quả Newman hoặc so sánh với Java server; khung contract test vẫn chờ Người 3.
+Không coi test PHP này là kết quả parity. Collection HTTP Java/PHP, MR/PR service thật
+và các khác biệt còn lại được ghi tại [nghiệm thu #14](../../../../contract-tests/evidence/issue14/STATUS.md).
 
 Nguồn Java dưới `backend-java/src/main/java/com/healthcare/backend/`: AppointmentController,
 AppointmentService/AppointmentServiceImpl, AppointmentPaymentReservationScheduler, request/response

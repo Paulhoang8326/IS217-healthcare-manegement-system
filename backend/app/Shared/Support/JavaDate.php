@@ -13,7 +13,13 @@ final class JavaDate
 
     public static function localDateTime(?DateTimeInterface $value): ?string
     {
-        // QUIRK-NEW: Java can serialize fractional seconds; this API contract requires whole seconds.
-        return $value?->format('Y-m-d\TH:i:s');
+        if ($value === null) {
+            return null;
+        }
+        // Jackson's ISO LocalDateTime omits a zero fraction and trims redundant
+        // trailing zeros; preserve every microsecond available in PHP/DB.
+        $fraction = rtrim($value->format('u'), '0');
+
+        return $value->format('Y-m-d\TH:i:s').($fraction === '' ? '' : '.'.$fraction);
     }
 }

@@ -1,0 +1,68 @@
+{
+  "compared": 171,
+  "differences": [
+    {
+      "id": "SA19-158-cancel-online",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: {\n        '$generated': {\n          binding: 's19CreatedOnline',\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 6,\n          zone: 'local'\n        }\n      },\n      checkedInAt: null,\n      createdAt: {\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/cancelledAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-153-walk-in",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: {\n        '$generated': {\n          binding: 's19CreatedWalk',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 5,\n          zone: 'local'\n        }\n      },\n      createdAt: {\n        '$now': {\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 5,\n          zone: 'local'\n        }\n      },\n      patientId: {\n        '$fixture': 's19Patient_walk',\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/paidAt/$now/fractionDigits",
+        "/body/checkedInAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-157-walk-start",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: {\n        '$generated': {\n          binding: 's19CreatedWalk',\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 5,\n          zone: 'local'\n        }\n      },\n      createdAt: {\n        '$now': {\n...\n        '$now': {\n+         fractionDigits: 6,\n-         fractionDigits: 5,\n          zone: 'local'\n        }\n      },\n      patientId: {\n        '$fixture': 's19Patient_walk',\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/paidAt/$now/fractionDigits",
+        "/body/checkedInAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-156-check-in",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900001',\n      appointmentId: {\n        '$fixture': 's19Apt_manual',\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 6,\n          zone: 'local'\n        }\n      },\n      createdAt: '2026-12-01T10:00:00',\n      doctorId: {\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/checkedInAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-157-start",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      appointmentCode: 'APT-C1900001',\n      appointmentId: {\n        '$fixture': 's19Apt_manual',\n...\n        '$now': {\n+         fractionDigits: 5,\n-         fractionDigits: 6,\n          zone: 'local'\n        }\n      },\n      createdAt: '2026-12-01T10:00:00',\n      doctorId: {\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/checkedInAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    }
+  ],
+  "assertionFailures": {
+    "java": 0,
+    "local": 0
+  },
+  "pass": false,
+  "headerOnlyMismatches": 0,
+  "payloadOrStatusMismatches": 5,
+  "databasePassed": {
+    "java": true,
+    "local": true
+  }
+}

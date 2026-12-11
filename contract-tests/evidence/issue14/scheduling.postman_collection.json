@@ -1,0 +1,3663 @@
+{
+  "info": {
+    "name": "Issue 19 scheduling",
+    "description": "Pinned Java b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8; additive issue19-scheduling-appointment-v1; #14/#48 reuse these cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(!/^http:\\/\\/(127\\.0\\.0\\.1|localhost):1801[89]$/.test(pm.environment.get('baseUrl')||''))throw new Error('Dedicated loopback contract18 origin required');",
+          "if(pm.environment.get('fixtureVersion')!=='issue18-v2'||pm.environment.get('s19FixtureVersion')!=='issue19-scheduling-appointment-v1'||pm.environment.get('fixtureReady')!=='true')throw new Error('Seed #18 plus #19 fixture before running');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "SA19-146-role-ADMIN",
+      "name": "SA19-146-role-ADMIN role-ADMIN",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"[SCHED] Không tìm thấy bác sĩ với id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-role-DOCTOR",
+      "name": "SA19-146-role-DOCTOR role-DOCTOR",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-role-PATIENT",
+      "name": "SA19-146-role-PATIENT role-PATIENT",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-role-RECEPTIONIST",
+      "name": "SA19-146-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"[SCHED] Không tìm thấy bác sĩ với id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-role-TECHNICIAN",
+      "name": "SA19-146-role-TECHNICIAN role-TECHNICIAN",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-role-PHARMACIST",
+      "name": "SA19-146-role-PHARMACIST role-PHARMACIST",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-role-ACCOUNTANT",
+      "name": "SA19-146-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-anonymous",
+      "name": "SA19-146-anonymous anonymous",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-role-ADMIN",
+      "name": "SA19-147-role-ADMIN role-ADMIN",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/unknown-doctor.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy bác sĩ đang hoạt động với tên: Missing Doctor ở dòng 2\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-role-DOCTOR",
+      "name": "SA19-147-role-DOCTOR role-DOCTOR",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/unknown-doctor.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-role-PATIENT",
+      "name": "SA19-147-role-PATIENT role-PATIENT",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/unknown-doctor.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-role-RECEPTIONIST",
+      "name": "SA19-147-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/unknown-doctor.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy bác sĩ đang hoạt động với tên: Missing Doctor ở dòng 2\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-role-TECHNICIAN",
+      "name": "SA19-147-role-TECHNICIAN role-TECHNICIAN",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/unknown-doctor.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-role-PHARMACIST",
+      "name": "SA19-147-role-PHARMACIST role-PHARMACIST",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/unknown-doctor.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-role-ACCOUNTANT",
+      "name": "SA19-147-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/unknown-doctor.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-anonymous",
+      "name": "SA19-147-anonymous anonymous",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/unknown-doctor.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-role-ADMIN",
+      "name": "SA19-148-role-ADMIN role-ADMIN",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-role-DOCTOR",
+      "name": "SA19-148-role-DOCTOR role-DOCTOR",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-role-PATIENT",
+      "name": "SA19-148-role-PATIENT role-PATIENT",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-role-RECEPTIONIST",
+      "name": "SA19-148-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-role-TECHNICIAN",
+      "name": "SA19-148-role-TECHNICIAN role-TECHNICIAN",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-role-PHARMACIST",
+      "name": "SA19-148-role-PHARMACIST role-PHARMACIST",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-role-ACCOUNTANT",
+      "name": "SA19-148-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-anonymous",
+      "name": "SA19-148-anonymous anonymous",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-149-role-ADMIN",
+      "name": "SA19-149-role-ADMIN role-ADMIN",
+      "description": "EP-149; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy lịch làm việc bác sĩ với id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-149-role-DOCTOR",
+      "name": "SA19-149-role-DOCTOR role-DOCTOR",
+      "description": "EP-149; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy lịch làm việc bác sĩ với id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-149-role-PATIENT",
+      "name": "SA19-149-role-PATIENT role-PATIENT",
+      "description": "EP-149; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy lịch làm việc bác sĩ với id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-149-role-RECEPTIONIST",
+      "name": "SA19-149-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "EP-149; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy lịch làm việc bác sĩ với id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-149-role-TECHNICIAN",
+      "name": "SA19-149-role-TECHNICIAN role-TECHNICIAN",
+      "description": "EP-149; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-149-role-PHARMACIST",
+      "name": "SA19-149-role-PHARMACIST role-PHARMACIST",
+      "description": "EP-149; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-149-role-ACCOUNTANT",
+      "name": "SA19-149-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "EP-149; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-149-anonymous",
+      "name": "SA19-149-anonymous anonymous",
+      "description": "EP-149; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-role-ADMIN",
+      "name": "SA19-150-role-ADMIN role-ADMIN",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy lịch làm việc bác sĩ với id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-role-DOCTOR",
+      "name": "SA19-150-role-DOCTOR role-DOCTOR",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-role-PATIENT",
+      "name": "SA19-150-role-PATIENT role-PATIENT",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-role-RECEPTIONIST",
+      "name": "SA19-150-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy lịch làm việc bác sĩ với id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-role-TECHNICIAN",
+      "name": "SA19-150-role-TECHNICIAN role-TECHNICIAN",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-role-PHARMACIST",
+      "name": "SA19-150-role-PHARMACIST role-PHARMACIST",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-role-ACCOUNTANT",
+      "name": "SA19-150-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-anonymous",
+      "name": "SA19-150-anonymous anonymous",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":2140000002,\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-151-role-ADMIN",
+      "name": "SA19-151-role-ADMIN role-ADMIN",
+      "description": "EP-151; implementation #11; test #19. ",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy lịch làm việc bác sĩ với id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-151-role-DOCTOR",
+      "name": "SA19-151-role-DOCTOR role-DOCTOR",
+      "description": "EP-151; implementation #11; test #19. ",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-151-role-PATIENT",
+      "name": "SA19-151-role-PATIENT role-PATIENT",
+      "description": "EP-151; implementation #11; test #19. ",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-151-role-RECEPTIONIST",
+      "name": "SA19-151-role-RECEPTIONIST role-RECEPTIONIST",
+      "description": "EP-151; implementation #11; test #19. ",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy lịch làm việc bác sĩ với id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-151-role-TECHNICIAN",
+      "name": "SA19-151-role-TECHNICIAN role-TECHNICIAN",
+      "description": "EP-151; implementation #11; test #19. ",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-151-role-PHARMACIST",
+      "name": "SA19-151-role-PHARMACIST role-PHARMACIST",
+      "description": "EP-151; implementation #11; test #19. ",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-151-role-ACCOUNTANT",
+      "name": "SA19-151-role-ACCOUNTANT role-ACCOUNTANT",
+      "description": "EP-151; implementation #11; test #19. ",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(403);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-151-anonymous",
+      "name": "SA19-151-anonymous anonymous",
+      "description": "EP-151; implementation #11; test #19. ",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/doctor-schedules/2140000002",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(401);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-required",
+      "name": "SA19-146-required required",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Java validation map\",function(){pm.expect(pm.response.json()).to.eql({\"doctorId\":\"Bác sĩ không được để trống\",\"roomId\":\"Phòng không được để trống\",\"scheduleDate\":\"Ngày làm việc không được để trống\",\"shift\":\"Ca làm việc không được để trống\",\"maxCapacity\":\"Sức chứa tối đa không được để trống\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-malformed",
+      "name": "SA19-146-malformed malformed",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-wrong-type",
+      "name": "SA19-146-wrong-type wrong-type",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":\"wrong\",\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-invalid-date",
+      "name": "SA19-146-invalid-date invalid-date",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"2032-02-30\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-unknown-shift",
+      "name": "SA19-146-unknown-shift unknown-shift",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"EVENING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-zero",
+      "name": "SA19-146-zero zero",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Java validation map\",function(){pm.expect(pm.response.json()).to.eql({\"maxCapacity\":\"Sức chứa tối đa phải lớn hơn 0\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-capacity-max",
+      "name": "SA19-146-capacity-max capacity-max",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":100000}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Java validation map\",function(){pm.expect(pm.response.json()).to.eql({\"maxCapacity\":\"Sức chứa tối đa không được vượt quá 99999\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-note-long",
+      "name": "SA19-146-note-long note-long",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50,\"note\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Java validation map\",function(){pm.expect(pm.response.json()).to.eql({\"note\":\"Ghi chú không được vượt quá 500 ký tự\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-past",
+      "name": "SA19-146-past past",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"2020-01-01\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Java validation map\",function(){pm.expect(pm.response.json()).to.eql({\"scheduleDate\":\"Ngày làm việc không được ở trong quá khứ\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-doctor-conflict",
+      "name": "SA19-146-doctor-conflict doctor-conflict",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(409);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Bác sĩ đã có lịch ở ca này trong ngày đã chọn\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-room-conflict",
+      "name": "SA19-146-room-conflict room-conflict",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{s19DoctorDuplicate}},\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(409);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Phòng đã được phân công cho bác sĩ khác ở ca này trong ngày đã chọn\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-missing-room",
+      "name": "SA19-146-missing-room missing-room",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":2140000002,\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy phòng với id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-required",
+      "name": "SA19-150-required required",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Java validation map\",function(){pm.expect(pm.response.json()).to.eql({\"doctorId\":\"Bác sĩ không được để trống\",\"roomId\":\"Phòng không được để trống\",\"scheduleDate\":\"Ngày làm việc không được để trống\",\"shift\":\"Ca làm việc không được để trống\",\"maxCapacity\":\"Sức chứa tối đa không được để trống\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-malformed",
+      "name": "SA19-150-malformed malformed",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-wrong-type",
+      "name": "SA19-150-wrong-type wrong-type",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":\"wrong\",\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-invalid-date",
+      "name": "SA19-150-invalid-date invalid-date",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"2032-02-30\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-unknown-shift",
+      "name": "SA19-150-unknown-shift unknown-shift",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"EVENING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-zero",
+      "name": "SA19-150-zero zero",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Java validation map\",function(){pm.expect(pm.response.json()).to.eql({\"maxCapacity\":\"Sức chứa tối đa phải lớn hơn 0\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-capacity-max",
+      "name": "SA19-150-capacity-max capacity-max",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":100000}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Java validation map\",function(){pm.expect(pm.response.json()).to.eql({\"maxCapacity\":\"Sức chứa tối đa không được vượt quá 99999\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-note-long",
+      "name": "SA19-150-note-long note-long",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50,\"note\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Java validation map\",function(){pm.expect(pm.response.json()).to.eql({\"note\":\"Ghi chú không được vượt quá 500 ký tự\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-past",
+      "name": "SA19-150-past past",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"2020-01-01\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact Java validation map\",function(){pm.expect(pm.response.json()).to.eql({\"scheduleDate\":\"Ngày làm việc không được ở trong quá khứ\"});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-doctor-conflict",
+      "name": "SA19-150-doctor-conflict doctor-conflict",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"AFTERNOON\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(409);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Bác sĩ đã có lịch ở ca này trong ngày đã chọn\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-room-conflict",
+      "name": "SA19-150-room-conflict room-conflict",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{s19DoctorDuplicate}},\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"AFTERNOON\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(409);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Phòng đã được phân công cho bác sĩ khác ở ca này trong ngày đã chọn\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-missing-room",
+      "name": "SA19-150-missing-room missing-room",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":2140000002,\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(404);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy phòng với id: 2140000002\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-below-booked",
+      "name": "SA19-150-below-booked below-booked",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"{{s19Date}}\",\"shift\":\"MORNING\",\"maxCapacity\":15}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Sức chứa tối đa không được nhỏ hơn số lượng đã đặt hiện tại\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-149-detail",
+      "name": "SA19-149-detail detail",
+      "description": "EP-149; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact schedule DTO, nulls, numeric and date types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"doctorScheduleId\",\"scheduleDate\",\"shift\",\"shiftStartTime\",\"shiftEndTime\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\",\"note\",\"createdAt\",\"updatedAt\",\"doctorId\",\"doctorName\",\"specialtyId\",\"specialtyName\",\"roomId\",\"roomCode\",\"branchId\",\"branchName\"]);for(const k of [\"doctorScheduleId\",\"doctorId\",\"roomId\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\"])pm.expect(b[k],k).to.be.a('number');pm.expect(b.scheduleDate).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"note\",function(){pm.expect(pm.response.json()[\"note\"]).to.eql(\"contract19-v1\");});",
+              "pm.test(\"updatedAt\",function(){pm.expect(pm.response.json()[\"updatedAt\"]).to.eql(null);});",
+              "pm.test(\"currentBookingCount\",function(){pm.expect(pm.response.json()[\"currentBookingCount\"]).to.eql(17);});",
+              "pm.test(\"lastQueueNumber\",function(){pm.expect(pm.response.json()[\"lastQueueNumber\"]).to.eql(17);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-filter-order",
+      "name": "SA19-148-filter-order filter-order",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?date={{s19Date}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"date ASC, enum ordinal then doctor ID\",function(){const b=pm.response.json();pm.expect(b.map(x=>x.doctorScheduleId)).to.eql(['s19Schedule','s19SortDoctor','s19SortAfternoon'].map(x=>Number(pm.environment.get(x))));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-filter-doctor",
+      "name": "SA19-148-filter-doctor filter-doctor",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?doctorId={{s19Doctor2}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact filtered aliases and order\",function(){pm.expect(pm.response.json().map(x=>x.doctorScheduleId)).to.eql([\"s19SortDoctor\"].map(x=>Number(pm.environment.get(x))));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-filter-room",
+      "name": "SA19-148-filter-room filter-room",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?roomId={{s19Room2}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact filtered aliases and order\",function(){pm.expect(pm.response.json().map(x=>x.doctorScheduleId)).to.eql([\"s19SortDoctor\"].map(x=>Number(pm.environment.get(x))));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-filter-range",
+      "name": "SA19-148-filter-range filter-range",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?startDate={{s19Date}}&endDate={{s19Date}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact filtered aliases and order\",function(){pm.expect(pm.response.json().map(x=>x.doctorScheduleId)).to.eql([\"s19Schedule\",\"s19SortDoctor\",\"s19SortAfternoon\"].map(x=>Number(pm.environment.get(x))));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-filter-combined",
+      "name": "SA19-148-filter-combined filter-combined",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?date={{s19Date}}&doctorId={{doctor}}&roomId={{room}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact filtered aliases and order\",function(){pm.expect(pm.response.json().map(x=>x.doctorScheduleId)).to.eql([\"s19Schedule\",\"s19SortAfternoon\"].map(x=>Number(pm.environment.get(x))));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-filter-contradictory",
+      "name": "SA19-148-filter-contradictory filter-contradictory",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?date={{s19Date}}&startDate=2032-02-21",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact filtered aliases and order\",function(){pm.expect(pm.response.json().map(x=>x.doctorScheduleId)).to.eql([].map(x=>Number(pm.environment.get(x))));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-filter-empty",
+      "name": "SA19-148-filter-empty filter-empty",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?doctorId=2140000002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact filtered aliases and order\",function(){pm.expect(pm.response.json().map(x=>x.doctorScheduleId)).to.eql([].map(x=>Number(pm.environment.get(x))));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-148-parameter-parse",
+      "name": "SA19-148-parameter-parse parameter-parse",
+      "description": "EP-148; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules?date=no-date",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-149-parameter-parse",
+      "name": "SA19-149-parameter-parse parameter-parse",
+      "description": "EP-149; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/not-a-number",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(500);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^An unexpected error occurred: /);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-151-delete-existing",
+      "name": "SA19-151-delete-existing delete-existing",
+      "description": "EP-151; implementation #11; test #19. No 204 success exists in this Java service.",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không hỗ trợ xóa lịch làm việc bác sĩ\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-149-after-delete",
+      "name": "SA19-149-after-delete after-delete",
+      "description": "EP-149; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19Schedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"note\",function(){pm.expect(pm.response.json()[\"note\"]).to.eql(\"contract19-v1\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-create",
+      "name": "SA19-146-create create",
+      "description": "EP-146; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"2032-02-22\",\"shift\":\"MORNING\",\"maxCapacity\":50,\"note\":\"CT19-created\",\"ignored\":\"discard me\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(201);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact schedule DTO, nulls, numeric and date types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"doctorScheduleId\",\"scheduleDate\",\"shift\",\"shiftStartTime\",\"shiftEndTime\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\",\"note\",\"createdAt\",\"updatedAt\",\"doctorId\",\"doctorName\",\"specialtyId\",\"specialtyName\",\"roomId\",\"roomCode\",\"branchId\",\"branchName\"]);for(const k of [\"doctorScheduleId\",\"doctorId\",\"roomId\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\"])pm.expect(b[k],k).to.be.a('number');pm.expect(b.scheduleDate).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"note\",function(){pm.expect(pm.response.json()[\"note\"]).to.eql(\"CT19-created\");});",
+              "pm.test(\"updatedAt\",function(){pm.expect(pm.response.json()[\"updatedAt\"]).to.eql(null);});",
+              "pm.test(\"currentBookingCount\",function(){pm.expect(pm.response.json()[\"currentBookingCount\"]).to.eql(0);});",
+              "pm.test(\"lastQueueNumber\",function(){pm.expect(pm.response.json()[\"lastQueueNumber\"]).to.eql(0);});",
+              "pm.test(\"bind generated ID for subsequent reads\",function(){const b=pm.response.json();pm.expect(b.doctorScheduleId).to.be.a('number').above(0);pm.environment.set('s19CreatedSchedule',String(b.doctorScheduleId));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-update",
+      "name": "SA19-150-update update",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19CreatedSchedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"2032-02-22\",\"shift\":\"MORNING\",\"maxCapacity\":60,\"note\":null}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact schedule DTO, nulls, numeric and date types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"doctorScheduleId\",\"scheduleDate\",\"shift\",\"shiftStartTime\",\"shiftEndTime\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\",\"note\",\"createdAt\",\"updatedAt\",\"doctorId\",\"doctorName\",\"specialtyId\",\"specialtyName\",\"roomId\",\"roomCode\",\"branchId\",\"branchName\"]);for(const k of [\"doctorScheduleId\",\"doctorId\",\"roomId\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\"])pm.expect(b[k],k).to.be.a('number');pm.expect(b.scheduleDate).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"maxCapacity\",function(){pm.expect(pm.response.json()[\"maxCapacity\"]).to.eql(60);});",
+              "pm.test(\"note\",function(){pm.expect(pm.response.json()[\"note\"]).to.eql(null);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-149-updated-read",
+      "name": "SA19-149-updated-read updated-read",
+      "description": "EP-149; implementation #11; test #19. ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19CreatedSchedule}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact schedule DTO, nulls, numeric and date types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"doctorScheduleId\",\"scheduleDate\",\"shift\",\"shiftStartTime\",\"shiftEndTime\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\",\"note\",\"createdAt\",\"updatedAt\",\"doctorId\",\"doctorName\",\"specialtyId\",\"specialtyName\",\"roomId\",\"roomCode\",\"branchId\",\"branchName\"]);for(const k of [\"doctorScheduleId\",\"doctorId\",\"roomId\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\"])pm.expect(b[k],k).to.be.a('number');pm.expect(b.scheduleDate).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"maxCapacity\",function(){pm.expect(pm.response.json()[\"maxCapacity\"]).to.eql(60);});",
+              "pm.test(\"note\",function(){pm.expect(pm.response.json()[\"note\"]).to.eql(null);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-today-inclusive",
+      "name": "SA19-146-today-inclusive today-inclusive",
+      "description": "EP-146; implementation #11; test #19. Date boundary is inclusive; explicit UTC anchor matches Java -Duser.timezone=UTC.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"2026-12-11\",\"shift\":\"MORNING\",\"maxCapacity\":50,\"note\":\"CT19-today\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(201);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact schedule DTO, nulls, numeric and date types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"doctorScheduleId\",\"scheduleDate\",\"shift\",\"shiftStartTime\",\"shiftEndTime\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\",\"note\",\"createdAt\",\"updatedAt\",\"doctorId\",\"doctorName\",\"specialtyId\",\"specialtyName\",\"roomId\",\"roomCode\",\"branchId\",\"branchName\"]);for(const k of [\"doctorScheduleId\",\"doctorId\",\"roomId\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\"])pm.expect(b[k],k).to.be.a('number');pm.expect(b.scheduleDate).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"scheduleDate\",function(){pm.expect(pm.response.json()[\"scheduleDate\"]).to.eql(\"2026-12-11\");});",
+              "pm.test(\"currentBookingCount\",function(){pm.expect(pm.response.json()[\"currentBookingCount\"]).to.eql(0);});",
+              "pm.test(\"lastQueueNumber\",function(){pm.expect(pm.response.json()[\"lastQueueNumber\"]).to.eql(0);});",
+              "pm.test(\"updatedAt\",function(){pm.expect(pm.response.json()[\"updatedAt\"]).to.eql(null);});",
+              "pm.test(\"bind generated ID for subsequent reads\",function(){const b=pm.response.json();pm.expect(b.doctorScheduleId).to.be.a('number').above(0);pm.environment.set('s19CreatedToday',String(b.doctorScheduleId));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-inactive-doctor-reactivates",
+      "name": "SA19-146-inactive-doctor-reactivates inactive-doctor-reactivates",
+      "description": "EP-146; implementation #11; test #19. QN-03: real findDoctorOrThrow reactivates both doctor and linked account; DB checked.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{doctorInactive}},\"roomId\":{{room}},\"scheduleDate\":\"2032-02-24\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(201);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact schedule DTO, nulls, numeric and date types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"doctorScheduleId\",\"scheduleDate\",\"shift\",\"shiftStartTime\",\"shiftEndTime\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\",\"note\",\"createdAt\",\"updatedAt\",\"doctorId\",\"doctorName\",\"specialtyId\",\"specialtyName\",\"roomId\",\"roomCode\",\"branchId\",\"branchName\"]);for(const k of [\"doctorScheduleId\",\"doctorId\",\"roomId\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\"])pm.expect(b[k],k).to.be.a('number');pm.expect(b.scheduleDate).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"doctorId\",function(){pm.expect(pm.response.json()[\"doctorId\"]).to.eql(Number(pm.environment.get('doctorInactive')));});",
+              "pm.test(\"updatedAt\",function(){pm.expect(pm.response.json()[\"updatedAt\"]).to.eql(null);});",
+              "pm.test(\"bind generated ID for subsequent reads\",function(){const b=pm.response.json();pm.expect(b.doctorScheduleId).to.be.a('number').above(0);pm.environment.set('s19CreatedInactive',String(b.doctorScheduleId));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-146-account-id-fallback",
+      "name": "SA19-146-account-id-fallback account-id-fallback",
+      "description": "EP-146; implementation #11; test #19. Account ID is verified absent as a doctor ID before HTTP; fallback and activation are not inferred from colliding IDs.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{s19AccountFallback}},\"roomId\":{{room}},\"scheduleDate\":\"2032-02-25\",\"shift\":\"MORNING\",\"maxCapacity\":50}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(201);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact schedule DTO, nulls, numeric and date types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"doctorScheduleId\",\"scheduleDate\",\"shift\",\"shiftStartTime\",\"shiftEndTime\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\",\"note\",\"createdAt\",\"updatedAt\",\"doctorId\",\"doctorName\",\"specialtyId\",\"specialtyName\",\"roomId\",\"roomCode\",\"branchId\",\"branchName\"]);for(const k of [\"doctorScheduleId\",\"doctorId\",\"roomId\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\"])pm.expect(b[k],k).to.be.a('number');pm.expect(b.scheduleDate).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"doctorId\",function(){pm.expect(pm.response.json()[\"doctorId\"]).to.eql(Number(pm.environment.get('s19DoctorFallback')));});",
+              "pm.test(\"updatedAt\",function(){pm.expect(pm.response.json()[\"updatedAt\"]).to.eql(null);});",
+              "pm.test(\"bind generated ID for subsequent reads\",function(){const b=pm.response.json();pm.expect(b.doctorScheduleId).to.be.a('number').above(0);pm.environment.set('s19CreatedFallback',String(b.doctorScheduleId));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-150-update-account-id-fallback",
+      "name": "SA19-150-update-account-id-fallback update-account-id-fallback",
+      "description": "EP-150; implementation #11; test #19. ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctor-schedules/{{s19CreatedFallback}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"doctorId\":{{s19AccountFallback}},\"roomId\":{{room}},\"scheduleDate\":\"2032-02-25\",\"shift\":\"MORNING\",\"maxCapacity\":45,\"note\":\"CT19-fallback-updated\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(200);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"exact schedule DTO, nulls, numeric and date types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"doctorScheduleId\",\"scheduleDate\",\"shift\",\"shiftStartTime\",\"shiftEndTime\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\",\"note\",\"createdAt\",\"updatedAt\",\"doctorId\",\"doctorName\",\"specialtyId\",\"specialtyName\",\"roomId\",\"roomCode\",\"branchId\",\"branchName\"]);for(const k of [\"doctorScheduleId\",\"doctorId\",\"roomId\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\"])pm.expect(b[k],k).to.be.a('number');pm.expect(b.scheduleDate).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
+              "pm.test(\"doctorId\",function(){pm.expect(pm.response.json()[\"doctorId\"]).to.eql(Number(pm.environment.get('s19DoctorFallback')));});",
+              "pm.test(\"maxCapacity\",function(){pm.expect(pm.response.json()[\"maxCapacity\"]).to.eql(45);});",
+              "pm.test(\"currentBookingCount\",function(){pm.expect(pm.response.json()[\"currentBookingCount\"]).to.eql(0);});",
+              "pm.test(\"lastQueueNumber\",function(){pm.expect(pm.response.json()[\"lastQueueNumber\"]).to.eql(0);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-empty",
+      "name": "SA19-147-import-empty import-empty",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/empty.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"File tải lên trống\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-header-only",
+      "name": "SA19-147-import-header-only import-header-only",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/header-only.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(201);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"no imported rows\",function(){pm.expect(pm.response.json()).to.eql({createdCount:0,schedules:[]});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-blank-rows",
+      "name": "SA19-147-import-blank-rows import-blank-rows",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/blank-rows.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(201);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
+              "pm.test(\"no imported rows\",function(){pm.expect(pm.response.json()).to.eql({createdCount:0,schedules:[]});});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-doctor",
+      "name": "SA19-147-import-doctor import-doctor",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/unknown-doctor.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy bác sĩ đang hoạt động với tên: Missing Doctor ở dòng 2\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-room",
+      "name": "SA19-147-import-room import-room",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/unknown-room.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy phòng với mã: MISSING ở dòng 2\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-date",
+      "name": "SA19-147-import-date import-date",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/bad-date.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Ngày trực không hợp lệ ở dòng 2\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-shift",
+      "name": "SA19-147-import-shift import-shift",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/evening.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Ca trực không hợp lệ (MORNING, AFTERNOON, EVENING, NIGHT): EVENING ở dòng 2\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-duplicate-doctor",
+      "name": "SA19-147-import-duplicate-doctor import-duplicate-doctor",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/duplicate-doctor.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Lỗi khi đọc file Excel: Bác sĩ đã có lịch ở ca này trong ngày đã chọn\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-duplicate-room",
+      "name": "SA19-147-import-duplicate-room import-duplicate-room",
+      "description": "EP-147; implementation #11; test #19. ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/duplicate-room.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"exact Java message\",function(){pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Lỗi khi đọc file Excel: Phòng đã được phân công cho bác sĩ khác ở ca này trong ngày đã chọn\"));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-iso-capacity-zero",
+      "name": "SA19-147-import-iso-capacity-zero import-iso-capacity-zero",
+      "description": "EP-147; implementation #11; test #19. CHECK max_capacity > 0 prevents valid data rows from succeeding; inspect DB rollback.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/iso.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^Lỗi khi đọc file Excel: /);});",
+              "pm.test(\"valid Excel row reaches capacity CHECK\",function(){pm.expect(pm.response.text()).to.include('CHK_SCHEDULE_CAPACITY');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-dmy-capacity-zero",
+      "name": "SA19-147-import-dmy-capacity-zero import-dmy-capacity-zero",
+      "description": "EP-147; implementation #11; test #19. CHECK max_capacity > 0 prevents valid data rows from succeeding; inspect DB rollback.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/dmy.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^Lỗi khi đọc file Excel: /);});",
+              "pm.test(\"valid Excel row reaches capacity CHECK\",function(){pm.expect(pm.response.text()).to.include('CHK_SCHEDULE_CAPACITY');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-excel-date-capacity-zero",
+      "name": "SA19-147-import-excel-date-capacity-zero import-excel-date-capacity-zero",
+      "description": "EP-147; implementation #11; test #19. CHECK max_capacity > 0 prevents valid data rows from succeeding; inspect DB rollback.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/excel-date.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^Lỗi khi đọc file Excel: /);});",
+              "pm.test(\"valid Excel row reaches capacity CHECK\",function(){pm.expect(pm.response.text()).to.include('CHK_SCHEDULE_CAPACITY');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-smart-date-capacity-zero",
+      "name": "SA19-147-import-smart-date-capacity-zero import-smart-date-capacity-zero",
+      "description": "EP-147; implementation #11; test #19. CHECK max_capacity > 0 prevents valid data rows from succeeding; inspect DB rollback.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/smart-date.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^Lỗi khi đọc file Excel: /);});",
+              "pm.test(\"valid Excel row reaches capacity CHECK\",function(){pm.expect(pm.response.text()).to.include('CHK_SCHEDULE_CAPACITY');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-duplicate-name-capacity-zero",
+      "name": "SA19-147-import-duplicate-name-capacity-zero import-duplicate-name-capacity-zero",
+      "description": "EP-147; implementation #11; test #19. CHECK max_capacity > 0 prevents valid data rows from succeeding; inspect DB rollback.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/duplicate-name.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^Lỗi khi đọc file Excel: /);});",
+              "pm.test(\"valid Excel row reaches capacity CHECK\",function(){pm.expect(pm.response.text()).to.include('CHK_SCHEDULE_CAPACITY');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-rollback",
+      "name": "SA19-147-import-rollback import-rollback",
+      "description": "EP-147; implementation #11; test #19. CHECK max_capacity > 0 prevents valid data rows from succeeding; inspect DB rollback.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/rollback.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^Lỗi khi đọc file Excel: /);});",
+              "pm.test(\"valid Excel row reaches capacity CHECK\",function(){pm.expect(pm.response.text()).to.include('CHK_SCHEDULE_CAPACITY');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "SA19-147-import-corrupt",
+      "name": "SA19-147-import-corrupt import-corrupt",
+      "description": "EP-147; implementation #11; test #19. CHECK max_capacity > 0 prevents valid data rows from succeeding; inspect DB rollback.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctor-schedules/import",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "fixtures/import19/corrupt.xlsx"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(400);});",
+              "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^text\\/plain(?:;|$)/i);});",
+              "pm.test(\"Java exception prefix\",function(){pm.expect(pm.response.text()).to.match(/^Lỗi khi đọc file Excel: /);});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

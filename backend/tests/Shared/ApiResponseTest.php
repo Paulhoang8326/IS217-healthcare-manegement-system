@@ -77,7 +77,7 @@ class ApiResponseTest extends TestCase
         $this->assertSame([
             'success' => true, 'message' => 'Success', 'data' => [
                 'labTestResultId' => 2, 'labTestRequestId' => 1, 'resultData' => null,
-                'resultDate' => '2026-11-15T12:34:56',
+                'resultDate' => '2026-11-15T12:34:56.123456',
             ],
         ], $response->getData(true));
         $this->assertSame(200, $response->getStatusCode());

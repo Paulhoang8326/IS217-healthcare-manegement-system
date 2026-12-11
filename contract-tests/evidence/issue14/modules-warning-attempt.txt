@@ -1,0 +1,59 @@
+
+  [30;43;1m WARN [39;49;22m Option --configuration cannot be used more than once
+
+   PASS  App\Modules\Scheduling\Tests\DoctorScheduleTest
+  ✓ create maps complete java dto and keeps null fields                 95.77s  
+  ✓ roles and authentication match controller annotations                0.50s  
+  ✓ validation and parse errors keep java messages                       0.33s  
+  ✓ duplicate doctor and room messages are preserved                     0.42s  
+  ✓ update runs model event and version check without resetting booking… 0.41s  
+  ✓ stale schedule does not overwrite another update                     0.28s  
+  ✓ delete is rejected and missing schedule still returns 404            0.64s  
+  ✓ account id fallback reactivates both doctor and account              0.45s  
+  ✓ listing sorts date ascending then enum ordinal and applies filters   0.31s  
+  ✓ empty and header only excel files match java                         0.42s  
+  ✓ excel import keeps zero capacity quirk and rolls back on database c… 0.46s  
+  ✓ excel import reports unknown doctor with row number                  0.45s  
+  ✓ invalid query is a java 500 conversion error                         0.47s  
+  ✓ import keeps the four shift error even though the enum has two valu… 0.29s  
+  ✓ excel date uses java smart month end resolution                      0.58s  
+
+   PASS  App\Modules\Appointment\Tests\AppointmentConcurrencyTest
+  ✓ concurrent bookings preserve patient and capacity locks with data… 122.31s  
+  ✓ concurrent bookings preserve patient and capacity locks with data… 118.27s  
+
+   PASS  App\Modules\Appointment\Tests\AppointmentPaymentConcurrencyTest
+  ✓ parallel webhooks record payment once with data set "same se pay…  126.36s  
+  ✓ parallel webhooks record payment once with data set "different se… 119.96s  
+  ✓ parallel webhooks record payment once with data set "no se pay tr… 121.52s  
+  ✓ payment and expiry do not overwrite each other with data set "pay… 118.65s  
+  ✓ payment and expiry do not overwrite each other with data set "exp… 123.36s  
+  ✓ same transaction for two appointments rolls back losing payment    119.58s  
+
+   PASS  App\Modules\Appointment\Tests\AppointmentTest
+  ✓ booking returns java dto and reserves exactly one slot              92.06s  
+  ✓ duplicate active booking is rejected without consuming another slot  0.50s  
+  ✓ body validation is not replaced with business validation             0.39s  
+  ✓ full inactive and expired inputs preserve java messages              0.52s  
+  ✓ cancel releases capacity but never reuses queue numbers              0.49s  
+  ✓ walk in payment requires receptionist and exact amount               0.52s  
+  ✓ manual payment keeps the expired reservation quirk                   0.63s  
+  ✓ sepay callback is public and replay is idempotent before amount com… 0.50s  
+  ✓ sepay uses business checks without valid body constraints            0.49s  
+  ✓ sepay rejects exact expiry boundary and supports dk code             0.39s  
+  ✓ check in and start keep state transitions and reject paid cancellat… 0.45s  
+  ✓ scheduler expires only pending reservations and is registered every… 0.43s  
+  ✓ failure after reserving slot rolls back all booking writes           0.42s  
+  ✓ webhook dispatch preserves content priority with payment service st… 0.46s  
+  ✓ invalid path and status keep java conversion errors                  0.52s  
+  ✓ walk in database failure rolls back reservation and all payment wri… 0.51s  
+  ✓ transaction date matches offset datetime parsing with data set "low… 0.44s  
+  ✓ transaction date matches offset datetime parsing with data set "hou… 0.44s  
+  ✓ transaction date matches offset datetime parsing with data set "inv… 0.46s  
+  ✓ transaction date matches offset datetime parsing with data set "nan… 0.46s  
+  ✓ listing orders newest first and keeps all java filters               0.54s  
+
+  Tests:    44 passed (428 assertions)
+  Duration: 1180.35s
+
+

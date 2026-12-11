@@ -100,7 +100,7 @@ final class SpringParameters
                 return $formattedYear.sprintf('-%02d-%02d', $month, $day);
             }
         }
-        throw self::mismatch($name, 'java.time.LocalDate', 'Failed to convert from type [java.lang.String] to type [@org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value ['.$value.']');
+        throw self::mismatch($name, 'java.time.LocalDate', 'Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value ['.$value.']');
     }
 
     public static function queryEnum(Request $request, string $name, string $javaType, array $values): ?string
@@ -111,7 +111,7 @@ final class SpringParameters
         }
         $trimmed = trim($value, "\x00..\x20");
         if (! in_array($trimmed, $values, true)) {
-            throw self::mismatch($name, $javaType, 'Failed to convert from type [java.lang.String] to type ['.$javaType.'] for value ['.$value.']');
+            throw self::mismatch($name, $javaType, 'Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam '.$javaType.'] for value ['.$value.']');
         }
 
         return $trimmed;
