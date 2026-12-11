@@ -1,0 +1,579 @@
+{
+  "requests": 142,
+  "javaStatusFailures": [],
+  "phpStatusFailures": [],
+  "responseMismatches": [
+    {
+      "id": "cash-mr-role-ADMIN",
+      "differences": [
+        {
+          "path": ".body.paidAt.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.transactions.0.transactionDate.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.updatedAt.precision",
+          "java": 7,
+          "php": 6
+        }
+      ]
+    },
+    {
+      "id": "cash-pr-role-ADMIN",
+      "differences": [
+        {
+          "path": ".body.paidAt.precision",
+          "java": 7,
+          "php": 5
+        },
+        {
+          "path": ".body.transactions.0.transactionDate.precision",
+          "java": 7,
+          "php": 5
+        },
+        {
+          "path": ".body.updatedAt.precision",
+          "java": 7,
+          "php": 6
+        }
+      ]
+    },
+    {
+      "id": "list-role-PATIENT",
+      "differences": [
+        {
+          "path": ".body.65.paidAt.precision",
+          "java": 4,
+          "php": 5
+        },
+        {
+          "path": ".body.65.transactions.0.transactionDate.precision",
+          "java": 4,
+          "php": 5
+        }
+      ]
+    },
+    {
+      "id": "list-role-RECEPTIONIST",
+      "differences": [
+        {
+          "path": ".body.65.paidAt.precision",
+          "java": 4,
+          "php": 5
+        },
+        {
+          "path": ".body.65.transactions.0.transactionDate.precision",
+          "java": 4,
+          "php": 5
+        }
+      ]
+    },
+    {
+      "id": "cash-mr-role-RECEPTIONIST",
+      "differences": [
+        {
+          "path": ".body.paidAt.precision",
+          "java": 7,
+          "php": 5
+        },
+        {
+          "path": ".body.transactions.0.transactionDate.precision",
+          "java": 7,
+          "php": 5
+        },
+        {
+          "path": ".body.updatedAt.precision",
+          "java": 7,
+          "php": 6
+        }
+      ]
+    },
+    {
+      "id": "cash-pr-role-PHARMACIST",
+      "differences": [
+        {
+          "path": ".body.paidAt.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.transactions.0.transactionDate.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.updatedAt.precision",
+          "java": 7,
+          "php": 6
+        }
+      ]
+    },
+    {
+      "id": "list-role-ACCOUNTANT",
+      "differences": [
+        {
+          "path": ".body.55.paidAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.55.transactions.0.transactionDate.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.60.paidAt.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.60.transactions.0.transactionDate.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.65.paidAt.precision",
+          "java": 4,
+          "php": 5
+        },
+        {
+          "path": ".body.65.transactions.0.transactionDate.precision",
+          "java": 4,
+          "php": 5
+        }
+      ]
+    },
+    {
+      "id": "cash-mr-role-ACCOUNTANT",
+      "differences": [
+        {
+          "path": ".body.paidAt.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.transactions.0.transactionDate.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.updatedAt.precision",
+          "java": 5,
+          "php": 6
+        }
+      ]
+    },
+    {
+      "id": "cash-pr-role-ACCOUNTANT",
+      "differences": [
+        {
+          "path": ".body.paidAt.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.transactions.0.transactionDate.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.updatedAt.precision",
+          "java": 7,
+          "php": 6
+        }
+      ]
+    },
+    {
+      "id": "anonymous-list",
+      "differences": [
+        {
+          "path": ".type",
+          "java": "text/plain;charset=ISO-8859-1",
+          "php": "text/plain;charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "id": "anonymous-detail",
+      "differences": [
+        {
+          "path": ".type",
+          "java": "text/plain;charset=ISO-8859-1",
+          "php": "text/plain;charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "id": "anonymous-cashmr",
+      "differences": [
+        {
+          "path": ".type",
+          "java": "text/plain;charset=ISO-8859-1",
+          "php": "text/plain;charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "id": "anonymous-cashpr",
+      "differences": [
+        {
+          "path": ".type",
+          "java": "text/plain;charset=ISO-8859-1",
+          "php": "text/plain;charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "id": "mr-db-constraint",
+      "differences": [
+        {
+          "path": ".body",
+          "java": "An unexpected error occurred: could not execute statement [ORA-12899: value too large for column \"PAYMENT44\".\"PAYMENT_TRANSACTION\".\"CONTENT\" (actual: 508, maximum: 500)\n\r\nhttps://docs.oracle.com/error-help/db/ora-12899/] [insert into payment_transaction (account_number,confirmed_by_account_id,content,description,gateway,payment_record_id,process_status,receipt_number,reference_code,sepay_transaction_id,transaction_date,transfer_amount,transfer_type,transaction_id,raw_data) values (?,?,?,?,?,?,?,?,?,?,?,?,?,default,?)]",
+          "php": "An unexpected error occurred: Data too long for column 'content' at row 1"
+        }
+      ]
+    },
+    {
+      "id": "pr-db-constraint",
+      "differences": [
+        {
+          "path": ".body",
+          "java": "An unexpected error occurred: could not execute statement [ORA-12899: value too large for column \"PAYMENT44\".\"PAYMENT_TRANSACTION\".\"CONTENT\" (actual: 508, maximum: 500)\n\r\nhttps://docs.oracle.com/error-help/db/ora-12899/] [insert into payment_transaction (account_number,confirmed_by_account_id,content,description,gateway,payment_record_id,process_status,receipt_number,reference_code,sepay_transaction_id,transaction_date,transfer_amount,transfer_type,transaction_id,raw_data) values (?,?,?,?,?,?,?,?,?,?,?,?,?,default,?)]",
+          "php": "An unexpected error occurred: Data too long for column 'content' at row 1"
+        }
+      ]
+    },
+    {
+      "id": "cash-mr-extra-fields",
+      "differences": [
+        {
+          "path": ".body.paidAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.transactions.0.transactionDate.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.updatedAt.precision",
+          "java": 7,
+          "php": 5
+        }
+      ]
+    },
+    {
+      "id": "cash-mr-missing-invoice",
+      "differences": [
+        {
+          "path": ".body.createdAt.precision",
+          "java": 7,
+          "php": 0
+        },
+        {
+          "path": ".body.paidAt.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.transactions.0.transactionDate.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.updatedAt.precision",
+          "java": 7,
+          "php": 6
+        }
+      ]
+    },
+    {
+      "id": "cash-mr-billing-changed",
+      "differences": [
+        {
+          "path": ".body.paidAt.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.transactions.0.transactionDate.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.updatedAt.precision",
+          "java": 7,
+          "php": 6
+        }
+      ]
+    },
+    {
+      "id": "cash-pr-ignore-body",
+      "differences": [
+        {
+          "path": ".body.paidAt.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.transactions.0.transactionDate.precision",
+          "java": 7,
+          "php": 6
+        },
+        {
+          "path": ".body.updatedAt.precision",
+          "java": 7,
+          "php": 6
+        }
+      ]
+    },
+    {
+      "id": "list-ignore-prescription-filter",
+      "differences": [
+        {
+          "path": ".body.0.createdAt.precision",
+          "java": 6,
+          "php": 0
+        },
+        {
+          "path": ".body.8.paidAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.8.transactions.0.transactionDate.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.8.updatedAt.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.22.paidAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.22.transactions.0.transactionDate.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.24.paidAt.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.24.transactions.0.transactionDate.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.32.paidAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.32.transactions.0.transactionDate.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.36.paidAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.36.transactions.0.transactionDate.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.41.updatedAt.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.46.paidAt.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.46.transactions.0.transactionDate.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.52.updatedAt.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.53.updatedAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.56.paidAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.56.transactions.0.transactionDate.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.61.paidAt.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.61.transactions.0.transactionDate.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.66.paidAt.precision",
+          "java": 4,
+          "php": 5
+        },
+        {
+          "path": ".body.66.transactions.0.transactionDate.precision",
+          "java": 4,
+          "php": 5
+        }
+      ]
+    },
+    {
+      "id": "list-patient",
+      "differences": [
+        {
+          "path": ".body.0.createdAt.precision",
+          "java": 6,
+          "php": 0
+        },
+        {
+          "path": ".body.8.paidAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.8.transactions.0.transactionDate.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.8.updatedAt.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.22.paidAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.22.transactions.0.transactionDate.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.24.paidAt.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.24.transactions.0.transactionDate.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.32.paidAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.32.transactions.0.transactionDate.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.36.paidAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.36.transactions.0.transactionDate.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.41.updatedAt.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.46.paidAt.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.46.transactions.0.transactionDate.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.52.updatedAt.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.53.updatedAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.56.paidAt.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.56.transactions.0.transactionDate.precision",
+          "java": 5,
+          "php": 6
+        },
+        {
+          "path": ".body.61.paidAt.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.61.transactions.0.transactionDate.precision",
+          "java": 6,
+          "php": 5
+        },
+        {
+          "path": ".body.66.paidAt.precision",
+          "java": 4,
+          "php": 5
+        },
+        {
+          "path": ".body.66.transactions.0.transactionDate.precision",
+          "java": 4,
+          "php": 5
+        }
+      ]
+    }
+  ],
+  "stateMismatches": [],
+  "timestampWindowErrors": []
+}

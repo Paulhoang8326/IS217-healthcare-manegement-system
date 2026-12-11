@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-11T12:33:29.7914234Z",
+  "changedPhpFiles": [
+    "backend/app/Modules/Payment/Repositories/MedicalRecordRepository.php",
+    "backend/app/Modules/Payment/Repositories/LabTestRequestRepository.php",
+    "backend/app/Modules/Payment/Repositories/MedicalServiceRequestRepository.php",
+    "backend/app/Modules/Payment/Tests/PaymentApiTest.php"
+  ],
+  "phpunit": {
+    "assertions": 663,
+    "paymentTests": 24,
+    "paymentAssertions": 124,
+    "failures": 0,
+    "tests": 76
+  },
+  "newman": {
+    "assertions": 197,
+    "requests": 142,
+    "assertionFailures": 0
+  },
+  "concurrency": {
+    "cases": 8,
+    "passed": 8
+  },
+  "comparison": {
+    "requests": 142,
+    "timestampWindowErrors": 0,
+    "javaCaptureReused": true,
+    "stateMismatches": 0,
+    "matched": 121,
+    "mismatched": 21
+  },
+  "pint": {
+    "files": 14,
+    "passed": true
+  },
+  "phpstan": {
+    "errors": 0,
+    "memoryLimit": "512M"
+  },
+  "files": {
+    "backend/app/Modules/Payment/routes.php": "97566e215f2468a5b84275b3e634b08f4628c5abe3d727a78dbd737f1584ca0a",
+    "backend/app/Modules/Payment/Controllers/PaymentRecordController.php": "bd173047bf067202d9369c6fa640c9afb6e603dd4d7175ac97989a7d4e0f427f",
+    "backend/app/Modules/Payment/Repositories/AccountRepository.php": "c62dfa6f55e20d4c1758db3f474a6f74cc64e97de7fefdcd764ff99d06475bfa",
+    "backend/app/Modules/Payment/Repositories/LabTestRequestRepository.php": "81887a7b287991b3cc1c083c00634f4dcb3cb949be851cf4a86e20a2eb7c9416",
+    "backend/app/Modules/Payment/Repositories/MedicalRecordRepository.php": "09678cb24caae6a5dd649880dba2fc59a156120b2820cec980e1e5e284685a9f",
+    "backend/app/Modules/Payment/Repositories/MedicalServiceRequestRepository.php": "4a3ca9f8786f4ee71778f8f34ef20f032c9d1148a29b2457da9f0bc83171bfa6",
+    "backend/app/Modules/Payment/Repositories/PatientRepository.php": "868c87d60b79c3de2386e92962ac9e13c96905293aecda0eff2bac166dfda3ae",
+    "backend/app/Modules/Payment/Repositories/PaymentRecordRepository.php": "5da5229fc77c998903c22786df8cd749020eb7d680b0cd115e29e073f2e76c71",
+    "backend/app/Modules/Payment/Repositories/PaymentTransactionRepository.php": "ba5be04ec5d5fc4c51c3c9fe90c3e368e2bbe2f381f1a450a094db3f84e2114a",
+    "backend/app/Modules/Payment/Requests/RecordMedicalRecordPaymentRequest.php": "69bbf8349a2513bc2e24d33e7a419709b902a39c44f5a08174bafdc02918fa0f",
+    "backend/app/Modules/Payment/Requests/SepayWebhookRequest.php": "be9ab6025a73e5cad0ef48774da317730865116024a0fa66d52863cbb0bfaf8b",
+    "backend/app/Modules/Payment/Resources/PaymentRecordMapper.php": "14835f0aa2ec8afe607663ce41a7a7131231f594842bb1e6fec9cb29f2360abb",
+    "backend/app/Modules/Payment/Services/PaymentRecordService.php": "194f89a896f379a47d9ca9a5dd42fe7ca5b62b22fea4d6bc359cf624b61ba31b",
+    "backend/app/Modules/Payment/Tests/PaymentApiTest.php": "f3944e062b6f9f13e893c556be0f9f0db415ab45221fd0d1fe5e61895a795000"
+  }
+}
