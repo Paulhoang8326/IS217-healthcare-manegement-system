@@ -1,7 +1,7 @@
 {
   "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
   "fixtureExtension": "issue19-scheduling-appointment-v1",
-  "schedulingToday": "2026-12-03",
+  "schedulingToday": "2026-12-11",
   "scope": "15 of 49 endpoints in #19; scheduler/concurrency acceptance tracked separately in #14/#46/#48",
   "endpoints": [
     {

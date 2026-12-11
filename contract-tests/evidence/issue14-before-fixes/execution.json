@@ -1,0 +1,103 @@
+{
+  "issue": 14,
+  "source": "live-http-and-database",
+  "startedAt": "2026-12-11T14:34:18.525Z",
+  "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+  "phpCommit": "c15a6accef29e5bbb31b152427fc4968e5a0c0ec",
+  "backendDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runs": [
+    {
+      "target": "java",
+      "suite": "scheduling",
+      "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+      "collectionHash": "666fe52a1ef1aa15c9289332ea41dcfbf3fda4d18a153a65a77aec87a21ab70b",
+      "manifestHash": "e3347e7d71cca92e8b2530cb4d5f437c587e7c4f1813a079d1cfdbe960143c8f",
+      "source": "live-http-and-database",
+      "responses": 108,
+      "assertions": 354,
+      "assertionFailures": 0,
+      "httpPassed": true,
+      "databasePassed": true,
+      "pass": true,
+      "startedAt": "2026-12-11T14:34:20.075Z",
+      "finishedAt": "2026-12-11T14:34:31.596Z",
+      "runtimeFailures": 0,
+      "exitCode": 0
+    },
+    {
+      "target": "local",
+      "suite": "scheduling",
+      "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+      "collectionHash": "666fe52a1ef1aa15c9289332ea41dcfbf3fda4d18a153a65a77aec87a21ab70b",
+      "manifestHash": "e3347e7d71cca92e8b2530cb4d5f437c587e7c4f1813a079d1cfdbe960143c8f",
+      "source": "live-http-and-database",
+      "responses": 108,
+      "assertions": 354,
+      "assertionFailures": 17,
+      "httpPassed": false,
+      "databasePassed": true,
+      "pass": false,
+      "startedAt": "2026-12-11T14:34:34.490Z",
+      "finishedAt": "2026-12-11T14:35:05.444Z",
+      "runtimeFailures": 17,
+      "exitCode": 1
+    },
+    {
+      "target": "java",
+      "suite": "appointment",
+      "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+      "collectionHash": "0eb7b9334f96d9588c9bfa47b3790e39dee2e9e2847b95fc99270895948fe88d",
+      "manifestHash": "e3347e7d71cca92e8b2530cb4d5f437c587e7c4f1813a079d1cfdbe960143c8f",
+      "source": "live-http-and-database",
+      "responses": 171,
+      "assertions": 583,
+      "assertionFailures": 0,
+      "httpPassed": true,
+      "databasePassed": true,
+      "pass": true,
+      "startedAt": "2026-12-11T14:35:06.495Z",
+      "finishedAt": "2026-12-11T14:35:26.181Z",
+      "runtimeFailures": 0,
+      "exitCode": 0
+    },
+    {
+      "target": "local",
+      "suite": "appointment",
+      "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+      "collectionHash": "0eb7b9334f96d9588c9bfa47b3790e39dee2e9e2847b95fc99270895948fe88d",
+      "manifestHash": "e3347e7d71cca92e8b2530cb4d5f437c587e7c4f1813a079d1cfdbe960143c8f",
+      "source": "live-http-and-database",
+      "responses": 171,
+      "assertions": 583,
+      "assertionFailures": 2,
+      "httpPassed": false,
+      "databasePassed": true,
+      "pass": false,
+      "startedAt": "2026-12-11T14:35:27.427Z",
+      "finishedAt": "2026-12-11T14:36:17.969Z",
+      "runtimeFailures": 2,
+      "exitCode": 1
+    }
+  ],
+  "comparisons": [
+    {
+      "suite": "scheduling",
+      "compared": 108,
+      "mismatches": 108,
+      "headerOnly": 86,
+      "payloadOrStatus": 22,
+      "pass": false
+    },
+    {
+      "suite": "appointment",
+      "compared": 171,
+      "mismatches": 171,
+      "headerOnly": 151,
+      "payloadOrStatus": 20,
+      "pass": false
+    }
+  ],
+  "complete": true,
+  "parityPassed": false,
+  "finishedAt": "2026-12-11T14:36:18.579Z"
+}

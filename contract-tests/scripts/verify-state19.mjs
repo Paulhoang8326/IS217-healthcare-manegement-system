@@ -26,7 +26,9 @@ export async function verifyState19(target,suite) {
   try {
     if(suite==='scheduling') {
       await check('import CHECK and duplicate failures rollback every data row', 'SELECT COUNT(*) FROM doctor_schedule',[],[[11]]);
-      for(const [doctor,account]of [['doctorInactive','inactiveAccount'],['s19DoctorFallback','s19AccountFallback']])await check(`doctor/account activation persists: ${doctor}`,'SELECT d.is_active,ac.is_active FROM doctor d JOIN account ac ON ac.account_id = d.account_id WHERE d.doctor_id = ? AND ac.account_id = ?',[a[doctor],a[account]],[[1,1]]);
+      // Distinct aliases preserve both columns in mysql2 object rows. Selecting
+      // two columns named is_active silently discarded the doctor's value.
+      for(const [doctor,account]of [['doctorInactive','inactiveAccount'],['s19DoctorFallback','s19AccountFallback']])await check(`doctor/account activation persists: ${doctor}`,'SELECT d.is_active AS doctor_active,ac.is_active AS account_active FROM doctor d JOIN account ac ON ac.account_id = d.account_id WHERE d.doctor_id = ? AND ac.account_id = ?',[a[doctor],a[account]],[[1,1]]);
       await check('account lookup is not an accidental doctor-ID match','SELECT COUNT(*) FROM doctor WHERE doctor_id = ?',[a.s19AccountFallback],[[0]]);
       await check('account fallback create/update preserves counters and versions','SELECT max_capacity,current_booking_count,last_queue_number,version_number,note FROM doctor_schedule WHERE doctor_id = ?',[a.s19DoctorFallback],[[45,0,0,1,'CT19-fallback-updated']]);
       await check('failed update/delete preserve booked schedule','SELECT max_capacity,current_booking_count,last_queue_number,version_number FROM doctor_schedule WHERE doctor_schedule_id = ?',[a.s19Schedule],[[50,17,17,0]]);

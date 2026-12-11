@@ -1,0 +1,14 @@
+{
+  "target": "local",
+  "suite": "scheduling",
+  "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+  "collectionHash": "666fe52a1ef1aa15c9289332ea41dcfbf3fda4d18a153a65a77aec87a21ab70b",
+  "manifestHash": "e3347e7d71cca92e8b2530cb4d5f437c587e7c4f1813a079d1cfdbe960143c8f",
+  "source": "live-http-and-database",
+  "responses": 108,
+  "assertions": 354,
+  "assertionFailures": 17,
+  "httpPassed": false,
+  "databasePassed": true,
+  "pass": false
+}

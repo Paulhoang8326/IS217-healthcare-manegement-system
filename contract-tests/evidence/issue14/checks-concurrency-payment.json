@@ -1,0 +1,54 @@
+{
+  "issue": 14,
+  "startedAt": "2026-12-11T15:46:50.048Z",
+  "container": "issue14-fixes-php-1",
+  "source": "actual-docker-exec",
+  "checks": [
+    {
+      "name": "concurrency",
+      "command": [
+        "docker",
+        "exec",
+        "-e",
+        "DB_DATABASE=healthcare_test",
+        "issue14-fixes-php-1",
+        "php",
+        "vendor/bin/phpunit",
+        "-c",
+        "/app/contract-tests/issue14/phpunit.xml"
+      ],
+      "startedAt": "2026-12-11T15:46:50.049Z",
+      "finishedAt": "2026-12-11T15:48:59.121Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "pass": true,
+      "logSha256": "999bdc49e6966e7da9c65bcf169cee5339a95a3d0b60a914466d2cddfaea2e2f",
+      "cases": 33,
+      "expectedCases": 33
+    },
+    {
+      "name": "payment",
+      "command": [
+        "docker",
+        "exec",
+        "-e",
+        "DB_DATABASE=healthcare_test",
+        "issue14-fixes-php-1",
+        "php",
+        "vendor/bin/phpunit",
+        "--do-not-cache-result",
+        "--filter=PaymentApiTest"
+      ],
+      "startedAt": "2026-12-11T15:48:59.162Z",
+      "finishedAt": "2026-12-11T15:49:25.319Z",
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "pass": false,
+      "logSha256": "e15d77a0456431438cc99dafb77994ea789ec079f6af8bbe6c72e74988495878"
+    }
+  ],
+  "finishedAt": "2026-12-11T15:49:25.321Z",
+  "pass": false
+}

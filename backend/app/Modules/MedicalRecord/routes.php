@@ -7,7 +7,7 @@ Route::prefix('medical-records')->controller(MedicalRecordController::class)->gr
     Route::post('/from-appointment/{appointmentId}', 'createFromAppointment')->middleware('role:DOCTOR');
     Route::get('/', 'getAll')->middleware('role:DOCTOR,ADMIN,RECEPTIONIST,PATIENT,PHARMACIST,TECHNICIAN');
     Route::get('/{id}', 'getById')->middleware('role:DOCTOR,ADMIN,RECEPTIONIST,PATIENT,PHARMACIST,TECHNICIAN');
-    Route::put('/{id}', 'update')->middleware('role:DOCTOR');
+    Route::put('/{id}', 'update');
     Route::post('/{id}/complete', 'complete')->middleware('role:DOCTOR');
     Route::post('/{id}/lock', 'lock')->middleware('role:DOCTOR');
 });

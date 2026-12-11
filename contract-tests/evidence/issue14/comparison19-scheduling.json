@@ -1,0 +1,153 @@
+{
+  "compared": 108,
+  "differences": [
+    {
+      "id": "SA19-146-create",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 6,\n          zone: 'local'\n        }\n      },\n      currentBookingCount: {\n        '$number': '0e0'\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-150-update",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 5,\n-         fractionDigits: 6,\n          zone: 'local'\n        }\n      },\n      currentBookingCount: {\n        '$number': '0e0'\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 6,\n          zone: 'local'\n        }\n      }\n    },\n    format: 'json',\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits",
+        "/body/updatedAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-149-updated-read",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 5,\n-         fractionDigits: 6,\n          zone: 'local'\n        }\n      },\n      currentBookingCount: {\n        '$number': '0e0'\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-146-today-inclusive",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 6,\n          zone: 'local'\n        }\n      },\n      currentBookingCount: {\n        '$number': '0e0'\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-146-inactive-doctor-reactivates",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 6,\n          zone: 'local'\n        }\n      },\n      currentBookingCount: {\n        '$number': '0e0'\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-146-account-id-fallback",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 6,\n          zone: 'local'\n        }\n      },\n      currentBookingCount: {\n        '$number': '0e0'\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/createdAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-150-update-account-id-fallback",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    body: {\n      branchId: {\n        '$fixture': 'branch',\n        type: 'number'\n...\n        '$now': {\n+         fractionDigits: 7,\n-         fractionDigits: 6,\n          zone: 'local'\n        }\n      }\n    },\n    format: 'json',\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body/updatedAt/$now/fractionDigits"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-iso-capacity-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]',\n-   body: \"Lỗi khi đọc file Excel: SQLSTATE[HY000]: General error: 3819 Check constraint 'chk_schedule_capacity' is violated. (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_contract18, SQL: insert into `doctor_schedule` (`version_number`, `doctor_id`, `room_id`, `schedule_date`, `shift`, `max_capacity`, `current_booking_count`, `last_queue_number`, `note`, `created_at`) values (0, 31, 11, 2032-02-23 00:00:00.000000, MORNING, 0, 0, 0, ?, 2026-12-11 15:53:30.841086))\",\n    format: 'text',\n    headers: {\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ==',\n-   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBTUUxTVEFURVtIWTAwMF06IEdlbmVyYWwgZXJyb3I6IDM4MTkgQ2hlY2sgY29uc3RyYWludCAnY2hrX3NjaGVkdWxlX2NhcGFjaXR5JyBpcyB2aW9sYXRlZC4gKENvbm5lY3Rpb246IG15c3FsLCBIb3N0OiBteXNxbCwgUG9ydDogMzMwNiwgRGF0YWJhc2U6IGhlYWx0aGNhcmVfY29udHJhY3QxOCwgU1FMOiBpbnNlcnQgaW50byBgZG9jdG9yX3NjaGVkdWxlYCAoYHZlcnNpb25fbnVtYmVyYCwgYGRvY3Rvcl9pZGAsIGByb29tX2lkYCwgYHNjaGVkdWxlX2RhdGVgLCBgc2hpZnRgLCBgbWF4X2NhcGFjaXR5YCwgYGN1cnJlbnRfYm9va2luZ19jb3VudGAsIGBsYXN0X3F1ZXVlX251bWJlcmAsIGBub3RlYCwgYGNyZWF0ZWRfYXRgKSB2YWx1ZXMgKDAsIDMxLCAxMSwgMjAzMi0wMi0yMyAwMDowMDowMC4wMDAwMDAsIE1PUk5JTkcsIDAsIDAsIDAsID8sIDIwMjYtMTItMTEgMTU6NTM6MzAuODQxMDg2KSk=',\n    status: 400\n  }\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-dmy-capacity-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]',\n-   body: \"Lỗi khi đọc file Excel: SQLSTATE[HY000]: General error: 3819 Check constraint 'chk_schedule_capacity' is violated. (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_contract18, SQL: insert into `doctor_schedule` (`version_number`, `doctor_id`, `room_id`, `schedule_date`, `shift`, `max_capacity`, `current_booking_count`, `last_queue_number`, `note`, `created_at`) values (0, 31, 11, 2032-02-23 00:00:00.000000, MORNING, 0, 0, 0, ?, 2026-12-11 15:53:31.194068))\",\n    format: 'text',\n    headers: {\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ==',\n-   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBTUUxTVEFURVtIWTAwMF06IEdlbmVyYWwgZXJyb3I6IDM4MTkgQ2hlY2sgY29uc3RyYWludCAnY2hrX3NjaGVkdWxlX2NhcGFjaXR5JyBpcyB2aW9sYXRlZC4gKENvbm5lY3Rpb246IG15c3FsLCBIb3N0OiBteXNxbCwgUG9ydDogMzMwNiwgRGF0YWJhc2U6IGhlYWx0aGNhcmVfY29udHJhY3QxOCwgU1FMOiBpbnNlcnQgaW50byBgZG9jdG9yX3NjaGVkdWxlYCAoYHZlcnNpb25fbnVtYmVyYCwgYGRvY3Rvcl9pZGAsIGByb29tX2lkYCwgYHNjaGVkdWxlX2RhdGVgLCBgc2hpZnRgLCBgbWF4X2NhcGFjaXR5YCwgYGN1cnJlbnRfYm9va2luZ19jb3VudGAsIGBsYXN0X3F1ZXVlX251bWJlcmAsIGBub3RlYCwgYGNyZWF0ZWRfYXRgKSB2YWx1ZXMgKDAsIDMxLCAxMSwgMjAzMi0wMi0yMyAwMDowMDowMC4wMDAwMDAsIE1PUk5JTkcsIDAsIDAsIDAsID8sIDIwMjYtMTItMTEgMTU6NTM6MzEuMTk0MDY4KSk=',\n    status: 400\n  }\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-excel-date-capacity-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]',\n-   body: \"Lỗi khi đọc file Excel: SQLSTATE[HY000]: General error: 3819 Check constraint 'chk_schedule_capacity' is violated. (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_contract18, SQL: insert into `doctor_schedule` (`version_number`, `doctor_id`, `room_id`, `schedule_date`, `shift`, `max_capacity`, `current_booking_count`, `last_queue_number`, `note`, `created_at`) values (0, 31, 11, 2032-02-23 00:00:00.000000, MORNING, 0, 0, 0, ?, 2026-12-11 15:53:31.696150))\",\n    format: 'text',\n    headers: {\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ==',\n-   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBTUUxTVEFURVtIWTAwMF06IEdlbmVyYWwgZXJyb3I6IDM4MTkgQ2hlY2sgY29uc3RyYWludCAnY2hrX3NjaGVkdWxlX2NhcGFjaXR5JyBpcyB2aW9sYXRlZC4gKENvbm5lY3Rpb246IG15c3FsLCBIb3N0OiBteXNxbCwgUG9ydDogMzMwNiwgRGF0YWJhc2U6IGhlYWx0aGNhcmVfY29udHJhY3QxOCwgU1FMOiBpbnNlcnQgaW50byBgZG9jdG9yX3NjaGVkdWxlYCAoYHZlcnNpb25fbnVtYmVyYCwgYGRvY3Rvcl9pZGAsIGByb29tX2lkYCwgYHNjaGVkdWxlX2RhdGVgLCBgc2hpZnRgLCBgbWF4X2NhcGFjaXR5YCwgYGN1cnJlbnRfYm9va2luZ19jb3VudGAsIGBsYXN0X3F1ZXVlX251bWJlcmAsIGBub3RlYCwgYGNyZWF0ZWRfYXRgKSB2YWx1ZXMgKDAsIDMxLCAxMSwgMjAzMi0wMi0yMyAwMDowMDowMC4wMDAwMDAsIE1PUk5JTkcsIDAsIDAsIDAsID8sIDIwMjYtMTItMTEgMTU6NTM6MzEuNjk2MTUwKSk=',\n    status: 400\n  }\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-smart-date-capacity-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]',\n-   body: \"Lỗi khi đọc file Excel: SQLSTATE[HY000]: General error: 3819 Check constraint 'chk_schedule_capacity' is violated. (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_contract18, SQL: insert into `doctor_schedule` (`version_number`, `doctor_id`, `room_id`, `schedule_date`, `shift`, `max_capacity`, `current_booking_count`, `last_queue_number`, `note`, `created_at`) values (0, 31, 11, 2032-02-29 00:00:00.000000, MORNING, 0, 0, 0, ?, 2026-12-11 15:53:32.056566))\",\n    format: 'text',\n    headers: {\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ==',\n-   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBTUUxTVEFURVtIWTAwMF06IEdlbmVyYWwgZXJyb3I6IDM4MTkgQ2hlY2sgY29uc3RyYWludCAnY2hrX3NjaGVkdWxlX2NhcGFjaXR5JyBpcyB2aW9sYXRlZC4gKENvbm5lY3Rpb246IG15c3FsLCBIb3N0OiBteXNxbCwgUG9ydDogMzMwNiwgRGF0YWJhc2U6IGhlYWx0aGNhcmVfY29udHJhY3QxOCwgU1FMOiBpbnNlcnQgaW50byBgZG9jdG9yX3NjaGVkdWxlYCAoYHZlcnNpb25fbnVtYmVyYCwgYGRvY3Rvcl9pZGAsIGByb29tX2lkYCwgYHNjaGVkdWxlX2RhdGVgLCBgc2hpZnRgLCBgbWF4X2NhcGFjaXR5YCwgYGN1cnJlbnRfYm9va2luZ19jb3VudGAsIGBsYXN0X3F1ZXVlX251bWJlcmAsIGBub3RlYCwgYGNyZWF0ZWRfYXRgKSB2YWx1ZXMgKDAsIDMxLCAxMSwgMjAzMi0wMi0yOSAwMDowMDowMC4wMDAwMDAsIE1PUk5JTkcsIDAsIDAsIDAsID8sIDIwMjYtMTItMTEgMTU6NTM6MzIuMDU2NTY2KSk=',\n    status: 400\n  }\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-duplicate-name-capacity-zero",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]',\n-   body: \"Lỗi khi đọc file Excel: SQLSTATE[HY000]: General error: 3819 Check constraint 'chk_schedule_capacity' is violated. (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_contract18, SQL: insert into `doctor_schedule` (`version_number`, `doctor_id`, `room_id`, `schedule_date`, `shift`, `max_capacity`, `current_booking_count`, `last_queue_number`, `note`, `created_at`) values (0, 34, 11, 2032-02-23 00:00:00.000000, MORNING, 0, 0, 0, ?, 2026-12-11 15:53:32.661135))\",\n    format: 'text',\n    headers: {\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ==',\n-   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBTUUxTVEFURVtIWTAwMF06IEdlbmVyYWwgZXJyb3I6IDM4MTkgQ2hlY2sgY29uc3RyYWludCAnY2hrX3NjaGVkdWxlX2NhcGFjaXR5JyBpcyB2aW9sYXRlZC4gKENvbm5lY3Rpb246IG15c3FsLCBIb3N0OiBteXNxbCwgUG9ydDogMzMwNiwgRGF0YWJhc2U6IGhlYWx0aGNhcmVfY29udHJhY3QxOCwgU1FMOiBpbnNlcnQgaW50byBgZG9jdG9yX3NjaGVkdWxlYCAoYHZlcnNpb25fbnVtYmVyYCwgYGRvY3Rvcl9pZGAsIGByb29tX2lkYCwgYHNjaGVkdWxlX2RhdGVgLCBgc2hpZnRgLCBgbWF4X2NhcGFjaXR5YCwgYGN1cnJlbnRfYm9va2luZ19jb3VudGAsIGBsYXN0X3F1ZXVlX251bWJlcmAsIGBub3RlYCwgYGNyZWF0ZWRfYXRgKSB2YWx1ZXMgKDAsIDM0LCAxMSwgMjAzMi0wMi0yMyAwMDowMDowMC4wMDAwMDAsIE1PUk5JTkcsIDAsIDAsIDAsID8sIDIwMjYtMTItMTEgMTU6NTM6MzIuNjYxMTM1KSk=',\n    status: 400\n  }\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    },
+    {
+      "id": "SA19-147-import-rollback",
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\\n' +\n+     '\\r\\n' +\n+     'https://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]',\n-   body: \"Lỗi khi đọc file Excel: SQLSTATE[HY000]: General error: 3819 Check constraint 'chk_schedule_capacity' is violated. (Connection: mysql, Host: mysql, Port: 3306, Database: healthcare_contract18, SQL: insert into `doctor_schedule` (`version_number`, `doctor_id`, `room_id`, `schedule_date`, `shift`, `max_capacity`, `current_booking_count`, `last_queue_number`, `note`, `created_at`) values (0, 31, 11, 2032-02-23 00:00:00.000000, MORNING, 0, 0, 0, ?, 2026-12-11 15:53:33.280409))\",\n    format: 'text',\n    headers: {\n      'content-type': 'text/plain;charset=UTF-8'\n    },\n+   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ==',\n-   rawTextBase64: 'TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBTUUxTVEFURVtIWTAwMF06IEdlbmVyYWwgZXJyb3I6IDM4MTkgQ2hlY2sgY29uc3RyYWludCAnY2hrX3NjaGVkdWxlX2NhcGFjaXR5JyBpcyB2aW9sYXRlZC4gKENvbm5lY3Rpb246IG15c3FsLCBIb3N0OiBteXNxbCwgUG9ydDogMzMwNiwgRGF0YWJhc2U6IGhlYWx0aGNhcmVfY29udHJhY3QxOCwgU1FMOiBpbnNlcnQgaW50byBgZG9jdG9yX3NjaGVkdWxlYCAoYHZlcnNpb25fbnVtYmVyYCwgYGRvY3Rvcl9pZGAsIGByb29tX2lkYCwgYHNjaGVkdWxlX2RhdGVgLCBgc2hpZnRgLCBgbWF4X2NhcGFjaXR5YCwgYGN1cnJlbnRfYm9va2luZ19jb3VudGAsIGBsYXN0X3F1ZXVlX251bWJlcmAsIGBub3RlYCwgYGNyZWF0ZWRfYXRgKSB2YWx1ZXMgKDAsIDMxLCAxMSwgMjAzMi0wMi0yMyAwMDowMDowMC4wMDAwMDAsIE1PUk5JTkcsIDAsIDAsIDAsID8sIDIwMjYtMTItMTEgMTU6NTM6MzMuMjgwNDA5KSk=',\n    status: 400\n  }\n",
+      "headerDifferences": [],
+      "statusDifference": false,
+      "payloadDifferences": [
+        "/body",
+        "/rawTextBase64"
+      ],
+      "headerOnly": false
+    }
+  ],
+  "assertionFailures": {
+    "java": 0,
+    "local": 6
+  },
+  "pass": false,
+  "headerOnlyMismatches": 0,
+  "payloadOrStatusMismatches": 13,
+  "databasePassed": {
+    "java": true,
+    "local": true
+  }
+}

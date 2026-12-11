@@ -1,0 +1,1882 @@
+{
+  "name": "concurrency",
+  "command": [
+    "docker",
+    "exec",
+    "-e",
+    "DB_DATABASE=healthcare_test",
+    "issue14-acceptance-php-1",
+    "php",
+    "vendor/bin/phpunit",
+    "-c",
+    "/app/contract-tests/issue14/phpunit.xml"
+  ],
+  "startedAt": "2026-12-11T14:33:53.684Z",
+  "finishedAt": "2026-12-11T14:35:43.276Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "pass": true,
+  "logSha256": "eeccadc3e82c16fd67b83e72cee64337442e47c8651916254172f5c93391734e",
+  "cases": [
+    {
+      "scenario": "last-slot",
+      "iteration": 1,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 423,
+      "barriers": [
+        {
+          "holderConnectionId": 425,
+          "waiterConnectionId": 426,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 6,
+            "max_capacity": 1,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 6,
+            "patient_id": 8,
+            "doctor_schedule_id": 6,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 6,
+            "appointment_id": 6,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "same-patient",
+      "iteration": 1,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 427,
+      "barriers": [
+        {
+          "holderConnectionId": 428,
+          "waiterConnectionId": 429,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 7,
+            "max_capacity": 1,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          },
+          {
+            "doctor_schedule_id": 8,
+            "max_capacity": 5,
+            "current_booking_count": 0,
+            "last_queue_number": 0,
+            "version_number": 0
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 7,
+            "patient_id": 10,
+            "doctor_schedule_id": 7,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 7,
+            "appointment_id": 7,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "duplicate-webhook",
+      "iteration": 1,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 431,
+      "barriers": [
+        {
+          "holderConnectionId": 432,
+          "waiterConnectionId": 433,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 9,
+            "max_capacity": 5,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 8,
+            "patient_id": 11,
+            "doctor_schedule_id": 9,
+            "queue_num": 1,
+            "status": "CONFIRMED",
+            "version_number": 1,
+            "sepay_transaction_id": 14001,
+            "paid_at": "2026-11-17 09:09:59.000000",
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 8,
+            "appointment_id": 8,
+            "payment_status": "PAID",
+            "total_price": "150000.00",
+            "received_amount": "150000.00",
+            "paid_at": "2026-11-17 09:09:59.000000"
+          }
+        ],
+        "transactions": [
+          {
+            "transaction_id": 2,
+            "payment_record_id": 8,
+            "sepay_transaction_id": "14001",
+            "process_status": "SUCCESS",
+            "transfer_amount": "150000.00"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "transaction-conflict",
+      "iteration": 1,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 434,
+      "barriers": [
+        {
+          "holderConnectionId": 436,
+          "waiterConnectionId": 437,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 10,
+            "max_capacity": 5,
+            "current_booking_count": 2,
+            "last_queue_number": 2,
+            "version_number": 2
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 9,
+            "patient_id": 12,
+            "doctor_schedule_id": 10,
+            "queue_num": 1,
+            "status": "CONFIRMED",
+            "version_number": 1,
+            "sepay_transaction_id": 14001,
+            "paid_at": "2026-11-17 09:09:59.000000",
+            "cancelled_at": null
+          },
+          {
+            "appointment_id": 10,
+            "patient_id": 13,
+            "doctor_schedule_id": 10,
+            "queue_num": 2,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 9,
+            "appointment_id": 9,
+            "payment_status": "PAID",
+            "total_price": "150000.00",
+            "received_amount": "150000.00",
+            "paid_at": "2026-11-17 09:09:59.000000"
+          },
+          {
+            "payment_record_id": 10,
+            "appointment_id": 10,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": [
+          {
+            "transaction_id": 3,
+            "payment_record_id": 9,
+            "sepay_transaction_id": "14001",
+            "process_status": "SUCCESS",
+            "transfer_amount": "150000.00"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "payment-expiry",
+      "iteration": 1,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 438,
+      "barriers": [
+        {
+          "holderConnectionId": 439,
+          "waiterConnectionId": 440,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 11,
+            "max_capacity": 5,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 11,
+            "patient_id": 14,
+            "doctor_schedule_id": 11,
+            "queue_num": 1,
+            "status": "CONFIRMED",
+            "version_number": 1,
+            "sepay_transaction_id": 14001,
+            "paid_at": "2026-11-17 09:09:59.000000",
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 11,
+            "appointment_id": 11,
+            "payment_status": "PAID",
+            "total_price": "150000.00",
+            "received_amount": "150000.00",
+            "paid_at": "2026-11-17 09:09:59.000000"
+          }
+        ],
+        "transactions": [
+          {
+            "transaction_id": 5,
+            "payment_record_id": 11,
+            "sepay_transaction_id": "14001",
+            "process_status": "SUCCESS",
+            "transfer_amount": "150000.00"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "expiry-payment",
+      "iteration": 1,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 442,
+      "barriers": [
+        {
+          "holderConnectionId": 443,
+          "waiterConnectionId": 444,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 12,
+            "max_capacity": 5,
+            "current_booking_count": 0,
+            "last_queue_number": 1,
+            "version_number": 2
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 12,
+            "patient_id": 15,
+            "doctor_schedule_id": 12,
+            "queue_num": 1,
+            "status": "PAYMENT_EXPIRED",
+            "version_number": 1,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": "2026-11-17 09:10:00.000000"
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 12,
+            "appointment_id": 12,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "payment-cancel",
+      "iteration": 1,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 445,
+      "barriers": [
+        {
+          "holderConnectionId": 446,
+          "waiterConnectionId": 448,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 13,
+            "max_capacity": 5,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 13,
+            "patient_id": 16,
+            "doctor_schedule_id": 13,
+            "queue_num": 1,
+            "status": "CONFIRMED",
+            "version_number": 1,
+            "sepay_transaction_id": 14001,
+            "paid_at": "2026-11-17 09:09:59.000000",
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 13,
+            "appointment_id": 13,
+            "payment_status": "PAID",
+            "total_price": "150000.00",
+            "received_amount": "150000.00",
+            "paid_at": "2026-11-17 09:09:59.000000"
+          }
+        ],
+        "transactions": [
+          {
+            "transaction_id": 6,
+            "payment_record_id": 13,
+            "sepay_transaction_id": "14001",
+            "process_status": "SUCCESS",
+            "transfer_amount": "150000.00"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "cancel-payment",
+      "iteration": 1,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 449,
+      "barriers": [
+        {
+          "holderConnectionId": 450,
+          "waiterConnectionId": 451,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 14,
+            "max_capacity": 5,
+            "current_booking_count": 0,
+            "last_queue_number": 1,
+            "version_number": 2
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 14,
+            "patient_id": 17,
+            "doctor_schedule_id": 14,
+            "queue_num": 1,
+            "status": "CANCELLED",
+            "version_number": 1,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": "2026-11-17 09:09:59.000000"
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 14,
+            "appointment_id": 14,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "update-booking",
+      "iteration": 1,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 453,
+      "barriers": [
+        {
+          "holderConnectionId": 454,
+          "waiterConnectionId": 455,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 15,
+            "max_capacity": 2,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 2
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 15,
+            "patient_id": 18,
+            "doctor_schedule_id": 15,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 15,
+            "appointment_id": 15,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "booking-update-stale",
+      "iteration": 1,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 456,
+      "barriers": [
+        {
+          "holderConnectionId": 458,
+          "waiterConnectionId": 459,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 16,
+            "max_capacity": 1,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 16,
+            "patient_id": 19,
+            "doctor_schedule_id": 16,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 16,
+            "appointment_id": 16,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "rollback-booking",
+      "iteration": 1,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 460,
+      "barriers": [
+        {
+          "holderConnectionId": 461,
+          "waiterConnectionId": 462,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 17,
+            "max_capacity": 1,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 18,
+            "patient_id": 21,
+            "doctor_schedule_id": 17,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 18,
+            "appointment_id": 18,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "last-slot",
+      "iteration": 2,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 464,
+      "barriers": [
+        {
+          "holderConnectionId": 466,
+          "waiterConnectionId": 468,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 18,
+            "max_capacity": 1,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 19,
+            "patient_id": 22,
+            "doctor_schedule_id": 18,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 19,
+            "appointment_id": 19,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "same-patient",
+      "iteration": 2,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 471,
+      "barriers": [
+        {
+          "holderConnectionId": 476,
+          "waiterConnectionId": 480,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 19,
+            "max_capacity": 1,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          },
+          {
+            "doctor_schedule_id": 20,
+            "max_capacity": 5,
+            "current_booking_count": 0,
+            "last_queue_number": 0,
+            "version_number": 0
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 20,
+            "patient_id": 24,
+            "doctor_schedule_id": 19,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 20,
+            "appointment_id": 20,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "duplicate-webhook",
+      "iteration": 2,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 485,
+      "barriers": [
+        {
+          "holderConnectionId": 489,
+          "waiterConnectionId": 493,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 21,
+            "max_capacity": 5,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 21,
+            "patient_id": 25,
+            "doctor_schedule_id": 21,
+            "queue_num": 1,
+            "status": "CONFIRMED",
+            "version_number": 1,
+            "sepay_transaction_id": 14001,
+            "paid_at": "2026-11-17 09:09:59.000000",
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 21,
+            "appointment_id": 21,
+            "payment_status": "PAID",
+            "total_price": "150000.00",
+            "received_amount": "150000.00",
+            "paid_at": "2026-11-17 09:09:59.000000"
+          }
+        ],
+        "transactions": [
+          {
+            "transaction_id": 7,
+            "payment_record_id": 21,
+            "sepay_transaction_id": "14001",
+            "process_status": "SUCCESS",
+            "transfer_amount": "150000.00"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "transaction-conflict",
+      "iteration": 2,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 499,
+      "barriers": [
+        {
+          "holderConnectionId": 502,
+          "waiterConnectionId": 508,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 22,
+            "max_capacity": 5,
+            "current_booking_count": 2,
+            "last_queue_number": 2,
+            "version_number": 2
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 22,
+            "patient_id": 26,
+            "doctor_schedule_id": 22,
+            "queue_num": 1,
+            "status": "CONFIRMED",
+            "version_number": 1,
+            "sepay_transaction_id": 14001,
+            "paid_at": "2026-11-17 09:09:59.000000",
+            "cancelled_at": null
+          },
+          {
+            "appointment_id": 23,
+            "patient_id": 27,
+            "doctor_schedule_id": 22,
+            "queue_num": 2,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 22,
+            "appointment_id": 22,
+            "payment_status": "PAID",
+            "total_price": "150000.00",
+            "received_amount": "150000.00",
+            "paid_at": "2026-11-17 09:09:59.000000"
+          },
+          {
+            "payment_record_id": 23,
+            "appointment_id": 23,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": [
+          {
+            "transaction_id": 8,
+            "payment_record_id": 22,
+            "sepay_transaction_id": "14001",
+            "process_status": "SUCCESS",
+            "transfer_amount": "150000.00"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "payment-expiry",
+      "iteration": 2,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 512,
+      "barriers": [
+        {
+          "holderConnectionId": 518,
+          "waiterConnectionId": 523,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 23,
+            "max_capacity": 5,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 24,
+            "patient_id": 28,
+            "doctor_schedule_id": 23,
+            "queue_num": 1,
+            "status": "CONFIRMED",
+            "version_number": 1,
+            "sepay_transaction_id": 14001,
+            "paid_at": "2026-11-17 09:09:59.000000",
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 24,
+            "appointment_id": 24,
+            "payment_status": "PAID",
+            "total_price": "150000.00",
+            "received_amount": "150000.00",
+            "paid_at": "2026-11-17 09:09:59.000000"
+          }
+        ],
+        "transactions": [
+          {
+            "transaction_id": 10,
+            "payment_record_id": 24,
+            "sepay_transaction_id": "14001",
+            "process_status": "SUCCESS",
+            "transfer_amount": "150000.00"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "expiry-payment",
+      "iteration": 2,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 526,
+      "barriers": [
+        {
+          "holderConnectionId": 531,
+          "waiterConnectionId": 536,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 24,
+            "max_capacity": 5,
+            "current_booking_count": 0,
+            "last_queue_number": 1,
+            "version_number": 2
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 25,
+            "patient_id": 29,
+            "doctor_schedule_id": 24,
+            "queue_num": 1,
+            "status": "PAYMENT_EXPIRED",
+            "version_number": 1,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": "2026-11-17 09:10:00.000000"
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 25,
+            "appointment_id": 25,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "payment-cancel",
+      "iteration": 2,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 541,
+      "barriers": [
+        {
+          "holderConnectionId": 545,
+          "waiterConnectionId": 550,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 25,
+            "max_capacity": 5,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 26,
+            "patient_id": 30,
+            "doctor_schedule_id": 25,
+            "queue_num": 1,
+            "status": "CONFIRMED",
+            "version_number": 1,
+            "sepay_transaction_id": 14001,
+            "paid_at": "2026-11-17 09:09:59.000000",
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 26,
+            "appointment_id": 26,
+            "payment_status": "PAID",
+            "total_price": "150000.00",
+            "received_amount": "150000.00",
+            "paid_at": "2026-11-17 09:09:59.000000"
+          }
+        ],
+        "transactions": [
+          {
+            "transaction_id": 11,
+            "payment_record_id": 26,
+            "sepay_transaction_id": "14001",
+            "process_status": "SUCCESS",
+            "transfer_amount": "150000.00"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "cancel-payment",
+      "iteration": 2,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 555,
+      "barriers": [
+        {
+          "holderConnectionId": 561,
+          "waiterConnectionId": 565,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 26,
+            "max_capacity": 5,
+            "current_booking_count": 0,
+            "last_queue_number": 1,
+            "version_number": 2
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 27,
+            "patient_id": 31,
+            "doctor_schedule_id": 26,
+            "queue_num": 1,
+            "status": "CANCELLED",
+            "version_number": 1,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": "2026-11-17 09:09:59.000000"
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 27,
+            "appointment_id": 27,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "update-booking",
+      "iteration": 2,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 570,
+      "barriers": [
+        {
+          "holderConnectionId": 574,
+          "waiterConnectionId": 579,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 27,
+            "max_capacity": 2,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 2
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 28,
+            "patient_id": 32,
+            "doctor_schedule_id": 27,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 28,
+            "appointment_id": 28,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "booking-update-stale",
+      "iteration": 2,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 584,
+      "barriers": [
+        {
+          "holderConnectionId": 589,
+          "waiterConnectionId": 593,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 28,
+            "max_capacity": 1,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 29,
+            "patient_id": 33,
+            "doctor_schedule_id": 28,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 29,
+            "appointment_id": 29,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "rollback-booking",
+      "iteration": 2,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 598,
+      "barriers": [
+        {
+          "holderConnectionId": 603,
+          "waiterConnectionId": 609,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 29,
+            "max_capacity": 1,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 31,
+            "patient_id": 35,
+            "doctor_schedule_id": 29,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 31,
+            "appointment_id": 31,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "last-slot",
+      "iteration": 3,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 610,
+      "barriers": [
+        {
+          "holderConnectionId": 611,
+          "waiterConnectionId": 612,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 30,
+            "max_capacity": 1,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 32,
+            "patient_id": 36,
+            "doctor_schedule_id": 30,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 32,
+            "appointment_id": 32,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "same-patient",
+      "iteration": 3,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 614,
+      "barriers": [
+        {
+          "holderConnectionId": 615,
+          "waiterConnectionId": 616,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 31,
+            "max_capacity": 1,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          },
+          {
+            "doctor_schedule_id": 32,
+            "max_capacity": 5,
+            "current_booking_count": 0,
+            "last_queue_number": 0,
+            "version_number": 0
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 33,
+            "patient_id": 38,
+            "doctor_schedule_id": 31,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 33,
+            "appointment_id": 33,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "duplicate-webhook",
+      "iteration": 3,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 617,
+      "barriers": [
+        {
+          "holderConnectionId": 618,
+          "waiterConnectionId": 620,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 33,
+            "max_capacity": 5,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 34,
+            "patient_id": 39,
+            "doctor_schedule_id": 33,
+            "queue_num": 1,
+            "status": "CONFIRMED",
+            "version_number": 1,
+            "sepay_transaction_id": 14001,
+            "paid_at": "2026-11-17 09:09:59.000000",
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 34,
+            "appointment_id": 34,
+            "payment_status": "PAID",
+            "total_price": "150000.00",
+            "received_amount": "150000.00",
+            "paid_at": "2026-11-17 09:09:59.000000"
+          }
+        ],
+        "transactions": [
+          {
+            "transaction_id": 12,
+            "payment_record_id": 34,
+            "sepay_transaction_id": "14001",
+            "process_status": "SUCCESS",
+            "transfer_amount": "150000.00"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "transaction-conflict",
+      "iteration": 3,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 621,
+      "barriers": [
+        {
+          "holderConnectionId": 622,
+          "waiterConnectionId": 623,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 34,
+            "max_capacity": 5,
+            "current_booking_count": 2,
+            "last_queue_number": 2,
+            "version_number": 2
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 35,
+            "patient_id": 40,
+            "doctor_schedule_id": 34,
+            "queue_num": 1,
+            "status": "CONFIRMED",
+            "version_number": 1,
+            "sepay_transaction_id": 14001,
+            "paid_at": "2026-11-17 09:09:59.000000",
+            "cancelled_at": null
+          },
+          {
+            "appointment_id": 36,
+            "patient_id": 41,
+            "doctor_schedule_id": 34,
+            "queue_num": 2,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 35,
+            "appointment_id": 35,
+            "payment_status": "PAID",
+            "total_price": "150000.00",
+            "received_amount": "150000.00",
+            "paid_at": "2026-11-17 09:09:59.000000"
+          },
+          {
+            "payment_record_id": 36,
+            "appointment_id": 36,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": [
+          {
+            "transaction_id": 13,
+            "payment_record_id": 35,
+            "sepay_transaction_id": "14001",
+            "process_status": "SUCCESS",
+            "transfer_amount": "150000.00"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "payment-expiry",
+      "iteration": 3,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 625,
+      "barriers": [
+        {
+          "holderConnectionId": 626,
+          "waiterConnectionId": 627,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 35,
+            "max_capacity": 5,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 37,
+            "patient_id": 42,
+            "doctor_schedule_id": 35,
+            "queue_num": 1,
+            "status": "CONFIRMED",
+            "version_number": 1,
+            "sepay_transaction_id": 14001,
+            "paid_at": "2026-11-17 09:09:59.000000",
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 37,
+            "appointment_id": 37,
+            "payment_status": "PAID",
+            "total_price": "150000.00",
+            "received_amount": "150000.00",
+            "paid_at": "2026-11-17 09:09:59.000000"
+          }
+        ],
+        "transactions": [
+          {
+            "transaction_id": 15,
+            "payment_record_id": 37,
+            "sepay_transaction_id": "14001",
+            "process_status": "SUCCESS",
+            "transfer_amount": "150000.00"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "expiry-payment",
+      "iteration": 3,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 628,
+      "barriers": [
+        {
+          "holderConnectionId": 630,
+          "waiterConnectionId": 633,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 36,
+            "max_capacity": 5,
+            "current_booking_count": 0,
+            "last_queue_number": 1,
+            "version_number": 2
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 38,
+            "patient_id": 43,
+            "doctor_schedule_id": 36,
+            "queue_num": 1,
+            "status": "PAYMENT_EXPIRED",
+            "version_number": 1,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": "2026-11-17 09:10:00.000000"
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 38,
+            "appointment_id": 38,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "payment-cancel",
+      "iteration": 3,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 636,
+      "barriers": [
+        {
+          "holderConnectionId": 641,
+          "waiterConnectionId": 645,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 37,
+            "max_capacity": 5,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 39,
+            "patient_id": 44,
+            "doctor_schedule_id": 37,
+            "queue_num": 1,
+            "status": "CONFIRMED",
+            "version_number": 1,
+            "sepay_transaction_id": 14001,
+            "paid_at": "2026-11-17 09:09:59.000000",
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 39,
+            "appointment_id": 39,
+            "payment_status": "PAID",
+            "total_price": "150000.00",
+            "received_amount": "150000.00",
+            "paid_at": "2026-11-17 09:09:59.000000"
+          }
+        ],
+        "transactions": [
+          {
+            "transaction_id": 16,
+            "payment_record_id": 39,
+            "sepay_transaction_id": "14001",
+            "process_status": "SUCCESS",
+            "transfer_amount": "150000.00"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "cancel-payment",
+      "iteration": 3,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 649,
+      "barriers": [
+        {
+          "holderConnectionId": 654,
+          "waiterConnectionId": 659,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 38,
+            "max_capacity": 5,
+            "current_booking_count": 0,
+            "last_queue_number": 1,
+            "version_number": 2
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 40,
+            "patient_id": 45,
+            "doctor_schedule_id": 38,
+            "queue_num": 1,
+            "status": "CANCELLED",
+            "version_number": 1,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": "2026-11-17 09:09:59.000000"
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 40,
+            "appointment_id": 40,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "update-booking",
+      "iteration": 3,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 663,
+      "barriers": [
+        {
+          "holderConnectionId": 666,
+          "waiterConnectionId": 670,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 39,
+            "max_capacity": 2,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 2
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 41,
+            "patient_id": 46,
+            "doctor_schedule_id": 39,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 41,
+            "appointment_id": 41,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "booking-update-stale",
+      "iteration": 3,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 674,
+      "barriers": [
+        {
+          "holderConnectionId": 679,
+          "waiterConnectionId": 683,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 40,
+            "max_capacity": 1,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 42,
+            "patient_id": 47,
+            "doctor_schedule_id": 40,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 42,
+            "appointment_id": 42,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    },
+    {
+      "scenario": "rollback-booking",
+      "iteration": 3,
+      "pass": true,
+      "mysql": "8.0.46",
+      "isolation": "READ-COMMITTED",
+      "observerConnectionId": 688,
+      "barriers": [
+        {
+          "holderConnectionId": 693,
+          "waiterConnectionId": 698,
+          "observedWaitMilliseconds": 150,
+          "queryKind": "SELECT FOR UPDATE"
+        }
+      ],
+      "committedState": {
+        "schedules": [
+          {
+            "doctor_schedule_id": 41,
+            "max_capacity": 1,
+            "current_booking_count": 1,
+            "last_queue_number": 1,
+            "version_number": 1
+          }
+        ],
+        "appointments": [
+          {
+            "appointment_id": 44,
+            "patient_id": 49,
+            "doctor_schedule_id": 41,
+            "queue_num": 1,
+            "status": "PENDING",
+            "version_number": 0,
+            "sepay_transaction_id": null,
+            "paid_at": null,
+            "cancelled_at": null
+          }
+        ],
+        "invoices": [
+          {
+            "payment_record_id": 44,
+            "appointment_id": 44,
+            "payment_status": "UNPAID",
+            "total_price": "150000.00",
+            "received_amount": "0.00",
+            "paid_at": null
+          }
+        ],
+        "transactions": []
+      }
+    }
+  ],
+  "expectedCases": 33,
+  "source": "independent-php-processes-and-mysql-readback"
+}

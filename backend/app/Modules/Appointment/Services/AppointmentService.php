@@ -109,7 +109,7 @@ class AppointmentService
             $appointment->status = AppointmentStatus::CHECKED_IN->value;
             $appointment->checked_in_at = now();
 
-            return AppointmentResponse::toResponse($this->appointmentRepository->save($appointment));
+            return $this->saveBeforeFlushResponse($appointment);
         });
     }
 
@@ -122,7 +122,7 @@ class AppointmentService
             }
             $appointment->status = AppointmentStatus::IN_PROGRESS->value;
 
-            return AppointmentResponse::toResponse($this->appointmentRepository->save($appointment));
+            return $this->saveBeforeFlushResponse($appointment);
         });
     }
 
@@ -144,7 +144,7 @@ class AppointmentService
             $appointment->status = AppointmentStatus::CANCELLED->value;
             $appointment->cancelled_at = now();
 
-            return AppointmentResponse::toResponse($this->appointmentRepository->save($appointment));
+            return $this->saveBeforeFlushResponse($appointment);
         });
     }
 
@@ -175,6 +175,17 @@ class AppointmentService
 
             return $this->confirmPaymentInternal($appointment, $request);
         });
+    }
+
+    private function saveBeforeFlushResponse(Appointment $appointment): array
+    {
+        // QUIRK-NEW: Java maps save()'s managed entity before the transaction's
+        // @PreUpdate flush. Keep that response snapshot, while persisting the
+        // real lifecycle timestamp and optimistic version in the same transaction.
+        $responseSnapshot = clone $appointment;
+        $this->appointmentRepository->save($appointment);
+
+        return AppointmentResponse::toResponse($responseSnapshot);
     }
 
     public function confirmManualPayment(int $id, array $request): array
@@ -366,7 +377,10 @@ class AppointmentService
             throw new BusinessException('Transfer amount is required');
         }
         if (BigDecimal::of($payment->getAttribute('total_price'))->compareTo($request['transferAmount']) !== 0) {
-            throw new BusinessException('Transfer amount does not match expected appointment amount: '.$payment->total_price);
+            // QUIRK-NEW: Oracle NUMBER's BigDecimal message has no redundant
+            // decimal scale; the MySQL decimal cast always pads two places.
+            $expectedAmount = BigDecimal::of($payment->getAttribute('total_price'))->strippedOfTrailingZeros();
+            throw new BusinessException('Transfer amount does not match expected appointment amount: '.$expectedAmount);
         }
         $this->validateScheduleNotExpired($schedule);
         $appointment->status = AppointmentStatus::CONFIRMED->value;
