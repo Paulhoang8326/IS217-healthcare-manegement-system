@@ -1,0 +1,728 @@
+{
+  "issue": 44,
+  "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+  "generatedAt": "2026-12-11T12:19:40.531Z",
+  "provenance": {
+    "commit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "archiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "jarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+    "builtAt": "2026-12-02T18:25:21.132Z",
+    "jdk": "openjdk version \"21.0.9\" 2025-10-21 LTS\r\nOpenJDK Runtime Environment Temurin-21.0.9+10 (build 21.0.9+10-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.9+10 (build 21.0.9+10-LTS, mixed mode, sharing)",
+    "method": "clean Maven package from freshly extracted pinned git archive",
+    "jar": "C:\\Users\\nguynlebaodan\\LearningwithBDan\\Chuyên ngành\\Web\\IS217-healthcare-manegement-system\\.drafts\\issue-19\\contract-tests\\.runtime\\java\\target\\healthcare-backend-0.0.1-SNAPSHOT.jar",
+    "archive": "C:\\Users\\nguynlebaodan\\LearningwithBDan\\Chuyên ngành\\Web\\IS217-healthcare-manegement-system\\.drafts\\issue-19\\contract-tests\\.runtime\\java-baseline.tar"
+  },
+  "newman": {
+    "java": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 142,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 142,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 142,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 142,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 142,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 197,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 142,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "php": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 142,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 142,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 142,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 142,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 142,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 197,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 142,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "javaFailures": [],
+    "phpFailures": []
+  },
+  "strictComparison": {
+    "requests": 142,
+    "matched": 121,
+    "mismatched": 21,
+    "groups": {
+      "timePrecision": [
+        "cash-mr-role-ADMIN",
+        "cash-pr-role-ADMIN",
+        "list-role-PATIENT",
+        "list-role-RECEPTIONIST",
+        "cash-mr-role-RECEPTIONIST",
+        "cash-pr-role-PHARMACIST",
+        "list-role-ACCOUNTANT",
+        "cash-mr-role-ACCOUNTANT",
+        "cash-pr-role-ACCOUNTANT",
+        "cash-mr-extra-fields",
+        "cash-mr-missing-invoice",
+        "cash-mr-billing-changed",
+        "cash-pr-ignore-body",
+        "list-ignore-prescription-filter",
+        "list-patient"
+      ],
+      "charset": [
+        "anonymous-list",
+        "anonymous-detail",
+        "anonymous-cashmr",
+        "anonymous-cashpr"
+      ],
+      "databaseMessage": [
+        "mr-db-constraint",
+        "pr-db-constraint"
+      ],
+      "other": []
+    },
+    "stateMismatches": [],
+    "timestampWindowErrors": []
+  },
+  "concurrency": {
+    "java": [
+      {
+        "owner": "mr",
+        "kind": "same-id",
+        "observedLockWaits": 2,
+        "statuses": [
+          200,
+          200
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "IN_PROGRESS",
+            "version_number": 1
+          }
+        ],
+        "internalRequests": {
+          "lab_test_request": [
+            {
+              "payment_status": "PAID"
+            }
+          ],
+          "medical_service_request": [
+            {
+              "payment_status": "PAID"
+            }
+          ]
+        },
+        "pass": true
+      },
+      {
+        "owner": "mr",
+        "kind": "different-id",
+        "observedLockWaits": 2,
+        "statuses": [
+          200,
+          200
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "IN_PROGRESS",
+            "version_number": 1
+          }
+        ],
+        "internalRequests": {
+          "lab_test_request": [
+            {
+              "payment_status": "PAID"
+            }
+          ],
+          "medical_service_request": [
+            {
+              "payment_status": "PAID"
+            }
+          ]
+        },
+        "pass": true
+      },
+      {
+        "owner": "mr",
+        "kind": "cash-first",
+        "observedLockWaits": 2,
+        "statuses": [
+          200,
+          200
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "IN_PROGRESS",
+            "version_number": 1
+          }
+        ],
+        "internalRequests": {
+          "lab_test_request": [
+            {
+              "payment_status": "PAID"
+            }
+          ],
+          "medical_service_request": [
+            {
+              "payment_status": "PAID"
+            }
+          ]
+        },
+        "pass": true
+      },
+      {
+        "owner": "mr",
+        "kind": "cross-owner-conflict",
+        "observedLockWaits": 2,
+        "statuses": [
+          200,
+          400
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "UNPAID",
+            "received_amount": 0,
+            "paid_at": null
+          },
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "DRAFT",
+            "version_number": 0
+          },
+          {
+            "status": "IN_PROGRESS",
+            "version_number": 1
+          }
+        ],
+        "internalRequests": {
+          "lab_test_request": [
+            {
+              "payment_status": "UNPAID"
+            },
+            {
+              "payment_status": "PAID"
+            }
+          ],
+          "medical_service_request": [
+            {
+              "payment_status": "UNPAID"
+            },
+            {
+              "payment_status": "PAID"
+            }
+          ]
+        },
+        "pass": true
+      },
+      {
+        "owner": "pr",
+        "kind": "same-id",
+        "observedLockWaits": 2,
+        "statuses": [
+          200,
+          200
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "DRAFT",
+            "version_number": 0
+          }
+        ],
+        "internalRequests": {},
+        "pass": true
+      },
+      {
+        "owner": "pr",
+        "kind": "different-id",
+        "observedLockWaits": 2,
+        "statuses": [
+          200,
+          200
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "DRAFT",
+            "version_number": 0
+          }
+        ],
+        "internalRequests": {},
+        "pass": true
+      },
+      {
+        "owner": "pr",
+        "kind": "cash-first",
+        "observedLockWaits": 2,
+        "statuses": [
+          200,
+          200
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "DRAFT",
+            "version_number": 0
+          }
+        ],
+        "internalRequests": {},
+        "pass": true
+      },
+      {
+        "owner": "pr",
+        "kind": "cross-owner-conflict",
+        "observedLockWaits": 2,
+        "statuses": [
+          200,
+          400
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "UNPAID",
+            "received_amount": 0,
+            "paid_at": null
+          },
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "DRAFT",
+            "version_number": 0
+          },
+          {
+            "status": "DRAFT",
+            "version_number": 0
+          }
+        ],
+        "internalRequests": {},
+        "pass": true
+      }
+    ],
+    "php": [
+      {
+        "owner": "mr",
+        "kind": "same-id",
+        "observedLockWaits": 3,
+        "statuses": [
+          200,
+          200
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "IN_PROGRESS",
+            "version_number": 1
+          }
+        ],
+        "internalRequests": {
+          "lab_test_request": [
+            {
+              "payment_status": "PAID"
+            }
+          ],
+          "medical_service_request": [
+            {
+              "payment_status": "PAID"
+            }
+          ]
+        },
+        "pass": true
+      },
+      {
+        "owner": "mr",
+        "kind": "different-id",
+        "observedLockWaits": 3,
+        "statuses": [
+          200,
+          200
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "IN_PROGRESS",
+            "version_number": 1
+          }
+        ],
+        "internalRequests": {
+          "lab_test_request": [
+            {
+              "payment_status": "PAID"
+            }
+          ],
+          "medical_service_request": [
+            {
+              "payment_status": "PAID"
+            }
+          ]
+        },
+        "pass": true
+      },
+      {
+        "owner": "mr",
+        "kind": "cash-first",
+        "observedLockWaits": 3,
+        "statuses": [
+          200,
+          200
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "IN_PROGRESS",
+            "version_number": 1
+          }
+        ],
+        "internalRequests": {
+          "lab_test_request": [
+            {
+              "payment_status": "PAID"
+            }
+          ],
+          "medical_service_request": [
+            {
+              "payment_status": "PAID"
+            }
+          ]
+        },
+        "pass": true
+      },
+      {
+        "owner": "mr",
+        "kind": "cross-owner-conflict",
+        "observedLockWaits": 2,
+        "statuses": [
+          200,
+          400
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "UNPAID",
+            "received_amount": 0,
+            "paid_at": null
+          },
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "DRAFT",
+            "version_number": 0
+          },
+          {
+            "status": "IN_PROGRESS",
+            "version_number": 1
+          }
+        ],
+        "internalRequests": {
+          "lab_test_request": [
+            {
+              "payment_status": "UNPAID"
+            },
+            {
+              "payment_status": "PAID"
+            }
+          ],
+          "medical_service_request": [
+            {
+              "payment_status": "UNPAID"
+            },
+            {
+              "payment_status": "PAID"
+            }
+          ]
+        },
+        "pass": true
+      },
+      {
+        "owner": "pr",
+        "kind": "same-id",
+        "observedLockWaits": 2,
+        "statuses": [
+          200,
+          200
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "DRAFT",
+            "version_number": 0
+          }
+        ],
+        "internalRequests": {},
+        "pass": true
+      },
+      {
+        "owner": "pr",
+        "kind": "different-id",
+        "observedLockWaits": 2,
+        "statuses": [
+          200,
+          200
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "DRAFT",
+            "version_number": 0
+          }
+        ],
+        "internalRequests": {},
+        "pass": true
+      },
+      {
+        "owner": "pr",
+        "kind": "cash-first",
+        "observedLockWaits": 2,
+        "statuses": [
+          200,
+          200
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "DRAFT",
+            "version_number": 0
+          }
+        ],
+        "internalRequests": {},
+        "pass": true
+      },
+      {
+        "owner": "pr",
+        "kind": "cross-owner-conflict",
+        "observedLockWaits": 2,
+        "statuses": [
+          200,
+          400
+        ],
+        "transactions": 1,
+        "invoices": [
+          {
+            "payment_status": "PAID",
+            "received_amount": 50,
+            "paid_at": "set"
+          },
+          {
+            "payment_status": "UNPAID",
+            "received_amount": 0,
+            "paid_at": null
+          }
+        ],
+        "medicalRecords": [
+          {
+            "status": "DRAFT",
+            "version_number": 0
+          },
+          {
+            "status": "DRAFT",
+            "version_number": 0
+          }
+        ],
+        "internalRequests": {},
+        "pass": true
+      }
+    ]
+  },
+  "phpunit": {
+    "regression": {
+      "tests": 74,
+      "assertions": 645,
+      "failures": 0
+    },
+    "finalPayment": {
+      "tests": 22,
+      "assertions": 106,
+      "failures": 0
+    }
+  },
+  "pint": {
+    "files": 14,
+    "passed": true
+  },
+  "phpstan": {
+    "memoryLimit": "512M",
+    "errors": 0
+  },
+  "files": {
+    "backend/app/Modules/Payment/routes.php": "97566e215f2468a5b84275b3e634b08f4628c5abe3d727a78dbd737f1584ca0a",
+    "backend/app/Modules/Payment/Controllers/PaymentRecordController.php": "bd173047bf067202d9369c6fa640c9afb6e603dd4d7175ac97989a7d4e0f427f",
+    "backend/app/Modules/Payment/Repositories/AccountRepository.php": "c62dfa6f55e20d4c1758db3f474a6f74cc64e97de7fefdcd764ff99d06475bfa",
+    "backend/app/Modules/Payment/Repositories/LabTestRequestRepository.php": "336c3b8fb6af07c177a4d9cfb604d42e019df1a187299cf88c263806cf832b35",
+    "backend/app/Modules/Payment/Repositories/MedicalRecordRepository.php": "79eb7819ccfe3374a2749f63855b8a4201b9dd7bc65437c126238b66f7b60797",
+    "backend/app/Modules/Payment/Repositories/MedicalServiceRequestRepository.php": "ac4ea5bd7b65c00c49375fd05ce616a5b025fa9ae3a06da18cb4d9f886949330",
+    "backend/app/Modules/Payment/Repositories/PatientRepository.php": "868c87d60b79c3de2386e92962ac9e13c96905293aecda0eff2bac166dfda3ae",
+    "backend/app/Modules/Payment/Repositories/PaymentRecordRepository.php": "5da5229fc77c998903c22786df8cd749020eb7d680b0cd115e29e073f2e76c71",
+    "backend/app/Modules/Payment/Repositories/PaymentTransactionRepository.php": "ba5be04ec5d5fc4c51c3c9fe90c3e368e2bbe2f381f1a450a094db3f84e2114a",
+    "backend/app/Modules/Payment/Requests/RecordMedicalRecordPaymentRequest.php": "69bbf8349a2513bc2e24d33e7a419709b902a39c44f5a08174bafdc02918fa0f",
+    "backend/app/Modules/Payment/Requests/SepayWebhookRequest.php": "be9ab6025a73e5cad0ef48774da317730865116024a0fa66d52863cbb0bfaf8b",
+    "backend/app/Modules/Payment/Resources/PaymentRecordMapper.php": "14835f0aa2ec8afe607663ce41a7a7131231f594842bb1e6fec9cb29f2360abb",
+    "backend/app/Modules/Payment/Services/PaymentRecordService.php": "194f89a896f379a47d9ca9a5dd42fe7ca5b62b22fea4d6bc359cf624b61ba31b",
+    "backend/app/Modules/Payment/Tests/PaymentApiTest.php": "fccdcb7533c65072f4d70f8c350b61d9ccfa5004dc1c644ab684d5e05f5f8fdc"
+  }
+}
