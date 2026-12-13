@@ -101,6 +101,11 @@ class PatientRepository
         return Patient::with('account')->find($id);
     }
 
+    public function existsById(int $patientId): bool
+    {
+        return Patient::query()->whereKey($patientId)->exists();
+    }
+
     public function findByAccount_Email(?string $email): ?Patient
     {
         // QUIRK-NEW: Spring's optional account LEFT JOIN also matches walk-ins for a null email.
