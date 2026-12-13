@@ -94,7 +94,7 @@ class RoleMiddlewareTest extends TestCase
     {
         Route::get($path, fn () => response()->noContent())->middleware('role:DOCTOR');
         $this->getJson($path, $header === null ? [] : ['Authorization' => $header])
-            ->assertStatus(401)->assertHeader('Content-Type', 'text/plain;charset=UTF-8')->assertContent($message);
+            ->assertStatus(401)->assertHeader('Content-Type', 'text/plain;charset=ISO-8859-1')->assertContent($message);
     }
 
     public static function unauthorizedCases(): iterable
