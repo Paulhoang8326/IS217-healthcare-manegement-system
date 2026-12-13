@@ -22,6 +22,7 @@ use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
+use RuntimeException;
 use Throwable;
 
 class DoctorScheduleService
@@ -99,7 +100,13 @@ class DoctorScheduleService
             $saved = [];
             $workbook = null;
             try {
-                $workbook = IOFactory::load($file->getPathname());
+                // QUIRK-NEW: WorkbookFactory accepts Excel containers, whereas
+                // IOFactory would also accept corrupt/plain-text uploads as CSV.
+                $readerType = IOFactory::identify($file->getPathname());
+                if (! in_array($readerType, [IOFactory::READER_XLSX, IOFactory::READER_XLS], true)) {
+                    throw new RuntimeException("Can't open workbook - unsupported file type: UNKNOWN");
+                }
+                $workbook = IOFactory::createReader($readerType)->load($file->getPathname());
                 $sheet = $workbook->getSheet(0);
                 for ($row = 2; $row <= $sheet->getHighestRow(); $row++) {
                     $doctorName = $this->getCellValueAsString($sheet->getCell('A'.$row));
@@ -161,7 +168,7 @@ class DoctorScheduleService
         if ($cell->getDataType() === DataType::TYPE_NUMERIC && Date::isDateTime($cell)) {
             return Date::excelToDateTimeObject($cell->getValue())->format('Y-m-d');
         }
-        if ($cell->getDataType() !== DataType::TYPE_STRING) {
+        if (! in_array($cell->getDataType(), [DataType::TYPE_STRING, DataType::TYPE_INLINE], true)) {
             return null;
         }
         $text = trim((string) $cell->getValue(), "\x00..\x20");

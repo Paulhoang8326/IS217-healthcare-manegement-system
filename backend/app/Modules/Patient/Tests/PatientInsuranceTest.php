@@ -322,7 +322,7 @@ class PatientInsuranceTest extends PersonOneModuleTestCase
             ->assertHeader('Access-Control-Allow-Credentials', 'true');
         $this->getJson('/api/specialties')
             ->assertUnauthorized()->assertHeader('Content-Type', 'text/plain;charset=ISO-8859-1')
-            ->assertHeader('Access-Control-Allow-Origin', '*');
+            ->assertHeaderMissing('Access-Control-Allow-Origin');
     }
 
     public function test_cors_preflight_uses_java_methods_credentials_and_headers(): void

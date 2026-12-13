@@ -9,6 +9,10 @@ use App\Modules\Scheduling\Repositories\DoctorScheduleRepository;
 use App\Shared\Exceptions\OptimisticLockException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Shared\PersonOneModuleTestCase;
 
 class DoctorScheduleTest extends PersonOneModuleTestCase
@@ -149,6 +153,43 @@ class DoctorScheduleTest extends PersonOneModuleTestCase
         $file = $this->spreadsheet([['Doctor', 'Room', 'Date', 'Shift'], ['Missing', 'TEST-ROOM', '2026-11-18', 'MORNING']]);
         $this->post('/api/doctor-schedules/import', ['file' => $file], $this->auth())
             ->assertStatus(400)->assertContent('Không tìm thấy bác sĩ đang hoạt động với tên: Missing ở dòng 2');
+    }
+
+    public function test_plain_text_file_is_rejected_instead_of_imported_as_an_empty_csv(): void
+    {
+        $file = UploadedFile::fake()->createWithContent('corrupt.xlsx', 'not an Excel file');
+        $this->post('/api/doctor-schedules/import', ['file' => $file], $this->auth())
+            ->assertStatus(400)->assertContent("Lỗi khi đọc file Excel: Can't open workbook - unsupported file type: UNKNOWN");
+        $this->assertSame(0, DoctorSchedule::count());
+    }
+
+    #[DataProvider('inlineDates')]
+    public function test_inline_string_dates_reach_the_capacity_check_and_rollback(string $date): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'inline-schedule-');
+        $book = new Spreadsheet;
+        $sheet = $book->getActiveSheet();
+        $sheet->fromArray([['Doctor', 'Room', 'Date', 'Shift'], ['Doctor One', 'TEST-ROOM', $date, 'MORNING']]);
+        $sheet->getCell('C2')->setValueExplicit($date, DataType::TYPE_INLINE);
+        (new Xlsx($book))->save($path);
+        $book->disconnectWorksheets();
+        try {
+            $file = new UploadedFile($path, 'inline.xlsx', null, null, true);
+            $response = $this->post('/api/doctor-schedules/import', ['file' => $file], $this->auth());
+            $response->assertStatus(400);
+            $this->assertStringStartsWith('Lỗi khi đọc file Excel: ', $response->getContent());
+            $this->assertStringContainsStringIgnoringCase('chk_schedule_capacity', $response->getContent());
+            $this->assertSame(0, DoctorSchedule::count());
+        } finally {
+            unlink($path);
+        }
+    }
+
+    public static function inlineDates(): iterable
+    {
+        yield 'ISO' => ['2028-02-29'];
+        yield 'day/month/year' => ['29/02/2028'];
+        yield 'SMART month end' => ['31/02/2028'];
     }
 
     public function test_invalid_query_is_a_java_500_conversion_error(): void

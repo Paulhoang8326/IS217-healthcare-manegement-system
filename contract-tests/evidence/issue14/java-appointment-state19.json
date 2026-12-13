@@ -1,0 +1,553 @@
+{
+  "target": "java",
+  "suite": "appointment",
+  "source": "live-database-readback",
+  "collectionHash": "0eb7b9334f96d9588c9bfa47b3790e39dee2e9e2847b95fc99270895948fe88d",
+  "manifestHash": "e3347e7d71cca92e8b2530cb4d5f437c587e7c4f1813a079d1cfdbe960143c8f",
+  "checkedAt": "2026-12-11T15:54:01.700Z",
+  "checks": [
+    {
+      "name": "reserve/cancel preserve queue audit and all rejected bookings rollback",
+      "pass": true,
+      "expected": [
+        [
+          19,
+          20,
+          4
+        ]
+      ],
+      "actual": [
+        [
+          19,
+          20,
+          4
+        ]
+      ]
+    },
+    {
+      "name": "no failed booking persisted: free",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "no failed booking persisted: full",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "name": "no failed booking persisted: past",
+      "pass": true,
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "created appointment/invoice online",
+      "pass": true,
+      "expected": [
+        [
+          "CANCELLED",
+          0,
+          "UNPAID"
+        ]
+      ],
+      "actual": [
+        [
+          "CANCELLED",
+          0,
+          "UNPAID"
+        ]
+      ]
+    },
+    {
+      "name": "created appointment/invoice foreignFee",
+      "pass": true,
+      "expected": [
+        [
+          "PENDING",
+          0,
+          "UNPAID"
+        ]
+      ],
+      "actual": [
+        [
+          "PENDING",
+          0,
+          "UNPAID"
+        ]
+      ]
+    },
+    {
+      "name": "created appointment/invoice walk",
+      "pass": true,
+      "expected": [
+        [
+          "IN_PROGRESS",
+          150000,
+          "PAID"
+        ]
+      ],
+      "actual": [
+        [
+          "IN_PROGRESS",
+          150000,
+          "PAID"
+        ]
+      ]
+    },
+    {
+      "name": "manual full amount and status manual",
+      "pass": true,
+      "expected": [
+        [
+          "IN_PROGRESS",
+          150000,
+          "PAID",
+          3
+        ]
+      ],
+      "actual": [
+        [
+          "IN_PROGRESS",
+          150000,
+          "PAID",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "manual exactly one CASH transaction manual",
+      "pass": true,
+      "expected": [
+        [
+          "CASH",
+          "in",
+          "manual",
+          "Manual payment confirmed by receptionist: Synthetic manual",
+          150000,
+          734,
+          "CT19-manual",
+          "SUCCESS",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          "CASH",
+          "in",
+          "manual",
+          "Manual payment confirmed by receptionist: Synthetic manual",
+          150000,
+          734,
+          "CT19-manual",
+          "SUCCESS",
+          "{}"
+        ]
+      ]
+    },
+    {
+      "name": "manual full amount and status manualExpired",
+      "pass": true,
+      "expected": [
+        [
+          "CONFIRMED",
+          150000,
+          "PAID",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "CONFIRMED",
+          150000,
+          "PAID",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "manual exactly one CASH transaction manualExpired",
+      "pass": true,
+      "expected": [
+        [
+          "CASH",
+          "in",
+          "manual",
+          "Manual payment confirmed by receptionist: Synthetic manual",
+          150000,
+          734,
+          "CT19-manualExpired",
+          "SUCCESS",
+          "{}"
+        ]
+      ],
+      "actual": [
+        [
+          "CASH",
+          "in",
+          "manual",
+          "Manual payment confirmed by receptionist: Synthetic manual",
+          150000,
+          734,
+          "CT19-manualExpired",
+          "SUCCESS",
+          "{}"
+        ]
+      ]
+    },
+    {
+      "name": "walk-in CASH transaction retains distinct Java transferType/content/rawData",
+      "pass": true,
+      "expected": [
+        [
+          "CASH",
+          "cash",
+          "Synthetic cash",
+          "Synthetic cash",
+          "Synthetic cash",
+          150000,
+          734,
+          "CT19-WALK",
+          "SUCCESS"
+        ]
+      ],
+      "actual": [
+        [
+          "CASH",
+          "cash",
+          "Synthetic cash",
+          "Synthetic cash",
+          "Synthetic cash",
+          150000,
+          734,
+          "CT19-WALK",
+          "SUCCESS"
+        ]
+      ]
+    },
+    {
+      "name": "expired webhook rollback retains PENDING/unpaid/version",
+      "pass": true,
+      "expected": [
+        [
+          "PENDING",
+          0,
+          "UNPAID",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "PENDING",
+          0,
+          "UNPAID",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "missing invoice failure does not change appointment",
+      "pass": true,
+      "expected": [
+        [
+          "PENDING",
+          0
+        ]
+      ],
+      "actual": [
+        [
+          "PENDING",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "webhook webApt commits exactly once",
+      "pass": true,
+      "expected": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "webhook webDk commits exactly once",
+      "pass": true,
+      "expected": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "webhook webDescription commits exactly once",
+      "pass": true,
+      "expected": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "webhook webCode commits exactly once",
+      "pass": true,
+      "expected": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "webhook webRawHeader commits exactly once",
+      "pass": true,
+      "expected": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "webhook webBlankHeader commits exactly once",
+      "pass": true,
+      "expected": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "webhook webNullId commits exactly once",
+      "pass": true,
+      "expected": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "CONFIRMED",
+          1,
+          150000,
+          "PAID",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "offset date drops offset rather than converting timezone",
+      "pass": true,
+      "expected": [
+        [
+          "2026-12-01T10:20:30"
+        ]
+      ],
+      "actual": [
+        [
+          "2026-12-01T10:20:30"
+        ]
+      ]
+    },
+    {
+      "name": "blank gateway defaults to SEPAY",
+      "pass": true,
+      "expected": [
+        [
+          "SEPAY"
+        ]
+      ],
+      "actual": [
+        [
+          "SEPAY"
+        ]
+      ]
+    },
+    {
+      "name": "MR dispatch invokes real Payment service and marks request PAID",
+      "pass": true,
+      "expected": [
+        [
+          "IN_PROGRESS",
+          "PAID",
+          50000,
+          "PAID"
+        ]
+      ],
+      "actual": [
+        [
+          "IN_PROGRESS",
+          "PAID",
+          50000,
+          "PAID"
+        ]
+      ]
+    },
+    {
+      "name": "PR dispatch invokes real Payment service",
+      "pass": true,
+      "expected": [
+        [
+          "PAID",
+          2501
+        ]
+      ],
+      "actual": [
+        [
+          "PAID",
+          2501
+        ]
+      ]
+    },
+    {
+      "name": "MR/PR replay does not duplicate transaction 190201",
+      "pass": true,
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "MR/PR replay does not duplicate transaction 190202",
+      "pass": true,
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "name": "already paid MR/PR dispatch does not create transactions",
+      "pass": true,
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [
+          0
+        ]
+      ]
+    }
+  ],
+  "passed": 28,
+  "failed": 0,
+  "pass": true
+}

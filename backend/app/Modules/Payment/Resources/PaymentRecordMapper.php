@@ -57,10 +57,8 @@ class PaymentRecordMapper
 
     private function dateTime(?DateTimeInterface $value): ?string
     {
-        $dateTime = JavaDate::localDateTime($value);
-        $fraction = $value === null ? '' : rtrim($value->format('u'), '0');
-
-        // QUIRK-NEW: The pinned Java PaymentRecordMapper retains fractional seconds (mapper lines 25-27, 57).
-        return $fraction === '' ? $dateTime : $dateTime.'.'.$fraction;
+        // Shared JavaDate now preserves the fraction; appending it again would
+        // produce an invalid timestamp such as 10:20:30.123456.123456.
+        return JavaDate::localDateTime($value);
     }
 }

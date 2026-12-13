@@ -2905,7 +2905,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"2026-12-03\",\"shift\":\"MORNING\",\"maxCapacity\":50,\"note\":\"CT19-today\"}"
+          "raw": "{\"doctorId\":{{doctor}},\"roomId\":{{room}},\"scheduleDate\":\"2026-12-11\",\"shift\":\"MORNING\",\"maxCapacity\":50,\"note\":\"CT19-today\"}"
         }
       },
       "event": [
@@ -2917,7 +2917,7 @@
               "pm.test(\"HTTP status\",function(){pm.expect(pm.response.code).to.eql(201);});",
               "pm.test(\"Content-Type\",function(){pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i);});",
               "pm.test(\"exact schedule DTO, nulls, numeric and date types\",function(){const b=pm.response.json();pm.expect(b).to.have.all.keys([\"doctorScheduleId\",\"scheduleDate\",\"shift\",\"shiftStartTime\",\"shiftEndTime\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\",\"note\",\"createdAt\",\"updatedAt\",\"doctorId\",\"doctorName\",\"specialtyId\",\"specialtyName\",\"roomId\",\"roomCode\",\"branchId\",\"branchName\"]);for(const k of [\"doctorScheduleId\",\"doctorId\",\"roomId\",\"maxCapacity\",\"currentBookingCount\",\"lastQueueNumber\"])pm.expect(b[k],k).to.be.a('number');pm.expect(b.scheduleDate).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);pm.expect(b.createdAt).to.match(/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?$/);});",
-              "pm.test(\"scheduleDate\",function(){pm.expect(pm.response.json()[\"scheduleDate\"]).to.eql(\"2026-12-03\");});",
+              "pm.test(\"scheduleDate\",function(){pm.expect(pm.response.json()[\"scheduleDate\"]).to.eql(\"2026-12-11\");});",
               "pm.test(\"currentBookingCount\",function(){pm.expect(pm.response.json()[\"currentBookingCount\"]).to.eql(0);});",
               "pm.test(\"lastQueueNumber\",function(){pm.expect(pm.response.json()[\"lastQueueNumber\"]).to.eql(0);});",
               "pm.test(\"updatedAt\",function(){pm.expect(pm.response.json()[\"updatedAt\"]).to.eql(null);});",
