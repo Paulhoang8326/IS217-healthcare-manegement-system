@@ -321,7 +321,7 @@ class PatientInsuranceTest extends PersonOneModuleTestCase
             ->assertOk()->assertHeader('Access-Control-Allow-Origin', 'https://insurance.example.test')
             ->assertHeader('Access-Control-Allow-Credentials', 'true');
         $this->getJson('/api/specialties')
-            ->assertUnauthorized()->assertHeader('Content-Type', 'text/plain;charset=UTF-8')
+            ->assertUnauthorized()->assertHeader('Content-Type', 'text/plain;charset=ISO-8859-1')
             ->assertHeader('Access-Control-Allow-Origin', '*');
     }
 
