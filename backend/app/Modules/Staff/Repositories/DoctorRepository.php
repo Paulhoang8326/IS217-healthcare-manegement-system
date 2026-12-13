@@ -6,6 +6,8 @@ use App\Models\Doctor;
 use App\Shared\Support\SpringPage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\QueryException;
+use RuntimeException;
 
 class DoctorRepository
 {
@@ -71,7 +73,15 @@ class DoctorRepository
 
     public function save(Doctor $profile): Doctor
     {
-        $profile->save();
+        try {
+            $profile->save();
+        } catch (QueryException $exception) {
+            // QUIRK-NEW: Java's ORA-12899 reaches the generic 500 handler, not the constraint 400 handler.
+            if ((int) ($exception->errorInfo[1] ?? 0) === 1406) {
+                throw new RuntimeException((string) ($exception->errorInfo[2] ?? $exception->getMessage()), previous: $exception);
+            }
+            throw $exception;
+        }
 
         return $profile;
     }
