@@ -17,7 +17,7 @@ export function verifyServiceBytes19(report,manifest){
 export async function verifyService19(target,suite){
   const db=await connect(target,prepare()),state=readJson(path.join(runtime,`${target}.fixture-state.json`)),a=state.aliases,checks=[],http=readJson(path.join(root,'reports',`${target}-${suite}.json`));
   assert.deepStrictEqual(http.aliases,a,'Service DB readback must match the seeded HTTP run');
-  async function check(name,sql,binds,expected){try{let n=0;const r=await db.query(sql.replaceAll('?',()=>target==='java'?`:${++n}`:'?'),binds),records=target==='java'?r.rows:r.map(x=>Object.values(x));const actual=await Promise.all(records.map(r=>Promise.all(r.map(async v=>{if(v&&typeof v.getData==='function')v=await v.getData();return v===null?null:typeof v==='number'?v:String(v);} ))));assert.deepStrictEqual(actual,expected);checks.push({name,expected,actual,pass:true});}catch(e){checks.push({name,expected,error:safeError(e),details:e.code==='ERR_ASSERTION'?e.message:'DB readback query failed',pass:false});}}
+  async function check(name,sql,binds,expected){try{let n=0;const r=await db.query(target==='java'?sql.replaceAll('?',()=>`:${++n}`):{sql,rowsAsArray:true},binds),records=target==='java'?r.rows:r;const actual=await Promise.all(records.map(r=>Promise.all(r.map(async v=>{if(v&&typeof v.getData==='function')v=await v.getData();return v===null?null:typeof v==='number'?v:String(v);} ))));assert.deepStrictEqual(actual,expected);checks.push({name,expected,actual,pass:true});}catch(e){checks.push({name,expected,error:safeError(e),details:e.code==='ERR_ASSERTION'?e.message:'DB readback query failed',pass:false});}}
   try{
     if(suite==='service-pdf'){
       const rows=[...scenario('<bcrypt>'),...scenarioMedical19(),...scenarioService19()];
