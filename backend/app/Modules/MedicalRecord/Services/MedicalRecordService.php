@@ -116,9 +116,12 @@ class MedicalRecordService
             // QUIRK-NEW: Java maps version/updatedAt before the workflow's final commit flush.
             $responseVersion = $record->version_number;
             $responseUpdatedAt = JavaDate::localDateTime($record->getAttribute('updated_at'));
+            // QUIRK-NEW: Hibernate still exposes an empty diagnosis before Oracle reloads it as null.
+            $responseDiagnosis = $record->initial_diagnosis;
             $this->medicalRecordWorkflowService->completeIfReady($medicalRecordId);
 
             $response = MedicalRecordResponse::toResponse($record->refresh());
+            $response['initialDiagnosis'] = $responseDiagnosis;
             $response['version'] = $responseVersion;
             $response['updatedAt'] = $responseUpdatedAt;
 
