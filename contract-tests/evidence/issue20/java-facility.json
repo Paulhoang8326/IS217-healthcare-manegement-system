@@ -1,0 +1,1039 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "87de8ab7cadad729adcc9d9e2257836d1564cd1b",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "6878ba9b310a1ff5d20471147c60d995a328e799aeb6b6e3209a8993bd51416d",
+    "startedAt": "2026-12-14T07:48:49.472Z",
+    "finishedAt": "2026-12-14T07:48:54.274Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "b07831690750cedb31ca7b595780ecef981be1734db6af2f4c017ebf765934e1",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-14T07:48:47.201Z",
+    "assertions": 110,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "EP-019-create",
+      "EP-019-duplicate",
+      "EP-017-list",
+      "EP-018-fetch",
+      "EP-020-move",
+      "EP-017-patient",
+      "EP-017-no-token",
+      "EP-024-create",
+      "EP-024-duplicate",
+      "EP-022-list",
+      "EP-023-fetch",
+      "EP-025-rename",
+      "EP-029-specialty-ward",
+      "EP-029-create",
+      "EP-027-filtered",
+      "EP-028-fetch",
+      "EP-028-missing-room",
+      "EP-029-duplicate-code",
+      "EP-026-in-use",
+      "EP-030-clinic-specialty",
+      "EP-030-clear-specialty",
+      "EP-028-cleared-specialty",
+      "EP-033-ignores-status",
+      "EP-032-list",
+      "EP-031-has-bed",
+      "EP-034-value-of",
+      "EP-034-malformed-price",
+      "EP-032-unchanged",
+      "EP-034-set-occupied",
+      "EP-034-padded-status",
+      "EP-032-padded-status-rollback",
+      "EP-034-zero-price-blank-status",
+      "EP-035-delete",
+      "EP-032-empty",
+      "EP-031-delete",
+      "EP-026-delete",
+      "EP-021-delete",
+      "EP-018-deleted"
+    ],
+    "node": "v23.6.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 16,
+    "accountADMIN": 11,
+    "roleDOCTOR": 17,
+    "accountDOCTOR": 12,
+    "rolePATIENT": 18,
+    "accountPATIENT": 13,
+    "roleRECEPTIONIST": 19,
+    "accountRECEPTIONIST": 14,
+    "roleTECHNICIAN": 20,
+    "accountTECHNICIAN": 15,
+    "rolePHARMACIST": 21,
+    "accountPHARMACIST": 16,
+    "roleACCOUNTANT": 22,
+    "accountACCOUNTANT": 17,
+    "accountVerify": 18,
+    "profileADMIN": 2,
+    "profileRECEPTIONIST": 2,
+    "profileTECHNICIAN": 2,
+    "profilePHARMACIST": 2,
+    "profileACCOUNTANT": 2,
+    "specialtyActive": 3,
+    "specialtyInactive": 4,
+    "doctor": 3,
+    "inactiveAccount": 19,
+    "doctorInactive": 4,
+    "patient": 9,
+    "patientWalkIn": 10,
+    "patientInactive": 11,
+    "insurance": 2,
+    "branch": 2,
+    "roomType": 2,
+    "room": 2,
+    "bed": 2,
+    "fee": 3,
+    "feeInactive": 4,
+    "schedule": 3,
+    "scheduleLastSlot": 4,
+    "appointmentonline": 8,
+    "appointmentwalkIn": 9,
+    "patientdraft": 12,
+    "appointmentdraft": 10,
+    "recorddraft": 6,
+    "patientinProgress": 13,
+    "appointmentinProgress": 11,
+    "recordinProgress": 7,
+    "patientcompleted": 14,
+    "appointmentcompleted": 12,
+    "recordcompleted": 8,
+    "patientlocked": 15,
+    "appointmentlocked": 13,
+    "recordlocked": 9,
+    "patientadmission": 16,
+    "appointmentadmission": 14,
+    "recordadmission": 10,
+    "lab": 2,
+    "service": 2,
+    "labRequest0": 4,
+    "serviceRequest0": 4,
+    "labRequest1": 5,
+    "serviceRequest1": 5,
+    "labRequest2": 6,
+    "serviceRequest2": 6,
+    "labResult": 2,
+    "serviceResult": 2,
+    "medicine": 10,
+    "lot0": 4,
+    "lot1": 5,
+    "lot2": 6,
+    "prescription0": 3,
+    "prescriptionDetail0": 3,
+    "prescription1": 4,
+    "prescriptionDetail1": 4,
+    "admission": 2,
+    "vitals": 2,
+    "invoiceAppointment": 15,
+    "transactioninvoiceAppointment": 12,
+    "invoiceMR": 16,
+    "transactioninvoiceMR": 13,
+    "invoicePR": 17,
+    "transactioninvoicePR": 14,
+    "reportAfterBoundary": 15,
+    "reportFailed": 16,
+    "invoiceOnline": 18,
+    "invoicePRUnpaid": 19,
+    "invoiceMRdraft": 20,
+    "invoiceMRinProgress": 21,
+    "invoiceMRlocked": 22,
+    "invoiceMRadmission": 23,
+    "transactionMRPartial": 17,
+    "invoiceAPTdraft": 24,
+    "transactionAPTdraft": 18,
+    "invoiceAPTinProgress": 25,
+    "transactionAPTinProgress": 19,
+    "invoiceAPTcompleted": 26,
+    "transactionAPTcompleted": 20,
+    "invoiceAPTlocked": 27,
+    "transactionAPTlocked": 21,
+    "invoiceAPTadmission": 28,
+    "transactionAPTadmission": 22
+  },
+  "cases": [
+    {
+      "id": "EP-019-create",
+      "name": "EP-019-create POST branches",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "branchId": {
+            "$number": "3e0"
+          },
+          "branchName": "CT20 Branch",
+          "branchAddress": "Synthetic 20",
+          "branchHotline": null
+        },
+        "numbers": {
+          "/branchId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-019-duplicate",
+      "name": "EP-019-duplicate POST branches",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Tên chi nhánh đã tồn tại: CT20 Branch",
+        "rawTextBase64": "VMOqbiBjaGkgbmjDoW5oIMSRw6MgdOG7k24gdOG6oWk6IENUMjAgQnJhbmNo"
+      }
+    },
+    {
+      "id": "EP-017-list",
+      "name": "EP-017-list GET branches",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "branchId": {
+              "$number": "3e0"
+            },
+            "branchName": "CT20 Branch",
+            "branchAddress": "Synthetic 20",
+            "branchHotline": null
+          },
+          {
+            "branchId": {
+              "$number": "2e0"
+            },
+            "branchName": "Contract Branch",
+            "branchAddress": "Synthetic test address",
+            "branchHotline": null
+          }
+        ],
+        "numbers": {
+          "/0/branchId": "3e0",
+          "/1/branchId": "2e0"
+        }
+      }
+    },
+    {
+      "id": "EP-018-fetch",
+      "name": "EP-018-fetch GET branches/3",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "branchId": {
+            "$number": "3e0"
+          },
+          "branchName": "CT20 Branch",
+          "branchAddress": "Synthetic 20",
+          "branchHotline": null
+        },
+        "numbers": {
+          "/branchId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-020-move",
+      "name": "EP-020-move PUT branches/3",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "branchId": {
+            "$number": "3e0"
+          },
+          "branchName": "CT20 Branch",
+          "branchAddress": "Updated 20",
+          "branchHotline": null
+        },
+        "numbers": {
+          "/branchId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-017-patient",
+      "name": "EP-017-patient GET branches",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "EP-017-no-token",
+      "name": "EP-017-no-token branch list without credentials",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "EP-024-create",
+      "name": "EP-024-create POST room-types",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "roomTypeId": {
+            "$number": "3e0"
+          },
+          "roomTypeName": "CT20 Type"
+        },
+        "numbers": {
+          "/roomTypeId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-024-duplicate",
+      "name": "EP-024-duplicate POST room-types",
+      "method": "POST",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Room type name already exists: CT20 Type",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogUm9vbSB0eXBlIG5hbWUgYWxyZWFkeSBleGlzdHM6IENUMjAgVHlwZQ=="
+      }
+    },
+    {
+      "id": "EP-022-list",
+      "name": "EP-022-list GET room-types",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "roomTypeId": {
+              "$number": "3e0"
+            },
+            "roomTypeName": "CT20 Type"
+          },
+          {
+            "roomTypeId": {
+              "$number": "2e0"
+            },
+            "roomTypeName": "Phòng khám"
+          }
+        ],
+        "numbers": {
+          "/0/roomTypeId": "3e0",
+          "/1/roomTypeId": "2e0"
+        }
+      }
+    },
+    {
+      "id": "EP-023-fetch",
+      "name": "EP-023-fetch GET room-types/3",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "roomTypeId": {
+            "$number": "3e0"
+          },
+          "roomTypeName": "CT20 Type"
+        },
+        "numbers": {
+          "/roomTypeId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-025-rename",
+      "name": "EP-025-rename PUT room-types/3",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "roomTypeId": {
+            "$number": "3e0"
+          },
+          "roomTypeName": "CT20 Ward"
+        },
+        "numbers": {
+          "/roomTypeId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-029-specialty-ward",
+      "name": "EP-029-specialty-ward POST rooms",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Chỉ loại phòng 'Phòng khám' mới được phép chọn chuyên khoa",
+        "rawTextBase64": "Q2jhu4kgbG/huqFpIHBow7JuZyAnUGjDsm5nIGtow6FtJyBt4bubaSDEkcaw4bujYyBwaMOpcCBjaOG7jW4gY2h1ecOqbiBraG9h"
+      }
+    },
+    {
+      "id": "EP-029-create",
+      "name": "EP-029-create POST rooms",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "roomId": {
+            "$number": "3e0"
+          },
+          "roomCode": "CT20-R",
+          "position": null,
+          "note": null,
+          "floor": {
+            "$number": "2e0"
+          },
+          "roomTypeId": {
+            "$number": "3e0"
+          },
+          "roomTypeName": "CT20 Ward",
+          "branchId": {
+            "$number": "3e0"
+          },
+          "branchName": "CT20 Branch",
+          "specialtyId": null,
+          "specialtyName": null
+        },
+        "numbers": {
+          "/roomId": "3e0",
+          "/floor": "2e0",
+          "/roomTypeId": "3e0",
+          "/branchId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-027-filtered",
+      "name": "EP-027-filtered GET rooms?roomTypeId=3",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "roomId": {
+              "$number": "3e0"
+            },
+            "roomCode": "CT20-R",
+            "position": null,
+            "note": null,
+            "floor": {
+              "$number": "2e0"
+            },
+            "roomTypeId": {
+              "$number": "3e0"
+            },
+            "roomTypeName": "CT20 Ward",
+            "branchId": {
+              "$number": "3e0"
+            },
+            "branchName": "CT20 Branch",
+            "specialtyId": null,
+            "specialtyName": null
+          }
+        ],
+        "numbers": {
+          "/0/roomId": "3e0",
+          "/0/floor": "2e0",
+          "/0/roomTypeId": "3e0",
+          "/0/branchId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-028-fetch",
+      "name": "EP-028-fetch GET rooms/3",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "roomId": {
+            "$number": "3e0"
+          },
+          "roomCode": "CT20-R",
+          "position": null,
+          "note": null,
+          "floor": {
+            "$number": "2e0"
+          },
+          "roomTypeId": {
+            "$number": "3e0"
+          },
+          "roomTypeName": "CT20 Ward",
+          "branchId": {
+            "$number": "3e0"
+          },
+          "branchName": "CT20 Branch",
+          "specialtyId": null,
+          "specialtyName": null
+        },
+        "numbers": {
+          "/roomId": "3e0",
+          "/floor": "2e0",
+          "/roomTypeId": "3e0",
+          "/branchId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-028-missing-room",
+      "name": "EP-028-missing-room missing room",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Room not found with id: 999999999",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogUm9vbSBub3QgZm91bmQgd2l0aCBpZDogOTk5OTk5OTk5"
+      }
+    },
+    {
+      "id": "EP-029-duplicate-code",
+      "name": "EP-029-duplicate-code duplicate room code",
+      "method": "POST",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Room code already exists: CT20-R",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogUm9vbSBjb2RlIGFscmVhZHkgZXhpc3RzOiBDVDIwLVI="
+      }
+    },
+    {
+      "id": "EP-026-in-use",
+      "name": "EP-026-in-use DELETE room-types/3",
+      "method": "DELETE",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Cannot delete room type: There are rooms currently using this room type.",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogQ2Fubm90IGRlbGV0ZSByb29tIHR5cGU6IFRoZXJlIGFyZSByb29tcyBjdXJyZW50bHkgdXNpbmcgdGhpcyByb29tIHR5cGUu"
+      }
+    },
+    {
+      "id": "EP-030-clinic-specialty",
+      "name": "EP-030-clinic-specialty PUT rooms/3",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "roomId": {
+            "$number": "3e0"
+          },
+          "roomCode": "CT20-R",
+          "position": null,
+          "note": null,
+          "floor": {
+            "$number": "2e0"
+          },
+          "roomTypeId": {
+            "$number": "2e0"
+          },
+          "roomTypeName": "Phòng khám",
+          "branchId": {
+            "$number": "3e0"
+          },
+          "branchName": "CT20 Branch",
+          "specialtyId": {
+            "$number": "3e0"
+          },
+          "specialtyName": "Contract specialty"
+        },
+        "numbers": {
+          "/roomId": "3e0",
+          "/floor": "2e0",
+          "/roomTypeId": "2e0",
+          "/branchId": "3e0",
+          "/specialtyId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-030-clear-specialty",
+      "name": "EP-030-clear-specialty clear clinical specialty",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "roomId": {
+            "$number": "3e0"
+          },
+          "roomCode": "CT20-R",
+          "position": null,
+          "note": null,
+          "floor": {
+            "$number": "2e0"
+          },
+          "roomTypeId": {
+            "$number": "2e0"
+          },
+          "roomTypeName": "Phòng khám",
+          "branchId": {
+            "$number": "3e0"
+          },
+          "branchName": "CT20 Branch",
+          "specialtyId": null,
+          "specialtyName": null
+        },
+        "numbers": {
+          "/roomId": "3e0",
+          "/floor": "2e0",
+          "/roomTypeId": "2e0",
+          "/branchId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-028-cleared-specialty",
+      "name": "EP-028-cleared-specialty read persisted room without specialty",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "roomId": {
+            "$number": "3e0"
+          },
+          "roomCode": "CT20-R",
+          "position": null,
+          "note": null,
+          "floor": {
+            "$number": "2e0"
+          },
+          "roomTypeId": {
+            "$number": "2e0"
+          },
+          "roomTypeName": "Phòng khám",
+          "branchId": {
+            "$number": "3e0"
+          },
+          "branchName": "CT20 Branch",
+          "specialtyId": null,
+          "specialtyName": null
+        },
+        "numbers": {
+          "/roomId": "3e0",
+          "/floor": "2e0",
+          "/roomTypeId": "2e0",
+          "/branchId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-033-ignores-status",
+      "name": "EP-033-ignores-status POST rooms/3/beds",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "bedId": {
+            "$number": "3e0"
+          },
+          "price": {
+            "$number": "2e1"
+          },
+          "status": "AVAILABLE",
+          "roomId": {
+            "$number": "3e0"
+          }
+        },
+        "numbers": {
+          "/bedId": "3e0",
+          "/price": "2e1",
+          "/roomId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-032-list",
+      "name": "EP-032-list GET rooms/3/beds",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "bedId": {
+              "$number": "3e0"
+            },
+            "price": {
+              "$number": "2e1"
+            },
+            "status": "AVAILABLE",
+            "roomId": {
+              "$number": "3e0"
+            }
+          }
+        ],
+        "numbers": {
+          "/0/bedId": "3e0",
+          "/0/price": "2e1",
+          "/0/roomId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-031-has-bed",
+      "name": "EP-031-has-bed DELETE rooms/3",
+      "method": "DELETE",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Cannot delete room: There are beds currently in this room.",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogQ2Fubm90IGRlbGV0ZSByb29tOiBUaGVyZSBhcmUgYmVkcyBjdXJyZW50bHkgaW4gdGhpcyByb29tLg=="
+      }
+    },
+    {
+      "id": "EP-034-value-of",
+      "name": "EP-034-value-of PUT beds/3",
+      "method": "PUT",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: No enum constant com.healthcare.backend.entity.Bed.BedStatus.OTHER",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTm8gZW51bSBjb25zdGFudCBjb20uaGVhbHRoY2FyZS5iYWNrZW5kLmVudGl0eS5CZWQuQmVkU3RhdHVzLk9USEVS"
+      }
+    },
+    {
+      "id": "EP-034-malformed-price",
+      "name": "EP-034-malformed-price PUT beds/3",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid request body. Please check JSON syntax and date format yyyy-MM-dd",
+        "rawTextBase64": "SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA=="
+      }
+    },
+    {
+      "id": "EP-032-unchanged",
+      "name": "EP-032-unchanged GET rooms/3/beds",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "bedId": {
+              "$number": "3e0"
+            },
+            "price": {
+              "$number": "2e1"
+            },
+            "status": "AVAILABLE",
+            "roomId": {
+              "$number": "3e0"
+            }
+          }
+        ],
+        "numbers": {
+          "/0/bedId": "3e0",
+          "/0/price": "2e1",
+          "/0/roomId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-034-set-occupied",
+      "name": "EP-034-set-occupied PUT beds/3",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "bedId": {
+            "$number": "3e0"
+          },
+          "price": {
+            "$number": "25e0"
+          },
+          "status": "OCCUPIED",
+          "roomId": {
+            "$number": "3e0"
+          }
+        },
+        "numbers": {
+          "/bedId": "3e0",
+          "/price": "25e0",
+          "/roomId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-034-padded-status",
+      "name": "EP-034-padded-status padded status",
+      "method": "PUT",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: No enum constant com.healthcare.backend.entity.Bed.BedStatus. OCCUPIED ",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTm8gZW51bSBjb25zdGFudCBjb20uaGVhbHRoY2FyZS5iYWNrZW5kLmVudGl0eS5CZWQuQmVkU3RhdHVzLiBPQ0NVUElFRCA="
+      }
+    },
+    {
+      "id": "EP-032-padded-status-rollback",
+      "name": "EP-032-padded-status-rollback read bed after rejected status",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "bedId": {
+              "$number": "3e0"
+            },
+            "price": {
+              "$number": "25e0"
+            },
+            "status": "OCCUPIED",
+            "roomId": {
+              "$number": "3e0"
+            }
+          }
+        ],
+        "numbers": {
+          "/0/bedId": "3e0",
+          "/0/price": "25e0",
+          "/0/roomId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-034-zero-price-blank-status",
+      "name": "EP-034-zero-price-blank-status zero price and blank status",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "bedId": {
+            "$number": "3e0"
+          },
+          "price": {
+            "$number": "0e0"
+          },
+          "status": "OCCUPIED",
+          "roomId": {
+            "$number": "3e0"
+          }
+        },
+        "numbers": {
+          "/bedId": "3e0",
+          "/price": "0e0",
+          "/roomId": "3e0"
+        }
+      }
+    },
+    {
+      "id": "EP-035-delete",
+      "name": "EP-035-delete DELETE beds/3",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-032-empty",
+      "name": "EP-032-empty GET rooms/3/beds",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [],
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-031-delete",
+      "name": "EP-031-delete DELETE rooms/3",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-026-delete",
+      "name": "EP-026-delete DELETE room-types/3",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-021-delete",
+      "name": "EP-021-delete DELETE branches/3",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-018-deleted",
+      "name": "EP-018-deleted GET branches/3",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy chi nhánh với id: 3",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGNoaSBuaMOhbmggduG7m2kgaWQ6IDM="
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}

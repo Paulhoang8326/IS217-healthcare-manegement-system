@@ -1,0 +1,1593 @@
+{
+  "info": {
+    "name": "Issue 20 — Payment",
+    "description": "EP-140 through EP-145. Java b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8, issue18-v2 fixture. Seed the dedicated issue18-v2 database before each run. Run the complete collection in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!/^https?:\\/\\/(127\\.0\\.0\\.1|localhost|\\[::1\\])(?::\\d+)?$/.test(pm.environment.get('baseUrl') || '')) throw new Error('Loopback test origin required');",
+          "if (pm.environment.get('fixtureVersion') !== 'issue18-v2' || pm.environment.get('fixtureReady') !== 'true') throw new Error('Seed issue18-v2 fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "EP-141-invoiceAppointment",
+      "name": "EP-141-invoiceAppointment GET payment-records/{{invoiceAppointment}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payment-records/{{invoiceAppointment}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.have.all.keys([\"paymentRecordId\",\"appointmentId\",\"appointmentCode\",\"medicalRecordId\",\"prescriptionId\",\"requestCode\",\"totalPrice\",\"receivedAmount\",\"paymentStatus\",\"createdAt\",\"updatedAt\",\"paidAt\",\"transactions\"]);",
+              "    pm.expect(result.paymentRecordId).to.eql(Number(pm.environment.get(\"invoiceAppointment\")));",
+              "    pm.expect(result.appointmentId).to.eql(Number(pm.environment.get(\"appointmentwalkIn\")));",
+              "    pm.expect(result.medicalRecordId).to.eql(null);",
+              "    pm.expect(result.prescriptionId).to.eql(null);",
+              "    pm.expect(result.totalPrice).to.eql(150000);",
+              "    pm.expect(result.receivedAmount).to.eql(150000);",
+              "    pm.expect(result.paymentStatus).to.eql(\"PAID\");",
+              "    pm.expect(result.transactions).to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-141-foreign-invoiceAppointment",
+      "name": "EP-141-foreign-invoiceAppointment GET payment-records/{{invoiceAppointment}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payment-records/{{invoiceAppointment}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Patient is not allowed to access this payment record\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-141-invoiceMR",
+      "name": "EP-141-invoiceMR GET payment-records/{{invoiceMR}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payment-records/{{invoiceMR}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.have.all.keys([\"paymentRecordId\",\"appointmentId\",\"appointmentCode\",\"medicalRecordId\",\"prescriptionId\",\"requestCode\",\"totalPrice\",\"receivedAmount\",\"paymentStatus\",\"createdAt\",\"updatedAt\",\"paidAt\",\"transactions\"]);",
+              "    pm.expect(result.paymentRecordId).to.eql(Number(pm.environment.get(\"invoiceMR\")));",
+              "    pm.expect(result.medicalRecordId).to.eql(Number(pm.environment.get(\"recordcompleted\")));",
+              "    pm.expect(result.appointmentId).to.eql(null);",
+              "    pm.expect(result.prescriptionId).to.eql(null);",
+              "    pm.expect(result.totalPrice).to.eql(50000);",
+              "    pm.expect(result.receivedAmount).to.eql(50000);",
+              "    pm.expect(result.paymentStatus).to.eql(\"PAID\");",
+              "    pm.expect(result.transactions).to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-141-foreign-invoiceMR",
+      "name": "EP-141-foreign-invoiceMR GET payment-records/{{invoiceMR}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payment-records/{{invoiceMR}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Patient is not allowed to access this payment record\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-141-invoicePR",
+      "name": "EP-141-invoicePR GET payment-records/{{invoicePR}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payment-records/{{invoicePR}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.have.all.keys([\"paymentRecordId\",\"appointmentId\",\"appointmentCode\",\"medicalRecordId\",\"prescriptionId\",\"requestCode\",\"totalPrice\",\"receivedAmount\",\"paymentStatus\",\"createdAt\",\"updatedAt\",\"paidAt\",\"transactions\"]);",
+              "    pm.expect(result.paymentRecordId).to.eql(Number(pm.environment.get(\"invoicePR\")));",
+              "    pm.expect(result.prescriptionId).to.eql(Number(pm.environment.get(\"prescription0\")));",
+              "    pm.expect(result.appointmentId).to.eql(null);",
+              "    pm.expect(result.medicalRecordId).to.eql(null);",
+              "    pm.expect(result.totalPrice).to.eql(2501);",
+              "    pm.expect(result.receivedAmount).to.eql(2501);",
+              "    pm.expect(result.paymentStatus).to.eql(\"PAID\");",
+              "    pm.expect(result.transactions).to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-141-foreign-invoicePR",
+      "name": "EP-141-foreign-invoicePR GET payment-records/{{invoicePR}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payment-records/{{invoicePR}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Patient is not allowed to access this payment record\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-140-own-unpaid",
+      "name": "EP-140-own-unpaid GET payment-records?paymentStatus=UNPAID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payment-records?paymentStatus=UNPAID",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.map(row => row.paymentRecordId)).to.deep.eql([Number(pm.environment.get(\"invoiceOnline\"))]);",
+              "    pm.expect(result[0].appointmentId).to.eql(Number(pm.environment.get(\"appointmentonline\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-142-no-amount",
+      "name": "EP-142-no-amount POST payment-records/medical-records/{{recorddraft}}/cash",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/medical-records/{{recorddraft}}/cash",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({receivedAmount: \"Received amount is required\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-142-wrong-state",
+      "name": "EP-142-wrong-state POST payment-records/medical-records/{{recordcompleted}}/cash",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/medical-records/{{recordcompleted}}/cash",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"receivedAmount\": 50000\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Only draft medical records can be paid and moved to IN_PROGRESS\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-144-invalid-secret",
+      "name": "EP-144-invalid-secret POST payment-records/medical-records/sepay/webhook",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/medical-records/sepay/webhook",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Apikey {{webhookSecret}}"
+          },
+          {
+            "key": "X-Secret-Key",
+            "value": "contract20-wrong-key"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid SePay webhook secret\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-144-no-code",
+      "name": "EP-144-no-code POST payment-records/medical-records/sepay/webhook",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/medical-records/sepay/webhook",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Apikey {{webhookSecret}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transferType\": \"in\",\n  \"accountNumber\": \"001800180018\",\n  \"transferAmount\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical Record code was not found in SePay webhook payload\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-145-invalid-secret",
+      "name": "EP-145-invalid-secret POST payment-records/prescriptions/sepay/webhook",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/prescriptions/sepay/webhook",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Apikey {{webhookSecret}}"
+          },
+          {
+            "key": "X-Secret-Key",
+            "value": "contract20-wrong-key"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid SePay webhook secret\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-145-no-code",
+      "name": "EP-145-no-code POST payment-records/prescriptions/sepay/webhook",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/prescriptions/sepay/webhook",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Apikey {{webhookSecret}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transferType\": \"in\",\n  \"accountNumber\": \"001800180018\",\n  \"transferAmount\": 1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Prescription code was not found in SePay webhook payload\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-145-wrong-amount",
+      "name": "EP-145-wrong-amount POST payment-records/prescriptions/sepay/webhook",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/prescriptions/sepay/webhook",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Secret-Key",
+            "value": "{{webhookSecret}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 200020,\n  \"transferType\": \"in\",\n  \"accountNumber\": \"001800180018\",\n  \"transferAmount\": 1,\n  \"content\": \"Payment PR-{{prescription1}}\",\n  \"description\": \"PR-{{prescription0}}\",\n  \"code\": \"PR-{{prescription0}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Transfer amount does not match expected prescription total price: 2501\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-141-rollback",
+      "name": "EP-141-rollback GET payment-records/{{invoicePRUnpaid}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payment-records/{{invoicePRUnpaid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.paymentStatus).to.eql(\"UNPAID\");",
+              "    pm.expect(result.receivedAmount).to.eql(0);",
+              "    pm.expect(result.paidAt).to.eql(null);",
+              "    pm.expect(result.transactions).to.deep.eql([]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-prescription",
+      "name": "FIXTURE-20 prescription for SePay",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/prescriptions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medicalRecordId\":{{recordadmission}},\"details\":[{\"medicineId\":{{medicine}},\"quantity\":2,\"dosage\":\"1\",\"frequency\":\"daily\",\"duration\":\"2 days\"}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.prescriptionId).to.be.a(\"number\").and.above(0);",
+              "    pm.variables.set(\"prescriptionWeb20\", result.prescriptionId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-145-content-first",
+      "name": "EP-145-content-first POST payment-records/prescriptions/sepay/webhook",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/prescriptions/sepay/webhook",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Apikey {{webhookSecret}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 200021,\n  \"gateway\": \"SEPAY\",\n  \"transferType\": \"in\",\n  \"accountNumber\": \"001800180018\",\n  \"transferAmount\": 2501,\n  \"content\": \"Payment PR-{{prescriptionWeb20}}\",\n  \"description\": \"PR-{{prescription0}}\",\n  \"code\": \"PR-{{prescription0}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    const id = Number(pm.variables.get(\"prescriptionWeb20\"));",
+              "    pm.expect(result).to.deep.eql({success: true, prescriptionId: id, requestCode: \"PR-\" + id});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-145-same-id",
+      "name": "EP-145-same-id POST payment-records/prescriptions/sepay/webhook",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/prescriptions/sepay/webhook",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Apikey {{webhookSecret}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 200021,\n  \"gateway\": \"SEPAY\",\n  \"transferType\": \"in\",\n  \"accountNumber\": \"001800180018\",\n  \"transferAmount\": 2501,\n  \"content\": \"Payment PR-{{prescriptionWeb20}}\",\n  \"description\": \"PR-{{prescription0}}\",\n  \"code\": \"PR-{{prescription0}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    const id = Number(pm.variables.get(\"prescriptionWeb20\"));",
+              "    pm.expect(result).to.deep.eql({success: true, prescriptionId: id, requestCode: \"PR-\" + id});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-140-one-webhook-transaction",
+      "name": "EP-140-one-webhook-transaction GET payment-records?paymentStatus=PAID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payment-records?paymentStatus=PAID",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    const invoice = result.find(row => row.prescriptionId === Number(pm.variables.get(\"prescriptionWeb20\")));",
+              "    pm.expect(invoice.receivedAmount).to.eql(2501);",
+              "    pm.expect(invoice.transactions).to.have.lengthOf(1);",
+              "    pm.expect(invoice.transactions[0].sepayTransactionId).to.eql(\"200021\");",
+              "    pm.expect(invoice.transactions[0].transferAmount).to.eql(2501);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-143-cash",
+      "name": "EP-143-cash POST payment-records/prescriptions/{{prescription1}}/cash",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/prescriptions/{{prescription1}}/cash",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.paymentRecordId).to.eql(Number(pm.environment.get(\"invoicePRUnpaid\")));",
+              "    pm.expect(result.paymentStatus).to.eql(\"PAID\");",
+              "    pm.expect(result.receivedAmount).to.eql(2501);",
+              "    pm.expect(result.transactions).to.have.lengthOf(1);",
+              "    const transaction = result.transactions[0];",
+              "    pm.expect(transaction.gateway).to.eql(\"CASH\");",
+              "    pm.expect(transaction.transferAmount).to.eql(2501);",
+              "    pm.expect(transaction.processStatus).to.eql(\"SUCCESS\");",
+              "    pm.expect(transaction.confirmedByAccountId).to.eql(Number(pm.environment.get(\"accountPHARMACIST\")));",
+              "    pm.expect(transaction.transactionId).to.be.a(\"number\");",
+              "    pm.variables.set(\"cash20Transaction\", transaction.transactionId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-143-repeat",
+      "name": "EP-143-repeat POST payment-records/prescriptions/{{prescription1}}/cash",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/prescriptions/{{prescription1}}/cash",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.paymentRecordId).to.eql(Number(pm.environment.get(\"invoicePRUnpaid\")));",
+              "    pm.expect(result.paymentStatus).to.eql(\"PAID\");",
+              "    pm.expect(result.receivedAmount).to.eql(2501);",
+              "    pm.expect(result.transactions).to.have.lengthOf(1);",
+              "    const transaction = result.transactions[0];",
+              "    pm.expect(transaction.gateway).to.eql(\"CASH\");",
+              "    pm.expect(transaction.transferAmount).to.eql(2501);",
+              "    pm.expect(transaction.processStatus).to.eql(\"SUCCESS\");",
+              "    pm.expect(transaction.confirmedByAccountId).to.eql(Number(pm.environment.get(\"accountPHARMACIST\")));",
+              "    pm.expect(transaction.transactionId).to.be.a(\"number\");",
+              "    pm.expect(transaction.transactionId).to.eql(pm.variables.get(\"cash20Transaction\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-prepare-lab20",
+      "name": "FIXTURE-20-prepare-lab20 POST lab-test-requests",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\": {{recorddraft}}, \"labTestIds\": [{{lab}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.success).to.eql(true);",
+              "    pm.expect(result.data.totalPrice).to.eql(30000);",
+              "    pm.expect(result.data.labTestRequestId).to.be.a(\"number\");",
+              "    pm.variables.set(\"lab20\", result.data.labTestRequestId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-prepare-service20",
+      "name": "FIXTURE-20-prepare-service20 POST medical-service-requests",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-service-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\": {{recorddraft}}, \"medServiceIds\": [{{service}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.success).to.eql(true);",
+              "    pm.expect(result.data.totalPrice).to.eql(20000);",
+              "    pm.expect(result.data.medServiceRequestId).to.be.a(\"number\");",
+              "    pm.variables.set(\"service20\", result.data.medServiceRequestId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-142-exact-amount",
+      "name": "EP-142-exact-amount POST payment-records/medical-records/{{recorddraft}}/cash",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/medical-records/{{recorddraft}}/cash",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"receivedAmount\": 49999\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Received amount must match medical record total price\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-141-unpaid",
+      "name": "EP-141-unpaid GET payment-records/{{invoiceMRdraft}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payment-records/{{invoiceMRdraft}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.receivedAmount).to.eql(0);",
+              "    pm.expect(result.totalPrice).to.eql(50000);",
+              "    pm.expect(result.paymentStatus).to.eql(\"UNPAID\");",
+              "    pm.expect(result.transactions).to.have.lengthOf(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-142-cash",
+      "name": "EP-142-cash POST payment-records/medical-records/{{recorddraft}}/cash",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/medical-records/{{recorddraft}}/cash",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"receivedAmount\": 50000,\n  \"receiptNumber\": \"CT20-MR\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.receivedAmount).to.eql(50000);",
+              "    pm.expect(result.totalPrice).to.eql(50000);",
+              "    pm.expect(result.paymentStatus).to.eql(\"PAID\");",
+              "    pm.expect(result.transactions).to.have.lengthOf(1);",
+              "    pm.expect(result.transactions[0].receiptNumber).to.eql(\"CT20-MR\");",
+              "    pm.expect(result.transactions[0].confirmedByAccountId).to.eql(Number(pm.environment.get(\"accountACCOUNTANT\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-paid-lab20",
+      "name": "FIXTURE-20-paid-lab20 GET lab-test-requests/{{lab20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{lab20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.data.paymentStatus).to.eql(\"PAID\");",
+              "    pm.expect(result.data.paidAt).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-paid-service20",
+      "name": "FIXTURE-20-paid-service20 GET medical-service-requests/{{service20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-service-requests/{{service20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.data.paymentStatus).to.eql(\"PAID\");",
+              "    pm.expect(result.data.paidAt).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-progress",
+      "name": "FIXTURE-20-progress GET medical-records/{{recorddraft}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{recorddraft}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.status).to.eql(\"IN_PROGRESS\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-start-webhook-visit",
+      "name": "FIXTURE-20-start-webhook-visit start second visit",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/appointments/{{appointmentwalkIn}}/start",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.status).to.eql(\"IN_PROGRESS\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-create-webhook-record",
+      "name": "FIXTURE-20-create-webhook-record create separate draft record for webhook",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-records/from-appointment/{{appointmentwalkIn}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"initialDiagnosis\": \"CT20 webhook fixture\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.status).to.eql(\"DRAFT\");",
+              "    pm.expect(result.medicalRecordId).to.be.a(\"number\").and.above(0);",
+              "    pm.variables.set(\"webRecord20\", result.medicalRecordId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-create-webhook-lab",
+      "name": "FIXTURE-20-create-webhook-lab add payable lab request",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-test-requests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"medRecordId\":{{webRecord20}},\"labTestIds\":[{{lab}}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.data.totalPrice).to.eql(30000);",
+              "    pm.expect(result.data.paymentStatus).to.eql(\"UNPAID\");",
+              "    pm.expect(result.data.labTestRequestId).to.be.a(\"number\");",
+              "    pm.variables.set(\"webLab20\", result.data.labTestRequestId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-144-wrong-amount",
+      "name": "EP-144-wrong-amount reject different amount",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/medical-records/sepay/webhook",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Secret-Key",
+            "value": "{{webhookSecret}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 200024,\n  \"transferType\": \"in\",\n  \"accountNumber\": \"001800180018\",\n  \"transferAmount\": 29999,\n  \"content\": \"Payment mr-{{webRecord20}}\",\n  \"description\": \"MR-{{recordcompleted}}\",\n  \"code\": \"MR-{{recordcompleted}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact response text\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Transfer amount does not match expected medical record total price: 30000\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-140-webhook-unpaid",
+      "name": "EP-140-webhook-unpaid invoice stays unpaid after rejection",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payment-records?medicalRecordId={{webRecord20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.have.lengthOf(1);",
+              "    const invoice = result[0];",
+              "    pm.expect(invoice.medicalRecordId).to.eql(Number(pm.variables.get(\"webRecord20\")));",
+              "    pm.expect(invoice.totalPrice).to.eql(30000);",
+              "    pm.expect(invoice.paymentStatus).to.eql(\"UNPAID\");",
+              "    pm.expect(invoice.receivedAmount).to.eql(0);",
+              "    pm.expect(invoice.paidAt).to.eql(null);",
+              "    pm.expect(invoice.transactions).to.deep.eql([]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-144-content-first",
+      "name": "EP-144-content-first pay medical record with webhook content code",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/medical-records/sepay/webhook",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Secret-Key",
+            "value": "{{webhookSecret}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 200024,\n  \"transferType\": \"in\",\n  \"accountNumber\": \"001800180018\",\n  \"transferAmount\": 30000,\n  \"content\": \"Payment mr-{{webRecord20}}\",\n  \"description\": \"MR-{{recordcompleted}}\",\n  \"code\": \"MR-{{recordcompleted}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    const medicalRecordId = Number(pm.variables.get(\"webRecord20\"));",
+              "    pm.expect(result).to.deep.eql({success: true, medicalRecordId, requestCode: \"MR-\" + medicalRecordId});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-144-same-id",
+      "name": "EP-144-same-id replay the same webhook ID",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/payment-records/medical-records/sepay/webhook",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Secret-Key",
+            "value": "{{webhookSecret}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 200024,\n  \"transferType\": \"in\",\n  \"accountNumber\": \"001800180018\",\n  \"transferAmount\": 30000,\n  \"content\": \"Payment mr-{{webRecord20}}\",\n  \"description\": \"MR-{{recordcompleted}}\",\n  \"code\": \"MR-{{recordcompleted}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    const medicalRecordId = Number(pm.variables.get(\"webRecord20\"));",
+              "    pm.expect(result).to.deep.eql({success: true, medicalRecordId, requestCode: \"MR-\" + medicalRecordId});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-140-webhook-paid-once",
+      "name": "EP-140-webhook-paid-once verify one settled transaction",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payment-records?medicalRecordId={{webRecord20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.have.lengthOf(1);",
+              "    const invoice = result[0];",
+              "    pm.expect(invoice.medicalRecordId).to.eql(Number(pm.variables.get(\"webRecord20\")));",
+              "    pm.expect(invoice.totalPrice).to.eql(30000);",
+              "    pm.expect(invoice.paymentStatus).to.eql(\"PAID\");",
+              "    pm.expect(invoice.receivedAmount).to.eql(30000);",
+              "    pm.expect(invoice.paidAt).to.be.a(\"string\");",
+              "    pm.expect(invoice.transactions).to.have.lengthOf(1);",
+              "    pm.expect(invoice.transactions[0].sepayTransactionId).to.eql(\"200024\");",
+              "    pm.expect(invoice.transactions[0].gateway).to.eql(\"SEPAY\");",
+              "    pm.expect(invoice.transactions[0].transferAmount).to.eql(30000);",
+              "    pm.expect(invoice.transactions[0].processStatus).to.eql(\"SUCCESS\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-webhook-record-in-progress",
+      "name": "FIXTURE-20-webhook-record-in-progress read record after webhook",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-records/{{webRecord20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.status).to.eql(\"IN_PROGRESS\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-webhook-lab-paid",
+      "name": "FIXTURE-20-webhook-lab-paid read lab after webhook",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-test-requests/{{webLab20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.data.paymentStatus).to.eql(\"PAID\");",
+              "    pm.expect(result.data.paidAt).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

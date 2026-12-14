@@ -1,0 +1,501 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "87de8ab7cadad729adcc9d9e2257836d1564cd1b",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "ea9760debf3279fe0644fc92c285cefb3689a7589af2bf892bfc07474bb7cc77",
+    "startedAt": "2026-12-14T07:49:19.721Z",
+    "finishedAt": "2026-12-14T07:49:21.838Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "b07831690750cedb31ca7b595780ecef981be1734db6af2f4c017ebf765934e1",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-14T07:49:17.314Z",
+    "assertions": 34,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "EP-083-no-password",
+      "EP-083-no-patient-actor",
+      "EP-083-duplicate",
+      "EP-082-fetch",
+      "EP-081-page",
+      "EP-086-admin-fallback",
+      "EP-084-switch-role",
+      "EP-083-actor-placeholder",
+      "EP-085-technician-account",
+      "FIXTURE-20-account-technician",
+      "EP-085-deactivate",
+      "EP-082-inactive"
+    ],
+    "node": "v23.6.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 44,
+    "accountADMIN": 48,
+    "roleDOCTOR": 45,
+    "accountDOCTOR": 49,
+    "rolePATIENT": 46,
+    "accountPATIENT": 50,
+    "roleRECEPTIONIST": 47,
+    "accountRECEPTIONIST": 51,
+    "roleTECHNICIAN": 48,
+    "accountTECHNICIAN": 52,
+    "rolePHARMACIST": 49,
+    "accountPHARMACIST": 53,
+    "roleACCOUNTANT": 50,
+    "accountACCOUNTANT": 54,
+    "accountVerify": 55,
+    "profileADMIN": 6,
+    "profileRECEPTIONIST": 6,
+    "profileTECHNICIAN": 6,
+    "profilePHARMACIST": 6,
+    "profileACCOUNTANT": 6,
+    "specialtyActive": 12,
+    "specialtyInactive": 13,
+    "doctor": 11,
+    "inactiveAccount": 56,
+    "doctorInactive": 12,
+    "patient": 42,
+    "patientWalkIn": 43,
+    "patientInactive": 44,
+    "insurance": 6,
+    "branch": 7,
+    "roomType": 7,
+    "room": 7,
+    "bed": 7,
+    "fee": 13,
+    "feeInactive": 14,
+    "schedule": 11,
+    "scheduleLastSlot": 12,
+    "appointmentonline": 36,
+    "appointmentwalkIn": 37,
+    "patientdraft": 45,
+    "appointmentdraft": 38,
+    "recorddraft": 26,
+    "patientinProgress": 46,
+    "appointmentinProgress": 39,
+    "recordinProgress": 27,
+    "patientcompleted": 47,
+    "appointmentcompleted": 40,
+    "recordcompleted": 28,
+    "patientlocked": 48,
+    "appointmentlocked": 41,
+    "recordlocked": 29,
+    "patientadmission": 49,
+    "appointmentadmission": 42,
+    "recordadmission": 30,
+    "lab": 7,
+    "service": 7,
+    "labRequest0": 16,
+    "serviceRequest0": 16,
+    "labRequest1": 17,
+    "serviceRequest1": 17,
+    "labRequest2": 18,
+    "serviceRequest2": 18,
+    "labResult": 6,
+    "serviceResult": 6,
+    "medicine": 15,
+    "lot0": 17,
+    "lot1": 18,
+    "lot2": 19,
+    "prescription0": 11,
+    "prescriptionDetail0": 16,
+    "prescription1": 12,
+    "prescriptionDetail1": 17,
+    "admission": 6,
+    "vitals": 6,
+    "invoiceAppointment": 71,
+    "transactioninvoiceAppointment": 56,
+    "invoiceMR": 72,
+    "transactioninvoiceMR": 57,
+    "invoicePR": 73,
+    "transactioninvoicePR": 58,
+    "reportAfterBoundary": 59,
+    "reportFailed": 60,
+    "invoiceOnline": 74,
+    "invoicePRUnpaid": 75,
+    "invoiceMRdraft": 76,
+    "invoiceMRinProgress": 77,
+    "invoiceMRlocked": 78,
+    "invoiceMRadmission": 79,
+    "transactionMRPartial": 61,
+    "invoiceAPTdraft": 80,
+    "transactionAPTdraft": 62,
+    "invoiceAPTinProgress": 81,
+    "transactionAPTinProgress": 63,
+    "invoiceAPTcompleted": 82,
+    "transactionAPTcompleted": 64,
+    "invoiceAPTlocked": 83,
+    "transactionAPTlocked": 65,
+    "invoiceAPTadmission": 84,
+    "transactionAPTadmission": 66
+  },
+  "cases": [
+    {
+      "id": "EP-083-no-password",
+      "name": "EP-083-no-password POST accounts",
+      "method": "POST",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Password is required for new accounts",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogUGFzc3dvcmQgaXMgcmVxdWlyZWQgZm9yIG5ldyBhY2NvdW50cw=="
+      }
+    },
+    {
+      "id": "EP-083-no-patient-actor",
+      "name": "EP-083-no-patient-actor POST accounts",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "57e0"
+          },
+          "actorId": null,
+          "email": "ct20-account@contract18.test",
+          "fullName": "Chưa cập nhật",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "roleId": {
+            "$number": "46e0"
+          },
+          "roleName": "PATIENT"
+        },
+        "numbers": {
+          "/accountId": "57e0",
+          "/isActive": "1e0",
+          "/roleId": "46e0"
+        }
+      }
+    },
+    {
+      "id": "EP-083-duplicate",
+      "name": "EP-083-duplicate POST accounts",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Email already exists: ct20-account@contract18.test",
+        "rawTextBase64": "RW1haWwgYWxyZWFkeSBleGlzdHM6IGN0MjAtYWNjb3VudEBjb250cmFjdDE4LnRlc3Q="
+      }
+    },
+    {
+      "id": "EP-082-fetch",
+      "name": "EP-082-fetch GET accounts/57",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "57e0"
+          },
+          "actorId": null,
+          "email": "ct20-account@contract18.test",
+          "fullName": "Chưa cập nhật",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "roleId": {
+            "$number": "46e0"
+          },
+          "roleName": "PATIENT"
+        },
+        "numbers": {
+          "/accountId": "57e0",
+          "/isActive": "1e0",
+          "/roleId": "46e0"
+        }
+      }
+    },
+    {
+      "id": "EP-081-page",
+      "name": "EP-081-page GET accounts?size=1&sort=accountId,desc",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "content": [
+            {
+              "accountId": {
+                "$number": "57e0"
+              },
+              "actorId": null,
+              "email": "ct20-account@contract18.test",
+              "fullName": "Chưa cập nhật",
+              "isActive": {
+                "$number": "1e0"
+              },
+              "roleId": {
+                "$number": "46e0"
+              },
+              "roleName": "PATIENT"
+            }
+          ],
+          "empty": false,
+          "first": true,
+          "last": false,
+          "number": {
+            "$number": "0e0"
+          },
+          "numberOfElements": {
+            "$number": "1e0"
+          },
+          "pageable": {
+            "offset": {
+              "$number": "0e0"
+            },
+            "pageNumber": {
+              "$number": "0e0"
+            },
+            "pageSize": {
+              "$number": "1e0"
+            },
+            "paged": true,
+            "sort": {
+              "empty": false,
+              "sorted": true,
+              "unsorted": false
+            },
+            "unpaged": false
+          },
+          "size": {
+            "$number": "1e0"
+          },
+          "sort": {
+            "empty": false,
+            "sorted": true,
+            "unsorted": false
+          },
+          "totalElements": {
+            "$number": "8e0"
+          },
+          "totalPages": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/content/0/accountId": "57e0",
+          "/content/0/isActive": "1e0",
+          "/content/0/roleId": "46e0",
+          "/number": "0e0",
+          "/numberOfElements": "1e0",
+          "/pageable/offset": "0e0",
+          "/pageable/pageNumber": "0e0",
+          "/pageable/pageSize": "1e0",
+          "/size": "1e0",
+          "/totalElements": "8e0",
+          "/totalPages": "8e0"
+        }
+      }
+    },
+    {
+      "id": "EP-086-admin-fallback",
+      "name": "EP-086-admin-fallback GET accounts/me",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "48e0"
+          },
+          "actorId": null,
+          "email": "admin@contract18.test",
+          "fullName": "Chưa cập nhật",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "roleId": {
+            "$number": "44e0"
+          },
+          "roleName": "ADMIN"
+        },
+        "numbers": {
+          "/accountId": "48e0",
+          "/isActive": "1e0",
+          "/roleId": "44e0"
+        }
+      }
+    },
+    {
+      "id": "EP-084-switch-role",
+      "name": "EP-084-switch-role PUT accounts/57",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "57e0"
+          },
+          "actorId": null,
+          "email": "ct20-account@contract18.test",
+          "fullName": "Chưa cập nhật",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "roleId": {
+            "$number": "45e0"
+          },
+          "roleName": "DOCTOR"
+        },
+        "numbers": {
+          "/accountId": "57e0",
+          "/isActive": "1e0",
+          "/roleId": "45e0"
+        }
+      }
+    },
+    {
+      "id": "EP-083-actor-placeholder",
+      "name": "EP-083-actor-placeholder POST accounts",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "58e0"
+          },
+          "actorId": {
+            "$number": "7e0"
+          },
+          "email": "ct20-technician@contract18.test",
+          "fullName": "Chưa cập nhật",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "roleId": {
+            "$number": "48e0"
+          },
+          "roleName": "TECHNICIAN"
+        },
+        "numbers": {
+          "/accountId": "58e0",
+          "/actorId": "7e0",
+          "/isActive": "1e0",
+          "/roleId": "48e0"
+        }
+      }
+    },
+    {
+      "id": "EP-085-technician-account",
+      "name": "EP-085-technician-account DELETE accounts/58",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "FIXTURE-20-account-technician",
+      "name": "FIXTURE-20 read technician after account deletion",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "58e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "Chưa cập nhật",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "isActive": {
+            "$number": "1e0"
+          },
+          "licenseNum": null,
+          "phone": null,
+          "qualification": null,
+          "specialtyArea": null,
+          "technicianId": {
+            "$number": "7e0"
+          }
+        },
+        "numbers": {
+          "/accountId": "58e0",
+          "/isActive": "1e0",
+          "/technicianId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-085-deactivate",
+      "name": "EP-085-deactivate DELETE accounts/57",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-082-inactive",
+      "name": "EP-082-inactive GET accounts/57",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Account not found: 57",
+        "rawTextBase64": "QWNjb3VudCBub3QgZm91bmQ6IDU3"
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}

@@ -1,0 +1,697 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "87de8ab7cadad729adcc9d9e2257836d1564cd1b",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "10a4c2216b7f0b4d096d0b5f0dfe0f1ea1113921a308fa15b9d9bdd199729565",
+    "startedAt": "2026-12-14T07:49:35.592Z",
+    "finishedAt": "2026-12-14T07:49:38.286Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "b07831690750cedb31ca7b595780ecef981be1734db6af2f4c017ebf765934e1",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-14T07:49:33.188Z",
+    "assertions": 54,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "EP-132-walk-in",
+      "EP-128-page",
+      "EP-129-fetch",
+      "EP-133-update",
+      "EP-135-identity",
+      "EP-135-phone",
+      "EP-135-partial",
+      "EP-137-create",
+      "EP-137-second-active",
+      "EP-138-range-1",
+      "EP-138-range101",
+      "EP-138-retain-patient",
+      "EP-136-list",
+      "EP-139-delete",
+      "EP-134-deactivate",
+      "EP-129-inactive",
+      "EP-131-update-me",
+      "EP-134-deactivate-profile",
+      "EP-130-inactive-me"
+    ],
+    "node": "v23.6.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 58,
+    "accountADMIN": 68,
+    "roleDOCTOR": 59,
+    "accountDOCTOR": 69,
+    "rolePATIENT": 60,
+    "accountPATIENT": 70,
+    "roleRECEPTIONIST": 61,
+    "accountRECEPTIONIST": 71,
+    "roleTECHNICIAN": 62,
+    "accountTECHNICIAN": 72,
+    "rolePHARMACIST": 63,
+    "accountPHARMACIST": 73,
+    "roleACCOUNTANT": 64,
+    "accountACCOUNTANT": 74,
+    "accountVerify": 75,
+    "profileADMIN": 9,
+    "profileRECEPTIONIST": 9,
+    "profileTECHNICIAN": 10,
+    "profilePHARMACIST": 9,
+    "profileACCOUNTANT": 8,
+    "specialtyActive": 16,
+    "specialtyInactive": 17,
+    "doctor": 16,
+    "inactiveAccount": 76,
+    "doctorInactive": 17,
+    "patient": 58,
+    "patientWalkIn": 59,
+    "patientInactive": 60,
+    "insurance": 8,
+    "branch": 9,
+    "roomType": 9,
+    "room": 9,
+    "bed": 9,
+    "fee": 17,
+    "feeInactive": 18,
+    "schedule": 15,
+    "scheduleLastSlot": 16,
+    "appointmentonline": 50,
+    "appointmentwalkIn": 51,
+    "patientdraft": 61,
+    "appointmentdraft": 52,
+    "recorddraft": 36,
+    "patientinProgress": 62,
+    "appointmentinProgress": 53,
+    "recordinProgress": 37,
+    "patientcompleted": 63,
+    "appointmentcompleted": 54,
+    "recordcompleted": 38,
+    "patientlocked": 64,
+    "appointmentlocked": 55,
+    "recordlocked": 39,
+    "patientadmission": 65,
+    "appointmentadmission": 56,
+    "recordadmission": 40,
+    "lab": 9,
+    "service": 9,
+    "labRequest0": 22,
+    "serviceRequest0": 22,
+    "labRequest1": 23,
+    "serviceRequest1": 23,
+    "labRequest2": 24,
+    "serviceRequest2": 24,
+    "labResult": 8,
+    "serviceResult": 8,
+    "medicine": 17,
+    "lot0": 23,
+    "lot1": 24,
+    "lot2": 25,
+    "prescription0": 15,
+    "prescriptionDetail0": 20,
+    "prescription1": 16,
+    "prescriptionDetail1": 21,
+    "admission": 8,
+    "vitals": 8,
+    "invoiceAppointment": 99,
+    "transactioninvoiceAppointment": 78,
+    "invoiceMR": 100,
+    "transactioninvoiceMR": 79,
+    "invoicePR": 101,
+    "transactioninvoicePR": 80,
+    "reportAfterBoundary": 81,
+    "reportFailed": 82,
+    "invoiceOnline": 102,
+    "invoicePRUnpaid": 103,
+    "invoiceMRdraft": 104,
+    "invoiceMRinProgress": 105,
+    "invoiceMRlocked": 106,
+    "invoiceMRadmission": 107,
+    "transactionMRPartial": 83,
+    "invoiceAPTdraft": 108,
+    "transactionAPTdraft": 84,
+    "invoiceAPTinProgress": 109,
+    "transactionAPTinProgress": 85,
+    "invoiceAPTcompleted": 110,
+    "transactionAPTcompleted": 86,
+    "invoiceAPTlocked": 111,
+    "transactionAPTlocked": 87,
+    "invoiceAPTadmission": 112,
+    "transactionAPTadmission": 88
+  },
+  "cases": [
+    {
+      "id": "EP-132-walk-in",
+      "name": "EP-132-walk-in POST patients",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "patientId": {
+            "$number": "66e0"
+          },
+          "accountId": null,
+          "email": null,
+          "fullName": "CT20 Walk In",
+          "gender": null,
+          "dateOfBirth": null,
+          "phone": "0990000020",
+          "address": null,
+          "identityNum": "000000000020",
+          "medicalHistory": null,
+          "allergy": null,
+          "isActive": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/patientId": "66e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-128-page",
+      "name": "EP-128-page GET patients?page=0&size=1&sort=patientId,desc",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "content": [
+            {
+              "patientId": {
+                "$number": "66e0"
+              },
+              "accountId": null,
+              "email": null,
+              "fullName": "CT20 Walk In",
+              "gender": null,
+              "dateOfBirth": null,
+              "phone": "0990000020",
+              "address": null,
+              "identityNum": "000000000020",
+              "medicalHistory": null,
+              "allergy": null,
+              "isActive": {
+                "$number": "1e0"
+              }
+            }
+          ],
+          "empty": false,
+          "first": true,
+          "last": false,
+          "number": {
+            "$number": "0e0"
+          },
+          "numberOfElements": {
+            "$number": "1e0"
+          },
+          "pageable": {
+            "offset": {
+              "$number": "0e0"
+            },
+            "pageNumber": {
+              "$number": "0e0"
+            },
+            "pageSize": {
+              "$number": "1e0"
+            },
+            "paged": true,
+            "sort": {
+              "empty": false,
+              "sorted": true,
+              "unsorted": false
+            },
+            "unpaged": false
+          },
+          "size": {
+            "$number": "1e0"
+          },
+          "sort": {
+            "empty": false,
+            "sorted": true,
+            "unsorted": false
+          },
+          "totalElements": {
+            "$number": "8e0"
+          },
+          "totalPages": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/content/0/patientId": "66e0",
+          "/content/0/isActive": "1e0",
+          "/number": "0e0",
+          "/numberOfElements": "1e0",
+          "/pageable/offset": "0e0",
+          "/pageable/pageNumber": "0e0",
+          "/pageable/pageSize": "1e0",
+          "/size": "1e0",
+          "/totalElements": "8e0",
+          "/totalPages": "8e0"
+        }
+      }
+    },
+    {
+      "id": "EP-129-fetch",
+      "name": "EP-129-fetch GET patients/66",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "patientId": {
+            "$number": "66e0"
+          },
+          "accountId": null,
+          "email": null,
+          "fullName": "CT20 Walk In",
+          "gender": null,
+          "dateOfBirth": null,
+          "phone": "0990000020",
+          "address": null,
+          "identityNum": "000000000020",
+          "medicalHistory": null,
+          "allergy": null,
+          "isActive": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/patientId": "66e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-133-update",
+      "name": "EP-133-update PUT patients/66",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "patientId": {
+            "$number": "66e0"
+          },
+          "accountId": null,
+          "email": null,
+          "fullName": "CT20 Walk In",
+          "gender": null,
+          "dateOfBirth": null,
+          "phone": "0990000020",
+          "address": null,
+          "identityNum": "000000000020",
+          "medicalHistory": null,
+          "allergy": "CT20",
+          "isActive": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/patientId": "66e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-135-identity",
+      "name": "EP-135-identity GET patients/search?query=%20000000000020%20",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "patientId": {
+            "$number": "66e0"
+          },
+          "accountId": null,
+          "email": null,
+          "fullName": "CT20 Walk In",
+          "gender": null,
+          "dateOfBirth": null,
+          "phone": "0990000020",
+          "address": null,
+          "identityNum": "000000000020",
+          "medicalHistory": null,
+          "allergy": "CT20",
+          "isActive": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/patientId": "66e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-135-phone",
+      "name": "EP-135-phone GET patients/search?query=%200990000020%20",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "patientId": {
+            "$number": "66e0"
+          },
+          "accountId": null,
+          "email": null,
+          "fullName": "CT20 Walk In",
+          "gender": null,
+          "dateOfBirth": null,
+          "phone": "0990000020",
+          "address": null,
+          "identityNum": "000000000020",
+          "medicalHistory": null,
+          "allergy": "CT20",
+          "isActive": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/patientId": "66e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-135-partial",
+      "name": "EP-135-partial GET patients/search?query=09900",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy bệnh nhân với: 09900",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGLhu4duaCBuaMOibiB24bubaTogMDk5MDA="
+      }
+    },
+    {
+      "id": "EP-137-create",
+      "name": "EP-137-create POST patient-insurances",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "patientInsuranceId": {
+            "$number": "9e0"
+          },
+          "patientId": {
+            "$number": "66e0"
+          },
+          "fullName": "CT20 Walk In",
+          "insuranceNum": "CT20-INS",
+          "status": "ACTIVE",
+          "expiryDate": "2032-06-01",
+          "coveragePercent": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/patientInsuranceId": "9e0",
+          "/patientId": "66e0",
+          "/coveragePercent": "0e0"
+        }
+      }
+    },
+    {
+      "id": "EP-137-second-active",
+      "name": "EP-137-second-active POST patient-insurances",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Patient already has an active insurance",
+        "rawTextBase64": "UGF0aWVudCBhbHJlYWR5IGhhcyBhbiBhY3RpdmUgaW5zdXJhbmNl"
+      }
+    },
+    {
+      "id": "EP-138-range-1",
+      "name": "EP-138-range-1 PUT patient-insurances/9",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "coveragePercent": "Tỷ lệ thanh toán phải >= 0"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-138-range101",
+      "name": "EP-138-range101 PUT patient-insurances/9",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "coveragePercent": "Tỷ lệ thanh toán phải <= 100"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-138-retain-patient",
+      "name": "EP-138-retain-patient PUT patient-insurances/9",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "patientInsuranceId": {
+            "$number": "9e0"
+          },
+          "patientId": {
+            "$number": "66e0"
+          },
+          "fullName": "CT20 Walk In",
+          "insuranceNum": "CT20-INS",
+          "status": "ACTIVE",
+          "expiryDate": "2032-06-01",
+          "coveragePercent": {
+            "$number": "1e2"
+          }
+        },
+        "numbers": {
+          "/patientInsuranceId": "9e0",
+          "/patientId": "66e0",
+          "/coveragePercent": "1e2"
+        }
+      }
+    },
+    {
+      "id": "EP-136-list",
+      "name": "EP-136-list GET patient-insurances/patient/66",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "patientInsuranceId": {
+              "$number": "9e0"
+            },
+            "patientId": {
+              "$number": "66e0"
+            },
+            "fullName": "CT20 Walk In",
+            "insuranceNum": "CT20-INS",
+            "status": "ACTIVE",
+            "expiryDate": "2032-06-01",
+            "coveragePercent": {
+              "$number": "1e2"
+            }
+          }
+        ],
+        "numbers": {
+          "/0/patientInsuranceId": "9e0",
+          "/0/patientId": "66e0",
+          "/0/coveragePercent": "1e2"
+        }
+      }
+    },
+    {
+      "id": "EP-139-delete",
+      "name": "EP-139-delete DELETE patient-insurances/9",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-134-deactivate",
+      "name": "EP-134-deactivate DELETE patients/66",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-129-inactive",
+      "name": "EP-129-inactive GET patients/66",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy bệnh nhân với id: 66",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGLhu4duaCBuaMOibiB24bubaSBpZDogNjY="
+      }
+    },
+    {
+      "id": "EP-131-update-me",
+      "name": "EP-131-update-me PUT patients/me",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "patientId": {
+            "$number": "58e0"
+          },
+          "accountId": {
+            "$number": "7e1"
+          },
+          "email": "patient@contract18.test",
+          "fullName": "Contract Patient",
+          "gender": null,
+          "dateOfBirth": null,
+          "phone": null,
+          "address": null,
+          "identityNum": null,
+          "medicalHistory": null,
+          "allergy": "CT20 me",
+          "isActive": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/patientId": "58e0",
+          "/accountId": "7e1",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-134-deactivate-profile",
+      "name": "EP-134-deactivate-profile DELETE patients/58",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-130-inactive-me",
+      "name": "EP-130-inactive-me GET patients/me",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "patientId": {
+            "$number": "58e0"
+          },
+          "accountId": {
+            "$number": "7e1"
+          },
+          "email": "patient@contract18.test",
+          "fullName": "Contract Patient",
+          "gender": null,
+          "dateOfBirth": null,
+          "phone": null,
+          "address": null,
+          "identityNum": null,
+          "medicalHistory": null,
+          "allergy": "CT20 me",
+          "isActive": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/patientId": "58e0",
+          "/accountId": "7e1",
+          "/isActive": "0e0"
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}
