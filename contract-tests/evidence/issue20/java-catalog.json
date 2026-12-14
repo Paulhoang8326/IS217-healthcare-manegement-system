@@ -1,0 +1,1087 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "87de8ab7cadad729adcc9d9e2257836d1564cd1b",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "70ee006f46426ada3f189944f43a32e7e0d07011598d854a8b731037c56f90fd",
+    "startedAt": "2026-12-14T07:48:57.603Z",
+    "finishedAt": "2026-12-14T07:49:01.721Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "b07831690750cedb31ca7b595780ecef981be1734db6af2f4c017ebf765934e1",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-14T07:48:55.279Z",
+    "assertions": 96,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "EP-043-zero-price",
+      "EP-043-duplicate",
+      "EP-041-listed",
+      "EP-042-fetch",
+      "EP-044-update",
+      "EP-045-deactivate",
+      "EP-042-inactive",
+      "EP-041-hidden",
+      "EP-048-zero-price",
+      "EP-048-duplicate",
+      "EP-046-listed",
+      "EP-047-fetch",
+      "EP-049-update",
+      "EP-050-deactivate",
+      "EP-047-inactive",
+      "EP-046-hidden",
+      "EP-036-create",
+      "EP-036-code",
+      "EP-036-name",
+      "EP-038-fetch",
+      "EP-039-rename",
+      "EP-051-fee20",
+      "EP-051-fee20second",
+      "EP-051-duplicate",
+      "EP-053-fetch",
+      "EP-054-update",
+      "EP-055-deactivate",
+      "EP-053-inactive",
+      "EP-052-both-fees",
+      "EP-040-deactivate",
+      "EP-037-includes-inactive",
+      "EP-051-inactive-specialty"
+    ],
+    "node": "v23.6.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 23,
+    "accountADMIN": 20,
+    "roleDOCTOR": 24,
+    "accountDOCTOR": 21,
+    "rolePATIENT": 25,
+    "accountPATIENT": 22,
+    "roleRECEPTIONIST": 26,
+    "accountRECEPTIONIST": 23,
+    "roleTECHNICIAN": 27,
+    "accountTECHNICIAN": 24,
+    "rolePHARMACIST": 28,
+    "accountPHARMACIST": 25,
+    "roleACCOUNTANT": 29,
+    "accountACCOUNTANT": 26,
+    "accountVerify": 27,
+    "profileADMIN": 3,
+    "profileRECEPTIONIST": 3,
+    "profileTECHNICIAN": 3,
+    "profilePHARMACIST": 3,
+    "profileACCOUNTANT": 3,
+    "specialtyActive": 5,
+    "specialtyInactive": 6,
+    "doctor": 5,
+    "inactiveAccount": 28,
+    "doctorInactive": 6,
+    "patient": 17,
+    "patientWalkIn": 18,
+    "patientInactive": 19,
+    "insurance": 3,
+    "branch": 4,
+    "roomType": 4,
+    "room": 4,
+    "bed": 4,
+    "fee": 5,
+    "feeInactive": 6,
+    "schedule": 5,
+    "scheduleLastSlot": 6,
+    "appointmentonline": 15,
+    "appointmentwalkIn": 16,
+    "patientdraft": 20,
+    "appointmentdraft": 17,
+    "recorddraft": 11,
+    "patientinProgress": 21,
+    "appointmentinProgress": 18,
+    "recordinProgress": 12,
+    "patientcompleted": 22,
+    "appointmentcompleted": 19,
+    "recordcompleted": 13,
+    "patientlocked": 23,
+    "appointmentlocked": 20,
+    "recordlocked": 14,
+    "patientadmission": 24,
+    "appointmentadmission": 21,
+    "recordadmission": 15,
+    "lab": 3,
+    "service": 3,
+    "labRequest0": 7,
+    "serviceRequest0": 7,
+    "labRequest1": 8,
+    "serviceRequest1": 8,
+    "labRequest2": 9,
+    "serviceRequest2": 9,
+    "labResult": 3,
+    "serviceResult": 3,
+    "medicine": 11,
+    "lot0": 7,
+    "lot1": 8,
+    "lot2": 9,
+    "prescription0": 5,
+    "prescriptionDetail0": 5,
+    "prescription1": 6,
+    "prescriptionDetail1": 6,
+    "admission": 3,
+    "vitals": 3,
+    "invoiceAppointment": 29,
+    "transactioninvoiceAppointment": 23,
+    "invoiceMR": 30,
+    "transactioninvoiceMR": 24,
+    "invoicePR": 31,
+    "transactioninvoicePR": 25,
+    "reportAfterBoundary": 26,
+    "reportFailed": 27,
+    "invoiceOnline": 32,
+    "invoicePRUnpaid": 33,
+    "invoiceMRdraft": 34,
+    "invoiceMRinProgress": 35,
+    "invoiceMRlocked": 36,
+    "invoiceMRadmission": 37,
+    "transactionMRPartial": 28,
+    "invoiceAPTdraft": 38,
+    "transactionAPTdraft": 29,
+    "invoiceAPTinProgress": 39,
+    "transactionAPTinProgress": 30,
+    "invoiceAPTcompleted": 40,
+    "transactionAPTcompleted": 31,
+    "invoiceAPTlocked": 41,
+    "transactionAPTlocked": 32,
+    "invoiceAPTadmission": 42,
+    "transactionAPTadmission": 33
+  },
+  "cases": [
+    {
+      "id": "EP-043-zero-price",
+      "name": "EP-043-zero-price POST lab-tests",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "labTestId": {
+            "$number": "4e0"
+          },
+          "labTestName": "CT20 Lab test",
+          "price": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/labTestId": "4e0",
+          "/price": "0e0"
+        }
+      }
+    },
+    {
+      "id": "EP-043-duplicate",
+      "name": "EP-043-duplicate POST lab-tests",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lab test name already exists",
+        "rawTextBase64": "TGFiIHRlc3QgbmFtZSBhbHJlYWR5IGV4aXN0cw=="
+      }
+    },
+    {
+      "id": "EP-041-listed",
+      "name": "EP-041-listed GET lab-tests",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "active": true,
+            "labTestId": {
+              "$number": "4e0"
+            },
+            "labTestName": "CT20 Lab test",
+            "price": {
+              "$number": "0e0"
+            }
+          },
+          {
+            "active": true,
+            "labTestId": {
+              "$number": "3e0"
+            },
+            "labTestName": "Contract lab",
+            "price": {
+              "$number": "3e4"
+            }
+          }
+        ],
+        "numbers": {
+          "/0/labTestId": "4e0",
+          "/0/price": "0e0",
+          "/1/labTestId": "3e0",
+          "/1/price": "3e4"
+        }
+      }
+    },
+    {
+      "id": "EP-042-fetch",
+      "name": "EP-042-fetch GET lab-tests/4",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "labTestId": {
+            "$number": "4e0"
+          },
+          "labTestName": "CT20 Lab test",
+          "price": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/labTestId": "4e0",
+          "/price": "0e0"
+        }
+      }
+    },
+    {
+      "id": "EP-044-update",
+      "name": "EP-044-update PUT lab-tests/4",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "labTestId": {
+            "$number": "4e0"
+          },
+          "labTestName": "CT20 Lab test v2",
+          "price": {
+            "$number": "2025e-2"
+          }
+        },
+        "numbers": {
+          "/labTestId": "4e0",
+          "/price": "2025e-2"
+        }
+      }
+    },
+    {
+      "id": "EP-045-deactivate",
+      "name": "EP-045-deactivate PATCH lab-tests/4/deactivate",
+      "method": "PATCH",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": false,
+          "labTestId": {
+            "$number": "4e0"
+          },
+          "labTestName": "CT20 Lab test v2",
+          "price": {
+            "$number": "2025e-2"
+          }
+        },
+        "numbers": {
+          "/labTestId": "4e0",
+          "/price": "2025e-2"
+        }
+      }
+    },
+    {
+      "id": "EP-042-inactive",
+      "name": "EP-042-inactive GET lab-tests/4",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lab test not found with id: 4",
+        "rawTextBase64": "TGFiIHRlc3Qgbm90IGZvdW5kIHdpdGggaWQ6IDQ="
+      }
+    },
+    {
+      "id": "EP-041-hidden",
+      "name": "EP-041-hidden GET lab-tests",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "active": true,
+            "labTestId": {
+              "$number": "3e0"
+            },
+            "labTestName": "Contract lab",
+            "price": {
+              "$number": "3e4"
+            }
+          }
+        ],
+        "numbers": {
+          "/0/labTestId": "3e0",
+          "/0/price": "3e4"
+        }
+      }
+    },
+    {
+      "id": "EP-048-zero-price",
+      "name": "EP-048-zero-price POST medical-services",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "medServiceId": {
+            "$number": "4e0"
+          },
+          "medicalServiceName": "CT20 Medical service",
+          "price": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/medServiceId": "4e0",
+          "/price": "0e0"
+        }
+      }
+    },
+    {
+      "id": "EP-048-duplicate",
+      "name": "EP-048-duplicate POST medical-services",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Medical service name already exists",
+        "rawTextBase64": "TWVkaWNhbCBzZXJ2aWNlIG5hbWUgYWxyZWFkeSBleGlzdHM="
+      }
+    },
+    {
+      "id": "EP-046-listed",
+      "name": "EP-046-listed GET medical-services",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "active": true,
+            "medServiceId": {
+              "$number": "4e0"
+            },
+            "medicalServiceName": "CT20 Medical service",
+            "price": {
+              "$number": "0e0"
+            }
+          },
+          {
+            "active": true,
+            "medServiceId": {
+              "$number": "3e0"
+            },
+            "medicalServiceName": "Contract service",
+            "price": {
+              "$number": "2e4"
+            }
+          }
+        ],
+        "numbers": {
+          "/0/medServiceId": "4e0",
+          "/0/price": "0e0",
+          "/1/medServiceId": "3e0",
+          "/1/price": "2e4"
+        }
+      }
+    },
+    {
+      "id": "EP-047-fetch",
+      "name": "EP-047-fetch GET medical-services/4",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "medServiceId": {
+            "$number": "4e0"
+          },
+          "medicalServiceName": "CT20 Medical service",
+          "price": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/medServiceId": "4e0",
+          "/price": "0e0"
+        }
+      }
+    },
+    {
+      "id": "EP-049-update",
+      "name": "EP-049-update PUT medical-services/4",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "medServiceId": {
+            "$number": "4e0"
+          },
+          "medicalServiceName": "CT20 Medical service v2",
+          "price": {
+            "$number": "2025e-2"
+          }
+        },
+        "numbers": {
+          "/medServiceId": "4e0",
+          "/price": "2025e-2"
+        }
+      }
+    },
+    {
+      "id": "EP-050-deactivate",
+      "name": "EP-050-deactivate PATCH medical-services/4/deactivate",
+      "method": "PATCH",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": false,
+          "medServiceId": {
+            "$number": "4e0"
+          },
+          "medicalServiceName": "CT20 Medical service v2",
+          "price": {
+            "$number": "2025e-2"
+          }
+        },
+        "numbers": {
+          "/medServiceId": "4e0",
+          "/price": "2025e-2"
+        }
+      }
+    },
+    {
+      "id": "EP-047-inactive",
+      "name": "EP-047-inactive GET medical-services/4",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Medical service not found with id: 4",
+        "rawTextBase64": "TWVkaWNhbCBzZXJ2aWNlIG5vdCBmb3VuZCB3aXRoIGlkOiA0"
+      }
+    },
+    {
+      "id": "EP-046-hidden",
+      "name": "EP-046-hidden GET medical-services",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "active": true,
+            "medServiceId": {
+              "$number": "3e0"
+            },
+            "medicalServiceName": "Contract service",
+            "price": {
+              "$number": "2e4"
+            }
+          }
+        ],
+        "numbers": {
+          "/0/medServiceId": "3e0",
+          "/0/price": "2e4"
+        }
+      }
+    },
+    {
+      "id": "EP-036-create",
+      "name": "EP-036-create POST specialties",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "createdAt": "2026-12-14T07:48:59.8752201",
+          "specialtyCode": "CT20",
+          "specialtyId": {
+            "$number": "7e0"
+          },
+          "specialtyName": "CT20 Clinic",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/specialtyId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-036-code",
+      "name": "EP-036-code POST specialties",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Specialty code already exists",
+        "rawTextBase64": "U3BlY2lhbHR5IGNvZGUgYWxyZWFkeSBleGlzdHM="
+      }
+    },
+    {
+      "id": "EP-036-name",
+      "name": "EP-036-name POST specialties",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Specialty name already exists",
+        "rawTextBase64": "U3BlY2lhbHR5IG5hbWUgYWxyZWFkeSBleGlzdHM="
+      }
+    },
+    {
+      "id": "EP-038-fetch",
+      "name": "EP-038-fetch GET specialties/7",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "createdAt": "2026-12-14T07:48:59.87522",
+          "specialtyCode": "CT20",
+          "specialtyId": {
+            "$number": "7e0"
+          },
+          "specialtyName": "CT20 Clinic",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/specialtyId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-039-rename",
+      "name": "EP-039-rename PUT specialties/7",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "createdAt": "2026-12-14T07:48:59.87522",
+          "specialtyCode": "CT20",
+          "specialtyId": {
+            "$number": "7e0"
+          },
+          "specialtyName": "CT20 Ward",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/specialtyId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-051-fee20",
+      "name": "EP-051-fee20 POST consultation-fees",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "createdAt": "2026-12-14T07:49:00.4761157",
+          "feeCode": "CT20-FEE",
+          "feeId": {
+            "$number": "7e0"
+          },
+          "feeName": "CT20 Fee",
+          "price": {
+            "$number": "0e0"
+          },
+          "specialty": "CT20 Ward",
+          "specialtyCode": "CT20",
+          "specialtyId": {
+            "$number": "7e0"
+          },
+          "specialtyName": "CT20 Ward",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/feeId": "7e0",
+          "/price": "0e0",
+          "/specialtyId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-051-fee20second",
+      "name": "EP-051-fee20second POST consultation-fees",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "createdAt": "2026-12-14T07:49:00.5967583",
+          "feeCode": "CT20-FEE2",
+          "feeId": {
+            "$number": "8e0"
+          },
+          "feeName": "CT20 Fee",
+          "price": {
+            "$number": "0e0"
+          },
+          "specialty": "CT20 Ward",
+          "specialtyCode": "CT20",
+          "specialtyId": {
+            "$number": "7e0"
+          },
+          "specialtyName": "CT20 Ward",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/feeId": "8e0",
+          "/price": "0e0",
+          "/specialtyId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-051-duplicate",
+      "name": "EP-051-duplicate POST consultation-fees",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Consultation fee code already exists",
+        "rawTextBase64": "Q29uc3VsdGF0aW9uIGZlZSBjb2RlIGFscmVhZHkgZXhpc3Rz"
+      }
+    },
+    {
+      "id": "EP-053-fetch",
+      "name": "EP-053-fetch GET consultation-fees/7",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "createdAt": "2026-12-14T07:49:00.476116",
+          "feeCode": "CT20-FEE",
+          "feeId": {
+            "$number": "7e0"
+          },
+          "feeName": "CT20 Fee",
+          "price": {
+            "$number": "0e0"
+          },
+          "specialty": "CT20 Ward",
+          "specialtyCode": "CT20",
+          "specialtyId": {
+            "$number": "7e0"
+          },
+          "specialtyName": "CT20 Ward",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/feeId": "7e0",
+          "/price": "0e0",
+          "/specialtyId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-054-update",
+      "name": "EP-054-update PUT consultation-fees/7",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "createdAt": "2026-12-14T07:49:00.476116",
+          "feeCode": "CT20-FEE",
+          "feeId": {
+            "$number": "7e0"
+          },
+          "feeName": "CT20 Fee",
+          "price": {
+            "$number": "5e1"
+          },
+          "specialty": "CT20 Ward",
+          "specialtyCode": "CT20",
+          "specialtyId": {
+            "$number": "7e0"
+          },
+          "specialtyName": "CT20 Ward",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/feeId": "7e0",
+          "/price": "5e1",
+          "/specialtyId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-055-deactivate",
+      "name": "EP-055-deactivate PATCH consultation-fees/7/deactivate",
+      "method": "PATCH",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": false,
+          "createdAt": "2026-12-14T07:49:00.476116",
+          "feeCode": "CT20-FEE",
+          "feeId": {
+            "$number": "7e0"
+          },
+          "feeName": "CT20 Fee",
+          "price": {
+            "$number": "5e1"
+          },
+          "specialty": "CT20 Ward",
+          "specialtyCode": "CT20",
+          "specialtyId": {
+            "$number": "7e0"
+          },
+          "specialtyName": "CT20 Ward",
+          "updatedAt": "2026-12-14T07:49:00.956761"
+        },
+        "numbers": {
+          "/feeId": "7e0",
+          "/price": "5e1",
+          "/specialtyId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-053-inactive",
+      "name": "EP-053-inactive GET consultation-fees/7",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": false,
+          "createdAt": "2026-12-14T07:49:00.476116",
+          "feeCode": "CT20-FEE",
+          "feeId": {
+            "$number": "7e0"
+          },
+          "feeName": "CT20 Fee",
+          "price": {
+            "$number": "5e1"
+          },
+          "specialty": "CT20 Ward",
+          "specialtyCode": "CT20",
+          "specialtyId": {
+            "$number": "7e0"
+          },
+          "specialtyName": "CT20 Ward",
+          "updatedAt": "2026-12-14T07:49:01.06968"
+        },
+        "numbers": {
+          "/feeId": "7e0",
+          "/price": "5e1",
+          "/specialtyId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-052-both-fees",
+      "name": "EP-052-both-fees GET consultation-fees",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "active": false,
+            "createdAt": "2026-12-14T07:49:00.476116",
+            "feeCode": "CT20-FEE",
+            "feeId": {
+              "$number": "7e0"
+            },
+            "feeName": "CT20 Fee",
+            "price": {
+              "$number": "5e1"
+            },
+            "specialty": "CT20 Ward",
+            "specialtyCode": "CT20",
+            "specialtyId": {
+              "$number": "7e0"
+            },
+            "specialtyName": "CT20 Ward",
+            "updatedAt": "2026-12-14T07:49:01.06968"
+          },
+          {
+            "active": true,
+            "createdAt": "2026-12-14T07:49:00.596758",
+            "feeCode": "CT20-FEE2",
+            "feeId": {
+              "$number": "8e0"
+            },
+            "feeName": "CT20 Fee",
+            "price": {
+              "$number": "0e0"
+            },
+            "specialty": "CT20 Ward",
+            "specialtyCode": "CT20",
+            "specialtyId": {
+              "$number": "7e0"
+            },
+            "specialtyName": "CT20 Ward",
+            "updatedAt": null
+          },
+          {
+            "active": true,
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "feeCode": "CT18-FEE",
+            "feeId": {
+              "$number": "5e0"
+            },
+            "feeName": "Contract fee",
+            "price": {
+              "$number": "15e4"
+            },
+            "specialty": "Contract specialty",
+            "specialtyCode": "CT18",
+            "specialtyId": {
+              "$number": "5e0"
+            },
+            "specialtyName": "Contract specialty",
+            "updatedAt": null
+          },
+          {
+            "active": false,
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "feeCode": "CT18-OFF",
+            "feeId": {
+              "$number": "6e0"
+            },
+            "feeName": "Contract inactive fee",
+            "price": {
+              "$number": "15e4"
+            },
+            "specialty": "Contract specialty",
+            "specialtyCode": "CT18",
+            "specialtyId": {
+              "$number": "5e0"
+            },
+            "specialtyName": "Contract specialty",
+            "updatedAt": null
+          }
+        ],
+        "numbers": {
+          "/0/feeId": "7e0",
+          "/0/price": "5e1",
+          "/0/specialtyId": "7e0",
+          "/1/feeId": "8e0",
+          "/1/price": "0e0",
+          "/1/specialtyId": "7e0",
+          "/2/feeId": "5e0",
+          "/2/price": "15e4",
+          "/2/specialtyId": "5e0",
+          "/3/feeId": "6e0",
+          "/3/price": "15e4",
+          "/3/specialtyId": "5e0"
+        }
+      }
+    },
+    {
+      "id": "EP-040-deactivate",
+      "name": "EP-040-deactivate PATCH specialties/7/deactivate",
+      "method": "PATCH",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": false,
+          "createdAt": "2026-12-14T07:48:59.87522",
+          "specialtyCode": "CT20",
+          "specialtyId": {
+            "$number": "7e0"
+          },
+          "specialtyName": "CT20 Ward",
+          "updatedAt": "2026-12-14T07:49:00.348038"
+        },
+        "numbers": {
+          "/specialtyId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-037-includes-inactive",
+      "name": "EP-037-includes-inactive GET specialties",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "active": false,
+            "createdAt": "2026-12-14T07:48:59.87522",
+            "specialtyCode": "CT20",
+            "specialtyId": {
+              "$number": "7e0"
+            },
+            "specialtyName": "CT20 Ward",
+            "updatedAt": "2026-12-14T07:49:01.372556"
+          },
+          {
+            "active": false,
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "specialtyCode": "CT18-OFF",
+            "specialtyId": {
+              "$number": "6e0"
+            },
+            "specialtyName": "Contract inactive",
+            "updatedAt": null
+          },
+          {
+            "active": true,
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "specialtyCode": "CT18",
+            "specialtyId": {
+              "$number": "5e0"
+            },
+            "specialtyName": "Contract specialty",
+            "updatedAt": null
+          }
+        ],
+        "numbers": {
+          "/0/specialtyId": "7e0",
+          "/1/specialtyId": "6e0",
+          "/2/specialtyId": "5e0"
+        }
+      }
+    },
+    {
+      "id": "EP-051-inactive-specialty",
+      "name": "EP-051-inactive-specialty POST consultation-fees",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Specialty not found with id: 7",
+        "rawTextBase64": "U3BlY2lhbHR5IG5vdCBmb3VuZCB3aXRoIGlkOiA3"
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}

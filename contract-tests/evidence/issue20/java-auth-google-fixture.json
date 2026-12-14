@@ -1,0 +1,125 @@
+{
+  "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+  "target": "java",
+  "source": "auth/run.ps1 -Target java",
+  "fixture": {
+    "database": "Oracle XE 21.3",
+    "google": "Google SDK verifier; fixture certificate HTTP transport"
+  },
+  "authSuite": {
+    "cases": 161,
+    "newmanAssertions": {
+      "total": 161,
+      "failed": 0
+    }
+  },
+  "providerSmoke": {
+    "status": "blocked",
+    "verified": false,
+    "missingInputs": [
+      "OAuth web client ID/audience in .runtime/google-test.json",
+      "Dedicated test account and consent confirmation",
+      "Unexpired matching-audience Google ID token in private config (structural check only)",
+      "PII-safe positive-smoke capture policy"
+    ]
+  },
+  "cases": [
+    {
+      "id": "google-create",
+      "response": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": {
+          "accessToken": "<JWT>",
+          "role": "PATIENT"
+        }
+      },
+      "verifiedTokenClaims": {
+        "header": {
+          "alg": "HS256"
+        },
+        "sub": "new-google@auth29.test",
+        "roleName": "PATIENT",
+        "ttl": 3600,
+        "account": "new-google@auth29.test"
+      },
+      "database": {
+        "email": "new-google@auth29.test",
+        "googleId": "google-new",
+        "active": 1,
+        "role": "PATIENT",
+        "patientName": "Google Patient"
+      }
+    },
+    {
+      "id": "google-link-active-email",
+      "response": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": {
+          "accessToken": "<JWT>",
+          "role": "PATIENT"
+        }
+      },
+      "verifiedTokenClaims": {
+        "header": {
+          "alg": "HS256"
+        },
+        "sub": "link@auth29.test",
+        "roleName": "PATIENT",
+        "ttl": 3600,
+        "account": "link@auth29.test"
+      },
+      "database": {
+        "email": "link@auth29.test",
+        "googleId": "google-link",
+        "active": 1,
+        "role": "PATIENT",
+        "patientName": null
+      }
+    },
+    {
+      "id": "google-id-before-email",
+      "response": {
+        "status": 200,
+        "contentType": "application/json",
+        "body": {
+          "accessToken": "<JWT>",
+          "role": "DOCTOR"
+        }
+      },
+      "verifiedTokenClaims": {
+        "header": {
+          "alg": "HS256"
+        },
+        "sub": "existing-google@auth29.test",
+        "roleName": "DOCTOR",
+        "ttl": 3600,
+        "account": "existing-google@auth29.test"
+      },
+      "database": {
+        "email": "existing-google@auth29.test",
+        "googleId": "google-existing",
+        "active": 1,
+        "role": "DOCTOR",
+        "patientName": null
+      }
+    },
+    {
+      "id": "google-inactive-link-rollback",
+      "response": {
+        "status": 400,
+        "contentType": "application/json",
+        "body": "Tài khoản chưa được kích hoạt"
+      },
+      "verifiedTokenClaims": null,
+      "database": {
+        "email": "inactive@auth29.test",
+        "googleId": null,
+        "active": 0,
+        "role": "PATIENT",
+        "patientName": null
+      }
+    }
+  ]
+}

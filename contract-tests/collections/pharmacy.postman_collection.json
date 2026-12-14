@@ -1,0 +1,1146 @@
+{
+  "info": {
+    "name": "Issue 20 — Pharmacy",
+    "description": "EP-056 through EP-072. Java b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8, issue18-v2 fixture. Seed the dedicated issue18-v2 database before each run. Run the complete collection in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!/^https?:\\/\\/(127\\.0\\.0\\.1|localhost|\\[::1\\])(?::\\d+)?$/.test(pm.environment.get('baseUrl') || '')) throw new Error('Loopback test origin required');",
+          "if (pm.environment.get('fixtureVersion') !== 'issue18-v2' || pm.environment.get('fixtureReady') !== 'true') throw new Error('Seed issue18-v2 fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "EP-058-create",
+      "name": "EP-058-create POST medicines",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medicines",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicineName\": \"CT20 drug\",\n  \"unit\": \"tablet\",\n  \"activeIngredient\": null,\n  \"description\": null,\n  \"sellingPrice\": 15\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.medicineId).to.be.a(\"number\");",
+              "    pm.expect(result).to.deep.eql({\"medicineName\":\"CT20 drug\",\"unit\":\"tablet\",\"activeIngredient\":null,\"description\":null,\"sellingPrice\":15,\"medicineId\":result.medicineId,\"active\":true});",
+              "    pm.variables.set(\"med20\", result.medicineId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-056-list",
+      "name": "EP-056-list GET medicines",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medicines",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.include({\"medicineName\":\"CT20 drug\",\"unit\":\"tablet\",\"activeIngredient\":null,\"description\":null,\"sellingPrice\":15,\"medicineId\":Number(pm.variables.get(\"med20\")),\"active\":true});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-057-fetch",
+      "name": "EP-057-fetch GET medicines/{{med20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medicines/{{med20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"medicineName\":\"CT20 drug\",\"unit\":\"tablet\",\"activeIngredient\":null,\"description\":null,\"sellingPrice\":15,\"medicineId\":Number(pm.variables.get(\"med20\")),\"active\":true});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-059-price",
+      "name": "EP-059-price PUT medicines/{{med20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medicines/{{med20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicineName\": \"CT20 drug\",\n  \"unit\": \"tablet\",\n  \"activeIngredient\": null,\n  \"description\": null,\n  \"sellingPrice\": 12\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"medicineName\":\"CT20 drug\",\"unit\":\"tablet\",\"activeIngredient\":null,\"description\":null,\"sellingPrice\":12,\"medicineId\":Number(pm.variables.get(\"med20\")),\"active\":true});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-063-date-order",
+      "name": "EP-063-date-order POST medicine-lots",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medicine-lots",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicineId\": {{med20}},\n  \"lotNumber\": \"CT20-1\",\n  \"manufacturingDate\": \"2030-01-01\",\n  \"expiryDate\": \"2030-01-01\",\n  \"importDate\": \"2030-01-02\",\n  \"quantity\": 11,\n  \"importPrice\": 8\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Expiry date must be after manufacturing date\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-063-create",
+      "name": "EP-063-create POST medicine-lots",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medicine-lots",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicineId\": {{med20}},\n  \"lotNumber\": \"CT20-1\",\n  \"manufacturingDate\": \"2030-01-01\",\n  \"expiryDate\": \"2032-12-01\",\n  \"importDate\": \"2030-01-02\",\n  \"quantity\": 11,\n  \"importPrice\": 8\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.medicineLotId).to.be.a(\"number\");",
+              "    pm.expect(result).to.deep.eql({\"medicineId\":Number(pm.variables.get(\"med20\")),\"lotNumber\":\"CT20-1\",\"manufacturingDate\":\"2030-01-01\",\"expiryDate\":\"2032-12-01\",\"importDate\":\"2030-01-02\",\"quantity\":11,\"importPrice\":8,\"medicineName\":\"CT20 drug\",\"medicineLotId\":result.medicineLotId,\"active\":true});",
+              "    pm.variables.set(\"lot20\", result.medicineLotId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-063-duplicate",
+      "name": "EP-063-duplicate POST medicine-lots",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medicine-lots",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicineId\": {{med20}},\n  \"lotNumber\": \" ct20-1 \",\n  \"manufacturingDate\": \"2030-01-01\",\n  \"expiryDate\": \"2032-12-01\",\n  \"importDate\": \"2030-01-02\",\n  \"quantity\": 11,\n  \"importPrice\": 8\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () {",
+              "    pm.expect(pm.response.code).to.eql(409);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medicine lot number already exists for this medicine\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-061-filter",
+      "name": "EP-061-filter GET medicine-lots?medicineId={{med20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medicine-lots?medicineId={{med20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql([{\"medicineId\":Number(pm.variables.get(\"med20\")),\"lotNumber\":\"CT20-1\",\"manufacturingDate\":\"2030-01-01\",\"expiryDate\":\"2032-12-01\",\"importDate\":\"2030-01-02\",\"quantity\":11,\"importPrice\":8,\"medicineName\":\"CT20 drug\",\"medicineLotId\":Number(pm.variables.get(\"lot20\")),\"active\":true}]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-062-fetch",
+      "name": "EP-062-fetch GET medicine-lots/{{lot20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medicine-lots/{{lot20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"medicineId\":Number(pm.variables.get(\"med20\")),\"lotNumber\":\"CT20-1\",\"manufacturingDate\":\"2030-01-01\",\"expiryDate\":\"2032-12-01\",\"importDate\":\"2030-01-02\",\"quantity\":11,\"importPrice\":8,\"medicineName\":\"CT20 drug\",\"medicineLotId\":Number(pm.variables.get(\"lot20\")),\"active\":true});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-060-stock-11",
+      "name": "EP-060-stock-11 DELETE medicines/{{med20}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/medicines/{{med20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không thể ngừng kinh doanh thuốc này vì số lượng tồn kho (11 đơn vị) lớn hơn mức cho phép (<= 10 đơn vị)\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-064-stock-10",
+      "name": "EP-064-stock-10 PUT medicine-lots/{{lot20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medicine-lots/{{lot20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicineId\": {{med20}},\n  \"lotNumber\": \"CT20-1\",\n  \"manufacturingDate\": \"2030-01-01\",\n  \"expiryDate\": \"2032-12-01\",\n  \"importDate\": \"2030-01-02\",\n  \"quantity\": 10,\n  \"importPrice\": 8\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"medicineId\":Number(pm.variables.get(\"med20\")),\"lotNumber\":\"CT20-1\",\"manufacturingDate\":\"2030-01-01\",\"expiryDate\":\"2032-12-01\",\"importDate\":\"2030-01-02\",\"quantity\":10,\"importPrice\":8,\"medicineName\":\"CT20 drug\",\"medicineLotId\":Number(pm.variables.get(\"lot20\")),\"active\":true});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-060-stock-10",
+      "name": "EP-060-stock-10 DELETE medicines/{{med20}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/medicines/{{med20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"medicineName\":\"CT20 drug\",\"unit\":\"tablet\",\"activeIngredient\":null,\"description\":null,\"sellingPrice\":12,\"medicineId\":Number(pm.variables.get(\"med20\")),\"active\":false});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-065-deactivate",
+      "name": "EP-065-deactivate DELETE medicine-lots/{{lot20}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/medicine-lots/{{lot20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"medicineId\":Number(pm.variables.get(\"med20\")),\"lotNumber\":\"CT20-1\",\"manufacturingDate\":\"2030-01-01\",\"expiryDate\":\"2032-12-01\",\"importDate\":\"2030-01-02\",\"quantity\":10,\"importPrice\":8,\"medicineName\":\"CT20 drug\",\"medicineLotId\":Number(pm.variables.get(\"lot20\")),\"active\":false});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-062-hidden",
+      "name": "EP-062-hidden GET medicine-lots/{{lot20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medicine-lots/{{lot20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () {",
+              "    pm.expect(pm.response.code).to.eql(404);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medicine lot not found with id: {{lot20}}\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-066-patient",
+      "name": "EP-066-patient GET prescriptions",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/prescriptions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql([]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-067-foreign",
+      "name": "EP-067-foreign GET prescriptions/{{prescription0}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/prescriptions/{{prescription0}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Patient is not allowed to access this prescription\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-068-record",
+      "name": "EP-068-record GET prescriptions/medical-record/{{recordcompleted}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/prescriptions/medical-record/{{recordcompleted}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.prescriptionId).to.eql(Number(pm.variables.get(\"prescription0\")));",
+              "    pm.expect(result.medicalRecordId).to.eql(Number(pm.variables.get(\"recordcompleted\")));",
+              "    pm.expect(result.active).to.eql(true);",
+              "    pm.expect(result.details[0].quantity).to.eql(2);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-069-nested",
+      "name": "EP-069-nested POST prescriptions",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/prescriptions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicalRecordId\": {{recordcompleted}},\n  \"details\": [\n    {\n      \"medicineId\": {{medicine}},\n      \"quantity\": 0,\n      \"dosage\": \"1\",\n      \"frequency\": \"daily\",\n      \"duration\": \"12 days\"\n    }\n  ],\n  \"note\": \"CT20 note\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"details[0].quantity\":\"Quantity must be greater than or equal to 1\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-070-paid-price",
+      "name": "EP-070-paid-price PUT prescriptions/{{prescription0}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/prescriptions/{{prescription0}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicalRecordId\": {{recordcompleted}},\n  \"details\": [\n    {\n      \"medicineId\": {{medicine}},\n      \"quantity\": 12,\n      \"dosage\": \"1\",\n      \"frequency\": \"daily\",\n      \"duration\": \"12 days\"\n    }\n  ],\n  \"note\": \"CT20 note\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.prescriptionId).to.eql(Number(pm.variables.get(\"prescription0\")));",
+              "    pm.expect(result.medicalRecordId).to.eql(Number(pm.variables.get(\"recordcompleted\")));",
+              "    pm.expect(result.details[0].quantity).to.eql(12);",
+              "    pm.expect(result.paymentStatus).to.eql(\"PAID\");",
+              "    pm.expect(result.totalPrice).to.eql(2501);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-072-deactivate",
+      "name": "EP-072-deactivate DELETE prescriptions/{{prescription0}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/prescriptions/{{prescription0}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.prescriptionId).to.eql(Number(pm.variables.get(\"prescription0\")));",
+              "    pm.expect(result.medicalRecordId).to.eql(Number(pm.variables.get(\"recordcompleted\")));",
+              "    pm.expect(result.active).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-069-reactivate",
+      "name": "EP-069-reactivate POST prescriptions",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/prescriptions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicalRecordId\": {{recordcompleted}},\n  \"details\": [\n    {\n      \"medicineId\": {{medicine}},\n      \"quantity\": 12,\n      \"dosage\": \"1\",\n      \"frequency\": \"daily\",\n      \"duration\": \"12 days\"\n    }\n  ],\n  \"note\": \"CT20 note\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.prescriptionId).to.eql(Number(pm.variables.get(\"prescription0\")));",
+              "    pm.expect(result.medicalRecordId).to.eql(Number(pm.variables.get(\"recordcompleted\")));",
+              "    pm.expect(result.active).to.eql(true);",
+              "    pm.expect(result.details).to.have.lengthOf(1);",
+              "    pm.expect(result.details[0].quantity).to.eql(12);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-070-two-lines",
+      "name": "EP-070-two-lines PUT prescriptions/{{prescription0}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/prescriptions/{{prescription0}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicalRecordId\": {{recordcompleted}},\n  \"details\": [\n    {\n      \"medicineId\": {{medicine}},\n      \"quantity\": 12,\n      \"dosage\": \"1\",\n      \"frequency\": \"daily\",\n      \"duration\": \"12 days\"\n    },\n    {\n      \"medicineId\": {{medicine}},\n      \"quantity\": 12,\n      \"dosage\": \"1\",\n      \"frequency\": \"daily\",\n      \"duration\": \"12 days\"\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.details.map(row => row.quantity)).to.deep.eql([12, 12]);",
+              "    pm.expect(result.totalPrice).to.eql(2501);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-071-insufficient-second-line",
+      "name": "EP-071-insufficient-second-line POST prescriptions/{{prescription0}}/dispense",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/prescriptions/{{prescription0}}/dispense",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Dược phẩm 'Contract medicine' không đủ tồn kho khả dụng để cấp phát. Yêu cầu: 12, Có sẵn: 9\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-062-rollback-lot0",
+      "name": "EP-062-rollback-lot0 GET medicine-lots/{{lot0}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medicine-lots/{{lot0}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.quantity).to.eql(10);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-062-rollback-lot1",
+      "name": "EP-062-rollback-lot1 GET medicine-lots/{{lot1}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medicine-lots/{{lot1}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.quantity).to.eql(11);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-070-single-line",
+      "name": "EP-070-single-line PUT prescriptions/{{prescription0}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/prescriptions/{{prescription0}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicalRecordId\": {{recordcompleted}},\n  \"details\": [\n    {\n      \"medicineId\": {{medicine}},\n      \"quantity\": 12,\n      \"dosage\": \"1\",\n      \"frequency\": \"daily\",\n      \"duration\": \"12 days\"\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.details.map(row => row.quantity)).to.deep.eql([12]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-071-dispense",
+      "name": "EP-071-dispense POST prescriptions/{{prescription0}}/dispense",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/prescriptions/{{prescription0}}/dispense",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.prescriptionId).to.eql(Number(pm.variables.get(\"prescription0\")));",
+              "    pm.expect(result.medicalRecordId).to.eql(Number(pm.variables.get(\"recordcompleted\")));",
+              "    pm.expect(result.active).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-062-fefo-lot0",
+      "name": "EP-062-fefo-lot0 GET medicine-lots/{{lot0}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medicine-lots/{{lot0}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.medicineLotId).to.eql(Number(pm.variables.get(\"lot0\")));",
+              "    pm.expect(result.quantity).to.eql(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-062-fefo-lot1",
+      "name": "EP-062-fefo-lot1 GET medicine-lots/{{lot1}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medicine-lots/{{lot1}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.medicineLotId).to.eql(Number(pm.variables.get(\"lot1\")));",
+              "    pm.expect(result.quantity).to.eql(9);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-062-fefo-lot2",
+      "name": "EP-062-fefo-lot2 GET medicine-lots/{{lot2}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medicine-lots/{{lot2}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.medicineLotId).to.eql(Number(pm.variables.get(\"lot2\")));",
+              "    pm.expect(result.quantity).to.eql(12);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
