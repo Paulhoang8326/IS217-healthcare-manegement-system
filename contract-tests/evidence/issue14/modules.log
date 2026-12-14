@@ -1,0 +1,12 @@
+PHPUnit 12.5.43 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: /app/contract-tests/issue14/modules.xml
+
+..................N......................N........                50 / 50 (100%)
+
+Time: 02:19.225, Memory: 100.50 MB
+
+OK, but there were issues!
+Tests: 50, Assertions: 467, PHPUnit Notices: 2.
+

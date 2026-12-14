@@ -1,0 +1,432 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "87de8ab7cadad729adcc9d9e2257836d1564cd1b",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "4b94dd3df29e1f60f158a48e305e665d58be685cbf2d98700ddd09e02bc84813",
+    "startedAt": "2026-12-14T07:49:12.699Z",
+    "finishedAt": "2026-12-14T07:49:16.184Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "b07831690750cedb31ca7b595780ecef981be1734db6af2f4c017ebf765934e1",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-14T07:49:10.194Z",
+    "assertions": 49,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "EP-073-register",
+      "EP-076-inactive",
+      "EP-073-duplicate",
+      "EP-078-forgot",
+      "EP-079-invalid-token",
+      "EP-077-empty",
+      "EP-077-malformed",
+      "EP-075-html",
+      "EP-074-already-active",
+      "EP-079-reset",
+      "FIXTURE-20-deactivate-verified-account",
+      "EP-074-verify-post",
+      "FIXTURE-20-verify-account-activated",
+      "EP-074-repeat-post",
+      "SMOKE-login",
+      "EP-080-change",
+      "EP-076-reject-old"
+    ],
+    "node": "v23.6.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 37,
+    "accountADMIN": 38,
+    "roleDOCTOR": 38,
+    "accountDOCTOR": 39,
+    "rolePATIENT": 39,
+    "accountPATIENT": 40,
+    "roleRECEPTIONIST": 40,
+    "accountRECEPTIONIST": 41,
+    "roleTECHNICIAN": 41,
+    "accountTECHNICIAN": 42,
+    "rolePHARMACIST": 42,
+    "accountPHARMACIST": 43,
+    "roleACCOUNTANT": 43,
+    "accountACCOUNTANT": 44,
+    "accountVerify": 45,
+    "profileADMIN": 5,
+    "profileRECEPTIONIST": 5,
+    "profileTECHNICIAN": 5,
+    "profilePHARMACIST": 5,
+    "profileACCOUNTANT": 5,
+    "specialtyActive": 10,
+    "specialtyInactive": 11,
+    "doctor": 9,
+    "inactiveAccount": 46,
+    "doctorInactive": 10,
+    "patient": 33,
+    "patientWalkIn": 34,
+    "patientInactive": 35,
+    "insurance": 5,
+    "branch": 6,
+    "roomType": 6,
+    "room": 6,
+    "bed": 6,
+    "fee": 11,
+    "feeInactive": 12,
+    "schedule": 9,
+    "scheduleLastSlot": 10,
+    "appointmentonline": 29,
+    "appointmentwalkIn": 30,
+    "patientdraft": 36,
+    "appointmentdraft": 31,
+    "recorddraft": 21,
+    "patientinProgress": 37,
+    "appointmentinProgress": 32,
+    "recordinProgress": 22,
+    "patientcompleted": 38,
+    "appointmentcompleted": 33,
+    "recordcompleted": 23,
+    "patientlocked": 39,
+    "appointmentlocked": 34,
+    "recordlocked": 24,
+    "patientadmission": 40,
+    "appointmentadmission": 35,
+    "recordadmission": 25,
+    "lab": 6,
+    "service": 6,
+    "labRequest0": 13,
+    "serviceRequest0": 13,
+    "labRequest1": 14,
+    "serviceRequest1": 14,
+    "labRequest2": 15,
+    "serviceRequest2": 15,
+    "labResult": 5,
+    "serviceResult": 5,
+    "medicine": 14,
+    "lot0": 14,
+    "lot1": 15,
+    "lot2": 16,
+    "prescription0": 9,
+    "prescriptionDetail0": 14,
+    "prescription1": 10,
+    "prescriptionDetail1": 15,
+    "admission": 5,
+    "vitals": 5,
+    "invoiceAppointment": 57,
+    "transactioninvoiceAppointment": 45,
+    "invoiceMR": 58,
+    "transactioninvoiceMR": 46,
+    "invoicePR": 59,
+    "transactioninvoicePR": 47,
+    "reportAfterBoundary": 48,
+    "reportFailed": 49,
+    "invoiceOnline": 60,
+    "invoicePRUnpaid": 61,
+    "invoiceMRdraft": 62,
+    "invoiceMRinProgress": 63,
+    "invoiceMRlocked": 64,
+    "invoiceMRadmission": 65,
+    "transactionMRPartial": 50,
+    "invoiceAPTdraft": 66,
+    "transactionAPTdraft": 51,
+    "invoiceAPTinProgress": 67,
+    "transactionAPTinProgress": 52,
+    "invoiceAPTcompleted": 68,
+    "transactionAPTcompleted": 53,
+    "invoiceAPTlocked": 69,
+    "transactionAPTlocked": 54,
+    "invoiceAPTadmission": 70,
+    "transactionAPTadmission": 55
+  },
+  "cases": [
+    {
+      "id": "EP-073-register",
+      "name": "EP-073-register POST auth/register",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "email": "ct20-register@contract18.test"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-076-inactive",
+      "name": "EP-076-inactive POST auth/login",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Account is not active",
+        "rawTextBase64": "QWNjb3VudCBpcyBub3QgYWN0aXZl"
+      }
+    },
+    {
+      "id": "EP-073-duplicate",
+      "name": "EP-073-duplicate POST auth/register",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Email already exists: ct20-register@contract18.test",
+        "rawTextBase64": "RW1haWwgYWxyZWFkeSBleGlzdHM6IGN0MjAtcmVnaXN0ZXJAY29udHJhY3QxOC50ZXN0"
+      }
+    },
+    {
+      "id": "EP-078-forgot",
+      "name": "EP-078-forgot POST auth/forgot-password",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Mail sent successfully. Please check your email.",
+        "rawTextBase64": "TWFpbCBzZW50IHN1Y2Nlc3NmdWxseS4gUGxlYXNlIGNoZWNrIHlvdXIgZW1haWwu"
+      }
+    },
+    {
+      "id": "EP-079-invalid-token",
+      "name": "EP-079-invalid-token POST auth/reset-password?token=not-a-token",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid or expired token",
+        "rawTextBase64": "SW52YWxpZCBvciBleHBpcmVkIHRva2Vu"
+      }
+    },
+    {
+      "id": "EP-077-empty",
+      "name": "EP-077-empty POST auth/google",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "idToken": "ID Token không được để trống"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-077-malformed",
+      "name": "EP-077-malformed reject malformed Google token",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không thể xác thực Google token: null",
+        "rawTextBase64": "S2jDtG5nIHRo4buDIHjDoWMgdGjhu7FjIEdvb2dsZSB0b2tlbjogbnVsbA=="
+      }
+    },
+    {
+      "id": "EP-075-html",
+      "name": "EP-075-html GET verification email",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/html;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "<!DOCTYPE html><html><head><meta charset='utf-8'><title>Xác thực tài khoản thành công</title><style>body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f3f4f6; }.card { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); text-align: center; max-width: 450px; border-top: 5px solid #10B981; }h2 { color: #10B981; margin-top: 0; margin-bottom: 12px; font-size: 24px; }p { color: #4B5563; margin-bottom: 24px; font-size: 16px; line-height: 1.6; }.btn { display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, #0D6EFD 0%, #0043A8 100%); color: white !important; text-decoration: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2); transition: all 0.3s ease; }</style></head><body><div class='card'><h2>Xác thực thành công!</h2><p>Tài khoản của bạn đã được kích hoạt thành công. Giờ đây bạn đã có thể đăng nhập vào hệ thống The Clinical Curator.</p><a href='http://161.35.109.58/login' class='btn'>Đến trang Đăng nhập</a></div></body></html>",
+        "rawTextBase64": "PCFET0NUWVBFIGh0bWw+PGh0bWw+PGhlYWQ+PG1ldGEgY2hhcnNldD0ndXRmLTgnPjx0aXRsZT5Yw6FjIHRo4buxYyB0w6BpIGtob+G6o24gdGjDoG5oIGPDtG5nPC90aXRsZT48c3R5bGU+Ym9keSB7IGZvbnQtZmFtaWx5OiAnU2Vnb2UgVUknLCBUYWhvbWEsIEdlbmV2YSwgVmVyZGFuYSwgc2Fucy1zZXJpZjsgZGlzcGxheTogZmxleDsganVzdGlmeS1jb250ZW50OiBjZW50ZXI7IGFsaWduLWl0ZW1zOiBjZW50ZXI7IGhlaWdodDogMTAwdmg7IG1hcmdpbjogMDsgYmFja2dyb3VuZC1jb2xvcjogI2YzZjRmNjsgfS5jYXJkIHsgYmFja2dyb3VuZDogd2hpdGU7IHBhZGRpbmc6IDQwcHg7IGJvcmRlci1yYWRpdXM6IDE2cHg7IGJveC1zaGFkb3c6IDAgMTBweCAyNXB4IC01cHggcmdiYSgwLCAwLCAwLCAwLjEpOyB0ZXh0LWFsaWduOiBjZW50ZXI7IG1heC13aWR0aDogNDUwcHg7IGJvcmRlci10b3A6IDVweCBzb2xpZCAjMTBCOTgxOyB9aDIgeyBjb2xvcjogIzEwQjk4MTsgbWFyZ2luLXRvcDogMDsgbWFyZ2luLWJvdHRvbTogMTJweDsgZm9udC1zaXplOiAyNHB4OyB9cCB7IGNvbG9yOiAjNEI1NTYzOyBtYXJnaW4tYm90dG9tOiAyNHB4OyBmb250LXNpemU6IDE2cHg7IGxpbmUtaGVpZ2h0OiAxLjY7IH0uYnRuIHsgZGlzcGxheTogaW5saW5lLWJsb2NrOyBwYWRkaW5nOiAxMnB4IDI4cHg7IGJhY2tncm91bmQ6IGxpbmVhci1ncmFkaWVudCgxMzVkZWcsICMwRDZFRkQgMCUsICMwMDQzQTggMTAwJSk7IGNvbG9yOiB3aGl0ZSAhaW1wb3J0YW50OyB0ZXh0LWRlY29yYXRpb246IG5vbmU7IGJvcmRlci1yYWRpdXM6IDhweDsgZm9udC13ZWlnaHQ6IDYwMDsgYm94LXNoYWRvdzogMCA0cHggMTVweCByZ2JhKDEzLCAxMTAsIDI1MywgMC4yKTsgdHJhbnNpdGlvbjogYWxsIDAuM3MgZWFzZTsgfTwvc3R5bGU+PC9oZWFkPjxib2R5PjxkaXYgY2xhc3M9J2NhcmQnPjxoMj5Yw6FjIHRo4buxYyB0aMOgbmggY8O0bmchPC9oMj48cD5Uw6BpIGtob+G6o24gY+G7p2EgYuG6oW4gxJHDoyDEkcaw4bujYyBrw61jaCBob+G6oXQgdGjDoG5oIGPDtG5nLiBHaeG7nSDEkcOieSBi4bqhbiDEkcOjIGPDsyB0aOG7gyDEkcSDbmcgbmjhuq1wIHbDoG8gaOG7hyB0aOG7kW5nIFRoZSBDbGluaWNhbCBDdXJhdG9yLjwvcD48YSBocmVmPSdodHRwOi8vMTYxLjM1LjEwOS41OC9sb2dpbicgY2xhc3M9J2J0bic+xJDhur9uIHRyYW5nIMSQxINuZyBuaOG6rXA8L2E+PC9kaXY+PC9ib2R5PjwvaHRtbD4="
+      }
+    },
+    {
+      "id": "EP-074-already-active",
+      "name": "EP-074-already-active POST verification email",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Account is already active",
+        "rawTextBase64": "QWNjb3VudCBpcyBhbHJlYWR5IGFjdGl2ZQ=="
+      }
+    },
+    {
+      "id": "EP-079-reset",
+      "name": "EP-079-reset POST reset password",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Password reset successfully.",
+        "rawTextBase64": "UGFzc3dvcmQgcmVzZXQgc3VjY2Vzc2Z1bGx5Lg=="
+      }
+    },
+    {
+      "id": "FIXTURE-20-deactivate-verified-account",
+      "name": "FIXTURE-20-deactivate-verified-account reset verified account state for POST",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-074-verify-post",
+      "name": "EP-074-verify-post verify inactive account via POST",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Verify successfully.",
+        "rawTextBase64": "VmVyaWZ5IHN1Y2Nlc3NmdWxseS4="
+      }
+    },
+    {
+      "id": "FIXTURE-20-verify-account-activated",
+      "name": "FIXTURE-20-verify-account-activated read persisted email verification state",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "45e0"
+          },
+          "actorId": null,
+          "email": "verify@contract18.test",
+          "fullName": "Chưa cập nhật",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "roleId": {
+            "$number": "39e0"
+          },
+          "roleName": "PATIENT"
+        },
+        "numbers": {
+          "/accountId": "45e0",
+          "/isActive": "1e0",
+          "/roleId": "39e0"
+        }
+      }
+    },
+    {
+      "id": "EP-074-repeat-post",
+      "name": "EP-074-repeat-post repeat POST verification",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Account is already active",
+        "rawTextBase64": "QWNjb3VudCBpcyBhbHJlYWR5IGFjdGl2ZQ=="
+      }
+    },
+    {
+      "id": "SMOKE-login",
+      "name": "EP-076-login with the seeded BCrypt password",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accessToken": {
+            "$verifiedJwt": {
+              "header": {
+                "alg": "HS256"
+              },
+              "claims": {
+                "sub": "doctor@contract18.test",
+                "accountId": {
+                  "$fixture": "accountDOCTOR",
+                  "type": "number"
+                },
+                "roleName": "DOCTOR",
+                "iat": {
+                  "$time": "within-capture-window"
+                },
+                "exp": {
+                  "$ttlSeconds": 3600
+                }
+              }
+            }
+          },
+          "role": "DOCTOR"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-080-change",
+      "name": "EP-080-change POST auth/change-password",
+      "method": "POST",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-076-reject-old",
+      "name": "EP-076-reject-old POST auth/login",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Email or password is incorrect",
+        "rawTextBase64": "RW1haWwgb3IgcGFzc3dvcmQgaXMgaW5jb3JyZWN0"
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}

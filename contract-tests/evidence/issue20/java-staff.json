@@ -1,0 +1,2532 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "87de8ab7cadad729adcc9d9e2257836d1564cd1b",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "3190a8df9977e0b833f7df30c83c8f4a7150f761a158fd1fb248ee4247c2a11f",
+    "startedAt": "2026-12-14T07:49:25.091Z",
+    "finishedAt": "2026-12-14T07:49:32.184Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "b07831690750cedb31ca7b595780ecef981be1734db6af2f4c017ebf765934e1",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-14T07:49:22.767Z",
+    "assertions": 171,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "EP-088-fetch",
+      "EP-088-account-id",
+      "EP-089-me",
+      "EP-090-update-me",
+      "EP-091-required",
+      "EP-091-create",
+      "EP-088-read-created",
+      "EP-092-partial",
+      "EP-093-deactivate",
+      "EP-087-inactive-page",
+      "EP-088-reactivates",
+      "EP-095-fetch",
+      "EP-096-me",
+      "EP-097-update-me",
+      "EP-098-required",
+      "EP-098-create",
+      "EP-095-read-created",
+      "EP-099-partial",
+      "EP-100-deactivate",
+      "EP-094-inactive-page",
+      "EP-102-fetch",
+      "EP-103-me",
+      "EP-104-update-me",
+      "EP-105-required",
+      "EP-105-create",
+      "EP-102-read-created",
+      "EP-106-partial",
+      "EP-107-deactivate",
+      "EP-101-inactive-page",
+      "EP-102-absent",
+      "EP-109-fetch",
+      "EP-110-me",
+      "EP-110-admin",
+      "EP-111-update-me",
+      "EP-112-required",
+      "EP-112-create",
+      "EP-109-read-created",
+      "EP-113-partial",
+      "EP-114-deactivate",
+      "EP-108-inactive-page",
+      "EP-109-absent",
+      "EP-116-fetch",
+      "EP-117-me",
+      "EP-117-admin",
+      "EP-118-update-me",
+      "EP-119-required",
+      "EP-119-create",
+      "EP-116-read-created",
+      "EP-120-partial",
+      "EP-121-deactivate",
+      "EP-115-inactive-page",
+      "EP-116-absent",
+      "EP-123-fetch",
+      "EP-124-me",
+      "EP-125-update-me",
+      "EP-126-partial",
+      "EP-127-deactivate",
+      "EP-122-inactive-page",
+      "EP-123-absent"
+    ],
+    "node": "v23.6.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 51,
+    "accountADMIN": 59,
+    "roleDOCTOR": 52,
+    "accountDOCTOR": 60,
+    "rolePATIENT": 53,
+    "accountPATIENT": 61,
+    "roleRECEPTIONIST": 54,
+    "accountRECEPTIONIST": 62,
+    "roleTECHNICIAN": 55,
+    "accountTECHNICIAN": 63,
+    "rolePHARMACIST": 56,
+    "accountPHARMACIST": 64,
+    "roleACCOUNTANT": 57,
+    "accountACCOUNTANT": 65,
+    "accountVerify": 66,
+    "profileADMIN": 7,
+    "profileRECEPTIONIST": 7,
+    "profileTECHNICIAN": 8,
+    "profilePHARMACIST": 7,
+    "profileACCOUNTANT": 7,
+    "specialtyActive": 14,
+    "specialtyInactive": 15,
+    "doctor": 13,
+    "inactiveAccount": 67,
+    "doctorInactive": 14,
+    "patient": 50,
+    "patientWalkIn": 51,
+    "patientInactive": 52,
+    "insurance": 7,
+    "branch": 8,
+    "roomType": 8,
+    "room": 8,
+    "bed": 8,
+    "fee": 15,
+    "feeInactive": 16,
+    "schedule": 13,
+    "scheduleLastSlot": 14,
+    "appointmentonline": 43,
+    "appointmentwalkIn": 44,
+    "patientdraft": 53,
+    "appointmentdraft": 45,
+    "recorddraft": 31,
+    "patientinProgress": 54,
+    "appointmentinProgress": 46,
+    "recordinProgress": 32,
+    "patientcompleted": 55,
+    "appointmentcompleted": 47,
+    "recordcompleted": 33,
+    "patientlocked": 56,
+    "appointmentlocked": 48,
+    "recordlocked": 34,
+    "patientadmission": 57,
+    "appointmentadmission": 49,
+    "recordadmission": 35,
+    "lab": 8,
+    "service": 8,
+    "labRequest0": 19,
+    "serviceRequest0": 19,
+    "labRequest1": 20,
+    "serviceRequest1": 20,
+    "labRequest2": 21,
+    "serviceRequest2": 21,
+    "labResult": 7,
+    "serviceResult": 7,
+    "medicine": 16,
+    "lot0": 20,
+    "lot1": 21,
+    "lot2": 22,
+    "prescription0": 13,
+    "prescriptionDetail0": 18,
+    "prescription1": 14,
+    "prescriptionDetail1": 19,
+    "admission": 7,
+    "vitals": 7,
+    "invoiceAppointment": 85,
+    "transactioninvoiceAppointment": 67,
+    "invoiceMR": 86,
+    "transactioninvoiceMR": 68,
+    "invoicePR": 87,
+    "transactioninvoicePR": 69,
+    "reportAfterBoundary": 70,
+    "reportFailed": 71,
+    "invoiceOnline": 88,
+    "invoicePRUnpaid": 89,
+    "invoiceMRdraft": 90,
+    "invoiceMRinProgress": 91,
+    "invoiceMRlocked": 92,
+    "invoiceMRadmission": 93,
+    "transactionMRPartial": 72,
+    "invoiceAPTdraft": 94,
+    "transactionAPTdraft": 73,
+    "invoiceAPTinProgress": 95,
+    "transactionAPTinProgress": 74,
+    "invoiceAPTcompleted": 96,
+    "transactionAPTcompleted": 75,
+    "invoiceAPTlocked": 97,
+    "transactionAPTlocked": 76,
+    "invoiceAPTadmission": 98,
+    "transactionAPTadmission": 77
+  },
+  "cases": [
+    {
+      "id": "EP-088-fetch",
+      "name": "EP-088-fetch GET doctors/13",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "6e1"
+          },
+          "active": true,
+          "address": null,
+          "dateOfBirth": null,
+          "doctorId": {
+            "$number": "13e0"
+          },
+          "email": "doctor@contract18.test",
+          "experience": "Three years",
+          "fullName": "Contract Doctor",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "licenseNum": "CT18-DOCTOR",
+          "phone": null,
+          "qualification": null,
+          "specialization": "Contract specialty",
+          "specialtyCode": "CT18",
+          "specialtyId": {
+            "$number": "14e0"
+          },
+          "specialtyName": "Contract specialty"
+        },
+        "numbers": {
+          "/accountId": "6e1",
+          "/doctorId": "13e0",
+          "/specialtyId": "14e0"
+        }
+      }
+    },
+    {
+      "id": "EP-088-account-id",
+      "name": "EP-088-account-id GET doctors/60",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "6e1"
+          },
+          "active": true,
+          "address": null,
+          "dateOfBirth": null,
+          "doctorId": {
+            "$number": "13e0"
+          },
+          "email": "doctor@contract18.test",
+          "experience": "Three years",
+          "fullName": "Contract Doctor",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "licenseNum": "CT18-DOCTOR",
+          "phone": null,
+          "qualification": null,
+          "specialization": "Contract specialty",
+          "specialtyCode": "CT18",
+          "specialtyId": {
+            "$number": "14e0"
+          },
+          "specialtyName": "Contract specialty"
+        },
+        "numbers": {
+          "/accountId": "6e1",
+          "/doctorId": "13e0",
+          "/specialtyId": "14e0"
+        }
+      }
+    },
+    {
+      "id": "EP-089-me",
+      "name": "EP-089-me GET doctors/me",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "6e1"
+          },
+          "active": true,
+          "address": null,
+          "dateOfBirth": null,
+          "doctorId": {
+            "$number": "13e0"
+          },
+          "email": "doctor@contract18.test",
+          "experience": "Three years",
+          "fullName": "Contract Doctor",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "licenseNum": "CT18-DOCTOR",
+          "phone": null,
+          "qualification": null,
+          "specialization": "Contract specialty",
+          "specialtyCode": "CT18",
+          "specialtyId": {
+            "$number": "14e0"
+          },
+          "specialtyName": "Contract specialty"
+        },
+        "numbers": {
+          "/accountId": "6e1",
+          "/doctorId": "13e0",
+          "/specialtyId": "14e0"
+        }
+      }
+    },
+    {
+      "id": "EP-090-update-me",
+      "name": "EP-090-update-me PUT doctors/me",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "6e1"
+          },
+          "active": true,
+          "address": null,
+          "dateOfBirth": null,
+          "doctorId": {
+            "$number": "13e0"
+          },
+          "email": "doctor@contract18.test",
+          "experience": "Three years",
+          "fullName": "CT20 doctor",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "licenseNum": "CT18-DOCTOR",
+          "phone": "0990020020",
+          "qualification": null,
+          "specialization": "Contract specialty",
+          "specialtyCode": "CT18",
+          "specialtyId": {
+            "$number": "14e0"
+          },
+          "specialtyName": "Contract specialty"
+        },
+        "numbers": {
+          "/accountId": "6e1",
+          "/doctorId": "13e0",
+          "/specialtyId": "14e0"
+        }
+      }
+    },
+    {
+      "id": "EP-091-required",
+      "name": "EP-091-required POST doctors",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fullName": "Họ tên không được để trống",
+          "licenseNum": "Số giấy phép hành nghề không được để trống"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-091-create",
+      "name": "EP-091-create create doctor profile",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "61e0"
+          },
+          "active": true,
+          "address": null,
+          "dateOfBirth": null,
+          "doctorId": {
+            "$number": "15e0"
+          },
+          "email": "patient@contract18.test",
+          "experience": "Three years",
+          "fullName": "CT20 New Doctor",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "020901000091",
+          "licenseNum": "CT20-NEW-DOCTOR",
+          "phone": null,
+          "qualification": null,
+          "specialization": "Contract specialty",
+          "specialtyCode": "CT18",
+          "specialtyId": {
+            "$number": "14e0"
+          },
+          "specialtyName": "Contract specialty"
+        },
+        "numbers": {
+          "/accountId": "61e0",
+          "/doctorId": "15e0",
+          "/specialtyId": "14e0"
+        }
+      }
+    },
+    {
+      "id": "EP-088-read-created",
+      "name": "EP-088-read-created read created doctor profile",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "61e0"
+          },
+          "active": true,
+          "address": null,
+          "dateOfBirth": null,
+          "doctorId": {
+            "$number": "15e0"
+          },
+          "email": "patient@contract18.test",
+          "experience": "Three years",
+          "fullName": "CT20 New Doctor",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "020901000091",
+          "licenseNum": "CT20-NEW-DOCTOR",
+          "phone": null,
+          "qualification": null,
+          "specialization": "Contract specialty",
+          "specialtyCode": "CT18",
+          "specialtyId": {
+            "$number": "14e0"
+          },
+          "specialtyName": "Contract specialty"
+        },
+        "numbers": {
+          "/accountId": "61e0",
+          "/doctorId": "15e0",
+          "/specialtyId": "14e0"
+        }
+      }
+    },
+    {
+      "id": "EP-092-partial",
+      "name": "EP-092-partial PUT doctors/13",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "6e1"
+          },
+          "active": true,
+          "address": null,
+          "dateOfBirth": null,
+          "doctorId": {
+            "$number": "13e0"
+          },
+          "email": "doctor@contract18.test",
+          "experience": "Three years",
+          "fullName": "Updated doctor",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "licenseNum": "CT18-DOCTOR",
+          "phone": "0990020020",
+          "qualification": null,
+          "specialization": "Contract specialty",
+          "specialtyCode": "CT18",
+          "specialtyId": {
+            "$number": "14e0"
+          },
+          "specialtyName": "Contract specialty"
+        },
+        "numbers": {
+          "/accountId": "6e1",
+          "/doctorId": "13e0",
+          "/specialtyId": "14e0"
+        }
+      }
+    },
+    {
+      "id": "EP-093-deactivate",
+      "name": "EP-093-deactivate DELETE doctors/13",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-087-inactive-page",
+      "name": "EP-087-inactive-page GET doctors?size=20",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "content": [
+            {
+              "accountId": {
+                "$number": "61e0"
+              },
+              "active": true,
+              "address": null,
+              "dateOfBirth": null,
+              "doctorId": {
+                "$number": "15e0"
+              },
+              "email": "patient@contract18.test",
+              "experience": "Three years",
+              "fullName": "CT20 New Doctor",
+              "gender": null,
+              "hireDate": null,
+              "identityNum": "020901000091",
+              "licenseNum": "CT20-NEW-DOCTOR",
+              "phone": null,
+              "qualification": null,
+              "specialization": "Contract specialty",
+              "specialtyCode": "CT18",
+              "specialtyId": {
+                "$number": "14e0"
+              },
+              "specialtyName": "Contract specialty"
+            },
+            {
+              "accountId": {
+                "$number": "6e1"
+              },
+              "active": false,
+              "address": null,
+              "dateOfBirth": null,
+              "doctorId": {
+                "$number": "13e0"
+              },
+              "email": "doctor@contract18.test",
+              "experience": "Three years",
+              "fullName": "Updated doctor",
+              "gender": null,
+              "hireDate": null,
+              "identityNum": null,
+              "licenseNum": "CT18-DOCTOR",
+              "phone": "0990020020",
+              "qualification": null,
+              "specialization": "Contract specialty",
+              "specialtyCode": "CT18",
+              "specialtyId": {
+                "$number": "14e0"
+              },
+              "specialtyName": "Contract specialty"
+            },
+            {
+              "accountId": {
+                "$number": "67e0"
+              },
+              "active": false,
+              "address": null,
+              "dateOfBirth": null,
+              "doctorId": {
+                "$number": "14e0"
+              },
+              "email": "inactive@contract18.test",
+              "experience": null,
+              "fullName": "Contract Inactive Doctor",
+              "gender": null,
+              "hireDate": null,
+              "identityNum": null,
+              "licenseNum": "CT18-INACTIVE",
+              "phone": null,
+              "qualification": null,
+              "specialization": "Contract specialty",
+              "specialtyCode": "CT18",
+              "specialtyId": {
+                "$number": "14e0"
+              },
+              "specialtyName": "Contract specialty"
+            }
+          ],
+          "empty": false,
+          "first": true,
+          "last": true,
+          "number": {
+            "$number": "0e0"
+          },
+          "numberOfElements": {
+            "$number": "3e0"
+          },
+          "pageable": {
+            "offset": {
+              "$number": "0e0"
+            },
+            "pageNumber": {
+              "$number": "0e0"
+            },
+            "pageSize": {
+              "$number": "2e1"
+            },
+            "paged": true,
+            "sort": {
+              "empty": true,
+              "sorted": false,
+              "unsorted": true
+            },
+            "unpaged": false
+          },
+          "size": {
+            "$number": "2e1"
+          },
+          "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+          },
+          "totalElements": {
+            "$number": "3e0"
+          },
+          "totalPages": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/content/0/accountId": "61e0",
+          "/content/0/doctorId": "15e0",
+          "/content/0/specialtyId": "14e0",
+          "/content/1/accountId": "6e1",
+          "/content/1/doctorId": "13e0",
+          "/content/1/specialtyId": "14e0",
+          "/content/2/accountId": "67e0",
+          "/content/2/doctorId": "14e0",
+          "/content/2/specialtyId": "14e0",
+          "/number": "0e0",
+          "/numberOfElements": "3e0",
+          "/pageable/offset": "0e0",
+          "/pageable/pageNumber": "0e0",
+          "/pageable/pageSize": "2e1",
+          "/size": "2e1",
+          "/totalElements": "3e0",
+          "/totalPages": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-088-reactivates",
+      "name": "EP-088-reactivates GET doctors/13",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "6e1"
+          },
+          "active": true,
+          "address": null,
+          "dateOfBirth": null,
+          "doctorId": {
+            "$number": "13e0"
+          },
+          "email": "doctor@contract18.test",
+          "experience": "Three years",
+          "fullName": "Updated doctor",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "licenseNum": "CT18-DOCTOR",
+          "phone": "0990020020",
+          "qualification": null,
+          "specialization": "Contract specialty",
+          "specialtyCode": "CT18",
+          "specialtyId": {
+            "$number": "14e0"
+          },
+          "specialtyName": "Contract specialty"
+        },
+        "numbers": {
+          "/accountId": "6e1",
+          "/doctorId": "13e0",
+          "/specialtyId": "14e0"
+        }
+      }
+    },
+    {
+      "id": "EP-095-fetch",
+      "name": "EP-095-fetch GET administrators/7",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "59e0"
+          },
+          "address": null,
+          "administratorId": {
+            "$number": "7e0"
+          },
+          "dateOfBirth": null,
+          "email": "admin@contract18.test",
+          "fullName": "Contract ADMIN",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": null
+        },
+        "numbers": {
+          "/accountId": "59e0",
+          "/administratorId": "7e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-096-me",
+      "name": "EP-096-me GET administrators/me",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "59e0"
+          },
+          "address": null,
+          "administratorId": {
+            "$number": "7e0"
+          },
+          "dateOfBirth": null,
+          "email": "admin@contract18.test",
+          "fullName": "Contract ADMIN",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": null
+        },
+        "numbers": {
+          "/accountId": "59e0",
+          "/administratorId": "7e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-097-update-me",
+      "name": "EP-097-update-me PUT administrators/me",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "59e0"
+          },
+          "address": null,
+          "administratorId": {
+            "$number": "7e0"
+          },
+          "dateOfBirth": null,
+          "email": "admin@contract18.test",
+          "fullName": "CT20 administrator",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": "0990020020"
+        },
+        "numbers": {
+          "/accountId": "59e0",
+          "/administratorId": "7e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-098-required",
+      "name": "EP-098-required POST administrators",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "fullName": "Họ tên không được để trống"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-098-create",
+      "name": "EP-098-create create administrator profile",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "61e0"
+          },
+          "address": null,
+          "administratorId": {
+            "$number": "8e0"
+          },
+          "dateOfBirth": null,
+          "email": "patient@contract18.test",
+          "fullName": "CT20 New Administrator",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "020901000098",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": null
+        },
+        "numbers": {
+          "/accountId": "61e0",
+          "/administratorId": "8e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-095-read-created",
+      "name": "EP-095-read-created read created administrator profile",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "61e0"
+          },
+          "address": null,
+          "administratorId": {
+            "$number": "8e0"
+          },
+          "dateOfBirth": null,
+          "email": "patient@contract18.test",
+          "fullName": "CT20 New Administrator",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "020901000098",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": null
+        },
+        "numbers": {
+          "/accountId": "61e0",
+          "/administratorId": "8e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-099-partial",
+      "name": "EP-099-partial PUT administrators/7",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "59e0"
+          },
+          "address": null,
+          "administratorId": {
+            "$number": "7e0"
+          },
+          "dateOfBirth": null,
+          "email": "admin@contract18.test",
+          "fullName": "Updated administrator",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": "0990020020"
+        },
+        "numbers": {
+          "/accountId": "59e0",
+          "/administratorId": "7e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-100-deactivate",
+      "name": "EP-100-deactivate DELETE administrators/7",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-094-inactive-page",
+      "name": "EP-094-inactive-page GET administrators?size=20",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "content": [
+            {
+              "accountId": {
+                "$number": "61e0"
+              },
+              "address": null,
+              "administratorId": {
+                "$number": "8e0"
+              },
+              "dateOfBirth": null,
+              "email": "patient@contract18.test",
+              "fullName": "CT20 New Administrator",
+              "gender": null,
+              "hireDate": null,
+              "identityNum": "020901000098",
+              "isActive": {
+                "$number": "1e0"
+              },
+              "phone": null
+            },
+            {
+              "accountId": {
+                "$number": "59e0"
+              },
+              "address": null,
+              "administratorId": {
+                "$number": "7e0"
+              },
+              "dateOfBirth": null,
+              "email": "admin@contract18.test",
+              "fullName": "Updated administrator",
+              "gender": null,
+              "hireDate": null,
+              "identityNum": null,
+              "isActive": {
+                "$number": "0e0"
+              },
+              "phone": "0990020020"
+            }
+          ],
+          "empty": false,
+          "first": true,
+          "last": true,
+          "number": {
+            "$number": "0e0"
+          },
+          "numberOfElements": {
+            "$number": "2e0"
+          },
+          "pageable": {
+            "offset": {
+              "$number": "0e0"
+            },
+            "pageNumber": {
+              "$number": "0e0"
+            },
+            "pageSize": {
+              "$number": "2e1"
+            },
+            "paged": true,
+            "sort": {
+              "empty": true,
+              "sorted": false,
+              "unsorted": true
+            },
+            "unpaged": false
+          },
+          "size": {
+            "$number": "2e1"
+          },
+          "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+          },
+          "totalElements": {
+            "$number": "2e0"
+          },
+          "totalPages": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/content/0/accountId": "61e0",
+          "/content/0/administratorId": "8e0",
+          "/content/0/isActive": "1e0",
+          "/content/1/accountId": "59e0",
+          "/content/1/administratorId": "7e0",
+          "/content/1/isActive": "0e0",
+          "/number": "0e0",
+          "/numberOfElements": "2e0",
+          "/pageable/offset": "0e0",
+          "/pageable/pageNumber": "0e0",
+          "/pageable/pageSize": "2e1",
+          "/size": "2e1",
+          "/totalElements": "2e0",
+          "/totalPages": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-102-fetch",
+      "name": "EP-102-fetch GET receptionists/7",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "62e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "fullName": "Contract RECEPTIONIST",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": null,
+          "receptionistId": {
+            "$number": "7e0"
+          },
+          "shift": null
+        },
+        "numbers": {
+          "/accountId": "62e0",
+          "/isActive": "1e0",
+          "/receptionistId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-103-me",
+      "name": "EP-103-me GET receptionists/me",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "62e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "fullName": "Contract RECEPTIONIST",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": null,
+          "receptionistId": {
+            "$number": "7e0"
+          },
+          "shift": null
+        },
+        "numbers": {
+          "/accountId": "62e0",
+          "/isActive": "1e0",
+          "/receptionistId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-104-update-me",
+      "name": "EP-104-update-me PUT receptionists/me",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "62e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "fullName": "CT20 receptionist",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "200000000101",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": "0990020020",
+          "receptionistId": {
+            "$number": "7e0"
+          },
+          "shift": null
+        },
+        "numbers": {
+          "/accountId": "62e0",
+          "/isActive": "1e0",
+          "/receptionistId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-105-required",
+      "name": "EP-105-required POST receptionists",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "identityNum": "Số CCCD không được để trống",
+          "fullName": "Họ tên không được để trống"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-105-create",
+      "name": "EP-105-create create receptionist profile",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "61e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "fullName": "CT20 New Receptionist",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "020901000105",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": null,
+          "receptionistId": {
+            "$number": "8e0"
+          },
+          "shift": null
+        },
+        "numbers": {
+          "/accountId": "61e0",
+          "/isActive": "1e0",
+          "/receptionistId": "8e0"
+        }
+      }
+    },
+    {
+      "id": "EP-102-read-created",
+      "name": "EP-102-read-created read created receptionist profile",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "61e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "fullName": "CT20 New Receptionist",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "020901000105",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": null,
+          "receptionistId": {
+            "$number": "8e0"
+          },
+          "shift": null
+        },
+        "numbers": {
+          "/accountId": "61e0",
+          "/isActive": "1e0",
+          "/receptionistId": "8e0"
+        }
+      }
+    },
+    {
+      "id": "EP-106-partial",
+      "name": "EP-106-partial PUT receptionists/7",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "62e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "fullName": "Updated receptionist",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "200000000101",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": "0990020020",
+          "receptionistId": {
+            "$number": "7e0"
+          },
+          "shift": null
+        },
+        "numbers": {
+          "/accountId": "62e0",
+          "/isActive": "1e0",
+          "/receptionistId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-107-deactivate",
+      "name": "EP-107-deactivate DELETE receptionists/7",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-101-inactive-page",
+      "name": "EP-101-inactive-page GET receptionists?size=20",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "content": [
+            {
+              "accountId": {
+                "$number": "61e0"
+              },
+              "address": null,
+              "dateOfBirth": null,
+              "fullName": "CT20 New Receptionist",
+              "gender": null,
+              "hireDate": null,
+              "identityNum": "020901000105",
+              "isActive": {
+                "$number": "1e0"
+              },
+              "phone": null,
+              "receptionistId": {
+                "$number": "8e0"
+              },
+              "shift": null
+            },
+            {
+              "accountId": {
+                "$number": "62e0"
+              },
+              "address": null,
+              "dateOfBirth": null,
+              "fullName": "Updated receptionist",
+              "gender": null,
+              "hireDate": null,
+              "identityNum": "200000000101",
+              "isActive": {
+                "$number": "0e0"
+              },
+              "phone": "0990020020",
+              "receptionistId": {
+                "$number": "7e0"
+              },
+              "shift": null
+            }
+          ],
+          "empty": false,
+          "first": true,
+          "last": true,
+          "number": {
+            "$number": "0e0"
+          },
+          "numberOfElements": {
+            "$number": "2e0"
+          },
+          "pageable": {
+            "offset": {
+              "$number": "0e0"
+            },
+            "pageNumber": {
+              "$number": "0e0"
+            },
+            "pageSize": {
+              "$number": "2e1"
+            },
+            "paged": true,
+            "sort": {
+              "empty": true,
+              "sorted": false,
+              "unsorted": true
+            },
+            "unpaged": false
+          },
+          "size": {
+            "$number": "2e1"
+          },
+          "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+          },
+          "totalElements": {
+            "$number": "2e0"
+          },
+          "totalPages": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/content/0/accountId": "61e0",
+          "/content/0/isActive": "1e0",
+          "/content/0/receptionistId": "8e0",
+          "/content/1/accountId": "62e0",
+          "/content/1/isActive": "0e0",
+          "/content/1/receptionistId": "7e0",
+          "/number": "0e0",
+          "/numberOfElements": "2e0",
+          "/pageable/offset": "0e0",
+          "/pageable/pageNumber": "0e0",
+          "/pageable/pageSize": "2e1",
+          "/size": "2e1",
+          "/totalElements": "2e0",
+          "/totalPages": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-102-absent",
+      "name": "EP-102-absent GET receptionists/-1",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Receptionist not found with id: -1",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogUmVjZXB0aW9uaXN0IG5vdCBmb3VuZCB3aXRoIGlkOiAtMQ=="
+      }
+    },
+    {
+      "id": "EP-109-fetch",
+      "name": "EP-109-fetch GET technicians/8",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "63e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "Contract TECHNICIAN",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "isActive": {
+            "$number": "1e0"
+          },
+          "licenseNum": null,
+          "phone": null,
+          "qualification": null,
+          "specialtyArea": null,
+          "technicianId": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/accountId": "63e0",
+          "/isActive": "1e0",
+          "/technicianId": "8e0"
+        }
+      }
+    },
+    {
+      "id": "EP-110-me",
+      "name": "EP-110-me GET technicians/me",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "63e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "Contract TECHNICIAN",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "isActive": {
+            "$number": "1e0"
+          },
+          "licenseNum": null,
+          "phone": null,
+          "qualification": null,
+          "specialtyArea": null,
+          "technicianId": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/accountId": "63e0",
+          "/isActive": "1e0",
+          "/technicianId": "8e0"
+        }
+      }
+    },
+    {
+      "id": "EP-110-admin",
+      "name": "EP-110-admin GET technicians/me",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "EP-111-update-me",
+      "name": "EP-111-update-me PUT technicians/me",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "63e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "CT20 technician",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "200000000108",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "licenseNum": null,
+          "phone": "0990020020",
+          "qualification": null,
+          "specialtyArea": null,
+          "technicianId": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/accountId": "63e0",
+          "/isActive": "1e0",
+          "/technicianId": "8e0"
+        }
+      }
+    },
+    {
+      "id": "EP-112-required",
+      "name": "EP-112-required POST technicians",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "identityNum": "Số CCCD không được để trống",
+          "fullName": "Họ tên không được để trống"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-112-create",
+      "name": "EP-112-create create technician profile",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "61e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "CT20 New Technician",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "020901000112",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "licenseNum": null,
+          "phone": null,
+          "qualification": null,
+          "specialtyArea": null,
+          "technicianId": {
+            "$number": "9e0"
+          }
+        },
+        "numbers": {
+          "/accountId": "61e0",
+          "/isActive": "1e0",
+          "/technicianId": "9e0"
+        }
+      }
+    },
+    {
+      "id": "EP-109-read-created",
+      "name": "EP-109-read-created read created technician profile",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "61e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "CT20 New Technician",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "020901000112",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "licenseNum": null,
+          "phone": null,
+          "qualification": null,
+          "specialtyArea": null,
+          "technicianId": {
+            "$number": "9e0"
+          }
+        },
+        "numbers": {
+          "/accountId": "61e0",
+          "/isActive": "1e0",
+          "/technicianId": "9e0"
+        }
+      }
+    },
+    {
+      "id": "EP-113-partial",
+      "name": "EP-113-partial PUT technicians/8",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "63e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "Updated technician",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "200000000108",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "licenseNum": null,
+          "phone": "0990020020",
+          "qualification": null,
+          "specialtyArea": null,
+          "technicianId": {
+            "$number": "8e0"
+          }
+        },
+        "numbers": {
+          "/accountId": "63e0",
+          "/isActive": "1e0",
+          "/technicianId": "8e0"
+        }
+      }
+    },
+    {
+      "id": "EP-114-deactivate",
+      "name": "EP-114-deactivate DELETE technicians/8",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-108-inactive-page",
+      "name": "EP-108-inactive-page GET technicians?size=20",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "content": [
+            {
+              "accountId": {
+                "$number": "61e0"
+              },
+              "address": null,
+              "dateOfBirth": null,
+              "experience": null,
+              "fullName": "CT20 New Technician",
+              "gender": null,
+              "hireDate": null,
+              "identityNum": "020901000112",
+              "isActive": {
+                "$number": "1e0"
+              },
+              "licenseNum": null,
+              "phone": null,
+              "qualification": null,
+              "specialtyArea": null,
+              "technicianId": {
+                "$number": "9e0"
+              }
+            },
+            {
+              "accountId": {
+                "$number": "63e0"
+              },
+              "address": null,
+              "dateOfBirth": null,
+              "experience": null,
+              "fullName": "Updated technician",
+              "gender": null,
+              "hireDate": null,
+              "identityNum": "200000000108",
+              "isActive": {
+                "$number": "0e0"
+              },
+              "licenseNum": null,
+              "phone": "0990020020",
+              "qualification": null,
+              "specialtyArea": null,
+              "technicianId": {
+                "$number": "8e0"
+              }
+            }
+          ],
+          "empty": false,
+          "first": true,
+          "last": true,
+          "number": {
+            "$number": "0e0"
+          },
+          "numberOfElements": {
+            "$number": "2e0"
+          },
+          "pageable": {
+            "offset": {
+              "$number": "0e0"
+            },
+            "pageNumber": {
+              "$number": "0e0"
+            },
+            "pageSize": {
+              "$number": "2e1"
+            },
+            "paged": true,
+            "sort": {
+              "empty": true,
+              "sorted": false,
+              "unsorted": true
+            },
+            "unpaged": false
+          },
+          "size": {
+            "$number": "2e1"
+          },
+          "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+          },
+          "totalElements": {
+            "$number": "2e0"
+          },
+          "totalPages": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/content/0/accountId": "61e0",
+          "/content/0/isActive": "1e0",
+          "/content/0/technicianId": "9e0",
+          "/content/1/accountId": "63e0",
+          "/content/1/isActive": "0e0",
+          "/content/1/technicianId": "8e0",
+          "/number": "0e0",
+          "/numberOfElements": "2e0",
+          "/pageable/offset": "0e0",
+          "/pageable/pageNumber": "0e0",
+          "/pageable/pageSize": "2e1",
+          "/size": "2e1",
+          "/totalElements": "2e0",
+          "/totalPages": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-109-absent",
+      "name": "EP-109-absent GET technicians/-1",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Technician not found with id: -1",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogVGVjaG5pY2lhbiBub3QgZm91bmQgd2l0aCBpZDogLTE="
+      }
+    },
+    {
+      "id": "EP-116-fetch",
+      "name": "EP-116-fetch GET pharmacists/7",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "64e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "Contract PHARMACIST",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "isActive": {
+            "$number": "1e0"
+          },
+          "licenseNum": "CT18-PHARMA",
+          "pharmacistId": {
+            "$number": "7e0"
+          },
+          "phone": null,
+          "qualification": null
+        },
+        "numbers": {
+          "/accountId": "64e0",
+          "/isActive": "1e0",
+          "/pharmacistId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-117-me",
+      "name": "EP-117-me GET pharmacists/me",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "64e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "Contract PHARMACIST",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "isActive": {
+            "$number": "1e0"
+          },
+          "licenseNum": "CT18-PHARMA",
+          "pharmacistId": {
+            "$number": "7e0"
+          },
+          "phone": null,
+          "qualification": null
+        },
+        "numbers": {
+          "/accountId": "64e0",
+          "/isActive": "1e0",
+          "/pharmacistId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-117-admin",
+      "name": "EP-117-admin GET pharmacists/me",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "EP-118-update-me",
+      "name": "EP-118-update-me PUT pharmacists/me",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "64e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "CT20 pharmacist",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "200000000115",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "licenseNum": "CT18-PHARMA",
+          "pharmacistId": {
+            "$number": "7e0"
+          },
+          "phone": "0990020020",
+          "qualification": null
+        },
+        "numbers": {
+          "/accountId": "64e0",
+          "/isActive": "1e0",
+          "/pharmacistId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-119-required",
+      "name": "EP-119-required POST pharmacists",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "identityNum": "Số CCCD không được để trống",
+          "fullName": "Họ tên không được để trống",
+          "licenseNum": "Số chứng chỉ hành nghề không được để trống"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-119-create",
+      "name": "EP-119-create create pharmacist profile",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "61e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "CT20 New Pharmacist",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "020901000119",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "licenseNum": "CT20-NEW-PHARMACIST",
+          "pharmacistId": {
+            "$number": "8e0"
+          },
+          "phone": null,
+          "qualification": null
+        },
+        "numbers": {
+          "/accountId": "61e0",
+          "/isActive": "1e0",
+          "/pharmacistId": "8e0"
+        }
+      }
+    },
+    {
+      "id": "EP-116-read-created",
+      "name": "EP-116-read-created read created pharmacist profile",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "61e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "CT20 New Pharmacist",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "020901000119",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "licenseNum": "CT20-NEW-PHARMACIST",
+          "pharmacistId": {
+            "$number": "8e0"
+          },
+          "phone": null,
+          "qualification": null
+        },
+        "numbers": {
+          "/accountId": "61e0",
+          "/isActive": "1e0",
+          "/pharmacistId": "8e0"
+        }
+      }
+    },
+    {
+      "id": "EP-120-partial",
+      "name": "EP-120-partial PUT pharmacists/7",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "64e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "Updated pharmacist",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "200000000115",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "licenseNum": "CT18-PHARMA",
+          "pharmacistId": {
+            "$number": "7e0"
+          },
+          "phone": "0990020020",
+          "qualification": null
+        },
+        "numbers": {
+          "/accountId": "64e0",
+          "/isActive": "1e0",
+          "/pharmacistId": "7e0"
+        }
+      }
+    },
+    {
+      "id": "EP-121-deactivate",
+      "name": "EP-121-deactivate DELETE pharmacists/7",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-115-inactive-page",
+      "name": "EP-115-inactive-page GET pharmacists?size=20",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "content": [
+            {
+              "accountId": {
+                "$number": "61e0"
+              },
+              "address": null,
+              "dateOfBirth": null,
+              "experience": null,
+              "fullName": "CT20 New Pharmacist",
+              "gender": null,
+              "hireDate": null,
+              "identityNum": "020901000119",
+              "isActive": {
+                "$number": "1e0"
+              },
+              "licenseNum": "CT20-NEW-PHARMACIST",
+              "pharmacistId": {
+                "$number": "8e0"
+              },
+              "phone": null,
+              "qualification": null
+            },
+            {
+              "accountId": {
+                "$number": "64e0"
+              },
+              "address": null,
+              "dateOfBirth": null,
+              "experience": null,
+              "fullName": "Updated pharmacist",
+              "gender": null,
+              "hireDate": null,
+              "identityNum": "200000000115",
+              "isActive": {
+                "$number": "0e0"
+              },
+              "licenseNum": "CT18-PHARMA",
+              "pharmacistId": {
+                "$number": "7e0"
+              },
+              "phone": "0990020020",
+              "qualification": null
+            }
+          ],
+          "empty": false,
+          "first": true,
+          "last": true,
+          "number": {
+            "$number": "0e0"
+          },
+          "numberOfElements": {
+            "$number": "2e0"
+          },
+          "pageable": {
+            "offset": {
+              "$number": "0e0"
+            },
+            "pageNumber": {
+              "$number": "0e0"
+            },
+            "pageSize": {
+              "$number": "2e1"
+            },
+            "paged": true,
+            "sort": {
+              "empty": true,
+              "sorted": false,
+              "unsorted": true
+            },
+            "unpaged": false
+          },
+          "size": {
+            "$number": "2e1"
+          },
+          "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+          },
+          "totalElements": {
+            "$number": "2e0"
+          },
+          "totalPages": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/content/0/accountId": "61e0",
+          "/content/0/isActive": "1e0",
+          "/content/0/pharmacistId": "8e0",
+          "/content/1/accountId": "64e0",
+          "/content/1/isActive": "0e0",
+          "/content/1/pharmacistId": "7e0",
+          "/number": "0e0",
+          "/numberOfElements": "2e0",
+          "/pageable/offset": "0e0",
+          "/pageable/pageNumber": "0e0",
+          "/pageable/pageSize": "2e1",
+          "/size": "2e1",
+          "/totalElements": "2e0",
+          "/totalPages": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-116-absent",
+      "name": "EP-116-absent GET pharmacists/-1",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Pharmacist not found with id: -1",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogUGhhcm1hY2lzdCBub3QgZm91bmQgd2l0aCBpZDogLTE="
+      }
+    },
+    {
+      "id": "EP-123-fetch",
+      "name": "EP-123-fetch GET accountants/7",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "65e0"
+          },
+          "accountantId": {
+            "$number": "7e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "Contract ACCOUNTANT",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": null,
+          "qualification": null
+        },
+        "numbers": {
+          "/accountId": "65e0",
+          "/accountantId": "7e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-124-me",
+      "name": "EP-124-me GET accountants/me",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "65e0"
+          },
+          "accountantId": {
+            "$number": "7e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "Contract ACCOUNTANT",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": null,
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": null,
+          "qualification": null
+        },
+        "numbers": {
+          "/accountId": "65e0",
+          "/accountantId": "7e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-125-update-me",
+      "name": "EP-125-update-me PUT accountants/me",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "65e0"
+          },
+          "accountantId": {
+            "$number": "7e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "CT20 accountant",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "200000000122",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": "0990020020",
+          "qualification": null
+        },
+        "numbers": {
+          "/accountId": "65e0",
+          "/accountantId": "7e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-126-partial",
+      "name": "EP-126-partial PUT accountants/7",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "65e0"
+          },
+          "accountantId": {
+            "$number": "7e0"
+          },
+          "address": null,
+          "dateOfBirth": null,
+          "experience": null,
+          "fullName": "Updated accountant",
+          "gender": null,
+          "hireDate": null,
+          "identityNum": "200000000122",
+          "isActive": {
+            "$number": "1e0"
+          },
+          "phone": "0990020020",
+          "qualification": null
+        },
+        "numbers": {
+          "/accountId": "65e0",
+          "/accountantId": "7e0",
+          "/isActive": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-127-deactivate",
+      "name": "EP-127-deactivate DELETE accountants/7",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-122-inactive-page",
+      "name": "EP-122-inactive-page GET accountants?size=20",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "content": [
+            {
+              "accountId": {
+                "$number": "65e0"
+              },
+              "accountantId": {
+                "$number": "7e0"
+              },
+              "address": null,
+              "dateOfBirth": null,
+              "experience": null,
+              "fullName": "Updated accountant",
+              "gender": null,
+              "hireDate": null,
+              "identityNum": "200000000122",
+              "isActive": {
+                "$number": "0e0"
+              },
+              "phone": "0990020020",
+              "qualification": null
+            }
+          ],
+          "empty": false,
+          "first": true,
+          "last": true,
+          "number": {
+            "$number": "0e0"
+          },
+          "numberOfElements": {
+            "$number": "1e0"
+          },
+          "pageable": {
+            "offset": {
+              "$number": "0e0"
+            },
+            "pageNumber": {
+              "$number": "0e0"
+            },
+            "pageSize": {
+              "$number": "2e1"
+            },
+            "paged": true,
+            "sort": {
+              "empty": true,
+              "sorted": false,
+              "unsorted": true
+            },
+            "unpaged": false
+          },
+          "size": {
+            "$number": "2e1"
+          },
+          "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+          },
+          "totalElements": {
+            "$number": "1e0"
+          },
+          "totalPages": {
+            "$number": "1e0"
+          }
+        },
+        "numbers": {
+          "/content/0/accountId": "65e0",
+          "/content/0/accountantId": "7e0",
+          "/content/0/isActive": "0e0",
+          "/number": "0e0",
+          "/numberOfElements": "1e0",
+          "/pageable/offset": "0e0",
+          "/pageable/pageNumber": "0e0",
+          "/pageable/pageSize": "2e1",
+          "/size": "2e1",
+          "/totalElements": "1e0",
+          "/totalPages": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-123-absent",
+      "name": "EP-123-absent GET accountants/-1",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Accountant not found with id: -1",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogQWNjb3VudGFudCBub3QgZm91bmQgd2l0aCBpZDogLTE="
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}

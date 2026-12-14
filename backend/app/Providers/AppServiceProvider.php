@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Modules\Patient\PatientServiceProvider;
 use App\Shared\Auth\CurrentUser;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ServiceProvider;
@@ -13,7 +14,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->register(PatientServiceProvider::class);
     }
 
     /**

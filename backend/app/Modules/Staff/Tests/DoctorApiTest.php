@@ -7,6 +7,29 @@ use App\Models\Specialty;
 
 class DoctorApiTest extends StaffTestCase
 {
+    public function test_oversized_unconstrained_fields_return_java_generic_status_and_roll_back(): void
+    {
+        $admin = $this->auth($this->account('ADMIN', 'admin'));
+        $owner = $this->account('DOCTOR', 'owner');
+        $candidate = $this->account('DOCTOR', 'candidate');
+        $specialty = Specialty::create(['specialty_code' => 'SIZE', 'specialty_name' => 'Original']);
+        $doctor = Doctor::create(['account_id' => $owner->account_id, 'full_name' => 'Original',
+            'license_num' => 'SIZE-1', 'specialty_id' => $specialty->specialty_id, 'is_active' => 0]);
+        $body = ['fullName' => str_repeat('X', 201), 'licenseNum' => 'SIZE-1', 'specialtyId' => $specialty->specialty_id];
+
+        $this->postJson('/api/doctors', array_replace($body, ['accountId' => $candidate->account_id, 'licenseNum' => 'SIZE-2']), $admin)
+            ->assertInternalServerError()->assertSee('An unexpected error occurred: Data too long for column', false);
+        $this->putJson('/api/doctors/'.$doctor->doctor_id, $body, $admin)
+            ->assertInternalServerError()->assertSee('An unexpected error occurred: Data too long for column', false);
+        $this->putJson('/api/doctors/me', $body, $this->auth($owner))
+            ->assertInternalServerError()->assertSee('An unexpected error occurred: Data too long for column', false);
+
+        $this->assertDatabaseCount('doctor', 1);
+        $this->assertDatabaseHas('doctor', ['doctor_id' => $doctor->doctor_id, 'full_name' => 'Original',
+            'license_num' => 'SIZE-1', 'is_active' => 0, 'account_id' => $owner->account_id]);
+        $this->assertDatabaseMissing('doctor', ['account_id' => $candidate->account_id]);
+    }
+
     public function test_crud_preserves_specialty_projection_and_read_only_reactivation(): void
     {
         $admin = $this->auth($this->account('ADMIN', 'admin'));
@@ -41,12 +64,20 @@ class DoctorApiTest extends StaffTestCase
         $this->getJson('/api/doctors/'.$doctorAccount->account_id, $admin)->assertOk()->assertJsonPath('active', true);
         $this->assertDatabaseHas('doctor', ['doctor_id' => $id, 'is_active' => 0]);
         $this->getJson('/api/doctors/me', $self)->assertOk()->assertJsonPath('active', false);
-        $this->getJson('/api/doctors?sort=account.email,asc&size=1', $receptionist)->assertOk()
-            ->assertJsonPath('totalElements', 1)->assertJsonPath('content.0.active', false);
         $this->putJson('/api/doctors/'.$doctorAccount->account_id, ['fullName' => 'Alias', 'licenseNum' => 'D-1',
             'specialtyId' => $specialty->specialty_id], $admin)
             ->assertConflict()->assertContent('Số giấy phép hành nghề đã tồn tại: D-1');
         $this->assertDatabaseHas('doctor', ['doctor_id' => $id, 'is_active' => 0]);
+
+        $other = Doctor::create([
+            'account_id' => $this->account('DOCTOR', 'aaa-doctor')->account_id,
+            'full_name' => 'Other Doctor', 'license_num' => 'D-2', 'specialty_id' => $specialty->specialty_id,
+        ]);
+        $list = '/api/doctors?sort=account.email,asc&size=1';
+        $this->getJson($list, $receptionist)->assertOk()
+            ->assertJsonPath('totalElements', 2)->assertJsonPath('content.0.doctorId', $other->doctor_id);
+        $this->getJson($list.'&page=1', $receptionist)->assertOk()
+            ->assertJsonPath('content.0.doctorId', $id)->assertJsonPath('content.0.active', false);
         $this->putJson("/api/doctors/$id", ['fullName' => 'Reactivated', 'licenseNum' => 'D-1',
             'specialtyId' => $specialty->specialty_id], $admin)->assertOk()->assertJsonPath('active', true);
         $this->assertDatabaseHas('doctor', ['doctor_id' => $id, 'is_active' => 1]);
@@ -76,6 +107,8 @@ class DoctorApiTest extends StaffTestCase
             ->assertContent('Tài khoản không hoạt động với id: '.$inactive->account_id);
         $this->postJson('/api/doctors', $body + ['accountId' => $doctor->account_id, 'specialtyId' => $specialty->specialty_id], $admin)
             ->assertNotFound()->assertContent('Không tìm thấy chuyên khoa với id: '.$specialty->specialty_id);
+        $this->postJson('/api/doctors', $body + ['accountId' => $doctor->account_id, 'specialtyId' => 9999], $admin)
+            ->assertNotFound()->assertContent('Không tìm thấy chuyên khoa với id: 9999');
         $this->postJson('/api/doctors', $body, $admin)->assertInternalServerError()
             ->assertContent('An unexpected error occurred: The given id must not be null');
         $specialty->update(['is_active' => 1]);

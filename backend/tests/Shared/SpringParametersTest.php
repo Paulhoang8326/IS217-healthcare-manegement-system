@@ -72,7 +72,7 @@ class SpringParametersTest extends TestCase
     #[DataProvider('invalidDates')]
     public function test_invalid_date_keeps_annotation_in_spring_error(string $input): void
     {
-        $this->expectExceptionMessage("Method parameter 'date': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [$input]");
+        $this->expectExceptionMessage("Method parameter 'date': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [$input]");
         SpringParameters::queryDate(Request::create('/api/test?date='.rawurlencode($input)), 'date');
     }
 
@@ -87,7 +87,7 @@ class SpringParametersTest extends TestCase
     {
         $javaType = 'com.healthcare.backend.entity.enums.AppointmentStatus';
         $this->assertSame('CONFIRMED', SpringParameters::queryEnum(Request::create('/api/test?status=%20CONFIRMED%20'), 'status', $javaType, ['CONFIRMED']));
-        $this->expectExceptionMessage("Method parameter 'status': Failed to convert value of type 'java.lang.String' to required type '$javaType'; Failed to convert from type [java.lang.String] to type [$javaType] for value [ pending ]");
+        $this->expectExceptionMessage("Method parameter 'status': Failed to convert value of type 'java.lang.String' to required type '$javaType'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam $javaType] for value [ pending ]");
         SpringParameters::queryEnum(Request::create('/api/test?status=%20pending%20'), 'status', $javaType, ['PENDING']);
     }
 }

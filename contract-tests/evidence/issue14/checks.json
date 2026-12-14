@@ -1,0 +1,141 @@
+{
+  "issue": 14,
+  "startedAt": "2026-12-11T15:37:51.829Z",
+  "container": "issue14-fixes-php-1",
+  "source": "actual-docker-exec",
+  "checks": [
+    {
+      "name": "concurrency",
+      "command": [
+        "docker",
+        "exec",
+        "-e",
+        "DB_DATABASE=healthcare_test",
+        "issue14-fixes-php-1",
+        "php",
+        "vendor/bin/phpunit",
+        "-c",
+        "/app/contract-tests/issue14/phpunit.xml"
+      ],
+      "startedAt": "2026-12-11T15:37:51.830Z",
+      "finishedAt": "2026-12-11T15:38:14.281Z",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "pass": false,
+      "logSha256": "fdfff68566cd6cd21fd4f5fce4d30da0bf68fa614e2638ae0431167aac01b302",
+      "cases": 0,
+      "expectedCases": 33
+    },
+    {
+      "name": "modules",
+      "command": [
+        "docker",
+        "exec",
+        "-e",
+        "DB_DATABASE=healthcare_test",
+        "issue14-fixes-php-1",
+        "php",
+        "vendor/bin/phpunit",
+        "--configuration=/app/contract-tests/issue14/modules.xml"
+      ],
+      "startedAt": "2026-12-11T15:38:14.302Z",
+      "finishedAt": "2026-12-11T15:40:34.754Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "pass": true,
+      "logSha256": "57defc4c3ca5febb0826297690bfc81bb4dcba35d3177dc0ec9e112deca40cfb"
+    },
+    {
+      "name": "shared",
+      "command": [
+        "docker",
+        "exec",
+        "-e",
+        "DB_DATABASE=healthcare_test",
+        "issue14-fixes-php-1",
+        "php",
+        "vendor/bin/phpunit",
+        "--do-not-cache-result",
+        "--testsuite=Shared"
+      ],
+      "startedAt": "2026-12-11T15:40:34.759Z",
+      "finishedAt": "2026-12-11T15:44:41.269Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "pass": true,
+      "logSha256": "dda39ebbb7e839436aa3a94a6b62393bb90c156e7406417061395ca77eacd13c"
+    },
+    {
+      "name": "pint",
+      "command": [
+        "docker",
+        "exec",
+        "-e",
+        "DB_DATABASE=healthcare_test",
+        "issue14-fixes-php-1",
+        "php",
+        "vendor/bin/pint",
+        "--test",
+        "app",
+        "tests",
+        "/app/contract-tests/issue14"
+      ],
+      "startedAt": "2026-12-11T15:44:41.272Z",
+      "finishedAt": "2026-12-11T15:45:17.630Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "pass": true,
+      "logSha256": "ec69d55ac6426e363e5dc34a89eed8e0930095cb1cbc0cf6311cf2741ede3f4a"
+    },
+    {
+      "name": "phpstan",
+      "command": [
+        "docker",
+        "exec",
+        "-e",
+        "DB_DATABASE=healthcare_test",
+        "issue14-fixes-php-1",
+        "php",
+        "vendor/bin/phpstan",
+        "analyse",
+        "--no-progress",
+        "--memory-limit=512M",
+        "--error-format=json"
+      ],
+      "startedAt": "2026-12-11T15:45:17.634Z",
+      "finishedAt": "2026-12-11T15:46:59.311Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "pass": true,
+      "logSha256": "b5492a4f2bb45886861168bad4d13e87d08bf7141784ba323821eb4a35a80af8"
+    },
+    {
+      "name": "schedule",
+      "command": [
+        "docker",
+        "exec",
+        "-e",
+        "DB_DATABASE=healthcare_test",
+        "issue14-fixes-php-1",
+        "php",
+        "artisan",
+        "schedule:list",
+        "--json"
+      ],
+      "startedAt": "2026-12-11T15:46:59.315Z",
+      "finishedAt": "2026-12-11T15:47:02.233Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "pass": true,
+      "logSha256": "a51a406bf77dbe206122f9cf7a7ba30feb99d9aba18a2b572d3871151dee1e8a"
+    }
+  ],
+  "finishedAt": "2026-12-11T15:47:02.237Z",
+  "pass": false
+}

@@ -1,0 +1,11 @@
+PHPUnit 12.5.43 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: /app/backend/phpunit.xml
+
+........................                                          24 / 24 (100%)
+
+Time: 00:30.281, Memory: 100.50 MB
+
+[30;42mOK (24 tests, 124 assertions)[0m
+

@@ -1,0 +1,1429 @@
+{
+  "info": {
+    "name": "Issue 20 — Facility",
+    "description": "EP-017 through EP-035. Java b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8, issue18-v2 fixture. Seed the dedicated issue18-v2 database before each run. Run the complete collection in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!/^https?:\\/\\/(127\\.0\\.0\\.1|localhost|\\[::1\\])(?::\\d+)?$/.test(pm.environment.get('baseUrl') || '')) throw new Error('Loopback test origin required');",
+          "if (pm.environment.get('fixtureVersion') !== 'issue18-v2' || pm.environment.get('fixtureReady') !== 'true') throw new Error('Seed issue18-v2 fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "EP-019-create",
+      "name": "EP-019-create POST branches",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/branches",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"branchName\": \"CT20 Branch\",\n  \"branchAddress\": \"Synthetic 20\",\n  \"branchHotline\": null\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.branchId).to.be.a(\"number\").and.above(0);",
+              "    pm.expect(result).to.deep.eql({\"branchName\":\"CT20 Branch\",\"branchAddress\":\"Synthetic 20\",\"branchHotline\":null,\"branchId\":result.branchId});",
+              "    pm.variables.set(\"branch20\", result.branchId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-019-duplicate",
+      "name": "EP-019-duplicate POST branches",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/branches",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"branchName\": \"CT20 Branch\",\n  \"branchAddress\": \"Synthetic 20\",\n  \"branchHotline\": null\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () {",
+              "    pm.expect(pm.response.code).to.eql(409);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Tên chi nhánh đã tồn tại: CT20 Branch\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-017-list",
+      "name": "EP-017-list GET branches",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/branches",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.include({\"branchName\":\"CT20 Branch\",\"branchAddress\":\"Synthetic 20\",\"branchHotline\":null,\"branchId\":Number(pm.variables.get(\"branch20\"))});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-018-fetch",
+      "name": "EP-018-fetch GET branches/{{branch20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/branches/{{branch20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"branchName\":\"CT20 Branch\",\"branchAddress\":\"Synthetic 20\",\"branchHotline\":null,\"branchId\":Number(pm.variables.get(\"branch20\"))});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-020-move",
+      "name": "EP-020-move PUT branches/{{branch20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/branches/{{branch20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"branchName\": \"CT20 Branch\",\n  \"branchAddress\": \"Updated 20\",\n  \"branchHotline\": null\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"branchName\":\"CT20 Branch\",\"branchAddress\":\"Updated 20\",\"branchHotline\":null,\"branchId\":Number(pm.variables.get(\"branch20\"))});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-017-patient",
+      "name": "EP-017-patient GET branches",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/branches",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-017-no-token",
+      "name": "EP-017-no-token branch list without credentials",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/branches",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", function () {",
+              "    pm.expect(pm.response.code).to.eql(401);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"text/plain;charset=ISO-8859-1\");",
+              "});",
+              "pm.test(\"Exact response text\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Missing Authorization Bearer token\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-024-create",
+      "name": "EP-024-create POST room-types",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/room-types",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roomTypeName\": \"CT20 Type\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.roomTypeId).to.be.a(\"number\").and.above(0);",
+              "    pm.expect(result).to.deep.eql({\"roomTypeName\":\"CT20 Type\",\"roomTypeId\":result.roomTypeId});",
+              "    pm.variables.set(\"type20\", result.roomTypeId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-024-duplicate",
+      "name": "EP-024-duplicate POST room-types",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/room-types",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roomTypeName\": \"CT20 Type\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", function () {",
+              "    pm.expect(pm.response.code).to.eql(500);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"An unexpected error occurred: Room type name already exists: CT20 Type\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-022-list",
+      "name": "EP-022-list GET room-types",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/room-types",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.include({\"roomTypeName\":\"CT20 Type\",\"roomTypeId\":Number(pm.variables.get(\"type20\"))});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-023-fetch",
+      "name": "EP-023-fetch GET room-types/{{type20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/room-types/{{type20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"roomTypeName\":\"CT20 Type\",\"roomTypeId\":Number(pm.variables.get(\"type20\"))});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-025-rename",
+      "name": "EP-025-rename PUT room-types/{{type20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/room-types/{{type20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roomTypeName\": \"CT20 Ward\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"roomTypeName\":\"CT20 Ward\",\"roomTypeId\":Number(pm.variables.get(\"type20\"))});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-029-specialty-ward",
+      "name": "EP-029-specialty-ward POST rooms",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/rooms",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roomCode\": \"CT20-R\",\n  \"floor\": 2,\n  \"branchId\": {{branch20}},\n  \"roomTypeId\": {{type20}},\n  \"specialtyId\": {{specialtyActive}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Chỉ loại phòng 'Phòng khám' mới được phép chọn chuyên khoa\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-029-create",
+      "name": "EP-029-create POST rooms",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/rooms",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roomCode\": \"CT20-R\",\n  \"floor\": 2,\n  \"branchId\": {{branch20}},\n  \"roomTypeId\": {{type20}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.roomId).to.be.a(\"number\").and.above(0);",
+              "    pm.expect(result).to.deep.eql({\"roomCode\":\"CT20-R\",\"floor\":2,\"branchId\":Number(pm.variables.get(\"branch20\")),\"roomTypeId\":Number(pm.variables.get(\"type20\")),\"branchName\":\"CT20 Branch\",\"roomTypeName\":\"CT20 Ward\",\"roomId\":result.roomId,\"position\":null,\"note\":null,\"specialtyId\":null,\"specialtyName\":null});",
+              "    pm.variables.set(\"room20\", result.roomId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-027-filtered",
+      "name": "EP-027-filtered GET rooms?roomTypeId={{type20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/rooms?roomTypeId={{type20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql([{\"roomCode\":\"CT20-R\",\"floor\":2,\"branchId\":Number(pm.variables.get(\"branch20\")),\"roomTypeId\":Number(pm.variables.get(\"type20\")),\"branchName\":\"CT20 Branch\",\"roomTypeName\":\"CT20 Ward\",\"roomId\":Number(pm.variables.get(\"room20\")),\"position\":null,\"note\":null,\"specialtyId\":null,\"specialtyName\":null}]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-028-fetch",
+      "name": "EP-028-fetch GET rooms/{{room20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/rooms/{{room20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"roomCode\":\"CT20-R\",\"floor\":2,\"branchId\":Number(pm.variables.get(\"branch20\")),\"roomTypeId\":Number(pm.variables.get(\"type20\")),\"branchName\":\"CT20 Branch\",\"roomTypeName\":\"CT20 Ward\",\"roomId\":Number(pm.variables.get(\"room20\")),\"position\":null,\"note\":null,\"specialtyId\":null,\"specialtyName\":null});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-028-missing-room",
+      "name": "EP-028-missing-room missing room",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/rooms/999999999",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", function () {",
+              "    pm.expect(pm.response.code).to.eql(500);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact response text\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"An unexpected error occurred: Room not found with id: 999999999\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-029-duplicate-code",
+      "name": "EP-029-duplicate-code duplicate room code",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/rooms",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"roomCode\":\"CT20-R\",\"floor\":2,\"branchId\":{{branch20}},\"roomTypeId\":{{type20}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", function () {",
+              "    pm.expect(pm.response.code).to.eql(500);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact response text\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"An unexpected error occurred: Room code already exists: CT20-R\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-026-in-use",
+      "name": "EP-026-in-use DELETE room-types/{{type20}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/room-types/{{type20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", function () {",
+              "    pm.expect(pm.response.code).to.eql(500);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"An unexpected error occurred: Cannot delete room type: There are rooms currently using this room type.\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-030-clinic-specialty",
+      "name": "EP-030-clinic-specialty PUT rooms/{{room20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/rooms/{{room20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roomCode\": \"CT20-R\",\n  \"floor\": 2,\n  \"branchId\": {{branch20}},\n  \"roomTypeId\": {{roomType}},\n  \"specialtyId\": {{specialtyActive}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"roomCode\":\"CT20-R\",\"floor\":2,\"branchId\":Number(pm.variables.get(\"branch20\")),\"roomTypeId\":Number(pm.variables.get(\"roomType\")),\"branchName\":\"CT20 Branch\",\"roomTypeName\":\"Phòng khám\",\"roomId\":Number(pm.variables.get(\"room20\")),\"position\":null,\"note\":null,\"specialtyId\":Number(pm.variables.get(\"specialtyActive\")),\"specialtyName\":\"Contract specialty\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-030-clear-specialty",
+      "name": "EP-030-clear-specialty clear clinical specialty",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/rooms/{{room20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"roomCode\":\"CT20-R\",\"floor\":2,\"branchId\":{{branch20}},\"roomTypeId\":{{roomType}},\"specialtyId\":null}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({roomCode: \"CT20-R\", floor: 2, branchId: Number(pm.variables.get(\"branch20\")), roomTypeId: Number(pm.variables.get(\"roomType\")), branchName: \"CT20 Branch\", roomTypeName: \"Phòng khám\", roomId: Number(pm.variables.get(\"room20\")), position: null, note: null, specialtyId: null, specialtyName: null});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-028-cleared-specialty",
+      "name": "EP-028-cleared-specialty read persisted room without specialty",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/rooms/{{room20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.roomId).to.eql(Number(pm.variables.get(\"room20\")));",
+              "    pm.expect(result).to.have.property(\"specialtyId\", null);",
+              "    pm.expect(result).to.have.property(\"specialtyName\", null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-033-ignores-status",
+      "name": "EP-033-ignores-status POST rooms/{{room20}}/beds",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/rooms/{{room20}}/beds",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 20,\n  \"status\": \"OCCUPIED\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.bedId).to.be.a(\"number\").and.above(0);",
+              "    pm.expect(result).to.deep.eql({\"bedId\":result.bedId,\"roomId\":Number(pm.variables.get(\"room20\")),\"price\":20,\"status\":\"AVAILABLE\"});",
+              "    pm.variables.set(\"bed20\", result.bedId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-032-list",
+      "name": "EP-032-list GET rooms/{{room20}}/beds",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/rooms/{{room20}}/beds",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql([{\"bedId\":Number(pm.variables.get(\"bed20\")),\"roomId\":Number(pm.variables.get(\"room20\")),\"price\":20,\"status\":\"AVAILABLE\"}]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-031-has-bed",
+      "name": "EP-031-has-bed DELETE rooms/{{room20}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/rooms/{{room20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", function () {",
+              "    pm.expect(pm.response.code).to.eql(500);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"An unexpected error occurred: Cannot delete room: There are beds currently in this room.\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-034-value-of",
+      "name": "EP-034-value-of PUT beds/{{bed20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/beds/{{bed20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 25,\n  \"status\": \"other\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", function () {",
+              "    pm.expect(pm.response.code).to.eql(500);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"An unexpected error occurred: No enum constant com.healthcare.backend.entity.Bed.BedStatus.OTHER\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-034-malformed-price",
+      "name": "EP-034-malformed-price PUT beds/{{bed20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/beds/{{bed20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": \"other\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid request body. Please check JSON syntax and date format yyyy-MM-dd\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-032-unchanged",
+      "name": "EP-032-unchanged GET rooms/{{room20}}/beds",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/rooms/{{room20}}/beds",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql([{\"bedId\":Number(pm.variables.get(\"bed20\")),\"roomId\":Number(pm.variables.get(\"room20\")),\"price\":20,\"status\":\"AVAILABLE\"}]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-034-set-occupied",
+      "name": "EP-034-set-occupied PUT beds/{{bed20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/beds/{{bed20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 25,\n  \"status\": \"occupied\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"bedId\":Number(pm.variables.get(\"bed20\")),\"roomId\":Number(pm.variables.get(\"room20\")),\"price\":25,\"status\":\"OCCUPIED\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-034-padded-status",
+      "name": "EP-034-padded-status padded status",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/beds/{{bed20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 99,\n  \"status\": \" occupied \"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", function () {",
+              "    pm.expect(pm.response.code).to.eql(500);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact response text\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"An unexpected error occurred: No enum constant com.healthcare.backend.entity.Bed.BedStatus. OCCUPIED \"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-032-padded-status-rollback",
+      "name": "EP-032-padded-status-rollback read bed after rejected status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/rooms/{{room20}}/beds",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql([{bedId: Number(pm.variables.get(\"bed20\")), roomId: Number(pm.variables.get(\"room20\")), price: 25, status: \"OCCUPIED\"}]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-034-zero-price-blank-status",
+      "name": "EP-034-zero-price-blank-status zero price and blank status",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/beds/{{bed20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 0,\n  \"status\": \"  \"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({bedId: Number(pm.variables.get(\"bed20\")), roomId: Number(pm.variables.get(\"room20\")), price: 0, status: \"OCCUPIED\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-035-delete",
+      "name": "EP-035-delete DELETE beds/{{bed20}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/beds/{{bed20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-032-empty",
+      "name": "EP-032-empty GET rooms/{{room20}}/beds",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/rooms/{{room20}}/beds",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql([]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-031-delete",
+      "name": "EP-031-delete DELETE rooms/{{room20}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/rooms/{{room20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-026-delete",
+      "name": "EP-026-delete DELETE room-types/{{type20}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/room-types/{{type20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-021-delete",
+      "name": "EP-021-delete DELETE branches/{{branch20}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/branches/{{branch20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-018-deleted",
+      "name": "EP-018-deleted GET branches/{{branch20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/branches/{{branch20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () {",
+              "    pm.expect(pm.response.code).to.eql(404);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy chi nhánh với id: {{branch20}}\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,8 @@ class DoctorSchedule extends Model
 
     public $timestamps = false;
 
+    protected $dateFormat = 'Y-m-d H:i:s.u';
+
     protected $fillable = [
         'doctor_id',
         'room_id',

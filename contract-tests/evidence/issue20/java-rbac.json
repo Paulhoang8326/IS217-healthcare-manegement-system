@@ -1,0 +1,905 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "87de8ab7cadad729adcc9d9e2257836d1564cd1b",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "3fa72814221f405a41a8734ec899ea9c55f7928118917ebbd65df6322a3e1f38",
+    "startedAt": "2026-12-14T07:48:40.391Z",
+    "finishedAt": "2026-12-14T07:48:45.998Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "b07831690750cedb31ca7b595780ecef981be1734db6af2f4c017ebf765934e1",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-14T07:48:37.361Z",
+    "assertions": 113,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "EP-003-required",
+      "EP-003-create",
+      "EP-001-list",
+      "EP-002-fetch",
+      "EP-003-duplicate",
+      "EP-004-rename",
+      "EP-008-required",
+      "EP-008-create",
+      "EP-006-list",
+      "EP-007-fetch",
+      "EP-008-duplicate",
+      "EP-009-rename",
+      "EP-001-missing-token",
+      "EP-005-assigned",
+      "EP-011-required",
+      "EP-011-invalid-id",
+      "EP-011-assign",
+      "EP-011-duplicate",
+      "EP-013-assigned",
+      "EP-010-used-by-role",
+      "EP-014-inherited",
+      "EP-001-via-role-permission",
+      "EP-012-revoke",
+      "EP-013-revoked",
+      "EP-012-revoke-again",
+      "EP-014-required",
+      "EP-014-invalid-id",
+      "EP-014-assign",
+      "EP-014-duplicate",
+      "EP-016-assigned",
+      "EP-010-used-by-account",
+      "EP-001-via-account-permission",
+      "EP-015-revoke",
+      "EP-016-revoked",
+      "EP-015-revoke-again",
+      "EP-005-delete",
+      "EP-002-deleted",
+      "EP-010-delete",
+      "EP-007-deleted"
+    ],
+    "node": "v23.6.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 8,
+    "accountADMIN": 2,
+    "roleDOCTOR": 9,
+    "accountDOCTOR": 3,
+    "rolePATIENT": 10,
+    "accountPATIENT": 4,
+    "roleRECEPTIONIST": 11,
+    "accountRECEPTIONIST": 5,
+    "roleTECHNICIAN": 12,
+    "accountTECHNICIAN": 6,
+    "rolePHARMACIST": 13,
+    "accountPHARMACIST": 7,
+    "roleACCOUNTANT": 14,
+    "accountACCOUNTANT": 8,
+    "accountVerify": 9,
+    "profileADMIN": 1,
+    "profileRECEPTIONIST": 1,
+    "profileTECHNICIAN": 1,
+    "profilePHARMACIST": 1,
+    "profileACCOUNTANT": 1,
+    "specialtyActive": 1,
+    "specialtyInactive": 2,
+    "doctor": 1,
+    "inactiveAccount": 10,
+    "doctorInactive": 2,
+    "patient": 1,
+    "patientWalkIn": 2,
+    "patientInactive": 3,
+    "insurance": 1,
+    "branch": 1,
+    "roomType": 1,
+    "room": 1,
+    "bed": 1,
+    "fee": 1,
+    "feeInactive": 2,
+    "schedule": 1,
+    "scheduleLastSlot": 2,
+    "appointmentonline": 1,
+    "appointmentwalkIn": 2,
+    "patientdraft": 4,
+    "appointmentdraft": 3,
+    "recorddraft": 1,
+    "patientinProgress": 5,
+    "appointmentinProgress": 4,
+    "recordinProgress": 2,
+    "patientcompleted": 6,
+    "appointmentcompleted": 5,
+    "recordcompleted": 3,
+    "patientlocked": 7,
+    "appointmentlocked": 6,
+    "recordlocked": 4,
+    "patientadmission": 8,
+    "appointmentadmission": 7,
+    "recordadmission": 5,
+    "lab": 1,
+    "service": 1,
+    "labRequest0": 1,
+    "serviceRequest0": 1,
+    "labRequest1": 2,
+    "serviceRequest1": 2,
+    "labRequest2": 3,
+    "serviceRequest2": 3,
+    "labResult": 1,
+    "serviceResult": 1,
+    "medicine": 9,
+    "lot0": 1,
+    "lot1": 2,
+    "lot2": 3,
+    "prescription0": 1,
+    "prescriptionDetail0": 1,
+    "prescription1": 2,
+    "prescriptionDetail1": 2,
+    "admission": 1,
+    "vitals": 1,
+    "invoiceAppointment": 1,
+    "transactioninvoiceAppointment": 1,
+    "invoiceMR": 2,
+    "transactioninvoiceMR": 2,
+    "invoicePR": 3,
+    "transactioninvoicePR": 3,
+    "reportAfterBoundary": 4,
+    "reportFailed": 5,
+    "invoiceOnline": 4,
+    "invoicePRUnpaid": 5,
+    "invoiceMRdraft": 6,
+    "invoiceMRinProgress": 7,
+    "invoiceMRlocked": 8,
+    "invoiceMRadmission": 9,
+    "transactionMRPartial": 6,
+    "invoiceAPTdraft": 10,
+    "transactionAPTdraft": 7,
+    "invoiceAPTinProgress": 11,
+    "transactionAPTinProgress": 8,
+    "invoiceAPTcompleted": 12,
+    "transactionAPTcompleted": 9,
+    "invoiceAPTlocked": 13,
+    "transactionAPTlocked": 10,
+    "invoiceAPTadmission": 14,
+    "transactionAPTadmission": 11
+  },
+  "cases": [
+    {
+      "id": "EP-003-required",
+      "name": "EP-003-required POST roles",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "roleName": "Role name is required"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-003-create",
+      "name": "EP-003-create POST roles",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "description": null,
+          "roleId": {
+            "$number": "15e0"
+          },
+          "roleName": "CT20_ROLE"
+        },
+        "numbers": {
+          "/roleId": "15e0"
+        }
+      }
+    },
+    {
+      "id": "EP-001-list",
+      "name": "EP-001-list GET roles",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "description": null,
+            "roleId": {
+              "$number": "8e0"
+            },
+            "roleName": "ADMIN"
+          },
+          {
+            "description": null,
+            "roleId": {
+              "$number": "9e0"
+            },
+            "roleName": "DOCTOR"
+          },
+          {
+            "description": null,
+            "roleId": {
+              "$number": "1e1"
+            },
+            "roleName": "PATIENT"
+          },
+          {
+            "description": null,
+            "roleId": {
+              "$number": "11e0"
+            },
+            "roleName": "RECEPTIONIST"
+          },
+          {
+            "description": null,
+            "roleId": {
+              "$number": "12e0"
+            },
+            "roleName": "TECHNICIAN"
+          },
+          {
+            "description": null,
+            "roleId": {
+              "$number": "13e0"
+            },
+            "roleName": "PHARMACIST"
+          },
+          {
+            "description": null,
+            "roleId": {
+              "$number": "14e0"
+            },
+            "roleName": "ACCOUNTANT"
+          },
+          {
+            "description": null,
+            "roleId": {
+              "$number": "15e0"
+            },
+            "roleName": "CT20_ROLE"
+          }
+        ],
+        "numbers": {
+          "/0/roleId": "8e0",
+          "/1/roleId": "9e0",
+          "/2/roleId": "1e1",
+          "/3/roleId": "11e0",
+          "/4/roleId": "12e0",
+          "/5/roleId": "13e0",
+          "/6/roleId": "14e0",
+          "/7/roleId": "15e0"
+        }
+      }
+    },
+    {
+      "id": "EP-002-fetch",
+      "name": "EP-002-fetch GET roles/15",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "description": null,
+          "roleId": {
+            "$number": "15e0"
+          },
+          "roleName": "CT20_ROLE"
+        },
+        "numbers": {
+          "/roleId": "15e0"
+        }
+      }
+    },
+    {
+      "id": "EP-003-duplicate",
+      "name": "EP-003-duplicate POST roles",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Role name already exists: CT20_ROLE",
+        "rawTextBase64": "Um9sZSBuYW1lIGFscmVhZHkgZXhpc3RzOiBDVDIwX1JPTEU="
+      }
+    },
+    {
+      "id": "EP-004-rename",
+      "name": "EP-004-rename PUT roles/15",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "description": "Contract 20",
+          "roleId": {
+            "$number": "15e0"
+          },
+          "roleName": "CT20_ROLE_V2"
+        },
+        "numbers": {
+          "/roleId": "15e0"
+        }
+      }
+    },
+    {
+      "id": "EP-008-required",
+      "name": "EP-008-required POST permissions",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "permissionName": "Permission name is required"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-008-create",
+      "name": "EP-008-create POST permissions",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "detail": null,
+          "permissionId": {
+            "$number": "1e0"
+          },
+          "permissionName": "CT20_permission"
+        },
+        "numbers": {
+          "/permissionId": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-006-list",
+      "name": "EP-006-list GET permissions",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "detail": null,
+            "permissionId": {
+              "$number": "1e0"
+            },
+            "permissionName": "CT20_permission"
+          }
+        ],
+        "numbers": {
+          "/0/permissionId": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-007-fetch",
+      "name": "EP-007-fetch GET permissions/1",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "detail": null,
+          "permissionId": {
+            "$number": "1e0"
+          },
+          "permissionName": "CT20_permission"
+        },
+        "numbers": {
+          "/permissionId": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-008-duplicate",
+      "name": "EP-008-duplicate POST permissions",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Permission name already exists: CT20_permission",
+        "rawTextBase64": "UGVybWlzc2lvbiBuYW1lIGFscmVhZHkgZXhpc3RzOiBDVDIwX3Blcm1pc3Npb24="
+      }
+    },
+    {
+      "id": "EP-009-rename",
+      "name": "EP-009-rename PUT permissions/1",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "detail": "Contract 20",
+          "permissionId": {
+            "$number": "1e0"
+          },
+          "permissionName": "CT20_permission_V2"
+        },
+        "numbers": {
+          "/permissionId": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-001-missing-token",
+      "name": "EP-001-missing-token GET roles",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "EP-005-assigned",
+      "name": "EP-005-assigned DELETE roles/10",
+      "method": "DELETE",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Cannot delete role: it is assigned to one or more accounts",
+        "rawTextBase64": "Q2Fubm90IGRlbGV0ZSByb2xlOiBpdCBpcyBhc3NpZ25lZCB0byBvbmUgb3IgbW9yZSBhY2NvdW50cw=="
+      }
+    },
+    {
+      "id": "EP-011-required",
+      "name": "EP-011-required POST role-permissions",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "permissionId": "Permission ID is required",
+          "roleId": "Role ID is required"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-011-invalid-id",
+      "name": "EP-011-invalid-id POST role-permissions",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid request body. Please check JSON syntax and date format yyyy-MM-dd",
+        "rawTextBase64": "SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA=="
+      }
+    },
+    {
+      "id": "EP-011-assign",
+      "name": "EP-011-assign POST role-permissions",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "permissionId": {
+            "$number": "1e0"
+          },
+          "permissionName": "CT20_permission_V2",
+          "roleId": {
+            "$number": "1e1"
+          },
+          "roleName": "PATIENT"
+        },
+        "numbers": {
+          "/permissionId": "1e0",
+          "/roleId": "1e1"
+        }
+      }
+    },
+    {
+      "id": "EP-011-duplicate",
+      "name": "EP-011-duplicate POST role-permissions",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Role already has this permission",
+        "rawTextBase64": "Um9sZSBhbHJlYWR5IGhhcyB0aGlzIHBlcm1pc3Npb24="
+      }
+    },
+    {
+      "id": "EP-013-assigned",
+      "name": "EP-013-assigned GET role-permissions/role/10",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "permissionId": {
+              "$number": "1e0"
+            },
+            "permissionName": "CT20_permission_V2",
+            "roleId": {
+              "$number": "1e1"
+            },
+            "roleName": "PATIENT"
+          }
+        ],
+        "numbers": {
+          "/0/permissionId": "1e0",
+          "/0/roleId": "1e1"
+        }
+      }
+    },
+    {
+      "id": "EP-010-used-by-role",
+      "name": "EP-010-used-by-role DELETE permissions/1",
+      "method": "DELETE",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Cannot delete permission: it is assigned to one or more roles",
+        "rawTextBase64": "Q2Fubm90IGRlbGV0ZSBwZXJtaXNzaW9uOiBpdCBpcyBhc3NpZ25lZCB0byBvbmUgb3IgbW9yZSByb2xlcw=="
+      }
+    },
+    {
+      "id": "EP-014-inherited",
+      "name": "EP-014-inherited POST account-permissions",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Account's role already has this permission",
+        "rawTextBase64": "QWNjb3VudCdzIHJvbGUgYWxyZWFkeSBoYXMgdGhpcyBwZXJtaXNzaW9u"
+      }
+    },
+    {
+      "id": "EP-001-via-role-permission",
+      "name": "EP-001-via-role-permission GET roles",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "EP-012-revoke",
+      "name": "EP-012-revoke DELETE role-permissions",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-013-revoked",
+      "name": "EP-013-revoked GET role-permissions/role/10",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [],
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-012-revoke-again",
+      "name": "EP-012-revoke-again DELETE role-permissions",
+      "method": "DELETE",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Role does not have this permission",
+        "rawTextBase64": "Um9sZSBkb2VzIG5vdCBoYXZlIHRoaXMgcGVybWlzc2lvbg=="
+      }
+    },
+    {
+      "id": "EP-014-required",
+      "name": "EP-014-required POST account-permissions",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "permissionId": "Permission ID is required",
+          "accountId": "Account ID is required"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-014-invalid-id",
+      "name": "EP-014-invalid-id POST account-permissions",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid request body. Please check JSON syntax and date format yyyy-MM-dd",
+        "rawTextBase64": "SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA=="
+      }
+    },
+    {
+      "id": "EP-014-assign",
+      "name": "EP-014-assign POST account-permissions",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "accountId": {
+            "$number": "4e0"
+          },
+          "email": "patient@contract18.test",
+          "permissionId": {
+            "$number": "1e0"
+          },
+          "permissionName": "CT20_permission_V2"
+        },
+        "numbers": {
+          "/accountId": "4e0",
+          "/permissionId": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-014-duplicate",
+      "name": "EP-014-duplicate POST account-permissions",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "This permission is already assigned to this account",
+        "rawTextBase64": "VGhpcyBwZXJtaXNzaW9uIGlzIGFscmVhZHkgYXNzaWduZWQgdG8gdGhpcyBhY2NvdW50"
+      }
+    },
+    {
+      "id": "EP-016-assigned",
+      "name": "EP-016-assigned GET account-permissions/account/4",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "accountId": {
+              "$number": "4e0"
+            },
+            "email": "patient@contract18.test",
+            "permissionId": {
+              "$number": "1e0"
+            },
+            "permissionName": "CT20_permission_V2"
+          }
+        ],
+        "numbers": {
+          "/0/accountId": "4e0",
+          "/0/permissionId": "1e0"
+        }
+      }
+    },
+    {
+      "id": "EP-010-used-by-account",
+      "name": "EP-010-used-by-account DELETE permissions/1",
+      "method": "DELETE",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Cannot delete permission: it is assigned to one or more accounts",
+        "rawTextBase64": "Q2Fubm90IGRlbGV0ZSBwZXJtaXNzaW9uOiBpdCBpcyBhc3NpZ25lZCB0byBvbmUgb3IgbW9yZSBhY2NvdW50cw=="
+      }
+    },
+    {
+      "id": "EP-001-via-account-permission",
+      "name": "EP-001-via-account-permission GET roles",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "EP-015-revoke",
+      "name": "EP-015-revoke DELETE account-permissions",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-016-revoked",
+      "name": "EP-016-revoked GET account-permissions/account/4",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [],
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-015-revoke-again",
+      "name": "EP-015-revoke-again DELETE account-permissions",
+      "method": "DELETE",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "This permission is not assigned to this account",
+        "rawTextBase64": "VGhpcyBwZXJtaXNzaW9uIGlzIG5vdCBhc3NpZ25lZCB0byB0aGlzIGFjY291bnQ="
+      }
+    },
+    {
+      "id": "EP-005-delete",
+      "name": "EP-005-delete DELETE roles/15",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-002-deleted",
+      "name": "EP-002-deleted GET roles/15",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Role not found: 15",
+        "rawTextBase64": "Um9sZSBub3QgZm91bmQ6IDE1"
+      }
+    },
+    {
+      "id": "EP-010-delete",
+      "name": "EP-010-delete DELETE permissions/1",
+      "method": "DELETE",
+      "response": {
+        "status": 204,
+        "headers": {},
+        "format": "binary",
+        "body": {
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "id": "EP-007-deleted",
+      "name": "EP-007-deleted GET permissions/1",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Permission not found: 1",
+        "rawTextBase64": "UGVybWlzc2lvbiBub3QgZm91bmQ6IDE="
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}

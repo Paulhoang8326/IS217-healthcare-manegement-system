@@ -1,0 +1,609 @@
+{
+  "info": {
+    "name": "Issue 20 — Auth",
+    "description": "EP-073 through EP-080. Java b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8, issue18-v2 fixture. Seed the dedicated issue18-v2 database before each run. Run the complete collection in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!/^https?:\\/\\/(127\\.0\\.0\\.1|localhost|\\[::1\\])(?::\\d+)?$/.test(pm.environment.get('baseUrl') || '')) throw new Error('Loopback test origin required');",
+          "if (pm.environment.get('fixtureVersion') !== 'issue18-v2' || pm.environment.get('fixtureReady') !== 'true') throw new Error('Seed issue18-v2 fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "EP-073-register",
+      "name": "EP-073-register POST auth/register",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ct20-register@contract18.test\",\n  \"password\": \"Ct20fixture1\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({email: \"ct20-register@contract18.test\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-076-inactive",
+      "name": "EP-076-inactive POST auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ct20-register@contract18.test\",\n  \"password\": \"Ct20fixture1\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Account is not active\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-073-duplicate",
+      "name": "EP-073-duplicate POST auth/register",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ct20-register@contract18.test\",\n  \"password\": \"Ct20fixture1\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () {",
+              "    pm.expect(pm.response.code).to.eql(409);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Email already exists: ct20-register@contract18.test\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-078-forgot",
+      "name": "EP-078-forgot POST auth/forgot-password",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/forgot-password",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"patient@contract18.test\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact response text\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Mail sent successfully. Please check your email.\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-079-invalid-token",
+      "name": "EP-079-invalid-token POST auth/reset-password?token=not-a-token",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/reset-password?token=not-a-token",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"newPassword\": \"Ct20fixture2\",\n  \"confirmNewPassword\": \"Ct20fixture2\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Invalid or expired token\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-077-empty",
+      "name": "EP-077-empty POST auth/google",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/google",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({idToken: \"ID Token không được để trống\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-077-malformed",
+      "name": "EP-077-malformed reject malformed Google token",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/google",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idToken\": \"broken\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact response text\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không thể xác thực Google token: null\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-075-html",
+      "name": "EP-075-html GET verification email",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/register/verification-email?token={{tokenVerification}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/html;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Verification HTML\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"<!DOCTYPE html><html><head><meta charset='utf-8'><title>Xác thực tài khoản thành công</title><style>body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f3f4f6; }.card { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); text-align: center; max-width: 450px; border-top: 5px solid #10B981; }h2 { color: #10B981; margin-top: 0; margin-bottom: 12px; font-size: 24px; }p { color: #4B5563; margin-bottom: 24px; font-size: 16px; line-height: 1.6; }.btn { display: inline-block; padding: 12px 28px; background: linear-gradient(135deg, #0D6EFD 0%, #0043A8 100%); color: white !important; text-decoration: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2); transition: all 0.3s ease; }</style></head><body><div class='card'><h2>Xác thực thành công!</h2><p>Tài khoản của bạn đã được kích hoạt thành công. Giờ đây bạn đã có thể đăng nhập vào hệ thống The Clinical Curator.</p><a href='http://161.35.109.58/login' class='btn'>Đến trang Đăng nhập</a></div></body></html>\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-074-already-active",
+      "name": "EP-074-already-active POST verification email",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/register/verification-email?token={{tokenVerification}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Account is already active\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-079-reset",
+      "name": "EP-079-reset POST reset password",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/reset-password?token={{tokenVerification}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"newPassword\": \"Ct20reset1\",\n  \"confirmNewPassword\": \"Ct20reset1\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact response text\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Password reset successfully.\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-deactivate-verified-account",
+      "name": "FIXTURE-20-deactivate-verified-account reset verified account state for POST",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/accounts/{{accountVerify}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-074-verify-post",
+      "name": "EP-074-verify-post verify inactive account via POST",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/register/verification-email?token={{tokenVerification}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact response text\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Verify successfully.\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-verify-account-activated",
+      "name": "FIXTURE-20-verify-account-activated read persisted email verification state",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/{{accountVerify}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({accountId: Number(pm.variables.get(\"accountVerify\")), email: \"verify@contract18.test\", roleId: Number(pm.variables.get(\"rolePATIENT\")), roleName: \"PATIENT\", isActive: 1, fullName: \"Chưa cập nhật\", actorId: null});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-074-repeat-post",
+      "name": "EP-074-repeat-post repeat POST verification",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/register/verification-email?token={{tokenVerification}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact response text\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Account is already active\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "EP-076-login with the seeded BCrypt password",
+      "id": "SMOKE-login",
+      "description": "SMOKE-login uses the existing JWT signature, account, role and expiry checks in normalization.json.",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"doctor@contract18.test\",\"password\":\"{{fixturePassword}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status', function () { pm.expect(pm.response.code).to.eql(200); });",
+              "pm.test('Content-Type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.match(/^application\\/json(?:;|$)/i); });",
+              "pm.test('Auth response shape',()=>{pm.expect(pm.response.json()).to.have.all.keys('accessToken','role');pm.expect(pm.response.json().role).to.eql('DOCTOR');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-080-change",
+      "name": "EP-080-change POST auth/change-password",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/change-password",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"oldPassword\": \"{{fixturePassword}}\",\n  \"newPassword\": \"Ct20fixture2\",\n  \"confirmNewPassword\": \"Ct20fixture2\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-076-reject-old",
+      "name": "EP-076-reject-old POST auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"patient@contract18.test\",\n  \"password\": \"{{fixturePassword}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Email or password is incorrect\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

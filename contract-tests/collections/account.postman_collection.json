@@ -1,0 +1,469 @@
+{
+  "info": {
+    "name": "Issue 20 — Account",
+    "description": "EP-081 through EP-086. Java b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8, issue18-v2 fixture. Seed the dedicated issue18-v2 database before each run. Run the complete collection in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!/^https?:\\/\\/(127\\.0\\.0\\.1|localhost|\\[::1\\])(?::\\d+)?$/.test(pm.environment.get('baseUrl') || '')) throw new Error('Loopback test origin required');",
+          "if (pm.environment.get('fixtureVersion') !== 'issue18-v2' || pm.environment.get('fixtureReady') !== 'true') throw new Error('Seed issue18-v2 fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "EP-083-no-password",
+      "name": "EP-083-no-password POST accounts",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/accounts",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ct20-account@contract18.test\",\n  \"roleId\": {{rolePATIENT}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", function () {",
+              "    pm.expect(pm.response.code).to.eql(500);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"An unexpected error occurred: Password is required for new accounts\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-083-no-patient-actor",
+      "name": "EP-083-no-patient-actor POST accounts",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/accounts",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ct20-account@contract18.test\",\n  \"password\": \"Ct20fixture1\",\n  \"roleId\": {{rolePATIENT}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.accountId).to.be.a(\"number\");",
+              "    pm.expect(result).to.deep.eql({\"email\":\"ct20-account@contract18.test\",\"roleName\":\"PATIENT\",\"roleId\":Number(pm.variables.get(\"rolePATIENT\")),\"accountId\":result.accountId,\"fullName\":\"Chưa cập nhật\",\"isActive\":1,\"actorId\":null});",
+              "    pm.variables.set(\"newAccount20\", result.accountId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-083-duplicate",
+      "name": "EP-083-duplicate POST accounts",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/accounts",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ct20-account@contract18.test\",\n  \"password\": \"Ct20fixture1\",\n  \"roleId\": {{rolePATIENT}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () {",
+              "    pm.expect(pm.response.code).to.eql(409);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Email already exists: ct20-account@contract18.test\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-082-fetch",
+      "name": "EP-082-fetch GET accounts/{{newAccount20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/{{newAccount20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"email\":\"ct20-account@contract18.test\",\"roleName\":\"PATIENT\",\"roleId\":Number(pm.variables.get(\"rolePATIENT\")),\"accountId\":Number(pm.variables.get(\"newAccount20\")),\"fullName\":\"Chưa cập nhật\",\"isActive\":1,\"actorId\":null});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-081-page",
+      "name": "EP-081-page GET accounts?size=1&sort=accountId,desc",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts?size=1&sort=accountId,desc",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.number).to.eql(0);",
+              "    pm.expect(result.size).to.eql(1);",
+              "    pm.expect(result.content).to.deep.eql([{\"email\":\"ct20-account@contract18.test\",\"roleName\":\"PATIENT\",\"roleId\":Number(pm.variables.get(\"rolePATIENT\")),\"accountId\":Number(pm.variables.get(\"newAccount20\")),\"fullName\":\"Chưa cập nhật\",\"isActive\":1,\"actorId\":null}]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-086-admin-fallback",
+      "name": "EP-086-admin-fallback GET accounts/me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"email\":\"admin@contract18.test\",\"roleName\":\"ADMIN\",\"roleId\":Number(pm.variables.get(\"roleADMIN\")),\"accountId\":Number(pm.variables.get(\"accountADMIN\")),\"fullName\":\"Chưa cập nhật\",\"isActive\":1,\"actorId\":null});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-084-switch-role",
+      "name": "EP-084-switch-role PUT accounts/{{newAccount20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/accounts/{{newAccount20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ct20-account@contract18.test\",\n  \"roleId\": {{roleDOCTOR}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"email\":\"ct20-account@contract18.test\",\"roleName\":\"DOCTOR\",\"roleId\":Number(pm.variables.get(\"roleDOCTOR\")),\"accountId\":Number(pm.variables.get(\"newAccount20\")),\"fullName\":\"Chưa cập nhật\",\"isActive\":1,\"actorId\":null});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-083-actor-placeholder",
+      "name": "EP-083-actor-placeholder POST accounts",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/accounts",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"ct20-technician@contract18.test\",\"roleId\":{{roleTECHNICIAN}},\"password\":\"Ct20fixture1\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.fullName).to.eql(\"Chưa cập nhật\");",
+              "    pm.expect(result.roleName).to.eql(\"TECHNICIAN\");",
+              "    pm.expect(result.actorId).to.be.a(\"number\");",
+              "    pm.variables.set(\"techActor20\", result.actorId);",
+              "    pm.variables.set(\"techAccount20\", result.accountId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-085-technician-account",
+      "name": "EP-085-technician-account DELETE accounts/{{techAccount20}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/accounts/{{techAccount20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "FIXTURE-20-account-technician",
+      "name": "FIXTURE-20 read technician after account deletion",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/technicians/{{techActor20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.accountId).to.eql(Number(pm.variables.get(\"techAccount20\")));",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-085-deactivate",
+      "name": "EP-085-deactivate DELETE accounts/{{newAccount20}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/accounts/{{newAccount20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-082-inactive",
+      "name": "EP-082-inactive GET accounts/{{newAccount20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accounts/{{newAccount20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () {",
+              "    pm.expect(pm.response.code).to.eql(404);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Account not found: {{newAccount20}}\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

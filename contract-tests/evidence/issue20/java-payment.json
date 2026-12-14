@@ -1,0 +1,2230 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "87de8ab7cadad729adcc9d9e2257836d1564cd1b",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "ffb50cd4d46edb1c40c7eefcc018625a68f9c463856df5637f82179d6f4d485e",
+    "startedAt": "2026-12-14T07:49:41.649Z",
+    "finishedAt": "2026-12-14T07:49:47.359Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "b07831690750cedb31ca7b595780ecef981be1734db6af2f4c017ebf765934e1",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-14T07:49:39.267Z",
+    "assertions": 117,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "EP-141-invoiceAppointment",
+      "EP-141-foreign-invoiceAppointment",
+      "EP-141-invoiceMR",
+      "EP-141-foreign-invoiceMR",
+      "EP-141-invoicePR",
+      "EP-141-foreign-invoicePR",
+      "EP-140-own-unpaid",
+      "EP-142-no-amount",
+      "EP-142-wrong-state",
+      "EP-144-invalid-secret",
+      "EP-144-no-code",
+      "EP-145-invalid-secret",
+      "EP-145-no-code",
+      "EP-145-wrong-amount",
+      "EP-141-rollback",
+      "FIXTURE-20-prescription",
+      "EP-145-content-first",
+      "EP-145-same-id",
+      "EP-140-one-webhook-transaction",
+      "EP-143-cash",
+      "EP-143-repeat",
+      "FIXTURE-20-prepare-lab20",
+      "FIXTURE-20-prepare-service20",
+      "EP-142-exact-amount",
+      "EP-141-unpaid",
+      "EP-142-cash",
+      "FIXTURE-20-paid-lab20",
+      "FIXTURE-20-paid-service20",
+      "FIXTURE-20-progress",
+      "FIXTURE-20-start-webhook-visit",
+      "FIXTURE-20-create-webhook-record",
+      "FIXTURE-20-create-webhook-lab",
+      "EP-144-wrong-amount",
+      "EP-140-webhook-unpaid",
+      "EP-144-content-first",
+      "EP-144-same-id",
+      "EP-140-webhook-paid-once",
+      "FIXTURE-20-webhook-record-in-progress",
+      "FIXTURE-20-webhook-lab-paid"
+    ],
+    "node": "v23.6.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 65,
+    "accountADMIN": 77,
+    "roleDOCTOR": 66,
+    "accountDOCTOR": 78,
+    "rolePATIENT": 67,
+    "accountPATIENT": 79,
+    "roleRECEPTIONIST": 68,
+    "accountRECEPTIONIST": 80,
+    "roleTECHNICIAN": 69,
+    "accountTECHNICIAN": 81,
+    "rolePHARMACIST": 70,
+    "accountPHARMACIST": 82,
+    "roleACCOUNTANT": 71,
+    "accountACCOUNTANT": 83,
+    "accountVerify": 84,
+    "profileADMIN": 10,
+    "profileRECEPTIONIST": 10,
+    "profileTECHNICIAN": 11,
+    "profilePHARMACIST": 10,
+    "profileACCOUNTANT": 9,
+    "specialtyActive": 18,
+    "specialtyInactive": 19,
+    "doctor": 18,
+    "inactiveAccount": 85,
+    "doctorInactive": 19,
+    "patient": 67,
+    "patientWalkIn": 68,
+    "patientInactive": 69,
+    "insurance": 10,
+    "branch": 10,
+    "roomType": 10,
+    "room": 10,
+    "bed": 10,
+    "fee": 19,
+    "feeInactive": 20,
+    "schedule": 17,
+    "scheduleLastSlot": 18,
+    "appointmentonline": 57,
+    "appointmentwalkIn": 58,
+    "patientdraft": 70,
+    "appointmentdraft": 59,
+    "recorddraft": 41,
+    "patientinProgress": 71,
+    "appointmentinProgress": 60,
+    "recordinProgress": 42,
+    "patientcompleted": 72,
+    "appointmentcompleted": 61,
+    "recordcompleted": 43,
+    "patientlocked": 73,
+    "appointmentlocked": 62,
+    "recordlocked": 44,
+    "patientadmission": 74,
+    "appointmentadmission": 63,
+    "recordadmission": 45,
+    "lab": 10,
+    "service": 10,
+    "labRequest0": 25,
+    "serviceRequest0": 25,
+    "labRequest1": 26,
+    "serviceRequest1": 26,
+    "labRequest2": 27,
+    "serviceRequest2": 27,
+    "labResult": 9,
+    "serviceResult": 9,
+    "medicine": 18,
+    "lot0": 26,
+    "lot1": 27,
+    "lot2": 28,
+    "prescription0": 17,
+    "prescriptionDetail0": 22,
+    "prescription1": 18,
+    "prescriptionDetail1": 23,
+    "admission": 9,
+    "vitals": 9,
+    "invoiceAppointment": 113,
+    "transactioninvoiceAppointment": 89,
+    "invoiceMR": 114,
+    "transactioninvoiceMR": 90,
+    "invoicePR": 115,
+    "transactioninvoicePR": 91,
+    "reportAfterBoundary": 92,
+    "reportFailed": 93,
+    "invoiceOnline": 116,
+    "invoicePRUnpaid": 117,
+    "invoiceMRdraft": 118,
+    "invoiceMRinProgress": 119,
+    "invoiceMRlocked": 120,
+    "invoiceMRadmission": 121,
+    "transactionMRPartial": 94,
+    "invoiceAPTdraft": 122,
+    "transactionAPTdraft": 95,
+    "invoiceAPTinProgress": 123,
+    "transactionAPTinProgress": 96,
+    "invoiceAPTcompleted": 124,
+    "transactionAPTcompleted": 97,
+    "invoiceAPTlocked": 125,
+    "transactionAPTlocked": 98,
+    "invoiceAPTadmission": 126,
+    "transactionAPTadmission": 99
+  },
+  "cases": [
+    {
+      "id": "EP-141-invoiceAppointment",
+      "name": "EP-141-invoiceAppointment GET payment-records/113",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentCode": "APT-CT180002",
+          "appointmentId": {
+            "$number": "58e0"
+          },
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "medicalRecordId": null,
+          "paidAt": "2026-12-01T10:20:30.123456",
+          "paymentRecordId": {
+            "$number": "113e0"
+          },
+          "paymentStatus": "PAID",
+          "prescriptionId": null,
+          "receivedAmount": {
+            "$number": "15e4"
+          },
+          "requestCode": "APT-CT180002",
+          "totalPrice": {
+            "$number": "15e4"
+          },
+          "transactions": [
+            {
+              "accountNumber": null,
+              "confirmedByAccountId": null,
+              "confirmedByEmail": null,
+              "content": "Synthetic contract payment",
+              "description": null,
+              "gateway": "CASH",
+              "processStatus": "SUCCESS",
+              "receiptNumber": null,
+              "referenceCode": null,
+              "sepayTransactionId": null,
+              "transactionDate": "2026-11-30T23:59:59.999999",
+              "transactionId": {
+                "$number": "89e0"
+              },
+              "transferAmount": {
+                "$number": "15e4"
+              },
+              "transferType": "in"
+            }
+          ],
+          "updatedAt": null
+        },
+        "numbers": {
+          "/appointmentId": "58e0",
+          "/paymentRecordId": "113e0",
+          "/receivedAmount": "15e4",
+          "/totalPrice": "15e4",
+          "/transactions/0/transactionId": "89e0",
+          "/transactions/0/transferAmount": "15e4"
+        }
+      }
+    },
+    {
+      "id": "EP-141-foreign-invoiceAppointment",
+      "name": "EP-141-foreign-invoiceAppointment GET payment-records/113",
+      "method": "GET",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Patient is not allowed to access this payment record",
+        "rawTextBase64": "UGF0aWVudCBpcyBub3QgYWxsb3dlZCB0byBhY2Nlc3MgdGhpcyBwYXltZW50IHJlY29yZA=="
+      }
+    },
+    {
+      "id": "EP-141-invoiceMR",
+      "name": "EP-141-invoiceMR GET payment-records/114",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentCode": null,
+          "appointmentId": null,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "medicalRecordId": {
+            "$number": "43e0"
+          },
+          "paidAt": "2026-12-01T10:20:30.123456",
+          "paymentRecordId": {
+            "$number": "114e0"
+          },
+          "paymentStatus": "PAID",
+          "prescriptionId": null,
+          "receivedAmount": {
+            "$number": "5e4"
+          },
+          "requestCode": "MR-43",
+          "totalPrice": {
+            "$number": "5e4"
+          },
+          "transactions": [
+            {
+              "accountNumber": null,
+              "confirmedByAccountId": null,
+              "confirmedByEmail": null,
+              "content": "Synthetic contract payment",
+              "description": null,
+              "gateway": "SEPAY",
+              "processStatus": "SUCCESS",
+              "receiptNumber": null,
+              "referenceCode": null,
+              "sepayTransactionId": null,
+              "transactionDate": "2026-12-01T00:00:00",
+              "transactionId": {
+                "$number": "9e1"
+              },
+              "transferAmount": {
+                "$number": "5e4"
+              },
+              "transferType": "in"
+            }
+          ],
+          "updatedAt": null
+        },
+        "numbers": {
+          "/medicalRecordId": "43e0",
+          "/paymentRecordId": "114e0",
+          "/receivedAmount": "5e4",
+          "/totalPrice": "5e4",
+          "/transactions/0/transactionId": "9e1",
+          "/transactions/0/transferAmount": "5e4"
+        }
+      }
+    },
+    {
+      "id": "EP-141-foreign-invoiceMR",
+      "name": "EP-141-foreign-invoiceMR GET payment-records/114",
+      "method": "GET",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Patient is not allowed to access this payment record",
+        "rawTextBase64": "UGF0aWVudCBpcyBub3QgYWxsb3dlZCB0byBhY2Nlc3MgdGhpcyBwYXltZW50IHJlY29yZA=="
+      }
+    },
+    {
+      "id": "EP-141-invoicePR",
+      "name": "EP-141-invoicePR GET payment-records/115",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentCode": null,
+          "appointmentId": null,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "medicalRecordId": null,
+          "paidAt": "2026-12-01T10:20:30.123456",
+          "paymentRecordId": {
+            "$number": "115e0"
+          },
+          "paymentStatus": "PAID",
+          "prescriptionId": {
+            "$number": "17e0"
+          },
+          "receivedAmount": {
+            "$number": "2501e0"
+          },
+          "requestCode": "PR-17",
+          "totalPrice": {
+            "$number": "2501e0"
+          },
+          "transactions": [
+            {
+              "accountNumber": null,
+              "confirmedByAccountId": null,
+              "confirmedByEmail": null,
+              "content": "Synthetic outside date boundary",
+              "description": null,
+              "gateway": "SEPAY",
+              "processStatus": "SUCCESS",
+              "receiptNumber": null,
+              "referenceCode": null,
+              "sepayTransactionId": null,
+              "transactionDate": "2026-12-02T00:00:00",
+              "transactionId": {
+                "$number": "92e0"
+              },
+              "transferAmount": {
+                "$number": "1e0"
+              },
+              "transferType": "in"
+            },
+            {
+              "accountNumber": null,
+              "confirmedByAccountId": null,
+              "confirmedByEmail": null,
+              "content": "Synthetic contract payment",
+              "description": null,
+              "gateway": "SEPAY",
+              "processStatus": "SUCCESS",
+              "receiptNumber": null,
+              "referenceCode": null,
+              "sepayTransactionId": null,
+              "transactionDate": "2026-12-01T23:59:59.999999",
+              "transactionId": {
+                "$number": "91e0"
+              },
+              "transferAmount": {
+                "$number": "25e2"
+              },
+              "transferType": "in"
+            },
+            {
+              "accountNumber": null,
+              "confirmedByAccountId": null,
+              "confirmedByEmail": null,
+              "content": "Synthetic failed transaction",
+              "description": null,
+              "gateway": "SEPAY",
+              "processStatus": "FAILED",
+              "receiptNumber": null,
+              "referenceCode": null,
+              "sepayTransactionId": null,
+              "transactionDate": "2026-12-01T12:00:00",
+              "transactionId": {
+                "$number": "93e0"
+              },
+              "transferAmount": {
+                "$number": "1e2"
+              },
+              "transferType": "in"
+            }
+          ],
+          "updatedAt": null
+        },
+        "numbers": {
+          "/paymentRecordId": "115e0",
+          "/prescriptionId": "17e0",
+          "/receivedAmount": "2501e0",
+          "/totalPrice": "2501e0",
+          "/transactions/0/transactionId": "92e0",
+          "/transactions/0/transferAmount": "1e0",
+          "/transactions/1/transactionId": "91e0",
+          "/transactions/1/transferAmount": "25e2",
+          "/transactions/2/transactionId": "93e0",
+          "/transactions/2/transferAmount": "1e2"
+        }
+      }
+    },
+    {
+      "id": "EP-141-foreign-invoicePR",
+      "name": "EP-141-foreign-invoicePR GET payment-records/115",
+      "method": "GET",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Patient is not allowed to access this payment record",
+        "rawTextBase64": "UGF0aWVudCBpcyBub3QgYWxsb3dlZCB0byBhY2Nlc3MgdGhpcyBwYXltZW50IHJlY29yZA=="
+      }
+    },
+    {
+      "id": "EP-140-own-unpaid",
+      "name": "EP-140-own-unpaid GET payment-records?paymentStatus=UNPAID",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "appointmentCode": "APT-CT180001",
+            "appointmentId": {
+              "$number": "57e0"
+            },
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "medicalRecordId": null,
+            "paidAt": null,
+            "paymentRecordId": {
+              "$number": "116e0"
+            },
+            "paymentStatus": "UNPAID",
+            "prescriptionId": null,
+            "receivedAmount": {
+              "$number": "0e0"
+            },
+            "requestCode": "APT-CT180001",
+            "totalPrice": {
+              "$number": "15e4"
+            },
+            "transactions": [],
+            "updatedAt": null
+          }
+        ],
+        "numbers": {
+          "/0/appointmentId": "57e0",
+          "/0/paymentRecordId": "116e0",
+          "/0/receivedAmount": "0e0",
+          "/0/totalPrice": "15e4"
+        }
+      }
+    },
+    {
+      "id": "EP-142-no-amount",
+      "name": "EP-142-no-amount POST payment-records/medical-records/41/cash",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "receivedAmount": "Received amount is required"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-142-wrong-state",
+      "name": "EP-142-wrong-state POST payment-records/medical-records/43/cash",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Only draft medical records can be paid and moved to IN_PROGRESS",
+        "rawTextBase64": "T25seSBkcmFmdCBtZWRpY2FsIHJlY29yZHMgY2FuIGJlIHBhaWQgYW5kIG1vdmVkIHRvIElOX1BST0dSRVNT"
+      }
+    },
+    {
+      "id": "EP-144-invalid-secret",
+      "name": "EP-144-invalid-secret POST payment-records/medical-records/sepay/webhook",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid SePay webhook secret",
+        "rawTextBase64": "SW52YWxpZCBTZVBheSB3ZWJob29rIHNlY3JldA=="
+      }
+    },
+    {
+      "id": "EP-144-no-code",
+      "name": "EP-144-no-code POST payment-records/medical-records/sepay/webhook",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Medical Record code was not found in SePay webhook payload",
+        "rawTextBase64": "TWVkaWNhbCBSZWNvcmQgY29kZSB3YXMgbm90IGZvdW5kIGluIFNlUGF5IHdlYmhvb2sgcGF5bG9hZA=="
+      }
+    },
+    {
+      "id": "EP-145-invalid-secret",
+      "name": "EP-145-invalid-secret POST payment-records/prescriptions/sepay/webhook",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid SePay webhook secret",
+        "rawTextBase64": "SW52YWxpZCBTZVBheSB3ZWJob29rIHNlY3JldA=="
+      }
+    },
+    {
+      "id": "EP-145-no-code",
+      "name": "EP-145-no-code POST payment-records/prescriptions/sepay/webhook",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Prescription code was not found in SePay webhook payload",
+        "rawTextBase64": "UHJlc2NyaXB0aW9uIGNvZGUgd2FzIG5vdCBmb3VuZCBpbiBTZVBheSB3ZWJob29rIHBheWxvYWQ="
+      }
+    },
+    {
+      "id": "EP-145-wrong-amount",
+      "name": "EP-145-wrong-amount POST payment-records/prescriptions/sepay/webhook",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Transfer amount does not match expected prescription total price: 2501",
+        "rawTextBase64": "VHJhbnNmZXIgYW1vdW50IGRvZXMgbm90IG1hdGNoIGV4cGVjdGVkIHByZXNjcmlwdGlvbiB0b3RhbCBwcmljZTogMjUwMQ=="
+      }
+    },
+    {
+      "id": "EP-141-rollback",
+      "name": "EP-141-rollback GET payment-records/117",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentCode": null,
+          "appointmentId": null,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "medicalRecordId": null,
+          "paidAt": null,
+          "paymentRecordId": {
+            "$number": "117e0"
+          },
+          "paymentStatus": "UNPAID",
+          "prescriptionId": {
+            "$number": "18e0"
+          },
+          "receivedAmount": {
+            "$number": "0e0"
+          },
+          "requestCode": "PR-18",
+          "totalPrice": {
+            "$number": "2501e0"
+          },
+          "transactions": [],
+          "updatedAt": null
+        },
+        "numbers": {
+          "/paymentRecordId": "117e0",
+          "/prescriptionId": "18e0",
+          "/receivedAmount": "0e0",
+          "/totalPrice": "2501e0"
+        }
+      }
+    },
+    {
+      "id": "FIXTURE-20-prescription",
+      "name": "FIXTURE-20 prescription for SePay",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "createdAt": "2026-12-14T07:49:43.929429",
+          "details": [
+            {
+              "dosage": "1",
+              "duration": "2 days",
+              "frequency": "daily",
+              "instruction": null,
+              "medicineId": {
+                "$number": "18e0"
+              },
+              "medicineName": "Contract medicine",
+              "prescriptionDetailId": {
+                "$number": "24e0"
+              },
+              "quantity": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "medicalRecordId": {
+            "$number": "45e0"
+          },
+          "note": null,
+          "paymentStatus": null,
+          "prescriptionId": {
+            "$number": "19e0"
+          },
+          "totalPrice": null,
+          "updatedAt": null
+        },
+        "numbers": {
+          "/details/0/medicineId": "18e0",
+          "/details/0/prescriptionDetailId": "24e0",
+          "/details/0/quantity": "2e0",
+          "/medicalRecordId": "45e0",
+          "/prescriptionId": "19e0"
+        }
+      }
+    },
+    {
+      "id": "EP-145-content-first",
+      "name": "EP-145-content-first POST payment-records/prescriptions/sepay/webhook",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "prescriptionId": {
+            "$number": "19e0"
+          },
+          "requestCode": "PR-19",
+          "success": true
+        },
+        "numbers": {
+          "/prescriptionId": "19e0"
+        }
+      }
+    },
+    {
+      "id": "EP-145-same-id",
+      "name": "EP-145-same-id POST payment-records/prescriptions/sepay/webhook",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "prescriptionId": {
+            "$number": "19e0"
+          },
+          "requestCode": "PR-19",
+          "success": true
+        },
+        "numbers": {
+          "/prescriptionId": "19e0"
+        }
+      }
+    },
+    {
+      "id": "EP-140-one-webhook-transaction",
+      "name": "EP-140-one-webhook-transaction GET payment-records?paymentStatus=PAID",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "appointmentCode": null,
+            "appointmentId": null,
+            "createdAt": "2026-12-14T07:49:43.949282",
+            "medicalRecordId": null,
+            "paidAt": "2026-12-14T07:49:44.081086",
+            "paymentRecordId": {
+              "$number": "127e0"
+            },
+            "paymentStatus": "PAID",
+            "prescriptionId": {
+              "$number": "19e0"
+            },
+            "receivedAmount": {
+              "$number": "2501e0"
+            },
+            "requestCode": "PR-19",
+            "totalPrice": {
+              "$number": "2501e0"
+            },
+            "transactions": [
+              {
+                "accountNumber": "001800180018",
+                "confirmedByAccountId": null,
+                "confirmedByEmail": null,
+                "content": "Payment PR-19",
+                "description": "PR-17",
+                "gateway": "SEPAY",
+                "processStatus": "SUCCESS",
+                "receiptNumber": null,
+                "referenceCode": null,
+                "sepayTransactionId": "200021",
+                "transactionDate": "2026-12-14T07:49:44.081086",
+                "transactionId": {
+                  "$number": "1e2"
+                },
+                "transferAmount": {
+                  "$number": "2501e0"
+                },
+                "transferType": "in"
+              }
+            ],
+            "updatedAt": "2026-12-14T07:49:44.0937"
+          },
+          {
+            "appointmentCode": "APT-CT180002",
+            "appointmentId": {
+              "$number": "58e0"
+            },
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "medicalRecordId": null,
+            "paidAt": "2026-12-01T10:20:30.123456",
+            "paymentRecordId": {
+              "$number": "113e0"
+            },
+            "paymentStatus": "PAID",
+            "prescriptionId": null,
+            "receivedAmount": {
+              "$number": "15e4"
+            },
+            "requestCode": "APT-CT180002",
+            "totalPrice": {
+              "$number": "15e4"
+            },
+            "transactions": [
+              {
+                "accountNumber": null,
+                "confirmedByAccountId": null,
+                "confirmedByEmail": null,
+                "content": "Synthetic contract payment",
+                "description": null,
+                "gateway": "CASH",
+                "processStatus": "SUCCESS",
+                "receiptNumber": null,
+                "referenceCode": null,
+                "sepayTransactionId": null,
+                "transactionDate": "2026-11-30T23:59:59.999999",
+                "transactionId": {
+                  "$number": "89e0"
+                },
+                "transferAmount": {
+                  "$number": "15e4"
+                },
+                "transferType": "in"
+              }
+            ],
+            "updatedAt": null
+          },
+          {
+            "appointmentCode": null,
+            "appointmentId": null,
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "medicalRecordId": {
+              "$number": "43e0"
+            },
+            "paidAt": "2026-12-01T10:20:30.123456",
+            "paymentRecordId": {
+              "$number": "114e0"
+            },
+            "paymentStatus": "PAID",
+            "prescriptionId": null,
+            "receivedAmount": {
+              "$number": "5e4"
+            },
+            "requestCode": "MR-43",
+            "totalPrice": {
+              "$number": "5e4"
+            },
+            "transactions": [
+              {
+                "accountNumber": null,
+                "confirmedByAccountId": null,
+                "confirmedByEmail": null,
+                "content": "Synthetic contract payment",
+                "description": null,
+                "gateway": "SEPAY",
+                "processStatus": "SUCCESS",
+                "receiptNumber": null,
+                "referenceCode": null,
+                "sepayTransactionId": null,
+                "transactionDate": "2026-12-01T00:00:00",
+                "transactionId": {
+                  "$number": "9e1"
+                },
+                "transferAmount": {
+                  "$number": "5e4"
+                },
+                "transferType": "in"
+              }
+            ],
+            "updatedAt": null
+          },
+          {
+            "appointmentCode": null,
+            "appointmentId": null,
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "medicalRecordId": null,
+            "paidAt": "2026-12-01T10:20:30.123456",
+            "paymentRecordId": {
+              "$number": "115e0"
+            },
+            "paymentStatus": "PAID",
+            "prescriptionId": {
+              "$number": "17e0"
+            },
+            "receivedAmount": {
+              "$number": "2501e0"
+            },
+            "requestCode": "PR-17",
+            "totalPrice": {
+              "$number": "2501e0"
+            },
+            "transactions": [
+              {
+                "accountNumber": null,
+                "confirmedByAccountId": null,
+                "confirmedByEmail": null,
+                "content": "Synthetic outside date boundary",
+                "description": null,
+                "gateway": "SEPAY",
+                "processStatus": "SUCCESS",
+                "receiptNumber": null,
+                "referenceCode": null,
+                "sepayTransactionId": null,
+                "transactionDate": "2026-12-02T00:00:00",
+                "transactionId": {
+                  "$number": "92e0"
+                },
+                "transferAmount": {
+                  "$number": "1e0"
+                },
+                "transferType": "in"
+              },
+              {
+                "accountNumber": null,
+                "confirmedByAccountId": null,
+                "confirmedByEmail": null,
+                "content": "Synthetic contract payment",
+                "description": null,
+                "gateway": "SEPAY",
+                "processStatus": "SUCCESS",
+                "receiptNumber": null,
+                "referenceCode": null,
+                "sepayTransactionId": null,
+                "transactionDate": "2026-12-01T23:59:59.999999",
+                "transactionId": {
+                  "$number": "91e0"
+                },
+                "transferAmount": {
+                  "$number": "25e2"
+                },
+                "transferType": "in"
+              },
+              {
+                "accountNumber": null,
+                "confirmedByAccountId": null,
+                "confirmedByEmail": null,
+                "content": "Synthetic failed transaction",
+                "description": null,
+                "gateway": "SEPAY",
+                "processStatus": "FAILED",
+                "receiptNumber": null,
+                "referenceCode": null,
+                "sepayTransactionId": null,
+                "transactionDate": "2026-12-01T12:00:00",
+                "transactionId": {
+                  "$number": "93e0"
+                },
+                "transferAmount": {
+                  "$number": "1e2"
+                },
+                "transferType": "in"
+              }
+            ],
+            "updatedAt": null
+          },
+          {
+            "appointmentCode": "APT-CT180003",
+            "appointmentId": {
+              "$number": "59e0"
+            },
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "medicalRecordId": null,
+            "paidAt": "2026-12-01T10:20:30.123456",
+            "paymentRecordId": {
+              "$number": "122e0"
+            },
+            "paymentStatus": "PAID",
+            "prescriptionId": null,
+            "receivedAmount": {
+              "$number": "15e4"
+            },
+            "requestCode": "APT-CT180003",
+            "totalPrice": {
+              "$number": "15e4"
+            },
+            "transactions": [
+              {
+                "accountNumber": null,
+                "confirmedByAccountId": null,
+                "confirmedByEmail": null,
+                "content": "Synthetic appointment payment",
+                "description": null,
+                "gateway": "CASH",
+                "processStatus": "SUCCESS",
+                "receiptNumber": null,
+                "referenceCode": null,
+                "sepayTransactionId": null,
+                "transactionDate": "2026-11-29T13:00:00",
+                "transactionId": {
+                  "$number": "95e0"
+                },
+                "transferAmount": {
+                  "$number": "15e4"
+                },
+                "transferType": "in"
+              }
+            ],
+            "updatedAt": null
+          },
+          {
+            "appointmentCode": "APT-CT180004",
+            "appointmentId": {
+              "$number": "6e1"
+            },
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "medicalRecordId": null,
+            "paidAt": "2026-12-01T10:20:30.123456",
+            "paymentRecordId": {
+              "$number": "123e0"
+            },
+            "paymentStatus": "PAID",
+            "prescriptionId": null,
+            "receivedAmount": {
+              "$number": "15e4"
+            },
+            "requestCode": "APT-CT180004",
+            "totalPrice": {
+              "$number": "15e4"
+            },
+            "transactions": [
+              {
+                "accountNumber": null,
+                "confirmedByAccountId": null,
+                "confirmedByEmail": null,
+                "content": "Synthetic appointment payment",
+                "description": null,
+                "gateway": "CASH",
+                "processStatus": "SUCCESS",
+                "receiptNumber": null,
+                "referenceCode": null,
+                "sepayTransactionId": null,
+                "transactionDate": "2026-11-29T13:00:00",
+                "transactionId": {
+                  "$number": "96e0"
+                },
+                "transferAmount": {
+                  "$number": "15e4"
+                },
+                "transferType": "in"
+              }
+            ],
+            "updatedAt": null
+          },
+          {
+            "appointmentCode": "APT-CT180005",
+            "appointmentId": {
+              "$number": "61e0"
+            },
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "medicalRecordId": null,
+            "paidAt": "2026-12-01T10:20:30.123456",
+            "paymentRecordId": {
+              "$number": "124e0"
+            },
+            "paymentStatus": "PAID",
+            "prescriptionId": null,
+            "receivedAmount": {
+              "$number": "15e4"
+            },
+            "requestCode": "APT-CT180005",
+            "totalPrice": {
+              "$number": "15e4"
+            },
+            "transactions": [
+              {
+                "accountNumber": null,
+                "confirmedByAccountId": null,
+                "confirmedByEmail": null,
+                "content": "Synthetic appointment payment",
+                "description": null,
+                "gateway": "CASH",
+                "processStatus": "SUCCESS",
+                "receiptNumber": null,
+                "referenceCode": null,
+                "sepayTransactionId": null,
+                "transactionDate": "2026-11-29T13:00:00",
+                "transactionId": {
+                  "$number": "97e0"
+                },
+                "transferAmount": {
+                  "$number": "15e4"
+                },
+                "transferType": "in"
+              }
+            ],
+            "updatedAt": null
+          },
+          {
+            "appointmentCode": "APT-CT180006",
+            "appointmentId": {
+              "$number": "62e0"
+            },
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "medicalRecordId": null,
+            "paidAt": "2026-12-01T10:20:30.123456",
+            "paymentRecordId": {
+              "$number": "125e0"
+            },
+            "paymentStatus": "PAID",
+            "prescriptionId": null,
+            "receivedAmount": {
+              "$number": "15e4"
+            },
+            "requestCode": "APT-CT180006",
+            "totalPrice": {
+              "$number": "15e4"
+            },
+            "transactions": [
+              {
+                "accountNumber": null,
+                "confirmedByAccountId": null,
+                "confirmedByEmail": null,
+                "content": "Synthetic appointment payment",
+                "description": null,
+                "gateway": "CASH",
+                "processStatus": "SUCCESS",
+                "receiptNumber": null,
+                "referenceCode": null,
+                "sepayTransactionId": null,
+                "transactionDate": "2026-11-29T13:00:00",
+                "transactionId": {
+                  "$number": "98e0"
+                },
+                "transferAmount": {
+                  "$number": "15e4"
+                },
+                "transferType": "in"
+              }
+            ],
+            "updatedAt": null
+          },
+          {
+            "appointmentCode": "APT-CT180007",
+            "appointmentId": {
+              "$number": "63e0"
+            },
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "medicalRecordId": null,
+            "paidAt": "2026-12-01T10:20:30.123456",
+            "paymentRecordId": {
+              "$number": "126e0"
+            },
+            "paymentStatus": "PAID",
+            "prescriptionId": null,
+            "receivedAmount": {
+              "$number": "15e4"
+            },
+            "requestCode": "APT-CT180007",
+            "totalPrice": {
+              "$number": "15e4"
+            },
+            "transactions": [
+              {
+                "accountNumber": null,
+                "confirmedByAccountId": null,
+                "confirmedByEmail": null,
+                "content": "Synthetic appointment payment",
+                "description": null,
+                "gateway": "CASH",
+                "processStatus": "SUCCESS",
+                "receiptNumber": null,
+                "referenceCode": null,
+                "sepayTransactionId": null,
+                "transactionDate": "2026-11-29T13:00:00",
+                "transactionId": {
+                  "$number": "99e0"
+                },
+                "transferAmount": {
+                  "$number": "15e4"
+                },
+                "transferType": "in"
+              }
+            ],
+            "updatedAt": null
+          }
+        ],
+        "numbers": {
+          "/0/paymentRecordId": "127e0",
+          "/0/prescriptionId": "19e0",
+          "/0/receivedAmount": "2501e0",
+          "/0/totalPrice": "2501e0",
+          "/0/transactions/0/transactionId": "1e2",
+          "/0/transactions/0/transferAmount": "2501e0",
+          "/1/appointmentId": "58e0",
+          "/1/paymentRecordId": "113e0",
+          "/1/receivedAmount": "15e4",
+          "/1/totalPrice": "15e4",
+          "/1/transactions/0/transactionId": "89e0",
+          "/1/transactions/0/transferAmount": "15e4",
+          "/2/medicalRecordId": "43e0",
+          "/2/paymentRecordId": "114e0",
+          "/2/receivedAmount": "5e4",
+          "/2/totalPrice": "5e4",
+          "/2/transactions/0/transactionId": "9e1",
+          "/2/transactions/0/transferAmount": "5e4",
+          "/3/paymentRecordId": "115e0",
+          "/3/prescriptionId": "17e0",
+          "/3/receivedAmount": "2501e0",
+          "/3/totalPrice": "2501e0",
+          "/3/transactions/0/transactionId": "92e0",
+          "/3/transactions/0/transferAmount": "1e0",
+          "/3/transactions/1/transactionId": "91e0",
+          "/3/transactions/1/transferAmount": "25e2",
+          "/3/transactions/2/transactionId": "93e0",
+          "/3/transactions/2/transferAmount": "1e2",
+          "/4/appointmentId": "59e0",
+          "/4/paymentRecordId": "122e0",
+          "/4/receivedAmount": "15e4",
+          "/4/totalPrice": "15e4",
+          "/4/transactions/0/transactionId": "95e0",
+          "/4/transactions/0/transferAmount": "15e4",
+          "/5/appointmentId": "6e1",
+          "/5/paymentRecordId": "123e0",
+          "/5/receivedAmount": "15e4",
+          "/5/totalPrice": "15e4",
+          "/5/transactions/0/transactionId": "96e0",
+          "/5/transactions/0/transferAmount": "15e4",
+          "/6/appointmentId": "61e0",
+          "/6/paymentRecordId": "124e0",
+          "/6/receivedAmount": "15e4",
+          "/6/totalPrice": "15e4",
+          "/6/transactions/0/transactionId": "97e0",
+          "/6/transactions/0/transferAmount": "15e4",
+          "/7/appointmentId": "62e0",
+          "/7/paymentRecordId": "125e0",
+          "/7/receivedAmount": "15e4",
+          "/7/totalPrice": "15e4",
+          "/7/transactions/0/transactionId": "98e0",
+          "/7/transactions/0/transferAmount": "15e4",
+          "/8/appointmentId": "63e0",
+          "/8/paymentRecordId": "126e0",
+          "/8/receivedAmount": "15e4",
+          "/8/totalPrice": "15e4",
+          "/8/transactions/0/transactionId": "99e0",
+          "/8/transactions/0/transferAmount": "15e4"
+        }
+      }
+    },
+    {
+      "id": "EP-143-cash",
+      "name": "EP-143-cash POST payment-records/prescriptions/18/cash",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentCode": null,
+          "appointmentId": null,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "medicalRecordId": null,
+          "paidAt": "2026-12-14T07:49:44.4472003",
+          "paymentRecordId": {
+            "$number": "117e0"
+          },
+          "paymentStatus": "PAID",
+          "prescriptionId": {
+            "$number": "18e0"
+          },
+          "receivedAmount": {
+            "$number": "2501e0"
+          },
+          "requestCode": "PR-18",
+          "totalPrice": {
+            "$number": "2501e0"
+          },
+          "transactions": [
+            {
+              "accountNumber": null,
+              "confirmedByAccountId": {
+                "$number": "82e0"
+              },
+              "confirmedByEmail": "pharmacist@contract18.test",
+              "content": "Thanh toán tiền mặt đơn thuốc PR-18",
+              "description": "Thanh toán tiền mặt đơn thuốc PR-18",
+              "gateway": "CASH",
+              "processStatus": "SUCCESS",
+              "receiptNumber": null,
+              "referenceCode": null,
+              "sepayTransactionId": null,
+              "transactionDate": "2026-12-14T07:49:44.4472003",
+              "transactionId": {
+                "$number": "101e0"
+              },
+              "transferAmount": {
+                "$number": "2501e0"
+              },
+              "transferType": "cash"
+            }
+          ],
+          "updatedAt": "2026-12-14T07:49:44.454491"
+        },
+        "numbers": {
+          "/paymentRecordId": "117e0",
+          "/prescriptionId": "18e0",
+          "/receivedAmount": "2501e0",
+          "/totalPrice": "2501e0",
+          "/transactions/0/confirmedByAccountId": "82e0",
+          "/transactions/0/transactionId": "101e0",
+          "/transactions/0/transferAmount": "2501e0"
+        }
+      }
+    },
+    {
+      "id": "EP-143-repeat",
+      "name": "EP-143-repeat POST payment-records/prescriptions/18/cash",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentCode": null,
+          "appointmentId": null,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "medicalRecordId": null,
+          "paidAt": "2026-12-14T07:49:44.4472",
+          "paymentRecordId": {
+            "$number": "117e0"
+          },
+          "paymentStatus": "PAID",
+          "prescriptionId": {
+            "$number": "18e0"
+          },
+          "receivedAmount": {
+            "$number": "2501e0"
+          },
+          "requestCode": "PR-18",
+          "totalPrice": {
+            "$number": "2501e0"
+          },
+          "transactions": [
+            {
+              "accountNumber": null,
+              "confirmedByAccountId": {
+                "$number": "82e0"
+              },
+              "confirmedByEmail": "pharmacist@contract18.test",
+              "content": "Thanh toán tiền mặt đơn thuốc PR-18",
+              "description": "Thanh toán tiền mặt đơn thuốc PR-18",
+              "gateway": "CASH",
+              "processStatus": "SUCCESS",
+              "receiptNumber": null,
+              "referenceCode": null,
+              "sepayTransactionId": null,
+              "transactionDate": "2026-12-14T07:49:44.4472",
+              "transactionId": {
+                "$number": "101e0"
+              },
+              "transferAmount": {
+                "$number": "2501e0"
+              },
+              "transferType": "cash"
+            }
+          ],
+          "updatedAt": "2026-12-14T07:49:44.458182"
+        },
+        "numbers": {
+          "/paymentRecordId": "117e0",
+          "/prescriptionId": "18e0",
+          "/receivedAmount": "2501e0",
+          "/totalPrice": "2501e0",
+          "/transactions/0/confirmedByAccountId": "82e0",
+          "/transactions/0/transactionId": "101e0",
+          "/transactions/0/transferAmount": "2501e0"
+        }
+      }
+    },
+    {
+      "id": "FIXTURE-20-prepare-lab20",
+      "name": "FIXTURE-20-prepare-lab20 POST lab-test-requests",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "28e0"
+            },
+            "medRecordId": {
+              "$number": "41e0"
+            },
+            "requestCode": "LTR-DFDE50C1",
+            "status": "NOT_COLLECTED",
+            "paymentStatus": "UNPAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-12-14T07:49:44.7167192",
+            "updatedAt": null,
+            "paidAt": null,
+            "patientName": "Contract draft",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "1e1"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "28e0",
+          "/data/medRecordId": "41e0",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "1e1",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "FIXTURE-20-prepare-service20",
+      "name": "FIXTURE-20-prepare-service20 POST medical-service-requests",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "cancelledAt": null,
+            "confirmedAt": null,
+            "createdAt": "2026-12-14T07:49:44.9268932",
+            "currency": "VND",
+            "items": [
+              {
+                "medServiceId": {
+                  "$number": "1e1"
+                },
+                "medicalServiceName": "Contract service",
+                "snapshotPrice": {
+                  "$number": "2e4"
+                }
+              }
+            ],
+            "medRecordId": {
+              "$number": "41e0"
+            },
+            "medServiceRequestId": {
+              "$number": "28e0"
+            },
+            "note": null,
+            "paidAt": null,
+            "patientName": "Contract draft",
+            "paymentStatus": "UNPAID",
+            "requestCode": "05F41B8C-F",
+            "status": "NOT_COLLECTED",
+            "totalPrice": {
+              "$number": "2e4"
+            },
+            "updatedAt": "2026-12-14T07:49:44.9504757"
+          }
+        },
+        "numbers": {
+          "/data/items/0/medServiceId": "1e1",
+          "/data/items/0/snapshotPrice": "2e4",
+          "/data/medRecordId": "41e0",
+          "/data/medServiceRequestId": "28e0",
+          "/data/totalPrice": "2e4"
+        }
+      }
+    },
+    {
+      "id": "EP-142-exact-amount",
+      "name": "EP-142-exact-amount POST payment-records/medical-records/41/cash",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Received amount must match medical record total price",
+        "rawTextBase64": "UmVjZWl2ZWQgYW1vdW50IG11c3QgbWF0Y2ggbWVkaWNhbCByZWNvcmQgdG90YWwgcHJpY2U="
+      }
+    },
+    {
+      "id": "EP-141-unpaid",
+      "name": "EP-141-unpaid GET payment-records/118",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentCode": null,
+          "appointmentId": null,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "medicalRecordId": {
+            "$number": "41e0"
+          },
+          "paidAt": null,
+          "paymentRecordId": {
+            "$number": "118e0"
+          },
+          "paymentStatus": "UNPAID",
+          "prescriptionId": null,
+          "receivedAmount": {
+            "$number": "0e0"
+          },
+          "requestCode": "MR-41",
+          "totalPrice": {
+            "$number": "5e4"
+          },
+          "transactions": [],
+          "updatedAt": "2026-12-14T07:49:44.97182"
+        },
+        "numbers": {
+          "/medicalRecordId": "41e0",
+          "/paymentRecordId": "118e0",
+          "/receivedAmount": "0e0",
+          "/totalPrice": "5e4"
+        }
+      }
+    },
+    {
+      "id": "EP-142-cash",
+      "name": "EP-142-cash POST payment-records/medical-records/41/cash",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentCode": null,
+          "appointmentId": null,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "medicalRecordId": {
+            "$number": "41e0"
+          },
+          "paidAt": "2026-12-14T07:49:45.4101941",
+          "paymentRecordId": {
+            "$number": "118e0"
+          },
+          "paymentStatus": "PAID",
+          "prescriptionId": null,
+          "receivedAmount": {
+            "$number": "5e4"
+          },
+          "requestCode": "MR-41",
+          "totalPrice": {
+            "$number": "5e4"
+          },
+          "transactions": [
+            {
+              "accountNumber": null,
+              "confirmedByAccountId": {
+                "$number": "83e0"
+              },
+              "confirmedByEmail": "accountant@contract18.test",
+              "content": null,
+              "description": null,
+              "gateway": "CASH",
+              "processStatus": "SUCCESS",
+              "receiptNumber": "CT20-MR",
+              "referenceCode": null,
+              "sepayTransactionId": null,
+              "transactionDate": "2026-12-14T07:49:45.4101941",
+              "transactionId": {
+                "$number": "102e0"
+              },
+              "transferAmount": {
+                "$number": "5e4"
+              },
+              "transferType": "cash"
+            }
+          ],
+          "updatedAt": "2026-12-14T07:49:45.4376967"
+        },
+        "numbers": {
+          "/medicalRecordId": "41e0",
+          "/paymentRecordId": "118e0",
+          "/receivedAmount": "5e4",
+          "/totalPrice": "5e4",
+          "/transactions/0/confirmedByAccountId": "83e0",
+          "/transactions/0/transactionId": "102e0",
+          "/transactions/0/transferAmount": "5e4"
+        }
+      }
+    },
+    {
+      "id": "FIXTURE-20-paid-lab20",
+      "name": "FIXTURE-20-paid-lab20 GET lab-test-requests/28",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "28e0"
+            },
+            "medRecordId": {
+              "$number": "41e0"
+            },
+            "requestCode": "LTR-DFDE50C1",
+            "status": "NOT_COLLECTED",
+            "paymentStatus": "PAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-12-14T07:49:44.716719",
+            "updatedAt": "2026-12-14T07:49:45.443733",
+            "paidAt": "2026-12-14T07:49:45.428614",
+            "patientName": "Contract draft",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "1e1"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "28e0",
+          "/data/medRecordId": "41e0",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "1e1",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "FIXTURE-20-paid-service20",
+      "name": "FIXTURE-20-paid-service20 GET medical-service-requests/28",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "cancelledAt": null,
+            "confirmedAt": null,
+            "createdAt": "2026-12-14T07:49:44.926893",
+            "currency": "VND",
+            "items": [
+              {
+                "medServiceId": {
+                  "$number": "1e1"
+                },
+                "medicalServiceName": "Contract service",
+                "snapshotPrice": {
+                  "$number": "2e4"
+                }
+              }
+            ],
+            "medRecordId": {
+              "$number": "41e0"
+            },
+            "medServiceRequestId": {
+              "$number": "28e0"
+            },
+            "note": null,
+            "paidAt": "2026-12-14T07:49:45.436527",
+            "patientName": "Contract draft",
+            "paymentStatus": "PAID",
+            "requestCode": "05F41B8C-F",
+            "status": "NOT_COLLECTED",
+            "totalPrice": {
+              "$number": "2e4"
+            },
+            "updatedAt": "2026-12-14T07:49:45.444322"
+          }
+        },
+        "numbers": {
+          "/data/items/0/medServiceId": "1e1",
+          "/data/items/0/snapshotPrice": "2e4",
+          "/data/medRecordId": "41e0",
+          "/data/medServiceRequestId": "28e0",
+          "/data/totalPrice": "2e4"
+        }
+      }
+    },
+    {
+      "id": "FIXTURE-20-progress",
+      "name": "FIXTURE-20-progress GET medical-records/41",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "41e0"
+          },
+          "appointmentId": {
+            "$number": "59e0"
+          },
+          "patientId": {
+            "$number": "7e1"
+          },
+          "patientName": "Contract draft",
+          "doctorId": {
+            "$number": "18e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "17e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "Synthetic diagnosis",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": null,
+          "treatmentPlan": null,
+          "status": "IN_PROGRESS",
+          "totalPrice": {
+            "$number": "5e4"
+          },
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "updatedAt": "2026-12-14T07:49:45.443733",
+          "completedAt": null,
+          "lockedAt": null,
+          "version": {
+            "$number": "3e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "41e0",
+          "/appointmentId": "59e0",
+          "/patientId": "7e1",
+          "/doctorId": "18e0",
+          "/doctorScheduleId": "17e0",
+          "/totalPrice": "5e4",
+          "/version": "3e0"
+        }
+      }
+    },
+    {
+      "id": "FIXTURE-20-start-webhook-visit",
+      "name": "FIXTURE-20-start-webhook-visit start second visit",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "appointmentId": {
+            "$number": "58e0"
+          },
+          "patientId": {
+            "$number": "68e0"
+          },
+          "patientName": "Contract Walk In",
+          "doctorScheduleId": {
+            "$number": "17e0"
+          },
+          "doctorId": {
+            "$number": "18e0"
+          },
+          "doctorName": "Contract Doctor",
+          "feeId": {
+            "$number": "19e0"
+          },
+          "feeName": "Contract fee",
+          "feePrice": {
+            "$number": "15e4"
+          },
+          "scheduleDate": "2032-01-15",
+          "shift": "MORNING",
+          "appointmentCode": "APT-CT180002",
+          "queueNum": {
+            "$number": "2e0"
+          },
+          "status": "IN_PROGRESS",
+          "initialSymptoms": "Synthetic symptoms",
+          "visitReason": "Contract baseline",
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "updatedAt": null,
+          "paidAt": "2026-12-01T10:20:30.123456",
+          "paymentExpiresAt": "2032-01-15T23:59:59",
+          "expectedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "receivedPaymentAmount": {
+            "$number": "15e4"
+          },
+          "paymentStatus": "PAID",
+          "sepayTransactionId": null,
+          "paymentReferenceCode": null,
+          "paymentContent": null,
+          "checkedInAt": null,
+          "cancelledAt": null,
+          "roomCode": "CT18-ROOM",
+          "appointmentTime": "07:00 - 11:00"
+        },
+        "numbers": {
+          "/appointmentId": "58e0",
+          "/patientId": "68e0",
+          "/doctorScheduleId": "17e0",
+          "/doctorId": "18e0",
+          "/feeId": "19e0",
+          "/feePrice": "15e4",
+          "/queueNum": "2e0",
+          "/expectedPaymentAmount": "15e4",
+          "/receivedPaymentAmount": "15e4"
+        }
+      }
+    },
+    {
+      "id": "FIXTURE-20-create-webhook-record",
+      "name": "FIXTURE-20-create-webhook-record create separate draft record for webhook",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "46e0"
+          },
+          "appointmentId": {
+            "$number": "58e0"
+          },
+          "patientId": {
+            "$number": "68e0"
+          },
+          "patientName": "Contract Walk In",
+          "doctorId": {
+            "$number": "18e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "17e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "CT20 webhook fixture",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": null,
+          "treatmentPlan": null,
+          "status": "DRAFT",
+          "totalPrice": {
+            "$number": "0e0"
+          },
+          "createdAt": "2026-12-14T07:49:46.142331",
+          "updatedAt": null,
+          "completedAt": null,
+          "lockedAt": null,
+          "version": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "46e0",
+          "/appointmentId": "58e0",
+          "/patientId": "68e0",
+          "/doctorId": "18e0",
+          "/doctorScheduleId": "17e0",
+          "/totalPrice": "0e0",
+          "/version": "0e0"
+        }
+      }
+    },
+    {
+      "id": "FIXTURE-20-create-webhook-lab",
+      "name": "FIXTURE-20-create-webhook-lab add payable lab request",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "29e0"
+            },
+            "medRecordId": {
+              "$number": "46e0"
+            },
+            "requestCode": "LTR-2688FA02",
+            "status": "NOT_COLLECTED",
+            "paymentStatus": "UNPAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-12-14T07:49:46.3447862",
+            "updatedAt": null,
+            "paidAt": null,
+            "patientName": "Contract Walk In",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "1e1"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "29e0",
+          "/data/medRecordId": "46e0",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "1e1",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "EP-144-wrong-amount",
+      "name": "EP-144-wrong-amount reject different amount",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Transfer amount does not match expected medical record total price: 30000",
+        "rawTextBase64": "VHJhbnNmZXIgYW1vdW50IGRvZXMgbm90IG1hdGNoIGV4cGVjdGVkIG1lZGljYWwgcmVjb3JkIHRvdGFsIHByaWNlOiAzMDAwMA=="
+      }
+    },
+    {
+      "id": "EP-140-webhook-unpaid",
+      "name": "EP-140-webhook-unpaid invoice stays unpaid after rejection",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "appointmentCode": null,
+            "appointmentId": null,
+            "createdAt": "2026-12-14T07:49:46.15856",
+            "medicalRecordId": {
+              "$number": "46e0"
+            },
+            "paidAt": null,
+            "paymentRecordId": {
+              "$number": "128e0"
+            },
+            "paymentStatus": "UNPAID",
+            "prescriptionId": null,
+            "receivedAmount": {
+              "$number": "0e0"
+            },
+            "requestCode": "MR-46",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "transactions": [],
+            "updatedAt": "2026-12-14T07:49:46.362239"
+          }
+        ],
+        "numbers": {
+          "/0/medicalRecordId": "46e0",
+          "/0/paymentRecordId": "128e0",
+          "/0/receivedAmount": "0e0",
+          "/0/totalPrice": "3e4"
+        }
+      }
+    },
+    {
+      "id": "EP-144-content-first",
+      "name": "EP-144-content-first pay medical record with webhook content code",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "requestCode": "MR-46",
+          "success": true,
+          "medicalRecordId": {
+            "$number": "46e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "46e0"
+        }
+      }
+    },
+    {
+      "id": "EP-144-same-id",
+      "name": "EP-144-same-id replay the same webhook ID",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "requestCode": "MR-46",
+          "success": true,
+          "medicalRecordId": {
+            "$number": "46e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "46e0"
+        }
+      }
+    },
+    {
+      "id": "EP-140-webhook-paid-once",
+      "name": "EP-140-webhook-paid-once verify one settled transaction",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "appointmentCode": null,
+            "appointmentId": null,
+            "createdAt": "2026-12-14T07:49:46.15856",
+            "medicalRecordId": {
+              "$number": "46e0"
+            },
+            "paidAt": "2026-12-14T07:49:46.740003",
+            "paymentRecordId": {
+              "$number": "128e0"
+            },
+            "paymentStatus": "PAID",
+            "prescriptionId": null,
+            "receivedAmount": {
+              "$number": "3e4"
+            },
+            "requestCode": "MR-46",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "transactions": [
+              {
+                "accountNumber": "001800180018",
+                "confirmedByAccountId": null,
+                "confirmedByEmail": null,
+                "content": "Payment mr-46",
+                "description": "MR-43",
+                "gateway": "SEPAY",
+                "processStatus": "SUCCESS",
+                "receiptNumber": null,
+                "referenceCode": null,
+                "sepayTransactionId": "200024",
+                "transactionDate": "2026-12-14T07:49:46.740003",
+                "transactionId": {
+                  "$number": "103e0"
+                },
+                "transferAmount": {
+                  "$number": "3e4"
+                },
+                "transferType": "in"
+              }
+            ],
+            "updatedAt": "2026-12-14T07:49:46.74591"
+          }
+        ],
+        "numbers": {
+          "/0/medicalRecordId": "46e0",
+          "/0/paymentRecordId": "128e0",
+          "/0/receivedAmount": "3e4",
+          "/0/totalPrice": "3e4",
+          "/0/transactions/0/transactionId": "103e0",
+          "/0/transactions/0/transferAmount": "3e4"
+        }
+      }
+    },
+    {
+      "id": "FIXTURE-20-webhook-record-in-progress",
+      "name": "FIXTURE-20-webhook-record-in-progress read record after webhook",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "medicalRecordId": {
+            "$number": "46e0"
+          },
+          "appointmentId": {
+            "$number": "58e0"
+          },
+          "patientId": {
+            "$number": "68e0"
+          },
+          "patientName": "Contract Walk In",
+          "doctorId": {
+            "$number": "18e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyName": "Contract specialty",
+          "doctorScheduleId": {
+            "$number": "17e0"
+          },
+          "appointmentDate": "2032-01-15",
+          "initialDiagnosis": "CT20 webhook fixture",
+          "clinicalConclusion": null,
+          "conclusionType": null,
+          "clinicalNotes": null,
+          "treatmentPlan": null,
+          "status": "IN_PROGRESS",
+          "totalPrice": {
+            "$number": "3e4"
+          },
+          "createdAt": "2026-12-14T07:49:46.142331",
+          "updatedAt": "2026-12-14T07:49:46.745293",
+          "completedAt": null,
+          "lockedAt": null,
+          "version": {
+            "$number": "2e0"
+          }
+        },
+        "numbers": {
+          "/medicalRecordId": "46e0",
+          "/appointmentId": "58e0",
+          "/patientId": "68e0",
+          "/doctorId": "18e0",
+          "/doctorScheduleId": "17e0",
+          "/totalPrice": "3e4",
+          "/version": "2e0"
+        }
+      }
+    },
+    {
+      "id": "FIXTURE-20-webhook-lab-paid",
+      "name": "FIXTURE-20-webhook-lab-paid read lab after webhook",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "success": true,
+          "message": "Success",
+          "data": {
+            "labTestRequestId": {
+              "$number": "29e0"
+            },
+            "medRecordId": {
+              "$number": "46e0"
+            },
+            "requestCode": "LTR-2688FA02",
+            "status": "NOT_COLLECTED",
+            "paymentStatus": "PAID",
+            "totalPrice": {
+              "$number": "3e4"
+            },
+            "note": null,
+            "createdAt": "2026-12-14T07:49:46.344786",
+            "updatedAt": "2026-12-14T07:49:46.761273",
+            "paidAt": "2026-12-14T07:49:46.75583",
+            "patientName": "Contract Walk In",
+            "items": [
+              {
+                "labTestId": {
+                  "$number": "1e1"
+                },
+                "labTestName": "Contract lab",
+                "snapshotPrice": {
+                  "$number": "3e4"
+                }
+              }
+            ]
+          }
+        },
+        "numbers": {
+          "/data/labTestRequestId": "29e0",
+          "/data/medRecordId": "46e0",
+          "/data/totalPrice": "3e4",
+          "/data/items/0/labTestId": "1e1",
+          "/data/items/0/snapshotPrice": "3e4"
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}

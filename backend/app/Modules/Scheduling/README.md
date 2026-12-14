@@ -59,7 +59,8 @@ maxCapacity currentBookingCount lastQueueNumber note createdAt updatedAt
 ```
 
 Body không bọc ApiResponse. Field null vẫn có mặt. JavaDate trả ngày `yyyy-MM-dd`, datetime
-`yyyy-MM-ddTHH:mm:ss`, không timezone/microseconds. Giờ ca: MORNING `07:00`–`11:00`,
+`yyyy-MM-ddTHH:mm:ss` với phần giây lẻ nếu khác 0, không timezone. PHP/MySQL giữ
+tối đa 6 chữ số giây lẻ; số 0 cuối được bỏ như Jackson. Giờ ca: MORNING `07:00`–`11:00`,
 AFTERNOON `13:00`–`17:00`. Cột `version_number` không được thêm vào response.
 
 Validation DTO trả 400 JSON map field/message. JSON, enum hoặc kiểu body sai trả 400 text
@@ -82,7 +83,9 @@ Gửi multipart field tên `file`. PhpSpreadsheet đọc sheet đầu tiên, b�
 | D | Ca trực, được chuyển uppercase và trim |
 
 Dòng có cả tên bác sĩ và room code rỗng được bỏ qua. Lỗi nghiệp vụ giữ số dòng Excel trong message.
-File rỗng trả 400 `File tải lên trống`; thiếu multipart part trả 500 text
+Reader chỉ nhận Excel XLS/XLSX như WorkbookFactory, không nhận CSV/HTML thay cho
+workbook. Chuỗi ngày nhận cả shared string và inline string. File text giả XLSX
+trả 400 thay vì 201/0 dòng. File rỗng trả 400 `File tải lên trống`; thiếu multipart part trả 500 text
 `An unexpected error occurred: Required part 'file' is not present.` như handler Java.
 Response thành công có dạng `{"createdCount":0,"schedules":[]}` với file chỉ chứa tiêu đề.
 
@@ -117,7 +120,8 @@ Không dùng trigger, procedure hoặc function; giữ schema/model/enum dùng c
 Trong `backend/`, chạy `php artisan test --filter=DoctorScheduleTest` trên MySQL `healthcare_test`
 riêng. [DoctorScheduleTest](Tests/DoctorScheduleTest.php) kiểm tra route/quyền, DTO, validation,
 duplicate, stale version, import rollback và các QUIRK nêu trên. Test PHP không thay thế so sánh
-với Java server; collection Newman chưa có trong checkout này.
+với Java server. Collection và bằng chứng live của 15 API nằm tại
+[nghiệm thu #14](../../../../contract-tests/evidence/issue14/STATUS.md).
 
 Nguồn Java dưới `backend-java/src/main/java/com/healthcare/backend/`: DoctorScheduleController,
 DoctorScheduleService/DoctorScheduleServiceImpl, CreateDoctorScheduleRequest, UpdateDoctorScheduleRequest,
