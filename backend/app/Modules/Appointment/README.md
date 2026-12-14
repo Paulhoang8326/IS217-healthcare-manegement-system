@@ -127,13 +127,13 @@ Các QUIRK-NEW được giữ trong service/helper:
 - Raw JSON nội bộ chỉ escape dấu nháy và backslash; control characters vẫn được giữ nguyên.
 - Prefix Authorization chỉ bỏ `Apikey ` đúng chữ hoa/thường như mô tả trên.
 
-### Hai nhánh còn chờ Payment
+### Điều phối sang Payment
 
 Controller gọi `App\Modules\Payment\Services\PaymentRecordService` cho MR/PR qua hai method:
 `confirmMedicalRecordPaymentFromSepayWebhook` và `confirmPrescriptionPaymentFromSepayWebhook`.
-Service PHP của Người 3 chưa có trong checkout/main đã đối chiếu. Hai nhánh này chưa được kiểm chứng
-tích hợp; test dispatch chỉ dùng stub. Không fallback MR/PR sang appointment và không tự viết nghiệp vụ
-Payment ở module này. Cần ghép service và đối chiếu DTO/status thực tế khi dependency xuất hiện.
+Payment xử lý giao dịch, kiểm tra trùng và cập nhật hóa đơn. Mã MR/PR không chuyển sang xử lý APT.
+Collection Appointment kiểm tra hai nhánh qua HTTP với service thật và dữ liệu tổng hợp.
+Xem [kết quả và giới hạn đối soát](../../../../contract-tests/evidence/issue14/STATUS.md).
 
 ## Check-in, start, cancel và hết hạn
 

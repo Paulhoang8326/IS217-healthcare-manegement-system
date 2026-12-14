@@ -24,7 +24,12 @@ cp .env.example .env
 `DB_USERNAME=healthcare`, cùng `DB_PASSWORD` và `MYSQL_ROOT_PASSWORD` tự chọn.
 Đặt `CACHE_STORE=file`, `SESSION_DRIVER=file`, `QUEUE_CONNECTION=sync`, `MAIL_MAILER=log`.
 Các biến JWT, SePay, Google và mail chỉ điền bằng cấu hình của môi trường mình.
-Không đưa secret vào Git. `.env.example` chỉ liệt kê tên biến.
+Đặt `APP_MAINTENANCE_DRIVER=file`, `FILESYSTEM_DISK=local`, `BROADCAST_CONNECTION=null`
+và cho phép tiến trình PHP ghi vào `storage/`, `bootstrap/cache/`. Với queue `sync`, không cần worker riêng.
+Tạo `JWT_SECRET` ngẫu nhiên riêng cho máy local, khác `APP_KEY`. Đặt cả
+`JWT_ACCESS_TOKEN_EXPIRATION_MS` và `JWT_VERIFICATION_TOKEN_EXPIRATION_MS` theo mili giây
+(ví dụ `3600000` cho môi trường test). Để trống thời hạn sẽ làm bước phát token thất bại.
+Không đưa secret, file môi trường hoặc log chứa liên kết xác minh vào Git.
 
 ```sh
 php artisan key:generate
@@ -45,6 +50,12 @@ Schema, model, enum và seeder nghiệp vụ đã có. Sau khi MySQL sẵn sàng
 
 Kiểm tra server bằng `GET http://localhost:8000/up`. `GET /api/health` trả
 `{"status":"ok"}` khi có access token hợp lệ; thiếu token trả 401 như các API được bảo vệ khác.
+
+Sau khi seed, `DemoAccountSeeder` tạo tài khoản `<role>.demo@healthcare.test` cho
+`admin`, `doctor`, `patient`, `receptionist`, `technician`, `pharmacist` và `accountant`.
+Nhận mật khẩu demo qua kênh riêng của nhóm. Frontend local gọi `http://localhost:8000/api`,
+đăng nhập qua `POST /api/auth/login` và gửi `Authorization: Bearer <access-token>` cho API bảo vệ.
+`JavaCors` xử lý preflight trước JWT và trả lại origin. Chạy scheduler riêng theo mục bên dưới.
 
 ### Database test
 
@@ -115,7 +126,12 @@ node ../.github/scripts/check-contract-snapshots.mjs reports/contract-snapshots-
 `docker compose @compose down` dừng project test. Thêm `--volumes` khi cần tạo lại volume test
 của project này. Chạy đối chiếu trực tiếp với Java/Oracle và các collection theo module bằng
 quy trình riêng. Các collection #19 dùng fixture chuyên biệt, trong đó Scheduling, Appointment
-và Revenue có mốc ngày ràng buộc với capture. Phạm vi #20 vẫn theo dõi ở issue tương ứng.
+và Revenue có mốc ngày ràng buộc với capture. Với [#20](contract-tests/evidence/issue20/),
+sau khi dựng cả hai server theo runbook, chạy trong `contract-tests/` cho mỗi module
+(`rbac`, `facility`, `catalog`, `pharmacy`, `auth`, `account`, `staff`, `patient`, `payment`).
+Chạy `node scripts/fixtures.mjs seed <target>` ngay trước `node scripts/run.mjs <target> <module>`,
+lần lượt với `java` và `local`. Seed thay dữ liệu schema contract riêng. Runner kiểm tra nguồn JAR
+ngay cả với target `local`. Chạy `node scripts/test-report.mjs` trên cây sạch trước khi tạo lại collection theo ngày.
 [Runbook Java/Oracle](contract-tests/RUNBOOK.md) · [Bằng chứng snapshot](contract-tests/evidence/STATUS.md)
 
 ### Tranh chấp Appointment qua HTTP
@@ -172,9 +188,9 @@ Workflow Backend chạy runner 3 lượt trên hai server PHP độc lập sau b
 Các helper nằm trong `backend/app/Shared/`; code và test module nằm trong
 `backend/app/Modules/Scheduling/` và `backend/app/Modules/Appointment/`.
 
-Webhook Appointment còn hai nhánh MR/PR cần service
-`App\Modules\Payment\Services\PaymentRecordService` của Người 3. Service này chưa có;
-test điều hướng dùng stub không phải kết quả tích hợp Payment thực tế.
+Webhook Appointment chuyển mã MR/PR sang `App\Modules\Payment\Services\PaymentRecordService`.
+Xem [kết quả HTTP và DB readback](contract-tests/evidence/issue14/STATUS.md).
+Callback dùng fixture chỉ kiểm tra xử lý trong backend. Giao dịch SePay thật cần môi trường riêng.
 
 ### Scheduler reservation thanh toán
 
