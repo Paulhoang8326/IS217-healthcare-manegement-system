@@ -26,8 +26,16 @@ class PharmacistApiTest extends StaffTestCase
         $this->putJson('/api/pharmacists/'.$id, ['fullName' => 'New name', 'phone' => null] + $body, $admin)
             ->assertOk()->assertJsonPath('fullName', 'New name')->assertJsonPath('phone', '001');
         $this->deleteJson('/api/pharmacists/'.$id, [], $admin)->assertNoContent();
-        $this->getJson('/api/pharmacists?size=1&sort=fullName,desc&sort=pharmacistId,asc', $admin)->assertOk()
-            ->assertJsonPath('content.0.isActive', 0)->assertJsonPath('totalElements', 1);
+        $otherProfile = Pharmacist::create([
+            'account_id' => $other->account_id, 'full_name' => 'ZZZ Active', 'identity_num' => 'OTHER',
+            'license_num' => 'OTHER-LIC',
+        ]);
+        $list = '/api/pharmacists?size=1&sort=fullName,desc&sort=pharmacistId,asc';
+        $this->getJson($list, $admin)->assertOk()
+            ->assertJsonPath('content.0.pharmacistId', $otherProfile->pharmacist_id)
+            ->assertJsonPath('totalElements', 2)->assertJsonPath('totalPages', 2);
+        $this->getJson($list.'&page=1', $admin)->assertOk()
+            ->assertJsonPath('content.0.pharmacistId', $id)->assertJsonPath('content.0.isActive', 0);
         $this->getJson('/api/pharmacists/me', $self)->assertOk()->assertJsonPath('isActive', 0);
     }
 

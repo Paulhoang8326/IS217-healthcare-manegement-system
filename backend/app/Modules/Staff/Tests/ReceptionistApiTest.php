@@ -26,8 +26,15 @@ class ReceptionistApiTest extends StaffTestCase
         $this->putJson('/api/receptionists/'.$id, ['fullName' => 'New name', 'phone' => null] + $body, $admin)
             ->assertOk()->assertJsonPath('fullName', 'New name')->assertJsonPath('phone', '001');
         $this->deleteJson('/api/receptionists/'.$id, [], $admin)->assertNoContent();
-        $this->getJson('/api/receptionists?size=1&sort=fullName,desc&sort=receptionistId,asc', $admin)->assertOk()
-            ->assertJsonPath('content.0.isActive', 0)->assertJsonPath('totalElements', 1);
+        $otherProfile = Receptionist::create([
+            'account_id' => $other->account_id, 'full_name' => 'ZZZ Active', 'identity_num' => 'OTHER',
+        ]);
+        $list = '/api/receptionists?size=1&sort=fullName,desc&sort=receptionistId,asc';
+        $this->getJson($list, $admin)->assertOk()
+            ->assertJsonPath('content.0.receptionistId', $otherProfile->receptionist_id)
+            ->assertJsonPath('totalElements', 2)->assertJsonPath('totalPages', 2);
+        $this->getJson($list.'&page=1', $admin)->assertOk()
+            ->assertJsonPath('content.0.receptionistId', $id)->assertJsonPath('content.0.isActive', 0);
         $this->getJson('/api/receptionists/me', $self)->assertOk()->assertJsonPath('isActive', 0);
     }
 
