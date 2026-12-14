@@ -19,8 +19,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias(['auth.jwt' => JwtFilter::class, 'role' => RoleMiddleware::class]);
         $middleware->replace(HandleCors::class, JavaCors::class);
+        $middleware->alias(['auth.jwt' => JwtFilter::class, 'role' => RoleMiddleware::class]);
         $middleware->append(JwtFilter::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

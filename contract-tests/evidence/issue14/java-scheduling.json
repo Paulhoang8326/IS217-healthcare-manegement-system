@@ -1,0 +1,4002 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "c15a6accef29e5bbb31b152427fc4968e5a0c0ec",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "e3347e7d71cca92e8b2530cb4d5f437c587e7c4f1813a079d1cfdbe960143c8f",
+    "collectionHash": "666fe52a1ef1aa15c9289332ea41dcfbf3fda4d18a153a65a77aec87a21ab70b",
+    "startedAt": "2026-12-11T15:52:27.455Z",
+    "finishedAt": "2026-12-11T15:52:44.704Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-11T15:52:26.437Z",
+    "assertions": 354,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "SA19-146-role-ADMIN",
+      "SA19-146-role-DOCTOR",
+      "SA19-146-role-PATIENT",
+      "SA19-146-role-RECEPTIONIST",
+      "SA19-146-role-TECHNICIAN",
+      "SA19-146-role-PHARMACIST",
+      "SA19-146-role-ACCOUNTANT",
+      "SA19-146-anonymous",
+      "SA19-147-role-ADMIN",
+      "SA19-147-role-DOCTOR",
+      "SA19-147-role-PATIENT",
+      "SA19-147-role-RECEPTIONIST",
+      "SA19-147-role-TECHNICIAN",
+      "SA19-147-role-PHARMACIST",
+      "SA19-147-role-ACCOUNTANT",
+      "SA19-147-anonymous",
+      "SA19-148-role-ADMIN",
+      "SA19-148-role-DOCTOR",
+      "SA19-148-role-PATIENT",
+      "SA19-148-role-RECEPTIONIST",
+      "SA19-148-role-TECHNICIAN",
+      "SA19-148-role-PHARMACIST",
+      "SA19-148-role-ACCOUNTANT",
+      "SA19-148-anonymous",
+      "SA19-149-role-ADMIN",
+      "SA19-149-role-DOCTOR",
+      "SA19-149-role-PATIENT",
+      "SA19-149-role-RECEPTIONIST",
+      "SA19-149-role-TECHNICIAN",
+      "SA19-149-role-PHARMACIST",
+      "SA19-149-role-ACCOUNTANT",
+      "SA19-149-anonymous",
+      "SA19-150-role-ADMIN",
+      "SA19-150-role-DOCTOR",
+      "SA19-150-role-PATIENT",
+      "SA19-150-role-RECEPTIONIST",
+      "SA19-150-role-TECHNICIAN",
+      "SA19-150-role-PHARMACIST",
+      "SA19-150-role-ACCOUNTANT",
+      "SA19-150-anonymous",
+      "SA19-151-role-ADMIN",
+      "SA19-151-role-DOCTOR",
+      "SA19-151-role-PATIENT",
+      "SA19-151-role-RECEPTIONIST",
+      "SA19-151-role-TECHNICIAN",
+      "SA19-151-role-PHARMACIST",
+      "SA19-151-role-ACCOUNTANT",
+      "SA19-151-anonymous",
+      "SA19-146-required",
+      "SA19-146-malformed",
+      "SA19-146-wrong-type",
+      "SA19-146-invalid-date",
+      "SA19-146-unknown-shift",
+      "SA19-146-zero",
+      "SA19-146-capacity-max",
+      "SA19-146-note-long",
+      "SA19-146-past",
+      "SA19-146-doctor-conflict",
+      "SA19-146-room-conflict",
+      "SA19-146-missing-room",
+      "SA19-150-required",
+      "SA19-150-malformed",
+      "SA19-150-wrong-type",
+      "SA19-150-invalid-date",
+      "SA19-150-unknown-shift",
+      "SA19-150-zero",
+      "SA19-150-capacity-max",
+      "SA19-150-note-long",
+      "SA19-150-past",
+      "SA19-150-doctor-conflict",
+      "SA19-150-room-conflict",
+      "SA19-150-missing-room",
+      "SA19-150-below-booked",
+      "SA19-149-detail",
+      "SA19-148-filter-order",
+      "SA19-148-filter-doctor",
+      "SA19-148-filter-room",
+      "SA19-148-filter-range",
+      "SA19-148-filter-combined",
+      "SA19-148-filter-contradictory",
+      "SA19-148-filter-empty",
+      "SA19-148-parameter-parse",
+      "SA19-149-parameter-parse",
+      "SA19-151-delete-existing",
+      "SA19-149-after-delete",
+      "SA19-146-create",
+      "SA19-150-update",
+      "SA19-149-updated-read",
+      "SA19-146-today-inclusive",
+      "SA19-146-inactive-doctor-reactivates",
+      "SA19-146-account-id-fallback",
+      "SA19-150-update-account-id-fallback",
+      "SA19-147-import-empty",
+      "SA19-147-import-header-only",
+      "SA19-147-import-blank-rows",
+      "SA19-147-import-doctor",
+      "SA19-147-import-room",
+      "SA19-147-import-date",
+      "SA19-147-import-shift",
+      "SA19-147-import-duplicate-doctor",
+      "SA19-147-import-duplicate-room",
+      "SA19-147-import-iso-capacity-zero",
+      "SA19-147-import-dmy-capacity-zero",
+      "SA19-147-import-excel-date-capacity-zero",
+      "SA19-147-import-smart-date-capacity-zero",
+      "SA19-147-import-duplicate-name-capacity-zero",
+      "SA19-147-import-rollback",
+      "SA19-147-import-corrupt"
+    ],
+    "node": "v24.15.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 458,
+    "accountADMIN": 718,
+    "roleDOCTOR": 459,
+    "accountDOCTOR": 719,
+    "rolePATIENT": 460,
+    "accountPATIENT": 720,
+    "roleRECEPTIONIST": 461,
+    "accountRECEPTIONIST": 721,
+    "roleTECHNICIAN": 462,
+    "accountTECHNICIAN": 722,
+    "rolePHARMACIST": 463,
+    "accountPHARMACIST": 723,
+    "roleACCOUNTANT": 464,
+    "accountACCOUNTANT": 724,
+    "accountVerify": 725,
+    "profileADMIN": 157,
+    "profileRECEPTIONIST": 157,
+    "profileTECHNICIAN": 157,
+    "profilePHARMACIST": 157,
+    "profileACCOUNTANT": 157,
+    "specialtyActive": 193,
+    "specialtyInactive": 194,
+    "doctor": 283,
+    "inactiveAccount": 726,
+    "doctorInactive": 284,
+    "patient": 1064,
+    "patientWalkIn": 1065,
+    "patientInactive": 1066,
+    "insurance": 157,
+    "branch": 157,
+    "roomType": 157,
+    "room": 170,
+    "bed": 317,
+    "fee": 219,
+    "feeInactive": 220,
+    "schedule": 411,
+    "scheduleLastSlot": 412,
+    "appointmentonline": 2552,
+    "appointmentwalkIn": 2553,
+    "patientdraft": 1067,
+    "appointmentdraft": 2554,
+    "recorddraft": 1943,
+    "patientinProgress": 1068,
+    "appointmentinProgress": 2555,
+    "recordinProgress": 1944,
+    "patientcompleted": 1069,
+    "appointmentcompleted": 2556,
+    "recordcompleted": 1945,
+    "patientlocked": 1070,
+    "appointmentlocked": 2557,
+    "recordlocked": 1946,
+    "patientadmission": 1071,
+    "appointmentadmission": 2558,
+    "recordadmission": 1947,
+    "lab": 181,
+    "service": 175,
+    "labRequest0": 790,
+    "serviceRequest0": 604,
+    "labRequest1": 791,
+    "serviceRequest1": 605,
+    "labRequest2": 792,
+    "serviceRequest2": 606,
+    "labResult": 305,
+    "serviceResult": 267,
+    "medicine": 176,
+    "lot0": 282,
+    "lot1": 283,
+    "lot2": 284,
+    "prescription0": 211,
+    "prescriptionDetail0": 211,
+    "prescription1": 212,
+    "prescriptionDetail1": 212,
+    "admission": 331,
+    "vitals": 216,
+    "invoiceAppointment": 2631,
+    "transactioninvoiceAppointment": 841,
+    "invoiceMR": 2632,
+    "transactioninvoiceMR": 842,
+    "invoicePR": 2633,
+    "transactioninvoicePR": 843,
+    "reportAfterBoundary": 844,
+    "reportFailed": 845,
+    "invoiceOnline": 2634,
+    "invoicePRUnpaid": 2635,
+    "invoiceMRdraft": 2636,
+    "invoiceMRinProgress": 2637,
+    "invoiceMRlocked": 2638,
+    "invoiceMRadmission": 2639,
+    "transactionMRPartial": 846,
+    "invoiceAPTdraft": 2640,
+    "transactionAPTdraft": 847,
+    "invoiceAPTinProgress": 2641,
+    "transactionAPTinProgress": 848,
+    "invoiceAPTcompleted": 2642,
+    "transactionAPTcompleted": 849,
+    "invoiceAPTlocked": 2643,
+    "transactionAPTlocked": 850,
+    "invoiceAPTadmission": 2644,
+    "transactionAPTadmission": 851,
+    "s19AccountSecond": 727,
+    "s19AccountDuplicate": 728,
+    "s19AccountThird": 729,
+    "s19Doctor2": 285,
+    "s19DoctorDuplicate": 286,
+    "s19DoctorThird": 287,
+    "s19AccountFallback": 730,
+    "s19DoctorFallback": 288,
+    "s19Room2": 171,
+    "s19Fee": 221,
+    "s19Schedule": 413,
+    "s19SortAfternoon": 414,
+    "s19SortDoctor": 415,
+    "s19Full": 416,
+    "s19Past": 417,
+    "s19Patient_free": 1072,
+    "s19Patient_walk": 1073,
+    "s19Patient_online": 1074,
+    "s19Patient_cancel": 1075,
+    "s19Patient_foreignFee": 1076,
+    "s19Patient_full": 1077,
+    "s19Patient_past": 1078,
+    "s19Patient_noInvoice": 1079,
+    "s19Patient_manual": 1080,
+    "s19Patient_manualExpired": 1081,
+    "s19Patient_webExpired": 1082,
+    "s19Patient_webApt": 1083,
+    "s19Patient_webDk": 1084,
+    "s19Patient_webDescription": 1085,
+    "s19Patient_webCode": 1086,
+    "s19Patient_webRawHeader": 1087,
+    "s19Patient_webBlankHeader": 1088,
+    "s19Patient_webNullId": 1089,
+    "s19Patient_confirmed": 1090,
+    "s19Patient_checked": 1091,
+    "s19Patient_progress": 1092,
+    "s19Patient_completed": 1093,
+    "s19Patient_cancelled": 1094,
+    "s19Patient_paymentExpired": 1095,
+    "s19Apt_manual": 2559,
+    "s19Invoice_manual": 2645,
+    "s19Apt_manualExpired": 2560,
+    "s19Invoice_manualExpired": 2646,
+    "s19Apt_webExpired": 2561,
+    "s19Invoice_webExpired": 2647,
+    "s19Apt_webApt": 2562,
+    "s19Invoice_webApt": 2648,
+    "s19Apt_webDk": 2563,
+    "s19Invoice_webDk": 2649,
+    "s19Apt_webDescription": 2564,
+    "s19Invoice_webDescription": 2650,
+    "s19Apt_webCode": 2565,
+    "s19Invoice_webCode": 2651,
+    "s19Apt_webRawHeader": 2566,
+    "s19Invoice_webRawHeader": 2652,
+    "s19Apt_webBlankHeader": 2567,
+    "s19Invoice_webBlankHeader": 2653,
+    "s19Apt_webNullId": 2568,
+    "s19Invoice_webNullId": 2654,
+    "s19Apt_confirmed": 2569,
+    "s19Invoice_confirmed": 2655,
+    "s19Apt_checked": 2570,
+    "s19Invoice_checked": 2656,
+    "s19Apt_progress": 2571,
+    "s19Invoice_progress": 2657,
+    "s19Apt_completed": 2572,
+    "s19Invoice_completed": 2658,
+    "s19Apt_cancelled": 2573,
+    "s19Invoice_cancelled": 2659,
+    "s19Apt_paymentExpired": 2574,
+    "s19Invoice_paymentExpired": 2660,
+    "s19Apt_noInvoice": 2575,
+    "s19Apt_past": 2576,
+    "s19Invoice_past": 2661,
+    "s19Record": 1948,
+    "s19LabRequest": 793,
+    "s19InvoiceMR": 2662
+  },
+  "cases": [
+    {
+      "id": "SA19-146-role-ADMIN",
+      "name": "SA19-146-role-ADMIN role-ADMIN",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "[SCHED] Không tìm thấy bác sĩ với id: 2140000002",
+        "rawTextBase64": "W1NDSEVEXSBLaMO0bmcgdMOsbSB0aOG6pXkgYsOhYyBzxKkgduG7m2kgaWQ6IDIxNDAwMDAwMDI="
+      }
+    },
+    {
+      "id": "SA19-146-role-DOCTOR",
+      "name": "SA19-146-role-DOCTOR role-DOCTOR",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-146-role-PATIENT",
+      "name": "SA19-146-role-PATIENT role-PATIENT",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-146-role-RECEPTIONIST",
+      "name": "SA19-146-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "[SCHED] Không tìm thấy bác sĩ với id: 2140000002",
+        "rawTextBase64": "W1NDSEVEXSBLaMO0bmcgdMOsbSB0aOG6pXkgYsOhYyBzxKkgduG7m2kgaWQ6IDIxNDAwMDAwMDI="
+      }
+    },
+    {
+      "id": "SA19-146-role-TECHNICIAN",
+      "name": "SA19-146-role-TECHNICIAN role-TECHNICIAN",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-146-role-PHARMACIST",
+      "name": "SA19-146-role-PHARMACIST role-PHARMACIST",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-146-role-ACCOUNTANT",
+      "name": "SA19-146-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-146-anonymous",
+      "name": "SA19-146-anonymous anonymous",
+      "method": "POST",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SA19-147-role-ADMIN",
+      "name": "SA19-147-role-ADMIN role-ADMIN",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy bác sĩ đang hoạt động với tên: Missing Doctor ở dòng 2",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGLDoWMgc8SpIMSRYW5nIGhv4bqhdCDEkeG7mW5nIHbhu5tpIHTDqm46IE1pc3NpbmcgRG9jdG9yIOG7nyBkw7JuZyAy"
+      }
+    },
+    {
+      "id": "SA19-147-role-DOCTOR",
+      "name": "SA19-147-role-DOCTOR role-DOCTOR",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-147-role-PATIENT",
+      "name": "SA19-147-role-PATIENT role-PATIENT",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-147-role-RECEPTIONIST",
+      "name": "SA19-147-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy bác sĩ đang hoạt động với tên: Missing Doctor ở dòng 2",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGLDoWMgc8SpIMSRYW5nIGhv4bqhdCDEkeG7mW5nIHbhu5tpIHTDqm46IE1pc3NpbmcgRG9jdG9yIOG7nyBkw7JuZyAy"
+      }
+    },
+    {
+      "id": "SA19-147-role-TECHNICIAN",
+      "name": "SA19-147-role-TECHNICIAN role-TECHNICIAN",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-147-role-PHARMACIST",
+      "name": "SA19-147-role-PHARMACIST role-PHARMACIST",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-147-role-ACCOUNTANT",
+      "name": "SA19-147-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "POST",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-147-anonymous",
+      "name": "SA19-147-anonymous anonymous",
+      "method": "POST",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SA19-148-role-ADMIN",
+      "name": "SA19-148-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "doctorScheduleId": {
+              "$number": "417e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2020-01-01",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "1e0"
+            },
+            "lastQueueNumber": {
+              "$number": "1e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "411e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-01-15",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "7e0"
+            },
+            "lastQueueNumber": {
+              "$number": "7e0"
+            },
+            "note": "contract18-v2",
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "412e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-01-15",
+            "shift": "AFTERNOON",
+            "shiftStartTime": "13:00",
+            "shiftEndTime": "17:00",
+            "maxCapacity": {
+              "$number": "1e0"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract18-v2",
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "413e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "5e1"
+            },
+            "currentBookingCount": {
+              "$number": "17e0"
+            },
+            "lastQueueNumber": {
+              "$number": "17e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "415e0"
+            },
+            "doctorId": {
+              "$number": "285e0"
+            },
+            "doctorName": "Contract Second Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "171e0"
+            },
+            "roomCode": "CT19-ROOM2",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "414e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "AFTERNOON",
+            "shiftStartTime": "13:00",
+            "shiftEndTime": "17:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "416e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-21",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "1e0"
+            },
+            "currentBookingCount": {
+              "$number": "1e0"
+            },
+            "lastQueueNumber": {
+              "$number": "1e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          }
+        ],
+        "numbers": {
+          "/0/doctorScheduleId": "417e0",
+          "/0/doctorId": "283e0",
+          "/0/specialtyId": "193e0",
+          "/0/roomId": "17e1",
+          "/0/branchId": "157e0",
+          "/0/maxCapacity": "2e1",
+          "/0/currentBookingCount": "1e0",
+          "/0/lastQueueNumber": "1e0",
+          "/1/doctorScheduleId": "411e0",
+          "/1/doctorId": "283e0",
+          "/1/specialtyId": "193e0",
+          "/1/roomId": "17e1",
+          "/1/branchId": "157e0",
+          "/1/maxCapacity": "2e1",
+          "/1/currentBookingCount": "7e0",
+          "/1/lastQueueNumber": "7e0",
+          "/2/doctorScheduleId": "412e0",
+          "/2/doctorId": "283e0",
+          "/2/specialtyId": "193e0",
+          "/2/roomId": "17e1",
+          "/2/branchId": "157e0",
+          "/2/maxCapacity": "1e0",
+          "/2/currentBookingCount": "0e0",
+          "/2/lastQueueNumber": "0e0",
+          "/3/doctorScheduleId": "413e0",
+          "/3/doctorId": "283e0",
+          "/3/specialtyId": "193e0",
+          "/3/roomId": "17e1",
+          "/3/branchId": "157e0",
+          "/3/maxCapacity": "5e1",
+          "/3/currentBookingCount": "17e0",
+          "/3/lastQueueNumber": "17e0",
+          "/4/doctorScheduleId": "415e0",
+          "/4/doctorId": "285e0",
+          "/4/specialtyId": "193e0",
+          "/4/roomId": "171e0",
+          "/4/branchId": "157e0",
+          "/4/maxCapacity": "2e1",
+          "/4/currentBookingCount": "0e0",
+          "/4/lastQueueNumber": "0e0",
+          "/5/doctorScheduleId": "414e0",
+          "/5/doctorId": "283e0",
+          "/5/specialtyId": "193e0",
+          "/5/roomId": "17e1",
+          "/5/branchId": "157e0",
+          "/5/maxCapacity": "2e1",
+          "/5/currentBookingCount": "0e0",
+          "/5/lastQueueNumber": "0e0",
+          "/6/doctorScheduleId": "416e0",
+          "/6/doctorId": "283e0",
+          "/6/specialtyId": "193e0",
+          "/6/roomId": "17e1",
+          "/6/branchId": "157e0",
+          "/6/maxCapacity": "1e0",
+          "/6/currentBookingCount": "1e0",
+          "/6/lastQueueNumber": "1e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-148-role-DOCTOR",
+      "name": "SA19-148-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "doctorScheduleId": {
+              "$number": "417e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2020-01-01",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "1e0"
+            },
+            "lastQueueNumber": {
+              "$number": "1e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "411e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-01-15",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "7e0"
+            },
+            "lastQueueNumber": {
+              "$number": "7e0"
+            },
+            "note": "contract18-v2",
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "412e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-01-15",
+            "shift": "AFTERNOON",
+            "shiftStartTime": "13:00",
+            "shiftEndTime": "17:00",
+            "maxCapacity": {
+              "$number": "1e0"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract18-v2",
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "413e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "5e1"
+            },
+            "currentBookingCount": {
+              "$number": "17e0"
+            },
+            "lastQueueNumber": {
+              "$number": "17e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "415e0"
+            },
+            "doctorId": {
+              "$number": "285e0"
+            },
+            "doctorName": "Contract Second Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "171e0"
+            },
+            "roomCode": "CT19-ROOM2",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "414e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "AFTERNOON",
+            "shiftStartTime": "13:00",
+            "shiftEndTime": "17:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "416e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-21",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "1e0"
+            },
+            "currentBookingCount": {
+              "$number": "1e0"
+            },
+            "lastQueueNumber": {
+              "$number": "1e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          }
+        ],
+        "numbers": {
+          "/0/doctorScheduleId": "417e0",
+          "/0/doctorId": "283e0",
+          "/0/specialtyId": "193e0",
+          "/0/roomId": "17e1",
+          "/0/branchId": "157e0",
+          "/0/maxCapacity": "2e1",
+          "/0/currentBookingCount": "1e0",
+          "/0/lastQueueNumber": "1e0",
+          "/1/doctorScheduleId": "411e0",
+          "/1/doctorId": "283e0",
+          "/1/specialtyId": "193e0",
+          "/1/roomId": "17e1",
+          "/1/branchId": "157e0",
+          "/1/maxCapacity": "2e1",
+          "/1/currentBookingCount": "7e0",
+          "/1/lastQueueNumber": "7e0",
+          "/2/doctorScheduleId": "412e0",
+          "/2/doctorId": "283e0",
+          "/2/specialtyId": "193e0",
+          "/2/roomId": "17e1",
+          "/2/branchId": "157e0",
+          "/2/maxCapacity": "1e0",
+          "/2/currentBookingCount": "0e0",
+          "/2/lastQueueNumber": "0e0",
+          "/3/doctorScheduleId": "413e0",
+          "/3/doctorId": "283e0",
+          "/3/specialtyId": "193e0",
+          "/3/roomId": "17e1",
+          "/3/branchId": "157e0",
+          "/3/maxCapacity": "5e1",
+          "/3/currentBookingCount": "17e0",
+          "/3/lastQueueNumber": "17e0",
+          "/4/doctorScheduleId": "415e0",
+          "/4/doctorId": "285e0",
+          "/4/specialtyId": "193e0",
+          "/4/roomId": "171e0",
+          "/4/branchId": "157e0",
+          "/4/maxCapacity": "2e1",
+          "/4/currentBookingCount": "0e0",
+          "/4/lastQueueNumber": "0e0",
+          "/5/doctorScheduleId": "414e0",
+          "/5/doctorId": "283e0",
+          "/5/specialtyId": "193e0",
+          "/5/roomId": "17e1",
+          "/5/branchId": "157e0",
+          "/5/maxCapacity": "2e1",
+          "/5/currentBookingCount": "0e0",
+          "/5/lastQueueNumber": "0e0",
+          "/6/doctorScheduleId": "416e0",
+          "/6/doctorId": "283e0",
+          "/6/specialtyId": "193e0",
+          "/6/roomId": "17e1",
+          "/6/branchId": "157e0",
+          "/6/maxCapacity": "1e0",
+          "/6/currentBookingCount": "1e0",
+          "/6/lastQueueNumber": "1e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-148-role-PATIENT",
+      "name": "SA19-148-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "doctorScheduleId": {
+              "$number": "417e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2020-01-01",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "1e0"
+            },
+            "lastQueueNumber": {
+              "$number": "1e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "411e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-01-15",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "7e0"
+            },
+            "lastQueueNumber": {
+              "$number": "7e0"
+            },
+            "note": "contract18-v2",
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "412e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-01-15",
+            "shift": "AFTERNOON",
+            "shiftStartTime": "13:00",
+            "shiftEndTime": "17:00",
+            "maxCapacity": {
+              "$number": "1e0"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract18-v2",
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "413e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "5e1"
+            },
+            "currentBookingCount": {
+              "$number": "17e0"
+            },
+            "lastQueueNumber": {
+              "$number": "17e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "415e0"
+            },
+            "doctorId": {
+              "$number": "285e0"
+            },
+            "doctorName": "Contract Second Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "171e0"
+            },
+            "roomCode": "CT19-ROOM2",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "414e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "AFTERNOON",
+            "shiftStartTime": "13:00",
+            "shiftEndTime": "17:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "416e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-21",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "1e0"
+            },
+            "currentBookingCount": {
+              "$number": "1e0"
+            },
+            "lastQueueNumber": {
+              "$number": "1e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          }
+        ],
+        "numbers": {
+          "/0/doctorScheduleId": "417e0",
+          "/0/doctorId": "283e0",
+          "/0/specialtyId": "193e0",
+          "/0/roomId": "17e1",
+          "/0/branchId": "157e0",
+          "/0/maxCapacity": "2e1",
+          "/0/currentBookingCount": "1e0",
+          "/0/lastQueueNumber": "1e0",
+          "/1/doctorScheduleId": "411e0",
+          "/1/doctorId": "283e0",
+          "/1/specialtyId": "193e0",
+          "/1/roomId": "17e1",
+          "/1/branchId": "157e0",
+          "/1/maxCapacity": "2e1",
+          "/1/currentBookingCount": "7e0",
+          "/1/lastQueueNumber": "7e0",
+          "/2/doctorScheduleId": "412e0",
+          "/2/doctorId": "283e0",
+          "/2/specialtyId": "193e0",
+          "/2/roomId": "17e1",
+          "/2/branchId": "157e0",
+          "/2/maxCapacity": "1e0",
+          "/2/currentBookingCount": "0e0",
+          "/2/lastQueueNumber": "0e0",
+          "/3/doctorScheduleId": "413e0",
+          "/3/doctorId": "283e0",
+          "/3/specialtyId": "193e0",
+          "/3/roomId": "17e1",
+          "/3/branchId": "157e0",
+          "/3/maxCapacity": "5e1",
+          "/3/currentBookingCount": "17e0",
+          "/3/lastQueueNumber": "17e0",
+          "/4/doctorScheduleId": "415e0",
+          "/4/doctorId": "285e0",
+          "/4/specialtyId": "193e0",
+          "/4/roomId": "171e0",
+          "/4/branchId": "157e0",
+          "/4/maxCapacity": "2e1",
+          "/4/currentBookingCount": "0e0",
+          "/4/lastQueueNumber": "0e0",
+          "/5/doctorScheduleId": "414e0",
+          "/5/doctorId": "283e0",
+          "/5/specialtyId": "193e0",
+          "/5/roomId": "17e1",
+          "/5/branchId": "157e0",
+          "/5/maxCapacity": "2e1",
+          "/5/currentBookingCount": "0e0",
+          "/5/lastQueueNumber": "0e0",
+          "/6/doctorScheduleId": "416e0",
+          "/6/doctorId": "283e0",
+          "/6/specialtyId": "193e0",
+          "/6/roomId": "17e1",
+          "/6/branchId": "157e0",
+          "/6/maxCapacity": "1e0",
+          "/6/currentBookingCount": "1e0",
+          "/6/lastQueueNumber": "1e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-148-role-RECEPTIONIST",
+      "name": "SA19-148-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "doctorScheduleId": {
+              "$number": "417e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2020-01-01",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "1e0"
+            },
+            "lastQueueNumber": {
+              "$number": "1e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "411e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-01-15",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "7e0"
+            },
+            "lastQueueNumber": {
+              "$number": "7e0"
+            },
+            "note": "contract18-v2",
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "412e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-01-15",
+            "shift": "AFTERNOON",
+            "shiftStartTime": "13:00",
+            "shiftEndTime": "17:00",
+            "maxCapacity": {
+              "$number": "1e0"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract18-v2",
+            "createdAt": "2026-12-01T10:20:30.123456",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "413e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "5e1"
+            },
+            "currentBookingCount": {
+              "$number": "17e0"
+            },
+            "lastQueueNumber": {
+              "$number": "17e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "415e0"
+            },
+            "doctorId": {
+              "$number": "285e0"
+            },
+            "doctorName": "Contract Second Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "171e0"
+            },
+            "roomCode": "CT19-ROOM2",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "414e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "AFTERNOON",
+            "shiftStartTime": "13:00",
+            "shiftEndTime": "17:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "416e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-21",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "1e0"
+            },
+            "currentBookingCount": {
+              "$number": "1e0"
+            },
+            "lastQueueNumber": {
+              "$number": "1e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          }
+        ],
+        "numbers": {
+          "/0/doctorScheduleId": "417e0",
+          "/0/doctorId": "283e0",
+          "/0/specialtyId": "193e0",
+          "/0/roomId": "17e1",
+          "/0/branchId": "157e0",
+          "/0/maxCapacity": "2e1",
+          "/0/currentBookingCount": "1e0",
+          "/0/lastQueueNumber": "1e0",
+          "/1/doctorScheduleId": "411e0",
+          "/1/doctorId": "283e0",
+          "/1/specialtyId": "193e0",
+          "/1/roomId": "17e1",
+          "/1/branchId": "157e0",
+          "/1/maxCapacity": "2e1",
+          "/1/currentBookingCount": "7e0",
+          "/1/lastQueueNumber": "7e0",
+          "/2/doctorScheduleId": "412e0",
+          "/2/doctorId": "283e0",
+          "/2/specialtyId": "193e0",
+          "/2/roomId": "17e1",
+          "/2/branchId": "157e0",
+          "/2/maxCapacity": "1e0",
+          "/2/currentBookingCount": "0e0",
+          "/2/lastQueueNumber": "0e0",
+          "/3/doctorScheduleId": "413e0",
+          "/3/doctorId": "283e0",
+          "/3/specialtyId": "193e0",
+          "/3/roomId": "17e1",
+          "/3/branchId": "157e0",
+          "/3/maxCapacity": "5e1",
+          "/3/currentBookingCount": "17e0",
+          "/3/lastQueueNumber": "17e0",
+          "/4/doctorScheduleId": "415e0",
+          "/4/doctorId": "285e0",
+          "/4/specialtyId": "193e0",
+          "/4/roomId": "171e0",
+          "/4/branchId": "157e0",
+          "/4/maxCapacity": "2e1",
+          "/4/currentBookingCount": "0e0",
+          "/4/lastQueueNumber": "0e0",
+          "/5/doctorScheduleId": "414e0",
+          "/5/doctorId": "283e0",
+          "/5/specialtyId": "193e0",
+          "/5/roomId": "17e1",
+          "/5/branchId": "157e0",
+          "/5/maxCapacity": "2e1",
+          "/5/currentBookingCount": "0e0",
+          "/5/lastQueueNumber": "0e0",
+          "/6/doctorScheduleId": "416e0",
+          "/6/doctorId": "283e0",
+          "/6/specialtyId": "193e0",
+          "/6/roomId": "17e1",
+          "/6/branchId": "157e0",
+          "/6/maxCapacity": "1e0",
+          "/6/currentBookingCount": "1e0",
+          "/6/lastQueueNumber": "1e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-148-role-TECHNICIAN",
+      "name": "SA19-148-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-148-role-PHARMACIST",
+      "name": "SA19-148-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-148-role-ACCOUNTANT",
+      "name": "SA19-148-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-148-anonymous",
+      "name": "SA19-148-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SA19-149-role-ADMIN",
+      "name": "SA19-149-role-ADMIN role-ADMIN",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy lịch làm việc bác sĩ với id: 2140000002",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg=="
+      }
+    },
+    {
+      "id": "SA19-149-role-DOCTOR",
+      "name": "SA19-149-role-DOCTOR role-DOCTOR",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy lịch làm việc bác sĩ với id: 2140000002",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg=="
+      }
+    },
+    {
+      "id": "SA19-149-role-PATIENT",
+      "name": "SA19-149-role-PATIENT role-PATIENT",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy lịch làm việc bác sĩ với id: 2140000002",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg=="
+      }
+    },
+    {
+      "id": "SA19-149-role-RECEPTIONIST",
+      "name": "SA19-149-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy lịch làm việc bác sĩ với id: 2140000002",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg=="
+      }
+    },
+    {
+      "id": "SA19-149-role-TECHNICIAN",
+      "name": "SA19-149-role-TECHNICIAN role-TECHNICIAN",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-149-role-PHARMACIST",
+      "name": "SA19-149-role-PHARMACIST role-PHARMACIST",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-149-role-ACCOUNTANT",
+      "name": "SA19-149-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "GET",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-149-anonymous",
+      "name": "SA19-149-anonymous anonymous",
+      "method": "GET",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SA19-150-role-ADMIN",
+      "name": "SA19-150-role-ADMIN role-ADMIN",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy lịch làm việc bác sĩ với id: 2140000002",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg=="
+      }
+    },
+    {
+      "id": "SA19-150-role-DOCTOR",
+      "name": "SA19-150-role-DOCTOR role-DOCTOR",
+      "method": "PUT",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-150-role-PATIENT",
+      "name": "SA19-150-role-PATIENT role-PATIENT",
+      "method": "PUT",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-150-role-RECEPTIONIST",
+      "name": "SA19-150-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy lịch làm việc bác sĩ với id: 2140000002",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg=="
+      }
+    },
+    {
+      "id": "SA19-150-role-TECHNICIAN",
+      "name": "SA19-150-role-TECHNICIAN role-TECHNICIAN",
+      "method": "PUT",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-150-role-PHARMACIST",
+      "name": "SA19-150-role-PHARMACIST role-PHARMACIST",
+      "method": "PUT",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-150-role-ACCOUNTANT",
+      "name": "SA19-150-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "PUT",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-150-anonymous",
+      "name": "SA19-150-anonymous anonymous",
+      "method": "PUT",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SA19-151-role-ADMIN",
+      "name": "SA19-151-role-ADMIN role-ADMIN",
+      "method": "DELETE",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy lịch làm việc bác sĩ với id: 2140000002",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg=="
+      }
+    },
+    {
+      "id": "SA19-151-role-DOCTOR",
+      "name": "SA19-151-role-DOCTOR role-DOCTOR",
+      "method": "DELETE",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-151-role-PATIENT",
+      "name": "SA19-151-role-PATIENT role-PATIENT",
+      "method": "DELETE",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-151-role-RECEPTIONIST",
+      "name": "SA19-151-role-RECEPTIONIST role-RECEPTIONIST",
+      "method": "DELETE",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy lịch làm việc bác sĩ với id: 2140000002",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGzhu4tjaCBsw6BtIHZp4buHYyBiw6FjIHPEqSB24bubaSBpZDogMjE0MDAwMDAwMg=="
+      }
+    },
+    {
+      "id": "SA19-151-role-TECHNICIAN",
+      "name": "SA19-151-role-TECHNICIAN role-TECHNICIAN",
+      "method": "DELETE",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-151-role-PHARMACIST",
+      "name": "SA19-151-role-PHARMACIST role-PHARMACIST",
+      "method": "DELETE",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-151-role-ACCOUNTANT",
+      "name": "SA19-151-role-ACCOUNTANT role-ACCOUNTANT",
+      "method": "DELETE",
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "You do not have permission to perform this action",
+        "rawTextBase64": "WW91IGRvIG5vdCBoYXZlIHBlcm1pc3Npb24gdG8gcGVyZm9ybSB0aGlzIGFjdGlvbg=="
+      }
+    },
+    {
+      "id": "SA19-151-anonymous",
+      "name": "SA19-151-anonymous anonymous",
+      "method": "DELETE",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1"
+        },
+        "format": "text",
+        "body": "Missing Authorization Bearer token",
+        "rawTextBase64": "TWlzc2luZyBBdXRob3JpemF0aW9uIEJlYXJlciB0b2tlbg=="
+      }
+    },
+    {
+      "id": "SA19-146-required",
+      "name": "SA19-146-required required",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorId": "Bác sĩ không được để trống",
+          "shift": "Ca làm việc không được để trống",
+          "scheduleDate": "Ngày làm việc không được để trống",
+          "maxCapacity": "Sức chứa tối đa không được để trống",
+          "roomId": "Phòng không được để trống"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SA19-146-malformed",
+      "name": "SA19-146-malformed malformed",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid request body. Please check JSON syntax and date format yyyy-MM-dd",
+        "rawTextBase64": "SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA=="
+      }
+    },
+    {
+      "id": "SA19-146-wrong-type",
+      "name": "SA19-146-wrong-type wrong-type",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid request body. Please check JSON syntax and date format yyyy-MM-dd",
+        "rawTextBase64": "SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA=="
+      }
+    },
+    {
+      "id": "SA19-146-invalid-date",
+      "name": "SA19-146-invalid-date invalid-date",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid request body. Please check JSON syntax and date format yyyy-MM-dd",
+        "rawTextBase64": "SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA=="
+      }
+    },
+    {
+      "id": "SA19-146-unknown-shift",
+      "name": "SA19-146-unknown-shift unknown-shift",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid request body. Please check JSON syntax and date format yyyy-MM-dd",
+        "rawTextBase64": "SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA=="
+      }
+    },
+    {
+      "id": "SA19-146-zero",
+      "name": "SA19-146-zero zero",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "maxCapacity": "Sức chứa tối đa phải lớn hơn 0"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SA19-146-capacity-max",
+      "name": "SA19-146-capacity-max capacity-max",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "maxCapacity": "Sức chứa tối đa không được vượt quá 99999"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SA19-146-note-long",
+      "name": "SA19-146-note-long note-long",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "note": "Ghi chú không được vượt quá 500 ký tự"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SA19-146-past",
+      "name": "SA19-146-past past",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "scheduleDate": "Ngày làm việc không được ở trong quá khứ"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SA19-146-doctor-conflict",
+      "name": "SA19-146-doctor-conflict doctor-conflict",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Bác sĩ đã có lịch ở ca này trong ngày đã chọn",
+        "rawTextBase64": "QsOhYyBzxKkgxJHDoyBjw7MgbOG7i2NoIOG7nyBjYSBuw6B5IHRyb25nIG5nw6B5IMSRw6MgY2jhu41u"
+      }
+    },
+    {
+      "id": "SA19-146-room-conflict",
+      "name": "SA19-146-room-conflict room-conflict",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Phòng đã được phân công cho bác sĩ khác ở ca này trong ngày đã chọn",
+        "rawTextBase64": "UGjDsm5nIMSRw6MgxJHGsOG7o2MgcGjDom4gY8O0bmcgY2hvIGLDoWMgc8SpIGtow6FjIOG7nyBjYSBuw6B5IHRyb25nIG5nw6B5IMSRw6MgY2jhu41u"
+      }
+    },
+    {
+      "id": "SA19-146-missing-room",
+      "name": "SA19-146-missing-room missing-room",
+      "method": "POST",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy phòng với id: 2140000002",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IHBow7JuZyB24bubaSBpZDogMjE0MDAwMDAwMg=="
+      }
+    },
+    {
+      "id": "SA19-150-required",
+      "name": "SA19-150-required required",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorId": "Bác sĩ không được để trống",
+          "shift": "Ca làm việc không được để trống",
+          "scheduleDate": "Ngày làm việc không được để trống",
+          "maxCapacity": "Sức chứa tối đa không được để trống",
+          "roomId": "Phòng không được để trống"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SA19-150-malformed",
+      "name": "SA19-150-malformed malformed",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid request body. Please check JSON syntax and date format yyyy-MM-dd",
+        "rawTextBase64": "SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA=="
+      }
+    },
+    {
+      "id": "SA19-150-wrong-type",
+      "name": "SA19-150-wrong-type wrong-type",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid request body. Please check JSON syntax and date format yyyy-MM-dd",
+        "rawTextBase64": "SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA=="
+      }
+    },
+    {
+      "id": "SA19-150-invalid-date",
+      "name": "SA19-150-invalid-date invalid-date",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid request body. Please check JSON syntax and date format yyyy-MM-dd",
+        "rawTextBase64": "SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA=="
+      }
+    },
+    {
+      "id": "SA19-150-unknown-shift",
+      "name": "SA19-150-unknown-shift unknown-shift",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Invalid request body. Please check JSON syntax and date format yyyy-MM-dd",
+        "rawTextBase64": "SW52YWxpZCByZXF1ZXN0IGJvZHkuIFBsZWFzZSBjaGVjayBKU09OIHN5bnRheCBhbmQgZGF0ZSBmb3JtYXQgeXl5eS1NTS1kZA=="
+      }
+    },
+    {
+      "id": "SA19-150-zero",
+      "name": "SA19-150-zero zero",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "maxCapacity": "Sức chứa tối đa phải lớn hơn 0"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SA19-150-capacity-max",
+      "name": "SA19-150-capacity-max capacity-max",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "maxCapacity": "Sức chứa tối đa không được vượt quá 99999"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SA19-150-note-long",
+      "name": "SA19-150-note-long note-long",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "note": "Ghi chú không được vượt quá 500 ký tự"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SA19-150-past",
+      "name": "SA19-150-past past",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "scheduleDate": "Ngày làm việc không được ở trong quá khứ"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SA19-150-doctor-conflict",
+      "name": "SA19-150-doctor-conflict doctor-conflict",
+      "method": "PUT",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Bác sĩ đã có lịch ở ca này trong ngày đã chọn",
+        "rawTextBase64": "QsOhYyBzxKkgxJHDoyBjw7MgbOG7i2NoIOG7nyBjYSBuw6B5IHRyb25nIG5nw6B5IMSRw6MgY2jhu41u"
+      }
+    },
+    {
+      "id": "SA19-150-room-conflict",
+      "name": "SA19-150-room-conflict room-conflict",
+      "method": "PUT",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Phòng đã được phân công cho bác sĩ khác ở ca này trong ngày đã chọn",
+        "rawTextBase64": "UGjDsm5nIMSRw6MgxJHGsOG7o2MgcGjDom4gY8O0bmcgY2hvIGLDoWMgc8SpIGtow6FjIOG7nyBjYSBuw6B5IHRyb25nIG5nw6B5IMSRw6MgY2jhu41u"
+      }
+    },
+    {
+      "id": "SA19-150-missing-room",
+      "name": "SA19-150-missing-room missing-room",
+      "method": "PUT",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy phòng với id: 2140000002",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IHBow7JuZyB24bubaSBpZDogMjE0MDAwMDAwMg=="
+      }
+    },
+    {
+      "id": "SA19-150-below-booked",
+      "name": "SA19-150-below-booked below-booked",
+      "method": "PUT",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Sức chứa tối đa không được nhỏ hơn số lượng đã đặt hiện tại",
+        "rawTextBase64": "U+G7qWMgY2jhu6lhIHThu5FpIMSRYSBraMO0bmcgxJHGsOG7o2Mgbmjhu48gaMahbiBz4buRIGzGsOG7o25nIMSRw6MgxJHhurd0IGhp4buHbiB04bqhaQ=="
+      }
+    },
+    {
+      "id": "SA19-149-detail",
+      "name": "SA19-149-detail detail",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "413e0"
+          },
+          "doctorId": {
+            "$number": "283e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-20",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "17e0"
+          },
+          "lastQueueNumber": {
+            "$number": "17e0"
+          },
+          "note": "contract19-v1",
+          "createdAt": "2026-12-01T10:00:00",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "413e0",
+          "/doctorId": "283e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "17e0",
+          "/lastQueueNumber": "17e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-148-filter-order",
+      "name": "SA19-148-filter-order filter-order",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "doctorScheduleId": {
+              "$number": "413e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "5e1"
+            },
+            "currentBookingCount": {
+              "$number": "17e0"
+            },
+            "lastQueueNumber": {
+              "$number": "17e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "415e0"
+            },
+            "doctorId": {
+              "$number": "285e0"
+            },
+            "doctorName": "Contract Second Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "171e0"
+            },
+            "roomCode": "CT19-ROOM2",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "414e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "AFTERNOON",
+            "shiftStartTime": "13:00",
+            "shiftEndTime": "17:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          }
+        ],
+        "numbers": {
+          "/0/doctorScheduleId": "413e0",
+          "/0/doctorId": "283e0",
+          "/0/specialtyId": "193e0",
+          "/0/roomId": "17e1",
+          "/0/branchId": "157e0",
+          "/0/maxCapacity": "5e1",
+          "/0/currentBookingCount": "17e0",
+          "/0/lastQueueNumber": "17e0",
+          "/1/doctorScheduleId": "415e0",
+          "/1/doctorId": "285e0",
+          "/1/specialtyId": "193e0",
+          "/1/roomId": "171e0",
+          "/1/branchId": "157e0",
+          "/1/maxCapacity": "2e1",
+          "/1/currentBookingCount": "0e0",
+          "/1/lastQueueNumber": "0e0",
+          "/2/doctorScheduleId": "414e0",
+          "/2/doctorId": "283e0",
+          "/2/specialtyId": "193e0",
+          "/2/roomId": "17e1",
+          "/2/branchId": "157e0",
+          "/2/maxCapacity": "2e1",
+          "/2/currentBookingCount": "0e0",
+          "/2/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-148-filter-doctor",
+      "name": "SA19-148-filter-doctor filter-doctor",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "doctorScheduleId": {
+              "$number": "415e0"
+            },
+            "doctorId": {
+              "$number": "285e0"
+            },
+            "doctorName": "Contract Second Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "171e0"
+            },
+            "roomCode": "CT19-ROOM2",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          }
+        ],
+        "numbers": {
+          "/0/doctorScheduleId": "415e0",
+          "/0/doctorId": "285e0",
+          "/0/specialtyId": "193e0",
+          "/0/roomId": "171e0",
+          "/0/branchId": "157e0",
+          "/0/maxCapacity": "2e1",
+          "/0/currentBookingCount": "0e0",
+          "/0/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-148-filter-room",
+      "name": "SA19-148-filter-room filter-room",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "doctorScheduleId": {
+              "$number": "415e0"
+            },
+            "doctorId": {
+              "$number": "285e0"
+            },
+            "doctorName": "Contract Second Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "171e0"
+            },
+            "roomCode": "CT19-ROOM2",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          }
+        ],
+        "numbers": {
+          "/0/doctorScheduleId": "415e0",
+          "/0/doctorId": "285e0",
+          "/0/specialtyId": "193e0",
+          "/0/roomId": "171e0",
+          "/0/branchId": "157e0",
+          "/0/maxCapacity": "2e1",
+          "/0/currentBookingCount": "0e0",
+          "/0/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-148-filter-range",
+      "name": "SA19-148-filter-range filter-range",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "doctorScheduleId": {
+              "$number": "413e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "5e1"
+            },
+            "currentBookingCount": {
+              "$number": "17e0"
+            },
+            "lastQueueNumber": {
+              "$number": "17e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "415e0"
+            },
+            "doctorId": {
+              "$number": "285e0"
+            },
+            "doctorName": "Contract Second Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "171e0"
+            },
+            "roomCode": "CT19-ROOM2",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "414e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "AFTERNOON",
+            "shiftStartTime": "13:00",
+            "shiftEndTime": "17:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          }
+        ],
+        "numbers": {
+          "/0/doctorScheduleId": "413e0",
+          "/0/doctorId": "283e0",
+          "/0/specialtyId": "193e0",
+          "/0/roomId": "17e1",
+          "/0/branchId": "157e0",
+          "/0/maxCapacity": "5e1",
+          "/0/currentBookingCount": "17e0",
+          "/0/lastQueueNumber": "17e0",
+          "/1/doctorScheduleId": "415e0",
+          "/1/doctorId": "285e0",
+          "/1/specialtyId": "193e0",
+          "/1/roomId": "171e0",
+          "/1/branchId": "157e0",
+          "/1/maxCapacity": "2e1",
+          "/1/currentBookingCount": "0e0",
+          "/1/lastQueueNumber": "0e0",
+          "/2/doctorScheduleId": "414e0",
+          "/2/doctorId": "283e0",
+          "/2/specialtyId": "193e0",
+          "/2/roomId": "17e1",
+          "/2/branchId": "157e0",
+          "/2/maxCapacity": "2e1",
+          "/2/currentBookingCount": "0e0",
+          "/2/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-148-filter-combined",
+      "name": "SA19-148-filter-combined filter-combined",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "doctorScheduleId": {
+              "$number": "413e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "MORNING",
+            "shiftStartTime": "07:00",
+            "shiftEndTime": "11:00",
+            "maxCapacity": {
+              "$number": "5e1"
+            },
+            "currentBookingCount": {
+              "$number": "17e0"
+            },
+            "lastQueueNumber": {
+              "$number": "17e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          },
+          {
+            "doctorScheduleId": {
+              "$number": "414e0"
+            },
+            "doctorId": {
+              "$number": "283e0"
+            },
+            "doctorName": "Contract Doctor",
+            "specialtyId": {
+              "$number": "193e0"
+            },
+            "specialtyName": "Contract specialty",
+            "roomId": {
+              "$number": "17e1"
+            },
+            "roomCode": "CT18-ROOM",
+            "branchId": {
+              "$number": "157e0"
+            },
+            "branchName": "Contract Branch",
+            "scheduleDate": "2032-02-20",
+            "shift": "AFTERNOON",
+            "shiftStartTime": "13:00",
+            "shiftEndTime": "17:00",
+            "maxCapacity": {
+              "$number": "2e1"
+            },
+            "currentBookingCount": {
+              "$number": "0e0"
+            },
+            "lastQueueNumber": {
+              "$number": "0e0"
+            },
+            "note": "contract19-v1",
+            "createdAt": "2026-12-01T10:00:00",
+            "updatedAt": null
+          }
+        ],
+        "numbers": {
+          "/0/doctorScheduleId": "413e0",
+          "/0/doctorId": "283e0",
+          "/0/specialtyId": "193e0",
+          "/0/roomId": "17e1",
+          "/0/branchId": "157e0",
+          "/0/maxCapacity": "5e1",
+          "/0/currentBookingCount": "17e0",
+          "/0/lastQueueNumber": "17e0",
+          "/1/doctorScheduleId": "414e0",
+          "/1/doctorId": "283e0",
+          "/1/specialtyId": "193e0",
+          "/1/roomId": "17e1",
+          "/1/branchId": "157e0",
+          "/1/maxCapacity": "2e1",
+          "/1/currentBookingCount": "0e0",
+          "/1/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-148-filter-contradictory",
+      "name": "SA19-148-filter-contradictory filter-contradictory",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [],
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SA19-148-filter-empty",
+      "name": "SA19-148-filter-empty filter-empty",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [],
+        "numbers": {}
+      }
+    },
+    {
+      "id": "SA19-148-parameter-parse",
+      "name": "SA19-148-parameter-parse parameter-parse",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Method parameter 'date': Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value [no-date]",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnZGF0ZSc6IEZhaWxlZCB0byBjb252ZXJ0IHZhbHVlIG9mIHR5cGUgJ2phdmEubGFuZy5TdHJpbmcnIHRvIHJlcXVpcmVkIHR5cGUgJ2phdmEudGltZS5Mb2NhbERhdGUnOyBGYWlsZWQgdG8gY29udmVydCBmcm9tIHR5cGUgW2phdmEubGFuZy5TdHJpbmddIHRvIHR5cGUgW0Bvcmcuc3ByaW5nZnJhbWV3b3JrLndlYi5iaW5kLmFubm90YXRpb24uUmVxdWVzdFBhcmFtIEBvcmcuc3ByaW5nZnJhbWV3b3JrLmZvcm1hdC5hbm5vdGF0aW9uLkRhdGVUaW1lRm9ybWF0IGphdmEudGltZS5Mb2NhbERhdGVdIGZvciB2YWx1ZSBbbm8tZGF0ZV0="
+      }
+    },
+    {
+      "id": "SA19-149-parameter-parse",
+      "name": "SA19-149-parameter-parse parameter-parse",
+      "method": "GET",
+      "response": {
+        "status": 500,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "An unexpected error occurred: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: \"not-a-number\"",
+        "rawTextBase64": "QW4gdW5leHBlY3RlZCBlcnJvciBvY2N1cnJlZDogTWV0aG9kIHBhcmFtZXRlciAnaWQnOiBGYWlsZWQgdG8gY29udmVydCB2YWx1ZSBvZiB0eXBlICdqYXZhLmxhbmcuU3RyaW5nJyB0byByZXF1aXJlZCB0eXBlICdqYXZhLmxhbmcuTG9uZyc7IEZvciBpbnB1dCBzdHJpbmc6ICJub3QtYS1udW1iZXIi"
+      }
+    },
+    {
+      "id": "SA19-151-delete-existing",
+      "name": "SA19-151-delete-existing delete-existing",
+      "method": "DELETE",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không hỗ trợ xóa lịch làm việc bác sĩ",
+        "rawTextBase64": "S2jDtG5nIGjhu5cgdHLhu6MgeMOzYSBs4buLY2ggbMOgbSB2aeG7h2MgYsOhYyBzxKk="
+      }
+    },
+    {
+      "id": "SA19-149-after-delete",
+      "name": "SA19-149-after-delete after-delete",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "413e0"
+          },
+          "doctorId": {
+            "$number": "283e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-20",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "17e0"
+          },
+          "lastQueueNumber": {
+            "$number": "17e0"
+          },
+          "note": "contract19-v1",
+          "createdAt": "2026-12-01T10:00:00",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "413e0",
+          "/doctorId": "283e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "17e0",
+          "/lastQueueNumber": "17e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-146-create",
+      "name": "SA19-146-create create",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "418e0"
+          },
+          "doctorId": {
+            "$number": "283e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-22",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": "CT19-created",
+          "createdAt": "2026-12-11T15:52:40.0529396",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "418e0",
+          "/doctorId": "283e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-150-update",
+      "name": "SA19-150-update update",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "418e0"
+          },
+          "doctorId": {
+            "$number": "283e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-22",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "6e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": null,
+          "createdAt": "2026-12-11T15:52:40.05294",
+          "updatedAt": "2026-12-11T15:52:40.2468029"
+        },
+        "numbers": {
+          "/doctorScheduleId": "418e0",
+          "/doctorId": "283e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "6e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-149-updated-read",
+      "name": "SA19-149-updated-read updated-read",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "418e0"
+          },
+          "doctorId": {
+            "$number": "283e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-22",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "6e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": null,
+          "createdAt": "2026-12-11T15:52:40.05294",
+          "updatedAt": "2026-12-11T15:52:40.246803"
+        },
+        "numbers": {
+          "/doctorScheduleId": "418e0",
+          "/doctorId": "283e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "6e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-146-today-inclusive",
+      "name": "SA19-146-today-inclusive today-inclusive",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "419e0"
+          },
+          "doctorId": {
+            "$number": "283e0"
+          },
+          "doctorName": "Contract Doctor",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2026-12-11",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": "CT19-today",
+          "createdAt": "2026-12-11T15:52:40.5255691",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "419e0",
+          "/doctorId": "283e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-146-inactive-doctor-reactivates",
+      "name": "SA19-146-inactive-doctor-reactivates inactive-doctor-reactivates",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "42e1"
+          },
+          "doctorId": {
+            "$number": "284e0"
+          },
+          "doctorName": "Contract Inactive Doctor",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-24",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": null,
+          "createdAt": "2026-12-11T15:52:40.6789326",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "42e1",
+          "/doctorId": "284e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-146-account-id-fallback",
+      "name": "SA19-146-account-id-fallback account-id-fallback",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "421e0"
+          },
+          "doctorId": {
+            "$number": "288e0"
+          },
+          "doctorName": "Contract account fallback",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-25",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "5e1"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": null,
+          "createdAt": "2026-12-11T15:52:40.8670766",
+          "updatedAt": null
+        },
+        "numbers": {
+          "/doctorScheduleId": "421e0",
+          "/doctorId": "288e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "5e1",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-150-update-account-id-fallback",
+      "name": "SA19-150-update-account-id-fallback update-account-id-fallback",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "doctorScheduleId": {
+            "$number": "421e0"
+          },
+          "doctorId": {
+            "$number": "288e0"
+          },
+          "doctorName": "Contract account fallback",
+          "specialtyId": {
+            "$number": "193e0"
+          },
+          "specialtyName": "Contract specialty",
+          "roomId": {
+            "$number": "17e1"
+          },
+          "roomCode": "CT18-ROOM",
+          "branchId": {
+            "$number": "157e0"
+          },
+          "branchName": "Contract Branch",
+          "scheduleDate": "2032-02-25",
+          "shift": "MORNING",
+          "shiftStartTime": "07:00",
+          "shiftEndTime": "11:00",
+          "maxCapacity": {
+            "$number": "45e0"
+          },
+          "currentBookingCount": {
+            "$number": "0e0"
+          },
+          "lastQueueNumber": {
+            "$number": "0e0"
+          },
+          "note": "CT19-fallback-updated",
+          "createdAt": "2026-12-11T15:52:40.867077",
+          "updatedAt": "2026-12-11T15:52:41.0389342"
+        },
+        "numbers": {
+          "/doctorScheduleId": "421e0",
+          "/doctorId": "288e0",
+          "/specialtyId": "193e0",
+          "/roomId": "17e1",
+          "/branchId": "157e0",
+          "/maxCapacity": "45e0",
+          "/currentBookingCount": "0e0",
+          "/lastQueueNumber": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-147-import-empty",
+      "name": "SA19-147-import-empty import-empty",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "File tải lên trống",
+        "rawTextBase64": "RmlsZSB04bqjaSBsw6puIHRy4buRbmc="
+      }
+    },
+    {
+      "id": "SA19-147-import-header-only",
+      "name": "SA19-147-import-header-only import-header-only",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "createdCount": {
+            "$number": "0e0"
+          },
+          "schedules": []
+        },
+        "numbers": {
+          "/createdCount": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-147-import-blank-rows",
+      "name": "SA19-147-import-blank-rows import-blank-rows",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "createdCount": {
+            "$number": "0e0"
+          },
+          "schedules": []
+        },
+        "numbers": {
+          "/createdCount": "0e0"
+        }
+      }
+    },
+    {
+      "id": "SA19-147-import-doctor",
+      "name": "SA19-147-import-doctor import-doctor",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy bác sĩ đang hoạt động với tên: Missing Doctor ở dòng 2",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IGLDoWMgc8SpIMSRYW5nIGhv4bqhdCDEkeG7mW5nIHbhu5tpIHTDqm46IE1pc3NpbmcgRG9jdG9yIOG7nyBkw7JuZyAy"
+      }
+    },
+    {
+      "id": "SA19-147-import-room",
+      "name": "SA19-147-import-room import-room",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không tìm thấy phòng với mã: MISSING ở dòng 2",
+        "rawTextBase64": "S2jDtG5nIHTDrG0gdGjhuqV5IHBow7JuZyB24bubaSBtw6M6IE1JU1NJTkcg4bufIGTDsm5nIDI="
+      }
+    },
+    {
+      "id": "SA19-147-import-date",
+      "name": "SA19-147-import-date import-date",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Ngày trực không hợp lệ ở dòng 2",
+        "rawTextBase64": "TmfDoHkgdHLhu7FjIGtow7RuZyBo4bujcCBs4buHIOG7nyBkw7JuZyAy"
+      }
+    },
+    {
+      "id": "SA19-147-import-shift",
+      "name": "SA19-147-import-shift import-shift",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Ca trực không hợp lệ (MORNING, AFTERNOON, EVENING, NIGHT): EVENING ở dòng 2",
+        "rawTextBase64": "Q2EgdHLhu7FjIGtow7RuZyBo4bujcCBs4buHIChNT1JOSU5HLCBBRlRFUk5PT04sIEVWRU5JTkcsIE5JR0hUKTogRVZFTklORyDhu58gZMOybmcgMg=="
+      }
+    },
+    {
+      "id": "SA19-147-import-duplicate-doctor",
+      "name": "SA19-147-import-duplicate-doctor import-duplicate-doctor",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: Bác sĩ đã có lịch ở ca này trong ngày đã chọn",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBCw6FjIHPEqSDEkcOjIGPDsyBs4buLY2gg4bufIGNhIG7DoHkgdHJvbmcgbmfDoHkgxJHDoyBjaOG7jW4="
+      }
+    },
+    {
+      "id": "SA19-147-import-duplicate-room",
+      "name": "SA19-147-import-duplicate-room import-duplicate-room",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: Phòng đã được phân công cho bác sĩ khác ở ca này trong ngày đã chọn",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBQaMOybmcgxJHDoyDEkcaw4bujYyBwaMOibiBjw7RuZyBjaG8gYsOhYyBzxKkga2jDoWMg4bufIGNhIG7DoHkgdHJvbmcgbmfDoHkgxJHDoyBjaOG7jW4="
+      }
+    },
+    {
+      "id": "SA19-147-import-iso-capacity-zero",
+      "name": "SA19-147-import-iso-capacity-zero import-iso-capacity-zero",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\n\r\nhttps://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ=="
+      }
+    },
+    {
+      "id": "SA19-147-import-dmy-capacity-zero",
+      "name": "SA19-147-import-dmy-capacity-zero import-dmy-capacity-zero",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\n\r\nhttps://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ=="
+      }
+    },
+    {
+      "id": "SA19-147-import-excel-date-capacity-zero",
+      "name": "SA19-147-import-excel-date-capacity-zero import-excel-date-capacity-zero",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\n\r\nhttps://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ=="
+      }
+    },
+    {
+      "id": "SA19-147-import-smart-date-capacity-zero",
+      "name": "SA19-147-import-smart-date-capacity-zero import-smart-date-capacity-zero",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\n\r\nhttps://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ=="
+      }
+    },
+    {
+      "id": "SA19-147-import-duplicate-name-capacity-zero",
+      "name": "SA19-147-import-duplicate-name-capacity-zero import-duplicate-name-capacity-zero",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\n\r\nhttps://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ=="
+      }
+    },
+    {
+      "id": "SA19-147-import-rollback",
+      "name": "SA19-147-import-rollback import-rollback",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: could not execute statement [ORA-02290: check constraint (CONTRACT18.CHK_SCHEDULE_CAPACITY) violated\n\r\nhttps://docs.oracle.com/error-help/db/ora-02290/] [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; SQL [insert into doctor_schedule (created_at,current_booking_count,doctor_id,last_queue_number,max_capacity,note,room_id,schedule_date,shift,updated_at,version_number,doctor_schedule_id) values (?,?,?,?,?,?,?,?,?,?,?,default)]; constraint [CONTRACT18.CHK_SCHEDULE_CAPACITY]",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBjb3VsZCBub3QgZXhlY3V0ZSBzdGF0ZW1lbnQgW09SQS0wMjI5MDogY2hlY2sgY29uc3RyYWludCAoQ09OVFJBQ1QxOC5DSEtfU0NIRURVTEVfQ0FQQUNJVFkpIHZpb2xhdGVkCg0KaHR0cHM6Ly9kb2NzLm9yYWNsZS5jb20vZXJyb3ItaGVscC9kYi9vcmEtMDIyOTAvXSBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IFNRTCBbaW5zZXJ0IGludG8gZG9jdG9yX3NjaGVkdWxlIChjcmVhdGVkX2F0LGN1cnJlbnRfYm9va2luZ19jb3VudCxkb2N0b3JfaWQsbGFzdF9xdWV1ZV9udW1iZXIsbWF4X2NhcGFjaXR5LG5vdGUscm9vbV9pZCxzY2hlZHVsZV9kYXRlLHNoaWZ0LHVwZGF0ZWRfYXQsdmVyc2lvbl9udW1iZXIsZG9jdG9yX3NjaGVkdWxlX2lkKSB2YWx1ZXMgKD8sPyw/LD8sPyw/LD8sPyw/LD8sPyxkZWZhdWx0KV07IGNvbnN0cmFpbnQgW0NPTlRSQUNUMTguQ0hLX1NDSEVEVUxFX0NBUEFDSVRZXQ=="
+      }
+    },
+    {
+      "id": "SA19-147-import-corrupt",
+      "name": "SA19-147-import-corrupt import-corrupt",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Lỗi khi đọc file Excel: Can't open workbook - unsupported file type: UNKNOWN",
+        "rawTextBase64": "TOG7l2kga2hpIMSR4buNYyBmaWxlIEV4Y2VsOiBDYW4ndCBvcGVuIHdvcmtib29rIC0gdW5zdXBwb3J0ZWQgZmlsZSB0eXBlOiBVTktOT1dO"
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}

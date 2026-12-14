@@ -41,9 +41,9 @@ class DoctorScheduleController
 
     public function getAll(Request $request): Response
     {
-        $date = SpringParameters::queryDate($request, 'date', requestParam: true);
-        $startDate = SpringParameters::queryDate($request, 'startDate', requestParam: true);
-        $endDate = SpringParameters::queryDate($request, 'endDate', requestParam: true);
+        $date = SpringParameters::queryDate($request, 'date');
+        $startDate = SpringParameters::queryDate($request, 'startDate');
+        $endDate = SpringParameters::queryDate($request, 'endDate');
         $doctorId = SpringParameters::queryLong($request, 'doctorId');
         $roomId = SpringParameters::queryLong($request, 'roomId');
 

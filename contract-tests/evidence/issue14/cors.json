@@ -1,0 +1,125 @@
+{
+  "issue": 14,
+  "source": "live-java-and-php-http",
+  "startedAt": "2026-12-11T15:56:02.719Z",
+  "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+  "javaJarSha256": "ecb95073a50636844ccc32cbf06f1ef3abe5b0cfc498390946c2e37e000becf6",
+  "backendDiffSha256": "2e9c6cd9a2dbd96cef854822bf46828982e8bab3dad8d04121659860712b626d",
+  "cases": [
+    {
+      "id": "no-origin",
+      "method": "GET",
+      "pass": true,
+      "java": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+        },
+        "body": "Missing Authorization Bearer token"
+      },
+      "local": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+        },
+        "body": "Missing Authorization Bearer token"
+      }
+    },
+    {
+      "id": "cross-origin-auth-error",
+      "method": "GET",
+      "pass": true,
+      "java": {
+        "status": 401,
+        "headers": {
+          "access-control-allow-credentials": "true",
+          "access-control-allow-origin": "https://example.test",
+          "content-type": "text/plain;charset=ISO-8859-1",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+        },
+        "body": "Missing Authorization Bearer token"
+      },
+      "local": {
+        "status": 401,
+        "headers": {
+          "access-control-allow-credentials": "true",
+          "access-control-allow-origin": "https://example.test",
+          "content-type": "text/plain;charset=ISO-8859-1",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+        },
+        "body": "Missing Authorization Bearer token"
+      }
+    },
+    {
+      "id": "same-origin",
+      "method": "GET",
+      "pass": true,
+      "java": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+        },
+        "body": "Missing Authorization Bearer token"
+      },
+      "local": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/plain;charset=ISO-8859-1",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+        },
+        "body": "Missing Authorization Bearer token"
+      }
+    },
+    {
+      "id": "preflight",
+      "method": "OPTIONS",
+      "pass": true,
+      "java": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-credentials": "true",
+          "access-control-allow-headers": "Authorization, X-Secret-Key, Content-Type",
+          "access-control-allow-methods": "GET,POST,PUT,DELETE,PATCH,OPTIONS",
+          "access-control-allow-origin": "https://example.test",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+        },
+        "body": ""
+      },
+      "local": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-credentials": "true",
+          "access-control-allow-headers": "Authorization, X-Secret-Key, Content-Type",
+          "access-control-allow-methods": "GET,POST,PUT,DELETE,PATCH,OPTIONS",
+          "access-control-allow-origin": "https://example.test",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+        },
+        "body": ""
+      }
+    },
+    {
+      "id": "rejected-preflight",
+      "method": "OPTIONS",
+      "pass": true,
+      "java": {
+        "status": 403,
+        "headers": {
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+        },
+        "body": "Invalid CORS request"
+      },
+      "local": {
+        "status": 403,
+        "headers": {
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+        },
+        "body": "Invalid CORS request"
+      }
+    }
+  ],
+  "pass": true,
+  "finishedAt": "2026-12-11T15:56:03.830Z"
+}

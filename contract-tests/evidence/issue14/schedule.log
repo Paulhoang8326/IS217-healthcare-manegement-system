@@ -1,0 +1,2 @@
+[{"expression":"* * * * *","command":"php artisan appointments:expire-payment-reservations","description":null,"next_due_date":"2026-12-11 15:48:00 +00:00","next_due_date_human":"57 seconds from now","timezone":"UTC","has_mutex":false,"repeat_seconds":null,"environments":[],"on_one_server":false}]
+
