@@ -1,6 +1,8 @@
 # Issue #18 — contract framework
 
 **Hướng dẫn hiện hành: [RUNBOOK.md](RUNBOOK.md). Kết quả mới nhất: [evidence/STATUS.md](evidence/STATUS.md).**
+Nghiệm thu 15 API Scheduling/Appointment và cạnh tranh MySQL #14:
+[hướng dẫn](ISSUE14.md), [kết quả thực](evidence/issue14/STATUS.md).
 Lượt 2026-12-03 sửa charset, billing, full DB readback, auth guard, nested response,
 Google negative fixtures, volatile policies và source/JAR binding. Workflow log ghi cả lỗi setup đã gặp;
 không dùng số pass của lượt cũ để thay kết quả mới.

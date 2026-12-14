@@ -7,6 +7,7 @@ use App\Models\Patient;
 use App\Models\PaymentRecord;
 use App\Models\PaymentTransaction;
 use App\Modules\Appointment\Repositories\PaymentRecordRepository;
+use App\Modules\Payment\Services\PaymentRecordService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Schedule;
@@ -127,6 +128,45 @@ class AppointmentTest extends PersonOneModuleTestCase
         $this->assertSame('cash note', $transaction->raw_data);
         $this->assertNull($transaction->receipt_number);
         $this->assertSame($this->account('RECEPTIONIST')->account_id, $transaction->confirmed_by_account_id);
+    }
+
+    public function test_cancel_preserves_microseconds_and_returns_the_preflush_timestamp(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-11-17 09:00:00.123456'));
+        $data = $this->createBooking();
+        $this->assertSame('2026-11-17T09:00:00.123456', $data['createdAt']);
+        $this->assertSame('2026-11-17T09:10:00.123456', $data['paymentExpiresAt']);
+        Carbon::setTestNow(Carbon::parse('2026-11-17 09:01:00.654321'));
+        $this->postJson('/api/appointments/'.$data['appointmentId'].'/cancel', [], $this->auth())
+            ->assertOk()->assertJsonPath('updatedAt', null)->assertJsonPath('cancelledAt', '2026-11-17T09:01:00.654321');
+        $stored = Appointment::findOrFail($data['appointmentId']);
+        $this->assertSame('09:01:00.654321', $stored->getAttribute('updated_at')->format('H:i:s.u'));
+        $this->assertSame(1, $stored->version_number);
+        $this->assertSame(0, $stored->doctorSchedule->current_booking_count);
+        $this->assertSame(2, $stored->doctorSchedule->version_number);
+        $this->getJson('/api/appointments/'.$data['appointmentId'], $this->auth())
+            ->assertOk()->assertJsonPath('updatedAt', '2026-11-17T09:01:00.654321');
+    }
+
+    public function test_check_in_and_start_keep_preflush_responses_but_commit_new_timestamps(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-11-17 09:00:00.123456'));
+        $data = $this->createBooking();
+        $url = '/api/appointments/'.$data['appointmentId'];
+        $this->postJson($url.'/confirm-payment-manual', ['receiptNumber' => 'FRACTION'], $this->auth())
+            ->assertOk()->assertJsonPath('updatedAt', '2026-11-17T09:00:00.123456');
+        Carbon::setTestNow(Carbon::parse('2026-11-17 09:01:00.654321'));
+        $this->postJson($url.'/check-in', [], $this->auth())->assertOk()
+            ->assertJsonPath('updatedAt', '2026-11-17T09:00:00.123456')
+            ->assertJsonPath('checkedInAt', '2026-11-17T09:01:00.654321');
+        Carbon::setTestNow(Carbon::parse('2026-11-17 09:02:00.987654'));
+        $this->postJson($url.'/start', [], $this->auth())->assertOk()
+            ->assertJsonPath('updatedAt', '2026-11-17T09:01:00.654321');
+        $stored = Appointment::findOrFail($data['appointmentId']);
+        $this->assertSame('09:02:00.987654', $stored->getAttribute('updated_at')->format('H:i:s.u'));
+        $this->assertSame(3, $stored->version_number);
+        $this->assertSame('IN_PROGRESS', $stored->getAttribute('status')->value);
+        $this->assertSame(1, PaymentTransaction::count());
     }
 
     public function test_manual_payment_keeps_the_expired_reservation_quirk(): void
@@ -281,7 +321,7 @@ class AppointmentTest extends PersonOneModuleTestCase
                 return ['prescriptionId' => $request['code'] === 'PR-18' ? null : 7, 'requestCode' => 'PR-7'];
             }
         };
-        $this->app->instance('App\\Modules\\Payment\\Services\\PaymentRecordService', $service);
+        $this->app->instance(PaymentRecordService::class, $service);
         $headers = ['Authorization' => 'Apikey webhook-test-secret'];
         $this->postJson('/api/appointments/sepay/webhook', ['content' => 'APT-12345678 PR-7 MR-12'], $headers)
             ->assertOk()->assertExactJson(['success' => true, 'medicalRecordId' => 12, 'requestCode' => 'MR-12']);

@@ -8,6 +8,7 @@ use App\Modules\Appointment\Requests\CreateAppointmentRequest;
 use App\Modules\Appointment\Requests\CreateWalkInAppointmentRequest;
 use App\Modules\Appointment\Requests\SepayWebhookRequest;
 use App\Modules\Appointment\Services\AppointmentService;
+use App\Modules\Payment\Services\PaymentRecordService;
 use App\Shared\Http\Requests\SpringParameters;
 use App\Shared\Support\Sepay;
 use Illuminate\Http\JsonResponse;
@@ -67,8 +68,7 @@ class AppointmentController
         $secret = Sepay::resolveSecret($request->header('X-Secret-Key'), $request->header('Authorization'));
         $code = $this->resolveWebhookCode($payload);
         if ($code !== null && (str_starts_with($code, 'MR-') || str_starts_with($code, 'PR-'))) {
-            // These two branches require PaymentRecordService from the Payment module.
-            $service = app()->make('App\\Modules\\Payment\\Services\\PaymentRecordService');
+            $service = app(PaymentRecordService::class);
             if (str_starts_with($code, 'MR-')) {
                 $response = $service->confirmMedicalRecordPaymentFromSepayWebhook($payload, $secret);
 

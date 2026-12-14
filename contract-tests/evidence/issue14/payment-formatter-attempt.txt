@@ -1,0 +1,26 @@
+PHPUnit 12.5.43 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: /app/backend/phpunit.xml
+
+.....................[41;37mF[0m..                                          24 / 24 (100%)
+
+Time: 00:23.572, Memory: 100.50 MB
+
+There was 1 failure:
+
+1) App\Modules\Payment\Tests\PaymentApiTest::test_response_and_payment_storage_preserve_microseconds
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'2026-11-16T10:20:30.987654'
++'2026-11-16T10:20:30.987654.987654'
+
+/app/backend/vendor/laravel/framework/src/Illuminate/Testing/AssertableJsonString.php:258
+/app/backend/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:882
+/app/backend/app/Modules/Payment/Tests/PaymentApiTest.php:206
+
+[37;41mFAILURES![0m
+[37;41mTests: 24[0m[37;41m, Assertions: 118[0m[37;41m, Failures: 1[0m[37;41m.[0m
+

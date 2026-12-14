@@ -63,7 +63,7 @@ class JwtAuthenticationTest extends TestCase
     {
         $headers = $header === null ? [] : ['Authorization' => $header];
         $this->getJson('/api/principal', $headers)->assertStatus(401)
-            ->assertHeader('Content-Type', 'text/plain;charset=UTF-8')->assertContent($message);
+            ->assertHeader('Content-Type', 'text/plain;charset=ISO-8859-1')->assertContent($message);
     }
 
     public static function invalidHeaders(): iterable
@@ -104,7 +104,7 @@ class JwtAuthenticationTest extends TestCase
     public function test_verification_token_fails_at_principal_extraction(): void
     {
         $this->getJson('/api/principal', ['Authorization' => 'Bearer '.(new JwtServiceImpl)->generateVerificationToken('verify@example.test')])
-            ->assertStatus(401)->assertHeader('Content-Type', 'text/plain;charset=UTF-8')
+            ->assertStatus(401)->assertHeader('Content-Type', 'text/plain;charset=ISO-8859-1')
             ->assertContent('Cannot read authentication data from token: Token does not contain a valid accountId claim');
     }
 
@@ -155,7 +155,7 @@ class JwtAuthenticationTest extends TestCase
     {
         DB::statement('DROP TABLE role');
         $response = $this->getJson('/api/principal', ['Authorization' => 'Bearer '.$this->token()]);
-        $response->assertStatus(401)->assertHeader('Content-Type', 'text/plain;charset=UTF-8');
+        $response->assertStatus(401)->assertHeader('Content-Type', 'text/plain;charset=ISO-8859-1');
         $this->assertStringStartsWith('Cannot read authentication data from token: ', $response->getContent());
     }
 
@@ -171,7 +171,7 @@ class JwtAuthenticationTest extends TestCase
     {
         Route::get('/api/central-protected', fn () => response()->json(['private' => true]));
         $this->getJson('/api/central-protected')->assertStatus(401)
-            ->assertHeader('Content-Type', 'text/plain;charset=UTF-8')
+            ->assertHeader('Content-Type', 'text/plain;charset=ISO-8859-1')
             ->assertContent('Missing Authorization Bearer token');
     }
 
@@ -190,7 +190,7 @@ class JwtAuthenticationTest extends TestCase
     {
         foreach (['/api/health', '/api/unknown-protected-path', '/api'] as $path) {
             $this->getJson($path)->assertStatus(401)
-                ->assertHeader('Content-Type', 'text/plain;charset=UTF-8')
+                ->assertHeader('Content-Type', 'text/plain;charset=ISO-8859-1')
                 ->assertContent('Missing Authorization Bearer token');
         }
     }
@@ -211,7 +211,7 @@ class JwtAuthenticationTest extends TestCase
             'roleName' => 'PATIENT', 'exp' => time() + 60], $claims),
             hash('sha256', 'local-test-secret', true), 'HS256', null, $header);
         $this->getJson('/api/principal', ['Authorization' => 'Bearer '.$token])
-            ->assertStatus(401)->assertHeader('Content-Type', 'text/plain;charset=UTF-8')
+            ->assertStatus(401)->assertHeader('Content-Type', 'text/plain;charset=ISO-8859-1')
             ->assertContent('Invalid or expired token');
     }
 

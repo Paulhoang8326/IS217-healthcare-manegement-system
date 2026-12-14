@@ -1,0 +1,14 @@
+{
+  "target": "local",
+  "suite": "appointment",
+  "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+  "collectionHash": "0eb7b9334f96d9588c9bfa47b3790e39dee2e9e2847b95fc99270895948fe88d",
+  "manifestHash": "e3347e7d71cca92e8b2530cb4d5f437c587e7c4f1813a079d1cfdbe960143c8f",
+  "source": "live-http-and-database",
+  "responses": 171,
+  "assertions": 583,
+  "assertionFailures": 2,
+  "httpPassed": false,
+  "databasePassed": true,
+  "pass": false
+}

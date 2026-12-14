@@ -21,8 +21,8 @@ use Illuminate\Support\Facades\DB;
 use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
-use PhpOffice\PhpSpreadsheet\Reader\Exception as ReaderException;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
+use RuntimeException;
 use Throwable;
 
 class DoctorScheduleService
@@ -100,13 +100,13 @@ class DoctorScheduleService
             $saved = [];
             $workbook = null;
             try {
-                $filename = $file->getPathname();
-                try {
-                    $reader = IOFactory::createReaderForFile($filename, [IOFactory::READER_XLSX, IOFactory::READER_XLS]);
-                } catch (ReaderException $e) {
-                    throw new BusinessException("Lỗi khi đọc file Excel: Can't open workbook - unsupported file type: UNKNOWN", previous: $e);
+                // QUIRK-NEW: WorkbookFactory accepts Excel containers, whereas
+                // IOFactory would also accept corrupt/plain-text uploads as CSV.
+                $readerType = IOFactory::identify($file->getPathname());
+                if (! in_array($readerType, [IOFactory::READER_XLSX, IOFactory::READER_XLS], true)) {
+                    throw new RuntimeException("Can't open workbook - unsupported file type: UNKNOWN");
                 }
-                $workbook = $reader->load($filename);
+                $workbook = IOFactory::createReader($readerType)->load($file->getPathname());
                 $sheet = $workbook->getSheet(0);
                 for ($row = 2; $row <= $sheet->getHighestRow(); $row++) {
                     $doctorName = $this->getCellValueAsString($sheet->getCell('A'.$row));

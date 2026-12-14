@@ -5,4 +5,11 @@ env/local.json
 reports/
 uploads/
 *.log
+!evidence/issue14/concurrency.log
+!evidence/issue14/modules.log
+!evidence/issue14/pint.log
+!evidence/issue14/phpstan.log
+!evidence/issue14/schedule.log
+!evidence/issue14/shared.log
+!evidence/issue14/payment.log
 .env
