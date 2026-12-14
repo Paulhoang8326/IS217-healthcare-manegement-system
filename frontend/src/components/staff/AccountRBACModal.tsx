@@ -40,7 +40,7 @@ const AccountRBACModal: React.FC<AccountRBACModalProps> = ({ isOpen, onClose, on
       
       const accPermIds = new Set<number>(accPermsRes.map((p: any) => p.permissionId as number));
       setAccountPermissions(accPermIds);
-    } catch (error) {
+    } catch {
       toast.error('Không thể tải dữ liệu phân quyền');
     } finally {
       setLoading(false);
@@ -84,7 +84,7 @@ const AccountRBACModal: React.FC<AccountRBACModalProps> = ({ isOpen, onClose, on
       toast.success('Cập nhật phân quyền nhân sự thành công');
       onSuccess();
       onClose();
-    } catch (error) {
+    } catch {
       toast.error('Lỗi khi lưu thay đổi');
     } finally {
       setSaving(false);

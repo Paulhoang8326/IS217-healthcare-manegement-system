@@ -257,7 +257,7 @@ const PriceManagementPage: React.FC = () => {
         : consultationFees;
 
     return list.filter(item => {
-      let matchesSearch = false;
+      let matchesSearch: boolean;
       if (activeTab === 'fee') {
         const code = item.feeCode || '';
         const fName = item.feeName || '';

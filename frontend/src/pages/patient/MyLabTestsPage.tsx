@@ -57,7 +57,7 @@ const MyLabTestsPage: React.FC = () => {
         const d = record.appointmentDate ? new Date(record.appointmentDate) : null;
         const dateStr = d ? `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}` : 'N/A';
 
-        let requests: any[] = [];
+        const requests: any[] = [];
         
         // 1. Fetch Lab Test Requests
         try {

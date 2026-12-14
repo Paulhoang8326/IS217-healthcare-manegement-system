@@ -51,7 +51,7 @@ const PrescriptionPage: React.FC = () => {
             if (presc) {
                 setExistingPrescription(presc);
             }
-        } catch (error) {
+        } catch {
             // No existing prescription is fine
             console.log("No existing prescription for this record.");
         }

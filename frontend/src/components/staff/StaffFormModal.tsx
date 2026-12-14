@@ -55,7 +55,7 @@ const StaffFormModal: React.FC<StaffFormModalProps> = ({ isOpen, onClose, onSucc
       if (!formData.roleId && filteredRoles.length > 0 && !staffData) {
         setFormData(prev => ({ ...prev, roleId: filteredRoles[0].roleId }));
       }
-    } catch (error) {
+    } catch {
       toast.error('Không thể tải danh sách vai trò');
     }
   };
