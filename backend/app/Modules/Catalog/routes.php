@@ -7,7 +7,7 @@ use App\Modules\Catalog\Controllers\SpecialtyController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('specialties')->controller(SpecialtyController::class)->group(function (): void {
-    Route::post('/', 'create')->middleware('role:hasAuthority,ROLE_ADMIN');
+    Route::post('/', 'create');
     Route::get('/', 'getAll')->middleware('role:hasAnyAuthority,ROLE_ADMIN,ROLE_RECEPTIONIST,ROLE_DOCTOR');
     Route::get('/{id}', 'getById')->middleware('role:hasAnyAuthority,ROLE_ADMIN,ROLE_RECEPTIONIST,ROLE_DOCTOR');
     Route::put('/{id}', 'update')->middleware('role:hasAuthority,ROLE_ADMIN');

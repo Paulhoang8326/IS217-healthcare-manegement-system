@@ -4,16 +4,20 @@ namespace App\Modules\Catalog\Controllers;
 
 use App\Modules\Catalog\Requests\SpecialtyRequest;
 use App\Modules\Catalog\Services\SpecialtyService;
+use App\Shared\Http\Middleware\RoleMiddleware;
 use App\Shared\Http\Requests\SpringParameters;
 use Illuminate\Http\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class SpecialtyController
 {
     public function __construct(private SpecialtyService $specialtyService) {}
 
-    public function create(SpecialtyRequest $request): JsonResponse
+    public function create(SpecialtyRequest $request, RoleMiddleware $roles): Response
     {
-        return response()->json($this->specialtyService->create($request->validated()), 201);
+        return $roles->handle($request, fn () => response()->json(
+            $this->specialtyService->create($request->validated()), 201,
+        ), 'hasAuthority', 'ROLE_ADMIN');
     }
 
     public function getAll(): JsonResponse

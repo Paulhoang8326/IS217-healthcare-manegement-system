@@ -4,6 +4,7 @@ namespace App\Modules\Rbac\Controllers;
 
 use App\Modules\Rbac\Requests\RoleRequest;
 use App\Modules\Rbac\Services\RoleService;
+use App\Shared\Http\Middleware\RoleMiddleware;
 use App\Shared\Http\Requests\SpringParameters;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,9 +23,11 @@ class RoleController
         return response()->json($this->roleService->getById(SpringParameters::pathLong($id)));
     }
 
-    public function create(RoleRequest $request): JsonResponse
+    public function create(RoleRequest $request, RoleMiddleware $roles): Response
     {
-        return response()->json($this->roleService->create($request->validated()), 201);
+        return $roles->handle($request, fn () => response()->json(
+            $this->roleService->create($request->validated()), 201,
+        ), 'hasAuthority', 'ROLE_ADMIN');
     }
 
     public function update(string $id, RoleRequest $request): JsonResponse
