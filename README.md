@@ -175,6 +175,62 @@ quan sát được; lỗi trả exit code 1.
 Workflow Backend chạy runner 3 lượt trên hai server PHP độc lập sau bộ PHPUnit, với database CI
 `healthcare_test` được tạo lại riêng cho bước HTTP.
 
+## Nghiệm thu backend #48
+
+**Chưa đủ điều kiện bàn giao cuối.** [PR #85](https://github.com/Paulhoang8326/IS217-healthcare-manegement-system/pull/85)
+kiểm tra `86b070c` trên nền `develop@a856066`, Java `b5c002b`. Mã frontend giữ nguyên.
+Đã cài sạch từ Git archive với PHP 8.4.27, Composer 2, MySQL 8.0.46 READ COMMITTED và Node 24.11.1.
+Đã chạy migration và seed trên DB test riêng. Docker Compose qua kiểm tra cấu hình.
+
+| Kiểm tra | Kết quả |
+|---|---|
+| [Backend CI](https://github.com/Paulhoang8326/IS217-healthcare-manegement-system/actions/runs/49391120612) | Composer validate/install, Pint và PHPStan pass. PHPUnit 1.166 pass, 7.866 assertions. HTTP concurrency 12/12, 74 checks, 12 lần quan sát khóa. |
+| [Contract CI](https://github.com/Paulhoang8326/IS217-healthcare-manegement-system/actions/runs/49391120675) | Framework 92/92. Snapshot Java 55/55, 144 assertions. |
+| HTTP liên module | 24 request từ lịch, đặt khám, thu tiền, check-in đến MR, Lab/Service, thanh toán và hoàn tất. Đơn thuốc PAID, xuất kho FEFO, xuất viện trả giường, tổng báo cáo khớp 3 giao dịch. |
+| Phân quyền | 12 probe Spring MockMvc và PHP cho POST roles/specialties khớp 401/400/403. Java dùng controller, JWT, security và validation gốc, giả lập repository và service. Doctor trả boolean `active` theo capture Staff. |
+| Tính toàn vẹn | Đã rà soát cập nhật có điều kiện version và lifecycle của DoctorSchedule, Appointment, MedicalRecord. Không thấy import Controller/Repository/Request/Resource chéo module. Suite bao gồm walk-in, bảo hiểm, 7 role, BCrypt, webhook offline, expiry, rollback và cấp phát trùng. |
+
+Đối chiếu `php artisan route:list --path=api --json` với [inventory và issue từng API](contract-tests/ENDPOINTS.md)
+và mã Java cho **35 controller, 194/194 cặp method/path**. Chỉ có hai route hạ tầng
+`/api/health`, `/v3/api-docs` ngoài danh sách. Mỗi API có case. Kết quả theo EP chỉ tính case gắn trực tiếp với EP đó.
+
+| Phân loại | Số EP | Căn cứ |
+|---|---:|---|
+| Verified trong các case đã chạy | 46 | Khớp assertion và so sánh snapshot áp dụng cho các EP bên dưới. |
+| Đã triển khai, chưa đủ bằng chứng parity | 127 | Các EP còn lại có khác biệt cần đối soát. |
+| Thiếu implementation | 0 | Không thiếu handler theo inventory. |
+| Chờ môi trường hoặc capture tương ứng | 21 | Google thật EP-077, fixture theo ngày EP-146–160 và EP-194, hash collection PDF EP-174/175/183/184 đổi sau đổi tên file upload. |
+
+Các EP verified theo số trong inventory gồm 005–010, 012, 015, 021, 026, 031, 035, 056–060,
+066–067, 073–076, 078–080, 085, 093, 100, 107, 114, 121, 127, 134, 139, 163, 168, 171, 173, 176, 178, 187–191.
+
+### Giới hạn đối soát
+
+Lượt Newman local dùng fixture tổng hợp, seed riêng từng suite. Đã dùng bản sao tạm của runner cho PHP
+để ghi rõ không chạy Java live, giữ nguyên collection, expected và kiểm tra danh tính fixture.
+Không dùng kết quả đó làm chứng nhận Java live. [Java #19](contract-tests/evidence/issue19-completion/FINAL_REVIEW19.md)
+và [Java #20](contract-tests/evidence/issue20/) là capture đã lưu. Oracle XE không khởi động được do giới hạn ổ đĩa.
+Google dùng fixture, mail dùng cấu hình test, SePay dùng callback tổng hợp. Chưa thử nhà cung cấp thật.
+
+- Newman #19 và #20 có 1.303 phản hồi, 0 lỗi transport, 4.399/4.405 assertions.
+  #19 đạt 243/243 kiểm tra DB, 12/12 kiểm tra PDF và 34/34 đối chiếu báo cáo.
+  Sáu assertion fail đều là diagnostic import Excel. Appointment đạt 583/583, Scheduling 348/354.
+- #20 đạt 834/834 assertions, 285/285 status khớp. So thêm bằng `compareRuns` với `normalization.json`
+  ghi 165/285 response khác, gồm ID sinh tự động, thời gian, thứ tự danh sách và text chứa ID.
+  Số này phụ thuộc fixture. Không suy ra 165 lỗi nghiệp vụ, không tự bỏ qua các trường khác.
+- #19 so strict với capture cùng hash cho MedicalRecord, các caller billing/workflow, Lab,
+  Medical Service và Admission lần lượt có 16/111, 29/45, 7/147, 13/140 và 10/187 response khác.
+  Cần rà lại precision, diagnostic, thứ tự item và danh sách. Không còn lệch `initialDiagnosis` trên 3 ca EP-164.
+- [#14](contract-tests/evidence/issue14/STATUS.md) giữ kết quả strict 18/279 khác biệt của cặp capture đã pin.
+  Chủ dự án duyệt đúng [18 ca và đường dẫn trường](contract-tests/evidence/issue14/findings.json).
+  Sáu diagnostic chỉ được khác khi cùng 400, cùng CHECK `chk_schedule_capacity` và rollback đầy đủ.
+  Mười hai ca thời gian động xét đến microsecond trong cửa sổ từng lượt chạy, giữ kiểm tra thứ tự.
+  Mọi giá trị cố định, thời gian seed, header và field khác vẫn so strict. Không sửa production hay policy chung.
+  Replay PHP mới vẫn gặp 6 CHECK. Đối chiếu riêng với capture cũ thấy 10 ca khác độ dài phần giây,
+  trong đó `SA19-146-today-inclusive` còn lệch `scheduleDate` do khác ngày chạy. Cần capture chung ngày để kết luận lại.
+- Giữ [sổ QUIRK](contract-tests/QUIRKS.md), gồm quyền ADMIN, NURSE, permission CRUD và ngoại lệ
+  `Doctor schedule is full`. EP-164 trả chẩn đoán rỗng ngay sau update nhưng lưu NULL khi đọc lại.
+
 ## Phần Người 1 đã triển khai
 
 - Hạ tầng: nạp module, JWT, principal, role middleware, exception renderer, BaseRequest,
