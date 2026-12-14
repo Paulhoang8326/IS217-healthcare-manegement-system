@@ -4,7 +4,7 @@
 
 - `backend/`: Laravel API, module trong `app/Modules/`, hạ tầng trong `app/Shared/`.
 - `frontend/`: sẽ bổ sung ở giai đoạn frontend.
-- `contract-tests/`: sẽ bổ sung khung Newman riêng.
+- `contract-tests/`: collection Newman, fixture tổng hợp và bằng chứng HTTP Java đã pin.
 
 ## Chạy backend
 
@@ -74,9 +74,49 @@ php artisan test
 ```
 
 PowerShell có thể dùng `php vendor/bin/pint --test` và `php vendor/bin/phpstan analyse`.
-CI chỉ chạy khi `backend/**` thay đổi. Chạy riêng hạ tầng bằng
+Workflow Backend chạy khi `backend/**` hoặc workflow đó thay đổi. Chạy riêng hạ tầng bằng
 `php artisan test --testsuite=Shared`, các module bằng `php artisan test --testsuite=Modules`.
-Test concurrency Appointment chạy các tiến trình PHP riêng trên MySQL; không thay bằng SQLite.
+Test MySQL kiểm tra lock wait timeout, deadlock và rollback qua các kết nối độc lập.
+Test concurrency Appointment chạy các tiến trình PHP riêng trên MySQL.
+
+### Contract regression với snapshot Java
+
+Workflow **Backend contract snapshots** chạy khi backend, `contract-tests/`, hoặc code CI contract
+thay đổi. Laravel dùng MySQL 8 `READ COMMITTED` và fixture tổng hợp trong `healthcare_contract18`.
+PHPUnit và HTTP concurrency dùng `healthcare_test` ở workflow Backend riêng.
+
+Newman chạy `bootstrap`, `runtime-probes` và `controlled-smoke` với môi trường `local` riêng.
+Runner kiểm tra commit Java, phiên bản fixture và hash collection trước khi đối chiếu trạng thái HTTP,
+header và body bằng policy đã có. Readiness, lỗi Newman hoặc sai lệch snapshot đều làm workflow thất bại.
+GitHub hiển thị kết quả Pint, PHPStan, PHP và HTTP concurrency theo từng bước ở workflow Backend.
+Artifact contract chỉ chứa tóm tắt framework, provenance, số lượng và mã case. Env, response body,
+request headers, server log và dữ liệu runtime được giữ trong môi trường test.
+
+Để chạy lại ba collection snapshot trên Windows, mở PowerShell với Node 22 và Docker Compose,
+rồi chạy từ gốc repo. Cổng `13318` và `18018` cần trống. Nếu một lệnh setup thất bại,
+dừng tại lệnh đó và đọc lỗi trước khi tiếp tục.
+
+```powershell
+cd contract-tests
+npm.cmd ci --ignore-scripts
+node scripts/fixtures.mjs prepare
+New-Item -ItemType Directory -Force ../backend/vendor | Out-Null
+$compose = @('-p', 'healthcare-contract18-clean-ci-local', '--env-file', '.runtime/compose.env')
+docker compose @compose up -d --wait --wait-timeout 120 mysql
+docker compose @compose build php
+docker compose @compose run --rm --no-deps php composer install --no-interaction --prefer-dist --no-progress --no-scripts
+docker compose @compose run --rm --no-deps php php artisan migrate --force --no-interaction
+node scripts/fixtures.mjs seed local
+docker compose @compose up -d php
+node scripts/readiness.mjs local
+node ../.github/scripts/check-contract-snapshots.mjs reports/contract-snapshots-ci.json
+```
+
+`docker compose @compose down` dừng project test. Thêm `--volumes` khi cần tạo lại volume test
+của project này. Chạy đối chiếu trực tiếp với Java/Oracle và các collection theo module bằng
+quy trình riêng. Các collection #19 dùng fixture chuyên biệt, trong đó Scheduling, Appointment
+và Revenue có mốc ngày ràng buộc với capture. Phạm vi #20 vẫn theo dõi ở issue tương ứng.
+[Runbook Java/Oracle](contract-tests/RUNBOOK.md) · [Bằng chứng snapshot](contract-tests/evidence/STATUS.md)
 
 ### Tranh chấp Appointment qua HTTP
 
@@ -135,7 +175,6 @@ Các helper nằm trong `backend/app/Shared/`; code và test module nằm trong
 Webhook Appointment còn hai nhánh MR/PR cần service
 `App\Modules\Payment\Services\PaymentRecordService` của Người 3. Service này chưa có;
 test điều hướng dùng stub không phải kết quả tích hợp Payment thực tế.
-Khung Newman và Java server chưa được kiểm chứng trong checkout này.
 
 ### Scheduler reservation thanh toán
 
