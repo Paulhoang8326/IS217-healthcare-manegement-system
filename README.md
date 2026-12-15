@@ -195,8 +195,15 @@ Workflow Backend chạy runner 3 lượt trên hai server PHP độc lập sau b
 
 ## Nghiệm thu backend #48
 
-**Chưa đủ điều kiện bàn giao cuối.** [PR #85](https://github.com/Paulhoang8326/IS217-healthcare-manegement-system/pull/85)
-kiểm tra `86b070c` trên nền `develop@a856066`, Java `b5c002b`. Mã frontend giữ nguyên.
+Các luồng đã kiểm chứng trong [PR #85](https://github.com/Paulhoang8326/IS217-healthcare-manegement-system/pull/85)
+có thể dùng cho frontend UAT. [Checklist #48](https://github.com/Paulhoang8326/IS217-healthcare-manegement-system/issues/48#issuecomment-7728068245)
+ghi lượt chạy trên `2a1def1` với PHP/MySQL cô lập và snapshot Java `b5c002b`. Trong 14 suite #19/#20,
+Newman đạt 3.103/3.103 assertions và 168/168 DB checks. So strict ghi 75/630 khác biệt ở #19 và
+155/285 ở #20. Lượt cuối còn 0 khác biệt sau khi áp dụng đúng phạm vi đã duyệt trong
+[`acceptance48-scope.json`](contract-tests/acceptance48-scope.json). Xem issue #48 cho kết quả mới nhất
+về thanh toán muộn và trạng thái nghiệm thu provider thật.
+
+Bảng dưới lưu bằng chứng của lượt trước trên `86b070c`, nền `develop@a856066`.
 Đã cài sạch từ Git archive với PHP 8.4.27, Composer 2, MySQL 8.0.46 READ COMMITTED và Node 24.11.1.
 Đã chạy migration và seed trên DB test riêng. Docker Compose qua kiểm tra cấu hình.
 
