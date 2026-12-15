@@ -3,10 +3,33 @@ import { getPrescriptions, dispensePrescription, getMedicineLots, recordPrescrip
 import { getMedicalRecords } from '../../services/medicalRecordService';
 import { getPatientById } from '../../services/patientService';
 import toast from 'react-hot-toast';
+import { toLocalDateString } from '../../utils/date';
+
+// The API only lists active prescriptions and dispensing deactivates one, so the
+// dispense history is kept in this browser.
+const DISPENSE_HISTORY_KEY = 'pharmacist.dispenseHistory';
+const DISPENSE_HISTORY_LIMIT = 50;
+
+const readDispenseHistory = (): any[] => {
+  try {
+    const raw = localStorage.getItem(DISPENSE_HISTORY_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+const saveDispenseHistory = (entry: any): any[] => {
+  const next = [entry, ...readDispenseHistory().filter((p: any) => p.prescriptionId !== entry.prescriptionId)]
+    .slice(0, DISPENSE_HISTORY_LIMIT);
+  localStorage.setItem(DISPENSE_HISTORY_KEY, JSON.stringify(next));
+  return next;
+};
 
 const PrescriptionDispensingPage: React.FC = () => {
   const [prescriptions, setPrescriptions] = useState<any[]>([]);
-  const [historyPrescriptions, setHistoryPrescriptions] = useState<any[]>([]);
+  const [historyPrescriptions, setHistoryPrescriptions] = useState<any[]>(readDispenseHistory);
   const [medicalRecords, setMedicalRecords] = useState<any[]>([]);
   const [lots, setLots] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -32,14 +55,11 @@ const PrescriptionDispensingPage: React.FC = () => {
 
       const allPrescriptions = prescRes.data || prescRes || [];
       // Filter active (pending) prescriptions
-      const activePrescriptions = allPrescriptions.filter((p: any) => p.active !== false && p.isActive !== 0);
-      // Filter historical (dispensed) prescriptions
-      const historyList = allPrescriptions.filter((p: any) => p.isActive === 0);
+      const activePrescriptions = allPrescriptions.filter((p: any) => p.active !== false);
       const records = medRecRes.data || medRecRes || [];
       const allLots = lotsRes.data || lotsRes || [];
 
       setPrescriptions(activePrescriptions);
-      setHistoryPrescriptions(historyList);
       setMedicalRecords(records);
       setLots(allLots);
 
@@ -125,7 +145,7 @@ const PrescriptionDispensingPage: React.FC = () => {
   }, [selectedPrescription, medicalRecords]);
 
   const getMedicineStock = (medicineId: number) => {
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = toLocalDateString();
     return lots
       .filter((lot: any) => lot.medicineId === medicineId && lot.active !== false && lot.isActive !== 0 && (!lot.expiryDate || lot.expiryDate >= todayStr))
       .reduce((sum: number, lot: any) => sum + lot.quantity, 0);
@@ -169,7 +189,16 @@ const PrescriptionDispensingPage: React.FC = () => {
       setSuccessMsg(null);
 
       // Call Backend dispense API with Pessimistic Lock
-      await dispensePrescription(selectedPrescription.prescriptionId);
+      const dispensed = await dispensePrescription(selectedPrescription.prescriptionId);
+      const record = getMedicalRecordForPrescription(selectedPrescription.medicalRecordId);
+      setHistoryPrescriptions(saveDispenseHistory({
+        ...selectedPrescription,
+        ...(dispensed && typeof dispensed === 'object' ? dispensed : {}),
+        active: false,
+        dispensedAt: new Date().toISOString(),
+        patientName: record?.patientName,
+        doctorName: record?.doctorName,
+      }));
       
       setSuccessMsg(`Đã cấp phát thành công đơn thuốc #${selectedPrescription.prescriptionId} cho bệnh nhân!`);
       
@@ -194,7 +223,7 @@ const PrescriptionDispensingPage: React.FC = () => {
     return detail.quantity > stock;
   });
 
-  const isSelectedActive = selectedPrescription && selectedPrescription.isActive !== 0 && selectedPrescription.active !== false;
+  const isSelectedActive = selectedPrescription && selectedPrescription.active !== false;
 
   return (
     <div className="flex flex-col space-y-8 animate-fade-in pb-12">
@@ -537,6 +566,7 @@ const PrescriptionDispensingPage: React.FC = () => {
               <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
               Lịch sử cấp phát đơn thuốc
             </h3>
+            <p className="text-xs text-on-surface-variant -mt-2 mb-4">Các đơn đã cấp phát trên máy này (tối đa {DISPENSE_HISTORY_LIMIT} đơn gần nhất).</p>
             
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
@@ -560,16 +590,16 @@ const PrescriptionDispensingPage: React.FC = () => {
                   ) : (
                     historyPrescriptions.map((item) => {
                       const record = getMedicalRecordForPrescription(item.medicalRecordId);
-                      const timeFormatted = item.updatedAt ? new Date(item.updatedAt).toLocaleString('vi-VN') : (item.createdAt ? new Date(item.createdAt).toLocaleString('vi-VN') : "—");
+                      const timeFormatted = item.dispensedAt ? new Date(item.dispensedAt).toLocaleString('vi-VN') : item.updatedAt ? new Date(item.updatedAt).toLocaleString('vi-VN') : (item.createdAt ? new Date(item.createdAt).toLocaleString('vi-VN') : "—");
                       
                       return (
                         <tr key={item.prescriptionId} className="hover:bg-surface-container-lowest/80 transition-colors">
                           <td className="py-4 px-6 font-bold text-primary">RX-{item.prescriptionId}</td>
                           <td className="py-4 px-6 font-bold text-on-surface">
-                            {record?.patientName || "Bệnh nhân mới"}
+                            {item.patientName || record?.patientName || "—"}
                           </td>
                           <td className="py-4 px-6 text-on-surface-variant">
-                            {record?.doctorName || "Chẩn trị viên"}
+                            {item.doctorName || record?.doctorName || "—"}
                           </td>
                           <td className="py-4 px-6 text-center text-on-surface-variant">
                             {timeFormatted}

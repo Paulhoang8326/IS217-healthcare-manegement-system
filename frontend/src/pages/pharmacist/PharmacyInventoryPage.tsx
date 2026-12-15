@@ -9,6 +9,7 @@ import {
   updateMedicine,
   deactivateMedicine
 } from '../../services/prescriptionService';
+import { toLocalDateString } from '../../utils/date';
 
 const PharmacyInventoryPage: React.FC = () => {
   const [medicines, setMedicines] = useState<any[]>([]);
@@ -70,7 +71,7 @@ const PharmacyInventoryPage: React.FC = () => {
   };
 
   const getMedicineStock = (medicineId: number) => {
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = toLocalDateString();
     return getMedicineLotsList(medicineId)
       .filter((lot: any) => !lot.expiryDate || lot.expiryDate >= todayStr)
       .reduce((sum: number, lot: any) => sum + lot.quantity, 0);

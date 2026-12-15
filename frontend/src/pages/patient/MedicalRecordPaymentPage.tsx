@@ -98,7 +98,7 @@ const MedicalRecordPaymentPage: React.FC = () => {
     );
   }
 
-  const price = paymentRecord.totalPrice || 250000;
+  const price = Number(paymentRecord.totalPrice ?? medicalRecord?.totalPrice ?? 0);
   const transferContent = paymentRecord.requestCode || `MR-${medicalRecordId}`;
   const qrUrl = `https://img.vietqr.io/image/mbbank-556062006-compact2.jpg?amount=${price}&addInfo=${transferContent}`;
 
@@ -141,11 +141,11 @@ const MedicalRecordPaymentPage: React.FC = () => {
               </div>
               <div className="flex justify-between py-2 border-b border-slate-100">
                 <span className="text-slate-450">Bệnh nhân:</span>
-                <span className="text-slate-800 font-bold">{medicalRecord?.patientFullName || "Bệnh nhân bảo hiểm"}</span>
+                <span className="text-slate-800 font-bold">{medicalRecord?.patientName || "Bệnh nhân"}</span>
               </div>
               <div className="flex justify-between py-2 border-b border-slate-100">
                 <span className="text-slate-450">Chẩn đoán lâm sàng:</span>
-                <span className="text-slate-800 font-bold">{medicalRecord?.diagnosis || "Khám tổng quát"}</span>
+                <span className="text-slate-800 font-bold">{medicalRecord?.clinicalConclusion || medicalRecord?.initialDiagnosis || "Chưa có chẩn đoán"}</span>
               </div>
               {medicalRecord?.doctorName && (
                 <div className="flex justify-between py-2 border-b border-slate-100">
@@ -268,7 +268,7 @@ const MedicalRecordPaymentPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <User size={14} className="text-slate-400" />
                 <span className="text-slate-500">Bệnh nhân:</span>
-                <span className="text-slate-800 font-bold">{medicalRecord?.patientFullName || "Bệnh nhân"}</span>
+                <span className="text-slate-800 font-bold">{medicalRecord?.patientName || "Bệnh nhân"}</span>
               </div>
 
               {medicalRecord?.doctorName && (

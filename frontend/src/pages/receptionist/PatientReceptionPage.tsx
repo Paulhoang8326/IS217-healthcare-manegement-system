@@ -5,6 +5,7 @@ import {
   ArrowRight, RefreshCcw, Search, Calendar
 } from 'lucide-react';
 import { getAppointments, checkInAppointment } from '../../services/scheduleService';
+import { toLocalDateString } from '../../utils/date';
 
 const PatientReceptionPage: React.FC = () => {
   const [appointments, setAppointments] = useState<any[]>([]);
@@ -30,9 +31,10 @@ const PatientReceptionPage: React.FC = () => {
   const fetchDailyQueue = async () => {
     try {
       setLoading(true);
-      const today = new Date().toISOString().split('T')[0];
-      const data = await getAppointments({ date: today });
-      setAppointments(Array.isArray(data) ? data : []);
+      const today = toLocalDateString();
+      // GET /api/appointments has no date filter, so keep today's queue here.
+      const data = await getAppointments();
+      setAppointments(Array.isArray(data) ? data.filter((a: any) => a.scheduleDate === today) : []);
     } catch (err) {
       console.error("Lỗi tải danh sách hàng đợi:", err);
     } finally {

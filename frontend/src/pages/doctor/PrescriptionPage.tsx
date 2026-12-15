@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { getMedicalRecords, getMedicalRecordById } from '../../services/medicalRecordService';
 import { getMedicines, getMedicineLots, createPrescription, getPrescriptionByMedicalRecordId } from '../../services/prescriptionService';
 import { toast } from 'react-hot-toast';
+import { toLocalDateString } from '../../utils/date';
 
 const formatLocalISO = (date: Date) => {
     const yyyy = date.getFullYear();
@@ -36,6 +37,7 @@ const PrescriptionPage: React.FC = () => {
     // Inventory states
     const [selectedMedStock, setSelectedMedStock] = useState<number>(0);
     const [loadingStock, setLoadingStock] = useState(false);
+    const [stockMedicineId, setStockMedicineId] = useState<string>('');
     const [loadingRecords, setLoadingRecords] = useState(true);
     const [submitting, setSubmitting] = useState(false);
 
@@ -108,23 +110,35 @@ const PrescriptionPage: React.FC = () => {
     useEffect(() => {
         if (!selectedMedicineId) {
             setSelectedMedStock(0);
+            setLoadingStock(false);
             return;
         }
 
+        let cancelled = false;
         const fetchStock = async () => {
             setLoadingStock(true);
             try {
                 const lots = await getMedicineLots(Number(selectedMedicineId));
-                const totalStock = (lots || []).reduce((acc: number, lot: any) => acc + ((lot.active !== false && lot.isActive !== 0) ? lot.quantity : 0), 0);
+                const today = toLocalDateString();
+                const totalStock = (lots || []).reduce((acc: number, lot: any) => {
+                    const usable = lot.active !== false && lot.expiryDate && lot.expiryDate >= today;
+                    return acc + (usable ? Number(lot.quantity) || 0 : 0);
+                }, 0);
+                if (cancelled) return;
                 setSelectedMedStock(totalStock);
+                setStockMedicineId(selectedMedicineId);
             } catch (error) {
+                if (cancelled) return;
                 console.error("Error fetching medicine stock:", error);
                 setSelectedMedStock(0);
             } finally {
-                setLoadingStock(false);
+                if (!cancelled) setLoadingStock(false);
             }
         };
         fetchStock();
+        return () => {
+            cancelled = true;
+        };
     }, [selectedMedicineId]);
 
     const handleAddMedicine = () => {
@@ -135,6 +149,11 @@ const PrescriptionPage: React.FC = () => {
 
         const med = medicines.find(m => m.medicineId === Number(selectedMedicineId));
         if (!med) return;
+
+        if (loadingStock || stockMedicineId !== selectedMedicineId) {
+            toast.error("Đang kiểm tra tồn kho, vui lòng thử lại sau giây lát");
+            return;
+        }
 
         if (quantity > selectedMedStock) {
             toast.error(`Số lượng kê đơn (${quantity}) vượt quá tồn kho khả dụng (${selectedMedStock})`);
@@ -403,7 +422,8 @@ const PrescriptionPage: React.FC = () => {
                                             <button
                                                 type="button"
                                                 onClick={handleAddMedicine}
-                                                className="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 active:scale-95 transition-all shadow-md shadow-indigo-600/10"
+                                                disabled={loadingStock}
+                                                className="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 active:scale-95 transition-all shadow-md shadow-indigo-600/10 disabled:opacity-50 disabled:cursor-not-allowed"
                                             >
                                                 Thêm vào toa
                                             </button>

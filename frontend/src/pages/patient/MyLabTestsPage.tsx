@@ -52,7 +52,7 @@ const MyLabTestsPage: React.FC = () => {
 
       const listData: any[] = [];
       for (const record of records) {
-        if (record.status !== 'COMPLETED') continue;
+        if (record.status !== 'COMPLETED' && record.status !== 'LOCKED') continue;
 
         const d = record.appointmentDate ? new Date(record.appointmentDate) : null;
         const dateStr = d ? `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}` : 'N/A';
@@ -67,23 +67,24 @@ const MyLabTestsPage: React.FC = () => {
           if (Array.isArray(reqData)) {
             for (const req of reqData) {
               let results: any[] = [];
+              const labTestNames = req.items?.map((it: any) => it.labTestName).filter(Boolean).join(', ');
               if (req.status === 'COMPLETED' || req.status === 'RESULT_AVAILABLE') {
                 try {
                   const resRes = await getLabTestResultByRequestId(req.labTestRequestId);
                   const resData = resRes.data || resRes;
                   if (Array.isArray(resData)) {
                     results = resData.map((r: any) => ({
-                      indicator: r.indicatorName || r.name || 'Chỉ số',
-                      result: r.value || r.result || 'N/A',
-                      range: r.referenceRange || r.csbt || 'Bình thường',
-                      status: r.evaluation || r.status || 'BÌNH THƯỜNG'
+                      indicator: labTestNames || 'Kết quả xét nghiệm',
+                      result: r.resultData || 'N/A',
+                      range: '—',
+                      status: 'ĐÃ CÓ KẾT QUẢ'
                     }));
                   } else if (resData && typeof resData === 'object') {
                     results = [{
-                      indicator: resData.indicatorName || resData.name || 'Kết quả xét nghiệm',
-                      result: resData.value || resData.result || 'N/A',
-                      range: resData.referenceRange || 'Bình thường',
-                      status: resData.evaluation || resData.status || 'BÌNH THƯỜNG'
+                      indicator: labTestNames || 'Kết quả xét nghiệm',
+                      result: resData.resultData || 'N/A',
+                      range: '—',
+                      status: 'ĐÃ CÓ KẾT QUẢ'
                     }];
                   }
                 } catch (err) {
@@ -93,8 +94,8 @@ const MyLabTestsPage: React.FC = () => {
 
               requests.push({
                 requestId: req.labTestRequestId,
-                testName: req.labTestName || req.testName || 'Dịch vụ xét nghiệm',
-                status: req.status || 'PENDING',
+                testName: labTestNames || 'Dịch vụ xét nghiệm',
+                status: req.status === 'RESULT_AVAILABLE' ? 'COMPLETED' : req.status || 'PENDING',
                 results: results,
                 type: 'lab'
               });
@@ -168,9 +169,11 @@ const MyLabTestsPage: React.FC = () => {
         ? `/api/lab-test-requests/${reqId}/download-pdf`
         : `/api/medical-service-requests/${reqId}/download-pdf`;
 
-      const response = await api.get(endpoint, { responseType: 'blob' });
-      
-      const blob = new Blob([response.data], { type: 'application/pdf' });
+      // The api interceptor already unwraps response.data, so this is the Blob itself.
+      const response: unknown = await api.get(endpoint, { responseType: 'blob' });
+      const blob = response instanceof Blob
+        ? response
+        : new Blob([(response as any)?.data], { type: 'application/pdf' });
       const url = window.URL.createObjectURL(blob);
       
       const a = document.createElement('a');
@@ -344,11 +347,11 @@ const MyLabTestsPage: React.FC = () => {
                                 {req.results.map((r: any, i: number) => (
                                   <tr key={i} className="hover:bg-slate-50/50 transition-colors">
                                     <td className="py-4 px-4 text-sm font-bold text-slate-800">{r.indicator}</td>
-                                    <td className={`py-4 px-4 text-sm font-black ${r.status === 'BÌNH THƯỜNG' ? 'text-slate-800' : 'text-rose-600'}`}>{r.result}</td>
+                                    <td className={`py-4 px-4 text-sm font-black ${r.status === 'BẤT THƯỜNG' ? 'text-rose-600' : 'text-slate-800'}`}>{r.result}</td>
                                     <td className="py-4 px-4 text-xs text-slate-500 font-semibold">{r.range}</td>
                                     <td className="py-4 px-4 text-right">
                                       <span className={`inline-flex px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${
-                                        r.status === 'BÌNH THƯỜNG' ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-rose-50 text-rose-600 border-rose-100'
+                                        r.status === 'BẤT THƯỜNG' ? 'bg-rose-50 text-rose-600 border-rose-100' : 'bg-emerald-50 text-emerald-600 border-emerald-100'
                                       }`}>
                                         {r.status}
                                       </span>
