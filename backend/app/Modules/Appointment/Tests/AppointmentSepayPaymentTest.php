@@ -94,7 +94,7 @@ class AppointmentSepayPaymentTest extends PersonOneModuleTestCase
             ->assertOk()->assertJsonPath('paymentProcessingStatus', 'PENDING_REFUND');
         $transaction = PaymentTransaction::firstOrFail();
         $this->assertSame('09:09:00', $transaction->getAttribute('transaction_date')->format('H:i:s'));
-        $this->assertSame('2026-11-17T09:20:00+00:00', $this->processing($transaction)['receivedAt']);
+        $this->assertSame('2026-11-17T09:20:00+07:00', $this->processing($transaction)['receivedAt']);
         $this->assertSame('PAYMENT_EXPIRED', $transaction->paymentRecord->appointment->getAttribute('status')->value);
         $this->assertSame(0, $transaction->paymentRecord->appointment->doctorSchedule->current_booking_count);
         $this->assertSame(PaymentTransactionStatus::PENDING, $transaction->getAttribute('process_status'));
