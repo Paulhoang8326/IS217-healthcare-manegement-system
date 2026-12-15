@@ -234,11 +234,17 @@ Các EP verified theo số trong inventory gồm 005–010, 012, 015, 021, 026, 
 Để chạy lại 5 suite #19 và 9 suite #20 trong nghiệm thu #48, khởi động Laravel với MySQL test
 `healthcare_contract18` ở `127.0.0.1:13318` và server ở `127.0.0.1:18018` như phần kiểm tra
 snapshot. Dùng UTC cho ứng dụng và MySQL session của môi trường replay để khớp capture đã pin.
+Khởi đầu với schema test vừa migrate, trước bước `node scripts/fixtures.mjs seed local` của quy trình snapshot.
 Từ `contract-tests/`, chạy `node scripts/replay-acceptance48.mjs`. Script kiểm tra hash fixture,
 collection, trạng thái HTTP và các assertion hiện có. Kết quả ở `reports/acceptance48.json`
 giữ riêng `strict`, `approved`, `rejected` và `remaining`. Phạm vi duyệt nằm trong
 `acceptance48-scope.json` theo suite, case và field. Kết quả này đối chiếu PHP live với HTTP Java
 đã lưu và đọc lại DB test. Các finding #14 dùng báo cáo riêng.
+
+Để chạy riêng Catalog #20 trên schema test vừa migrate, dùng `node scripts/replay-acceptance48.mjs catalog`.
+Runner seed hai lần trước lượt Catalog để tái lập thứ tự cấp ID của fixture Java. Sáu alias Catalog
+phải khớp capture trước khi gửi request. HTTP vẫn dùng collection và so sánh hiện có, ghi báo cáo
+riêng ở `reports/acceptance48-catalog.json`.
 
 Lượt Newman local dùng fixture tổng hợp, seed riêng từng suite. Đã dùng bản sao tạm của runner cho PHP
 để ghi rõ không chạy Java live, giữ nguyên collection, expected và kiểm tra danh tính fixture.

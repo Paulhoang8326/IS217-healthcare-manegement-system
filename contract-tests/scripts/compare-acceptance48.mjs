@@ -9,6 +9,7 @@ import { evidence48, readPinnedCapture48 } from './pinned48.mjs';
 
 const read = file => readJson(path.join(root, file));
 const scope = read('acceptance48-scope.json');
+const catalogOnly = process.argv[2] === 'catalog';
 const basePolicy = read('normalization.json');
 const reports = {};
 const modules = {
@@ -19,7 +20,7 @@ const modules = {
   admission: ['admission', prepareAdmissionReport19, 'db19'],
 };
 
-for (const suite of Object.keys(scope)) {
+for (const suite of catalogOnly ? ['catalog'] : Object.keys(scope)) {
   const [module, prepare, dbSuffix] = modules[suite] ?? [];
   const directory = evidence48[suite];
   const rawJava = readPinnedCapture48(suite);
@@ -57,6 +58,7 @@ for (const [suite, report] of Object.entries(reports)) {
     }
   }
 }
-writeJson(path.join(root, 'reports', 'acceptance48.json'), { pass, revision: [...revisions][0], summary, reports });
+const reportFile = catalogOnly ? 'acceptance48-catalog.json' : 'acceptance48.json';
+writeJson(path.join(root, 'reports', reportFile), { pass, revision: [...revisions][0], summary, reports });
 console.log(JSON.stringify(summary));
 if (!pass) process.exitCode = 1;
