@@ -17,13 +17,6 @@ class ConversationTest extends PersonOneModuleTestCase
 
     private const SESSIONS = '/api/booking-assistant/sessions/';
 
-    protected function migrateDatabases(): void
-    {
-        $this->artisan('migrate:fresh', [
-            '--path' => ['database/migrations', 'app/Modules/BookingAssistant/Database/Migrations'],
-        ])->assertExitCode(0);
-    }
-
     private function turn(?string $id = null, int $version = 0): array
     {
         $data = [

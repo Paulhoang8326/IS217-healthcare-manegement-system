@@ -23,13 +23,6 @@ class BookingTest extends PersonOneModuleTestCase
 
     private string $url;
 
-    protected function migrateDatabases(): void
-    {
-        $this->artisan('migrate:fresh', [
-            '--path' => ['database/migrations', 'app/Modules/BookingAssistant/Database/Migrations'],
-        ])->assertExitCode(0);
-    }
-
     protected function setUp(): void
     {
         parent::setUp();
