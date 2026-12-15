@@ -1,0 +1,98 @@
+.bc-panel,.bc-launch {
+  --ink:#122d4b; --blue:#0756af; --line:#e1e8f1; --gray:#647388;
+  position:fixed; bottom:24px; right:24px; z-index:1000;
+  font:14px/1.5 Inter,system-ui,sans-serif; color:var(--ink);
+  box-shadow:0 18px 60px #112d5426,0 4px 14px #112d5414;
+}
+.bc-launch,.bc-panel .bc-primary,.bc-logo,.bc-panel form button {
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  background:linear-gradient(120deg,#156acf,#034891); color:white;
+}
+.bc-launch { border-radius:30px; padding:15px 22px; font-weight:600; box-shadow:0 6px 20px #014e9a38 }
+.bc-launch:hover { transform:translateY(-2px) }
+.bc-panel {
+  display:flex; flex-direction:column; overflow:hidden; width:min(420px,calc(100vw - 32px));
+  height:min(690px,calc(100dvh - 48px)); background:white; border:1px solid var(--line); border-radius:24px;
+}
+.bc-panel button { font:inherit; cursor:pointer; transition:background .16s,color .16s,border-color .16s }
+.bc-panel button:disabled { cursor:default }
+.bc-panel button:focus-visible,.bc-launch:focus-visible { outline:2px solid #3680d9; outline-offset:2px }
+.bc-panel svg,.bc-panel header,.bc-panel footer { flex-shrink:0 }
+.bc-panel header,.bc-panel header button,.bc-options,.bc-options button,.bc-slot span,.bc-card strong,
+.bc-panel form,.bc-error,.bc-error button,.bc-close,.bc-record,.bc-welcome button,.bc-divider,.bc-payment span {
+  display:flex; align-items:center; gap:8px;
+}
+.bc-panel header { padding:16px 15px 16px 19px; border-bottom:1px solid var(--line); gap:4px }
+.bc-logo { width:41px; height:41px; border-radius:14px; margin-right:7px }
+.bc-panel header div:last-of-type,.bc-record span { margin-right:auto }
+.bc-panel h2 { font-size:16px; font-weight:700; letter-spacing:-.3px; line-height:1.4 }
+.bc-panel small,.bc-muted { color:var(--gray); font-size:12px; display:block }
+.bc-panel header button { width:33px; height:33px; justify-content:center; border-radius:10px; color:#52667e }
+.bc-panel header button svg { width:18px; stroke-width:1.8 }
+.bc-feed { flex:1; min-height:0; overflow-y:auto; padding:18px; overscroll-behavior:contain; scrollbar-width:thin; overflow-wrap:anywhere }
+.bc-feed fieldset { min-width:0 }
+.bc-welcome { text-align:center; max-width:318px; margin:auto; padding:clamp(6px,7dvh,64px) 0 12px }
+.bc-art {
+  position:relative; display:grid; place-items:center; margin:0 auto 24px; height:82px; width:82px;
+  color:var(--blue); border-radius:27px; background:linear-gradient(150deg,#eef7ff,#dcecff);
+  box-shadow:0 0 0 9px #f6faff;
+}
+.bc-art svg + svg { position:absolute; right:-2px; bottom:2px; border-radius:50%; background:#098273; color:white; padding:3px; outline:3px solid white }
+.bc-welcome h3 { font-weight:700; font-size:21px; letter-spacing:-.6px }
+.bc-welcome p { color:var(--gray); line-height:1.65; margin:8px 3px 26px }
+.bc-welcome button,.bc-record { text-align:left; width:100%; border-radius:15px; padding:14px; margin:10px 0; border:1px solid var(--line); gap:12px; font-weight:500 }
+.bc-welcome button svg:first-child,.bc-record>svg:first-child,.bc-slot svg,.bc-preview svg { color:var(--blue) }
+.bc-welcome button svg:last-child { margin-left:auto; color:var(--gray) }
+.bc-record em { font-size:11px; color:#067666; font-style:normal }
+.bc-record small { margin-top:3px }
+.bc-panel .bc-more,.bc-panel .bc-close { margin:0 auto 12px; color:var(--gray); font-size:12px; display:flex }
+.bc-panel .bc-close { margin:10px auto 0; gap:4px }
+.bc-panel .bc-more:hover,.bc-panel .bc-close:hover { color:var(--blue); text-decoration:underline }
+.bc-user,.bc-bubble { white-space:pre-wrap; max-width:91%; width:fit-content; padding:11px 15px; line-height:1.55 }
+.bc-user { margin:18px 0 12px auto; border-radius:18px 18px 4px 18px; background:var(--blue); color:white }
+.bc-feed [role=log]>div:first-child>.bc-user { margin-top:0 }
+.bc-bubble,.bc-typing { border-radius:18px 18px 18px 4px; background:#f1f5fa }
+.bc-answer,.bc-panel .bc-card { display:flex; flex-direction:column; gap:9px; align-items:flex-start }
+.bc-answer { margin:5px 0 }
+.bc-options { flex-wrap:wrap; gap:7px }
+.bc-options button { border:1px solid #ccdef4; color:#114e92; border-radius:20px; padding:8px 12px; font-weight:500; font-size:13px; text-align:left }
+.bc-options span { color:#607d9f; font-size:12px }
+.bc-panel .bc-card { border:1px solid #d9e4ef; border-radius:16px; padding:14px 16px; width:100%; font-size:13px; text-align:left; gap:6px; color:#465e75 }
+.bc-card strong { font-size:14px; font-weight:650; color:var(--ink); width:100% }
+.bc-slot strong svg,.bc-preview strong b { margin-left:auto }
+.bc-panel header button:hover,.bc-welcome button:hover,.bc-record:hover,.bc-panel .bc-slot:enabled:hover,.bc-options button:enabled:hover {
+  background:#f0f7ff; border-color:#8ab9eb; color:var(--blue);
+}
+.bc-slot:disabled,.bc-options button:disabled { color:#59697d; border-color:var(--line) }
+.bc-preview p:first-of-type,.bc-preview strong:last-of-type { border-top:1px solid var(--line); width:100%; margin-top:5px; padding-top:10px }
+.bc-preview strong b { color:var(--blue); white-space:nowrap }
+.bc-panel .bc-primary { width:100%; font-size:14px; font-weight:600; border-radius:12px; padding:11px; margin-top:5px }
+.bc-panel .bc-primary svg { color:white }
+.bc-panel .bc-payment,.bc-payment strong { align-items:center; justify-content:center; text-align:center }
+.bc-payment strong { font-size:19px }
+.bc-payment img { height:auto; max-width:100% }
+.bc-divider { width:100%; justify-content:center; color:#6a717c; font-size:13px; gap:7px; margin:23px 0 16px; text-align:center }
+.bc-divider::before,.bc-divider::after { content:''; flex:1; height:1px; min-width:12px; background:#e5e7eb; margin:0 5px }
+.bc-panel footer { padding:12px 16px 15px; border-top:1px solid var(--line) }
+.bc-panel form { padding:8px 9px 8px 15px; border-radius:19px; border:1px solid #d5dfeb; align-items:flex-end }
+.bc-panel form:focus-within { border-color:#7aabe0; box-shadow:0 0 0 3px #f1f7ff }
+.bc-panel textarea { flex:1; min-width:0; padding:7px 0; outline:none; resize:none; max-height:100px; field-sizing:content; background:transparent; font:inherit; border:none; box-shadow:none }
+.bc-panel form button { width:36px; height:36px; border-radius:13px }
+.bc-panel form button:disabled { background:#e7edf5; color:#77879a }
+.bc-error { background:#fff7e6; color:#854d0e; font-size:13px; padding:10px 16px }
+.bc-error button { flex-shrink:0; font-weight:600 }
+.bc-typing { width:fit-content; display:flex; padding:15px; gap:4px }
+.bc-typing i { background:#6b87a8; width:6px; height:6px; border-radius:50% }
+@media (prefers-reduced-motion:no-preference) {
+  .bc-typing i { animation:bc-pulse .95s infinite alternate }
+  .bc-typing i:nth-child(2) { animation-delay:.2s }
+  .bc-typing i:nth-child(3) { animation-delay:.4s }
+  @keyframes bc-pulse { from { opacity:.35 } to { transform:translateY(-4px) } }
+}
+@media (max-width:540px) {
+  .bc-panel { inset:0; width:100%; height:100dvh; border:0; border-radius:0; padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) }
+  .bc-launch { padding:15px; bottom:calc(18px + env(safe-area-inset-bottom)); right:16px }
+  .bc-launch span { display:none }
+  .bc-panel textarea { font-size:16px }
+  .bc-panel header { padding:12px }
+}
