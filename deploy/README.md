@@ -193,7 +193,7 @@ MAIL_FROM_NAME=Healthcare
 ```
 
 Lưu ý quan trọng:
-- **Timezone**: Timezone hiện lấy từ `backend/config/app.php` (`UTC`); code không đọc `APP_TIMEZONE`. Không tự đổi timezone trong bước deploy để giữ đồng bộ với cấu hình mặc định.
+- **Timezone**: Mặc định là giờ Việt Nam: `APP_TIMEZONE=Asia/Ho_Chi_Minh` cho PHP và `DB_TIMEZONE=+07:00` cho phiên MySQL (dùng cho các cột `created_at` có giá trị mặc định). Nếu đổi thì phải đổi cả hai cho khớp nhau.
 - **Google OAuth**: `GOOGLE_CLIENT_ID` trong `shared/.env` phải **trùng khớp hoàn toàn** với biến `VITE_GOOGLE_CLIENT_ID` trên GitHub. Trong Google Cloud Console (OAuth 2.0 Client ID), thêm `https://<DOMAIN>` vào **Authorized JavaScript origins**.
 - **SePay Webhooks**: Cấu hình webhook SePay trỏ tới đúng 3 URL HTTPS sau (không cần JWT token, xác thực bằng `SEPAY_WEBHOOK_SECRET`):
   1. `https://<DOMAIN>/api/appointments/sepay/webhook`
