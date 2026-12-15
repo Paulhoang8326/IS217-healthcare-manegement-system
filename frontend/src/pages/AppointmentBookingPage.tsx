@@ -75,16 +75,14 @@ const AppointmentBookingPage: React.FC = () => {
 
   // WebSocket connection for real-time capacity updates
   useEffect(() => {
+    const wsUrl = import.meta.env.VITE_WS_URL?.trim();
+    if (!wsUrl) return;
+
     let ws: WebSocket | null = null;
     let reconnectTimeout: any = null;
 
     const connectWS = () => {
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? window.location.origin : "http://localhost:8000");
-        const wsProto = apiUrl.startsWith("https") ? "wss" : "ws";
-        const wsHost = apiUrl.replace(/^https?:\/\//, "");
-        const wsUrl = `${wsProto}://${wsHost}/ws/appointments`;
-        
         ws = new WebSocket(wsUrl);
 
         ws.onopen = () => {
@@ -130,7 +128,10 @@ const AppointmentBookingPage: React.FC = () => {
     connectWS();
 
     return () => {
-      if (ws) ws.close();
+      if (ws) {
+        ws.onclose = null;
+        ws.close();
+      }
       if (reconnectTimeout) clearTimeout(reconnectTimeout);
     };
   }, [selectedSchedule]);
@@ -181,13 +182,6 @@ const AppointmentBookingPage: React.FC = () => {
 
   const handleCreatePatient = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Concurrency optimization: pre-check capacity before hitting API
-    if (selectedSchedule.currentBookingCount >= selectedSchedule.maxCapacity) {
-      toast.error('Ca khám này đã vừa mới hết chỗ. Vui lòng chọn ca trực khác.');
-      fetchSchedules(); // instant refresh
-      return;
-    }
-
     setSubmitting(true);
     try {
       const patient = await createPatient(newPatient);

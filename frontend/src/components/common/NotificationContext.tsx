@@ -67,7 +67,8 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
   // WebSocket Connection
   useEffect(() => {
     const token = localStorage.getItem('token');
-    if (!token) return;
+    const wsUrl = import.meta.env.VITE_WS_URL?.trim();
+    if (!token || !wsUrl) return;
 
     let ws: WebSocket | null = null;
     let reconnectTimeout: any = null;
@@ -75,11 +76,6 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
     const connectWS = () => {
       try {
         setSocketStatus('CONNECTING');
-        const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? window.location.origin : "http://localhost:8000");
-        const wsProto = apiUrl.startsWith("https") ? "wss" : "ws";
-        const wsHost = apiUrl.replace(/^https?:\/\//, "");
-        const wsUrl = `${wsProto}://${wsHost}/ws/appointments`;
-
         ws = new WebSocket(wsUrl);
 
         ws.onopen = () => {
@@ -175,7 +171,10 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
     connectWS();
 
     return () => {
-      if (ws) ws.close();
+      if (ws) {
+        ws.onclose = null;
+        ws.close();
+      }
       if (reconnectTimeout) clearTimeout(reconnectTimeout);
     };
   }, [isPatient]);
