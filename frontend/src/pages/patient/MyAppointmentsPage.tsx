@@ -286,7 +286,7 @@ const MyAppointmentsPage: React.FC = () => {
                       <p className="text-[9px] font-black tracking-wider text-slate-400 uppercase mb-0.5">Thời gian khám</p>
                       <p className="text-slate-700 font-bold flex items-center gap-1.5 mt-0.5">
                         <Calendar size={13} className="text-slate-400" />
-                        {app.doctorScheduleDate || app.date || 'Hôm nay'} ({app.shift === 'MORNING' ? 'Sáng' : 'Chiều'})
+                        {app.scheduleDate || '—'} ({app.shift === 'MORNING' ? 'Sáng' : 'Chiều'})
                       </p>
                     </div>
                     <div>
