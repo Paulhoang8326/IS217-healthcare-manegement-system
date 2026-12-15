@@ -3,7 +3,7 @@
 ## Cấu trúc
 
 - `backend/`: Laravel API, module trong `app/Modules/`, hạ tầng trong `app/Shared/`.
-- `frontend/`: React và Vite trên `develop` từ PR #86. Xem `frontend/README.md` và `frontend/.env.example` ở nhánh đó.
+- `frontend/`: React + Vite + TypeScript frontend (Tailwind CSS, Axios, React Router).
 - `contract-tests/`: collection Newman, fixture tổng hợp và bằng chứng HTTP Java đã pin.
 
 ## Chạy backend
