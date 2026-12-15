@@ -31,6 +31,7 @@ jobs:
       DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
       DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+      DEPLOY_URL: ${{ vars.DEPLOY_URL }}
       VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
     steps:
       - name: Check out verified commit
@@ -128,6 +129,27 @@ jobs:
           mv -Tf -- "$root/frontend/current.next.$release_id" "$root/frontend/current"
           rm -- "$archive"
           DEPLOY
+
+      - name: Check frontend is serving this build
+        if: steps.current.outputs.deploy == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_url="${DEPLOY_URL:-https://$DEPLOY_HOST}"
+          base_url="${base_url%/}"
+          [[ "$base_url" =~ ^https?://[a-zA-Z0-9.-]+(:[0-9]{1,5})?$ ]]
+          entry=$(grep -o '/assets/[^"]*\.js' frontend/dist/index.html | head -n 1)
+          [[ -n "$entry" ]]
+          for attempt in 1 2 3 4 5; do
+            html=$(curl --fail --silent --show-error --max-time 15 "$base_url/" || true)
+            if [[ "$html" == *"$entry"* ]] \
+              && curl --fail --silent --show-error --output /dev/null --max-time 15 "$base_url$entry"; then
+              exit 0
+            fi
+            sleep 5
+          done
+          printf 'Frontend at %s is not serving %s\n' "$base_url" "$entry" >&2
+          exit 1
 
       - name: Remove temporary SSH credentials
         if: always()

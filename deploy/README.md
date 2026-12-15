@@ -293,6 +293,7 @@ Vào **Settings -> Environments** của repository trên GitHub, tạo environme
 |---|---|
 | `DEPLOY_PATH` | Đường dẫn tuyệt đối trên VPS, ví dụ `/srv/healthcare` |
 | `VITE_GOOGLE_CLIENT_ID` | Google OAuth Client ID cho frontend build (phải trùng `GOOGLE_CLIENT_ID` trong `shared/.env`) |
+| `DEPLOY_URL` | Không bắt buộc. URL gốc để kiểm tra sau deploy (`/up` cho backend, trang chủ cho frontend), ví dụ `https://<DOMAIN>`. Bỏ trống thì dùng `https://<DEPLOY_HOST>`, nên phải đặt biến này nếu `DEPLOY_HOST` là IP |
 
 Lưu ý: Không khai báo `VITE_API_URL` trên GitHub. Bản build production tự gọi API cùng origin (`/api/...`) qua Nginx.
 
