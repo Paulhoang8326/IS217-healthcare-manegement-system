@@ -44,6 +44,8 @@ services:
       APP_URL: http://127.0.0.1:18018
       APP_LOCALE: en
       APP_FALLBACK_LOCALE: en
+      # The Java side of the harness runs with -Duser.timezone=UTC (scripts/start-java.ps1).
+      APP_TIMEZONE: UTC
       APP_MAINTENANCE_DRIVER: file
       LOG_CHANNEL: single
       DB_CONNECTION: mysql
@@ -53,6 +55,7 @@ services:
       DB_USERNAME: contract18
       DB_PASSWORD: ${CONTRACT_DB_PASSWORD}
       DB_URL: ''
+      DB_TIMEZONE: '+00:00'
       CACHE_STORE: file
       SESSION_DRIVER: file
       QUEUE_CONNECTION: sync
