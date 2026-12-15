@@ -138,7 +138,6 @@ class PrescriptionService
     {
         return DB::transaction(function () use ($id, $request): array {
             $prescription = $this->findActivePrescriptionById($id);
-            $responseUpdatedAt = JavaDate::localDateTime($prescription->getAttribute('updated_at'));
             $hadPaymentRecord = $prescription->paymentRecord !== null;
 
             $medicalRecord = $this->findMedicalRecordForUpdateOrThrow($request['medicalRecordId']);
@@ -158,11 +157,7 @@ class PrescriptionService
             $this->addPrescriptionDetails($updatedPrescription, $request['details']);
             $this->createOrUpdatePrescriptionPayment($updatedPrescription, $hadPaymentRecord);
 
-            $response = PrescriptionResponse::toResponse($updatedPrescription);
-            // QUIRK-NEW: Java maps response before commit flush triggers @PreUpdate, so updatedAt returns the previous value while DB stores now().
-            $response['updatedAt'] = $responseUpdatedAt;
-
-            return $response;
+            return PrescriptionResponse::toResponse($updatedPrescription);
         });
     }
 

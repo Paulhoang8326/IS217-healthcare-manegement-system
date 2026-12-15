@@ -363,7 +363,7 @@ class PrescriptionTest extends PersonOneModuleTestCase
         $this->assertCount(1, $putDetailsOnly['details']);
         $this->assertNull(Prescription::find($id1)->updated_at);
 
-        // PUT changing note -> response keeps previous updatedAt (null), DB stores 12:00:00.
+        // PUT changing note -> both response and DB use the saved timestamp.
         Carbon::setTestNow('2026-11-17 12:00:00');
         $putWithNote = $this->putJson("/api/prescriptions/$id1", [
             'medicalRecordId' => $record1->med_record_id,
@@ -372,7 +372,7 @@ class PrescriptionTest extends PersonOneModuleTestCase
                 $this->detailPayload($med2, ['quantity' => 5]),
             ],
         ], $this->auth('DOCTOR'))->assertOk()->json();
-        $this->assertNull($putWithNote['updatedAt']);
+        $this->assertSame('2026-11-17T12:00:00', $putWithNote['updatedAt']);
         $this->assertSame(10000, $putWithNote['totalPrice']);
         $this->assertSame('2026-11-17T12:00:00', JavaDate::localDateTime(Prescription::find($id1)->getAttribute('updated_at')));
 
@@ -645,6 +645,38 @@ class PrescriptionTest extends PersonOneModuleTestCase
         } catch (BusinessException $e) {
             $this->assertSame('Prescription detail quantity must be greater than or equal to 1', $e->getMessage());
         }
+    }
+
+    public function test_update_returns_saved_timestamp_and_preserves_paid_invoice(): void
+    {
+        Carbon::setTestNow('2026-11-17 09:00:00');
+        $record = $this->createMedicalRecord();
+        $medicine = $this->createMedicine('EP-070 medicine', '1250.50');
+        $this->createLot($medicine, 'EP-070', '2026-12-01', 20);
+        $id = $this->postJson('/api/prescriptions', $this->payload($record, [
+            $this->detailPayload($medicine, ['quantity' => 2]),
+        ]), $this->auth('DOCTOR'))->assertCreated()->assertJsonPath('updatedAt', null)->json('prescriptionId');
+        $payment = PaymentRecord::where('prescription_id', $id)->firstOrFail();
+        $payment->update([
+            'payment_status' => PaymentStatus::PAID,
+            'received_amount' => '2501.00',
+        ]);
+
+        Carbon::setTestNow('2026-11-17 10:00:00');
+        $updated = $this->putJson("/api/prescriptions/$id", $this->payload($record, [
+            $this->detailPayload($medicine, ['quantity' => 12]),
+        ], ['note' => 'CT20 note']), $this->auth('DOCTOR'))->assertOk()
+            ->assertJsonPath('updatedAt', '2026-11-17T10:00:00')
+            ->assertJsonPath('paymentStatus', 'PAID')
+            ->assertJsonPath('totalPrice', 2501)
+            ->assertJsonPath('details.0.quantity', 12);
+
+        $saved = Prescription::findOrFail($id);
+        $this->assertSame($updated->json('updatedAt'), JavaDate::localDateTime($saved->getAttribute('updated_at')));
+        $this->assertSame(12, (int) $saved->prescriptionDetails()->sole()->quantity);
+        $this->assertSame(PaymentStatus::PAID, $payment->refresh()->payment_status);
+        $this->assertSame('2501.00', $payment->total_price);
+        $this->assertSame('2501.00', $payment->received_amount);
     }
 
     public function test_fefo_dispense_rollback_and_reactivating_dispensed_prescription_preserves_paid_invoice(): void
