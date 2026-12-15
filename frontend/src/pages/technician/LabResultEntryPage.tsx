@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { getLabTestRequestById, uploadLabTestResultPdf, createLabTestResult, updateLabTestRequestStatus } from '../../services/labService';
 import toast from 'react-hot-toast';
+import ResultPdfDownload from '../../components/common/ResultPdfDownload';
 
 const LabResultEntryPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -271,6 +272,7 @@ const LabResultEntryPage: React.FC = () => {
                     </div>
                     <p className="font-black text-emerald-950 text-xl tracking-tight">Xét nghiệm đã hoàn thành</p>
                     <p className="text-sm font-semibold text-emerald-700 mt-1.5">Mọi hồ sơ kết quả đã được gửi an toàn tới Bác sĩ điều trị và Bệnh nhân.</p>
+                    {requestId && <ResultPdfDownload endpoint={`/api/lab-test-requests/${requestId}/download-pdf`} filename={`lab_${requestId}.pdf`} />}
                   </div>
                 )}
               </div>
