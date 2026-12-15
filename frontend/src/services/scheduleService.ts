@@ -57,6 +57,9 @@ export const checkInAppointment = async (id: any): Promise<any> => {
   return api.post(`/api/appointments/${id}/check-in`);
 };
 
+export const confirmAppointmentCash = (id: number, receiptNumber: string) =>
+  api.post(`/api/appointments/${id}/confirm-payment-manual`, { receiptNumber });
+
 export const startAppointment = async (id: any): Promise<any> => {
   return api.post(`/api/appointments/${id}/start`);
 };
