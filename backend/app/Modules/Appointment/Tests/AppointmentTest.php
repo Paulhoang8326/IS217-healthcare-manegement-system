@@ -230,25 +230,28 @@ class AppointmentTest extends PersonOneModuleTestCase
         $this->postJson('/api/appointments/sepay/webhook', array_replace($body, ['transferType' => 'out']), $headers)
             ->assertStatus(400)->assertContent('Only incoming transfers can confirm appointments');
         $this->postJson('/api/appointments/sepay/webhook', array_replace($body, ['transferAmount' => 100]), $headers)
-            ->assertStatus(400)->assertContent('Transfer amount does not match expected appointment amount: 150000');
+            ->assertOk()->assertJsonPath('paymentProcessingStatus', 'PENDING_REFUND');
+        $this->assertSame('100.00', PaymentTransaction::firstOrFail()->getAttribute('transfer_amount'));
         $this->postJson('/api/appointments/sepay/webhook', array_replace($body, ['accountNumber' => 'wrong', 'transferAmount' => null]), $headers)
             ->assertBadRequest()->assertContent('Webhook account number does not match configured SePay account');
         $this->postJson('/api/appointments/sepay/webhook', array_replace($body, ['transferAmount' => null]), $headers)
             ->assertBadRequest()->assertContent('Webhook transfer amount must be greater than zero');
         $this->postJson('/api/appointments/sepay/webhook', array_replace($body, ['id' => 'bad']), $headers)
             ->assertStatus(400)->assertContent('Invalid request body. Please check JSON syntax and date format yyyy-MM-dd');
-        $this->assertSame(0, PaymentTransaction::count());
+        $this->assertSame(1, PaymentTransaction::count());
         $this->assertSame('PENDING', Appointment::first()->getAttribute('status')->value);
     }
 
-    public function test_sepay_rejects_exact_expiry_boundary_and_supports_dk_code(): void
+    public function test_sepay_records_refund_at_exact_expiry_boundary_and_supports_dk_code(): void
     {
         $data = $this->createBooking();
         Carbon::setTestNow(Carbon::parse('2026-11-17 09:10:00'));
         $body = $this->webhook($data, ['content' => 'DK'.$data['appointmentId']]);
         $this->postJson('/api/appointments/sepay/webhook', $body, ['X-Secret-Key' => 'webhook-test-secret'])
-            ->assertStatus(400)->assertContent('Appointment payment reservation has expired');
-        $this->assertSame(0, PaymentTransaction::count());
+            ->assertOk()->assertJsonPath('paymentProcessingStatus', 'PENDING_REFUND');
+        $this->assertSame(1, PaymentTransaction::count());
+        $this->assertSame('PAYMENT_EXPIRED', Appointment::first()->getAttribute('status')->value);
+        $this->assertSame(0, Appointment::first()->doctorSchedule->current_booking_count);
     }
 
     public function test_sepay_confirms_dk_from_the_code_field(): void
@@ -391,6 +394,7 @@ class AppointmentTest extends PersonOneModuleTestCase
         yield 'hour-only offset' => ['2026-11-17T10:30+07', '2026-11-17 10:30:00'];
         yield 'invalid offset falls back to now' => ['2026-11-17T10:30:00+19:00', '2026-11-17 09:00:00'];
         yield 'nanosecond fraction' => ['2026-11-17T10:30:00.123456789+07:00', '2026-11-17 10:30:00'];
+        yield 'SePay local datetime' => ['2026-11-17 09:00:00', '2026-11-17 09:00:00'];
     }
 
     public function test_listing_orders_newest_first_and_keeps_all_java_filters(): void

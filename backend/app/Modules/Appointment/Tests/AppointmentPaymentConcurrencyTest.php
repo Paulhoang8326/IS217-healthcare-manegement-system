@@ -7,6 +7,7 @@ use App\Models\Patient;
 use App\Models\PaymentRecord;
 use App\Models\PaymentTransaction;
 use App\Modules\Appointment\Services\AppointmentService;
+use App\Shared\Support\AppointmentPaymentProcessing;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Carbon;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -23,13 +24,18 @@ class AppointmentPaymentConcurrencyTest extends PersonOneModuleTestCase
     {
         $schedule = $this->schedule();
         $appointment = app(AppointmentService::class)->create($this->booking($schedule));
-        [$first, $second] = $this->race($this->webhookJob($appointment, $firstId), $this->webhookJob($appointment, $secondId));
+        $secondJob = $this->webhookJob($appointment, $secondId);
+        if ($firstId === $secondId) {
+            $secondJob['waitTable'] = 'payment_transaction';
+        }
+        [$first, $second] = $this->race($this->webhookJob($appointment, $firstId), $secondJob);
 
         $this->assertWebhookSuccess($first, $appointment);
-        if ($secondStatus === 200) {
+        if ($firstId === $secondId) {
             $this->assertWebhookSuccess($second, $appointment);
         } else {
-            $this->assertSame(['status' => 400, 'body' => 'Appointment is already confirmed'], $second);
+            $this->assertSame($secondStatus, $second['status']);
+            $this->assertSame('PENDING_REFUND', json_decode($second['body'], true)['paymentProcessingStatus']);
         }
         $stored = Appointment::findOrFail($appointment['appointmentId']);
         $payment = $stored->paymentRecord;
@@ -41,8 +47,8 @@ class AppointmentPaymentConcurrencyTest extends PersonOneModuleTestCase
         $this->assertSame('PAID', $payment->getAttribute('payment_status')->value);
         $this->assertSame('150000.00', $payment->getAttribute('received_amount'));
         $this->assertSame(1, PaymentRecord::count());
-        $this->assertSame(1, PaymentTransaction::count());
-        $transaction = PaymentTransaction::firstOrFail();
+        $this->assertSame($firstId === $secondId ? 1 : 2, PaymentTransaction::count());
+        $transaction = PaymentTransaction::where('process_status', 'SUCCESS')->firstOrFail();
         $this->assertSame($firstId === null ? null : (string) $firstId, $transaction->sepay_transaction_id);
         $this->assertSame($payment->payment_record_id, $transaction->payment_record_id);
         $this->assertSame('150000.00', $transaction->getAttribute('transfer_amount'));
@@ -54,8 +60,7 @@ class AppointmentPaymentConcurrencyTest extends PersonOneModuleTestCase
     public static function webhookRetries(): iterable
     {
         yield 'same SePay transaction ID' => [901, 901, 200];
-        yield 'different SePay transaction IDs' => [901, 902, 400];
-        yield 'no SePay transaction ID' => [null, null, 400];
+        yield 'different SePay transaction IDs' => [901, 902, 200];
     }
 
     #[DataProvider('expiryOrders')]
@@ -71,7 +76,8 @@ class AppointmentPaymentConcurrencyTest extends PersonOneModuleTestCase
         } else {
             $webhook['now'] = '2026-11-17 09:10:00';
             [$expiryResult, $paymentResult] = $this->race($expire, $webhook);
-            $this->assertSame(['status' => 400, 'body' => 'Only pending appointments can be confirmed for payment'], $paymentResult);
+            $this->assertSame(200, $paymentResult['status']);
+            $this->assertSame('PENDING_REFUND', json_decode($paymentResult['body'], true)['paymentProcessingStatus']);
         }
         $this->assertSame(['exitCode' => 0], $expiryResult);
         $stored = Appointment::findOrFail($appointment['appointmentId']);
@@ -79,7 +85,9 @@ class AppointmentPaymentConcurrencyTest extends PersonOneModuleTestCase
         $this->assertSame($paymentFirst ? 'CONFIRMED' : 'PAYMENT_EXPIRED', $stored->getAttribute('status')->value);
         $this->assertSame($paymentFirst ? 'PAID' : 'UNPAID', $payment->getAttribute('payment_status')->value);
         $this->assertSame($paymentFirst ? '150000.00' : '0.00', $payment->getAttribute('received_amount'));
-        $this->assertSame($paymentFirst ? 1 : 0, PaymentTransaction::count());
+        $this->assertSame(1, PaymentTransaction::count());
+        $this->assertSame($paymentFirst ? 'SUCCESS' : 'PENDING', PaymentTransaction::firstOrFail()->getAttribute('process_status')->value);
+        $this->assertSame($paymentFirst ? 'APPLIED' : 'PENDING_REFUND', AppointmentPaymentProcessing::read(PaymentTransaction::firstOrFail())['processing']['status']);
         $this->assertSame($paymentFirst ? 903 : null, $stored->sepay_transaction_id);
         $this->assertSame($paymentFirst, $stored->getAttribute('paid_at') !== null);
         $this->assertSame($paymentFirst, $payment->getAttribute('paid_at') !== null);
@@ -102,7 +110,29 @@ class AppointmentPaymentConcurrencyTest extends PersonOneModuleTestCase
         yield 'expiry locks first at deadline, payment waits' => [false];
     }
 
-    public function test_same_transaction_for_two_appointments_rolls_back_losing_payment(): void
+    public function test_parallel_late_replays_create_one_refund_without_releasing_capacity_twice(): void
+    {
+        $service = app(AppointmentService::class);
+        $schedule = $this->schedule();
+        $appointment = $service->create($this->booking($schedule));
+        Carbon::setTestNow('2026-11-17 09:11:00');
+        $service->expirePendingPaymentReservations();
+        $firstJob = $this->webhookJob($appointment, 905);
+        $firstJob['now'] = '2026-11-17 09:20:00';
+        $secondJob = $firstJob + ['waitTable' => 'payment_transaction'];
+        [$first, $second] = $this->race($firstJob, $secondJob);
+        foreach ([$first, $second] as $result) {
+            $this->assertSame(200, $result['status']);
+            $this->assertSame('PENDING_REFUND', json_decode($result['body'], true)['paymentProcessingStatus']);
+        }
+        $this->assertSame(1, PaymentTransaction::count());
+        $this->assertSame('PENDING', PaymentTransaction::firstOrFail()->getAttribute('process_status')->value);
+        $this->assertSame(0, $schedule->fresh()->current_booking_count);
+        $this->assertSame(2, $schedule->fresh()->version_number);
+        $this->assertSame('PAYMENT_EXPIRED', Appointment::findOrFail($appointment['appointmentId'])->getAttribute('status')->value);
+    }
+
+    public function test_same_transaction_for_two_appointments_applies_only_the_first_payload(): void
     {
         $schedule = $this->schedule();
         $service = app(AppointmentService::class);
@@ -110,11 +140,11 @@ class AppointmentPaymentConcurrencyTest extends PersonOneModuleTestCase
         $otherPatient = Patient::create(['full_name' => 'Second payment patient']);
         $secondAppointment = $service->create($this->booking($schedule, ['patientId' => $otherPatient->patient_id]));
         $secondJob = $this->webhookJob($secondAppointment, 904);
-        $secondJob['waitTable'] = 'doctor_schedule';
+        $secondJob['waitTable'] = 'payment_transaction';
         [$first, $second] = $this->race($this->webhookJob($firstAppointment, 904), $secondJob);
 
         $this->assertWebhookSuccess($first, $firstAppointment);
-        $this->assertSame(['status' => 400, 'body' => 'Payment confirmation conflict detected'], $second);
+        $this->assertWebhookSuccess($second, $firstAppointment);
         $winner = Appointment::findOrFail($firstAppointment['appointmentId']);
         $loser = Appointment::findOrFail($secondAppointment['appointmentId']);
         $this->assertSame('CONFIRMED', $winner->getAttribute('status')->value);

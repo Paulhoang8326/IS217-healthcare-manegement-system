@@ -9,3 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('appointments:expire-payment-reservations')->everyMinute()->withoutOverlapping();
+Schedule::command('payments:dispatch-pending-refunds')->everyMinute()->withoutOverlapping();

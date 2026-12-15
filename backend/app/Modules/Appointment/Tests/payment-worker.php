@@ -26,14 +26,23 @@ DB::connection()->beforeExecuting(static function (string $sql) use ($lockingQue
         fflush(STDOUT);
     }
 });
-DB::listen(static function (QueryExecuted $event) use ($lockingQuery): void {
+$held = false;
+DB::listen(static function (QueryExecuted $event) use ($lockingQuery, $job, &$held): void {
     if ($lockingQuery($event->sql)) {
         fwrite(STDOUT, "LOCKED\n");
         fflush(STDOUT);
+        if (($job['hold'] ?? false) && ! $held) {
+            $held = true;
+            fwrite(STDOUT, "READY\n");
+            fflush(STDOUT);
+            if (trim((string) fgets(STDIN)) !== 'commit') {
+                throw new RuntimeException('Payment worker was not released');
+            }
+        }
     }
 });
 try {
-    $result = DB::transaction(function () use ($app, $job): array {
+    $result = (function () use ($app, $job): array {
         if ($job['operation'] === 'webhook') {
             $request = Request::create('/api/appointments/sepay/webhook', 'POST', server: [
                 'CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json',
@@ -48,16 +57,9 @@ try {
         } else {
             throw new InvalidArgumentException('Unknown payment worker operation');
         }
-        if ($job['hold'] ?? false) {
-            fwrite(STDOUT, "READY\n");
-            fflush(STDOUT);
-            if (trim((string) fgets(STDIN)) !== 'commit') {
-                throw new RuntimeException('Payment worker was not released');
-            }
-        }
 
         return $result;
-    });
+    })();
     fwrite(STDOUT, 'RESULT '.json_encode($result, JSON_THROW_ON_ERROR)."\n");
 } catch (Throwable $e) {
     fwrite(STDOUT, 'RESULT '.json_encode(['exception' => $e::class, 'message' => $e->getMessage()], JSON_THROW_ON_ERROR)."\n");

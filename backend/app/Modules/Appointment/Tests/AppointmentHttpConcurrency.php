@@ -204,14 +204,15 @@ final class AppointmentHttpConcurrency
         $scheduler = new Process([PHP_BINARY, 'artisan', 'appointments:expire-payment-reservations'], base_path(), timeout: 20);
         $response = $this->race([$this->spec('/api/appointments/sepay/webhook', $this->webhook($appointment), true)], 'appointment',
             fn () => Appointment::whereKey($appointment['appointmentId'])->lockForUpdate()->firstOrFail(), $scheduler)[0];
-        $this->check($response['status'] === 400 && in_array($response['body'], ['Appointment payment reservation has expired',
-            'Only pending appointments can be confirmed for payment'], true), 'Expired webhook did not preserve the Java error');
+        $this->check($response['status'] === 200 && json_decode($response['body'], true)['paymentProcessingStatus'] === 'PENDING_REFUND',
+            'Expired webhook did not acknowledge the refund receipt');
         $stored = Appointment::findOrFail($appointment['appointmentId']);
         $payment = $stored->paymentRecord;
         $this->check($stored->getAttribute('status')->value === 'PAYMENT_EXPIRED' && $stored->version_number === 2, 'Scheduler overwrote payment or expired twice');
         $this->check($stored->getAttribute('paid_at') === null && $stored->getAttribute('cancelled_at') !== null && $stored->sepay_transaction_id === null, 'Failed payment left confirmation data');
         $this->check($payment->getAttribute('payment_status')->value === 'UNPAID' && $payment->getAttribute('received_amount') === '0.00', 'Failed payment changed money');
-        $this->check(PaymentTransaction::where('payment_record_id', $payment->getKey())->count() === 0, 'Failed payment inserted a transaction');
+        $this->check(PaymentTransaction::where('payment_record_id', $payment->getKey())->where('process_status', 'PENDING')->count() === 1,
+            'Late money was lost, applied or duplicated');
         $this->check($schedule->fresh()->current_booking_count === 0 && $schedule->fresh()->last_queue_number === 1
             && $schedule->fresh()->version_number === 2, 'Scheduler released the slot incorrectly');
     }
@@ -258,7 +259,11 @@ final class AppointmentHttpConcurrency
                 foreach (DB::select('SHOW FULL PROCESSLIST') as $process) {
                     $row = (array) $process;
                     $sql = strtolower((string) ($row['Info'] ?? ''));
-                    if (($row['db'] ?? null) === 'healthcare_test' && str_contains($sql, '`'.$table.'`') && str_contains($sql, 'for update')) {
+                    // Duplicate webhooks can wait on the transaction row behind the
+                    // request that is already waiting on the appointment barrier.
+                    $matchesTable = str_contains($sql, '`'.$table.'`')
+                        || ($table === 'appointment' && str_contains($sql, '`payment_transaction`'));
+                    if (($row['db'] ?? null) === 'healthcare_test' && $matchesTable && str_contains($sql, 'for update')) {
                         $waiting++;
                     }
                 }

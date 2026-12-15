@@ -2,6 +2,7 @@
 
 namespace App\Modules\Appointment\Services;
 
+use App\Enums\AppointmentPaymentProcessingStatus;
 use App\Enums\AppointmentStatus;
 use App\Enums\PaymentStatus;
 use App\Enums\PaymentTransactionStatus;
@@ -20,13 +21,16 @@ use App\Modules\Appointment\Repositories\PatientRepository;
 use App\Modules\Appointment\Repositories\PaymentRecordRepository;
 use App\Modules\Appointment\Repositories\PaymentTransactionRepository;
 use App\Modules\Appointment\Resources\AppointmentResponse;
+use App\Modules\Payment\Services\AppointmentRefundService;
 use App\Shared\Auth\CurrentUser;
 use App\Shared\Exceptions\BusinessException;
 use App\Shared\Exceptions\ResourceNotFoundException;
+use App\Shared\Support\AppointmentPaymentProcessing;
 use App\Shared\Support\Sepay;
 use Brick\Math\BigDecimal;
 use DateTimeImmutable;
 use DateTimeInterface;
+use DateTimeZone;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -148,33 +152,104 @@ class AppointmentService
         });
     }
 
-    public function confirmPaymentFromSepayWebhook(?array $request, ?string $secretKeyHeader): ?array
+    public function confirmPaymentFromSepayWebhook(?array $request, ?string $secretKeyHeader): array
     {
-        return DB::transaction(function () use ($request, $secretKeyHeader) {
-            Sepay::validateSepaySecret($secretKeyHeader);
-            Sepay::validateIncomingTransfer($request);
-            if ($request['id'] !== null) {
-                $existing = $this->paymentTransactionRepository->findBySepayTransactionId((string) $request['id']);
-                // QUIRK-NEW: A known transaction ID returns its existing appointment before comparing code or amount.
-                if ($existing !== null) {
-                    return AppointmentResponse::toResponse($existing->paymentRecord->appointment);
-                }
-            }
+        Sepay::validateSepaySecret($secretKeyHeader);
+        Sepay::validateIncomingTransfer($request);
+        if (($request['id'] ?? null) === null) {
+            throw new BusinessException('SePay transaction ID is required');
+        }
+
+        $transaction = $this->paymentTransactionRepository->findBySepayTransactionId((string) $request['id']);
+        if ($transaction === null) {
             $code = $this->extractAppointmentCode($request);
             if (str_starts_with($code, 'DK')) {
                 $id = $this->parseAppointmentId(substr($code, 2));
-                $appointment = $this->appointmentRepository->findByIdForUpdate($id)
+                $appointment = $this->appointmentRepository->findById($id)
                     ?? throw new ResourceNotFoundException('Appointment not found with ID: '.$id);
             } else {
-                $appointment = $this->appointmentRepository->findByAppointmentCodeForUpdate($code)
+                $appointment = $this->appointmentRepository->findByAppointmentCode($code)
                     ?? throw new ResourceNotFoundException('Appointment not found with code: '.$code);
             }
-            if ($request['id'] !== null && $appointment->sepay_transaction_id === $request['id']) {
-                return AppointmentResponse::toResponse($appointment);
+            $payment = $appointment->paymentRecord
+                ?? throw new ResourceNotFoundException('Appointment payment record not found for appointment id: '.$appointment->appointment_id);
+            $incoming = $this->buildPaymentTransaction($payment, $request['id'], $request['gateway'], $request['referenceCode'],
+                (string) $request['transferAmount'], $this->parseTransactionDate($request['transactionDate']), $request['accountNumber'],
+                $request['transferType'], $request['content'], $request['description'], AppointmentPaymentProcessing::received($request), null, null);
+            $incoming->gateway = Sepay::isBlank($request['gateway']) ? 'SEPAY' : $request['gateway'];
+            $incoming->process_status = PaymentTransactionStatus::PENDING->value;
+            // Commit the incoming PENDING row before attempting any appointment writes.
+            // Do not wrap both stages in an outer transaction.
+            $transaction = $this->paymentTransactionRepository->saveIncomingIfAbsent($incoming);
+        }
+
+        try {
+            $response = $this->processIncomingPayment($transaction);
+            if ($response['paymentProcessingStatus'] === AppointmentPaymentProcessingStatus::PENDING_REFUND->value
+                && config('sepay.refund.enabled') && config('sepay.refund.automatic')) {
+                // No bank call here: persist the refund request and enqueue after commit.
+                app(AppointmentRefundService::class)->requestRefund($transaction->transaction_id);
             }
 
-            return $this->confirmPaymentInternal($appointment, $request);
-        });
+            return $response;
+        } catch (QueryException $e) {
+            // Preserve Java's conflict response, after rolling back only application.
+            if ($this->isConstraintViolation($e)) {
+                throw new BusinessException('Payment confirmation conflict detected');
+            }
+            throw $e;
+        }
+    }
+
+    private function processIncomingPayment(PaymentTransaction $transaction): array
+    {
+        return DB::transaction(function () use ($transaction) {
+            $transaction = PaymentTransaction::whereKey($transaction->getKey())->lockForUpdate()->firstOrFail();
+            if ($transaction->paymentRecord->appointment_id === null) {
+                throw new BusinessException('SePay transaction belongs to another payment owner');
+            }
+            $metadata = AppointmentPaymentProcessing::read($transaction);
+            if ($transaction->getAttribute('process_status') === PaymentTransactionStatus::SUCCESS
+                || in_array($metadata['processing']['status'] ?? null, [AppointmentPaymentProcessingStatus::PENDING_REFUND->value, AppointmentPaymentProcessingStatus::REFUNDED->value], true)) {
+                return $this->incomingPaymentResponse($transaction);
+            }
+            if ($transaction->getAttribute('process_status') !== PaymentTransactionStatus::PENDING
+                || ($metadata['processing']['status'] ?? null) !== AppointmentPaymentProcessingStatus::RECEIVED->value) {
+                throw new BusinessException('SePay transaction requires manual reconciliation');
+            }
+
+            // Replays always use the original persisted payload and invoice owner.
+            $request = $metadata['payload'];
+            $appointment = $this->findAppointmentForUpdateOrThrow($transaction->paymentRecord->appointment_id);
+            if ($appointment->getAttribute('status') === AppointmentStatus::PENDING
+                && $appointment->getAttribute('payment_expires_at')?->lessThanOrEqualTo(now())) {
+                $this->releaseReservedDoctorScheduleSlot($appointment);
+                $appointment->status = AppointmentStatus::PAYMENT_EXPIRED->value;
+                $appointment->cancelled_at = now();
+                $this->appointmentRepository->save($appointment);
+            }
+            try {
+                // A savepoint prevents a business rejection from leaving partial writes.
+                DB::transaction(fn () => $this->confirmPaymentInternal($appointment, $request));
+                $transaction->process_status = PaymentTransactionStatus::SUCCESS->value;
+                AppointmentPaymentProcessing::finish($transaction, AppointmentPaymentProcessingStatus::APPLIED);
+            } catch (BusinessException|ResourceNotFoundException $e) {
+                AppointmentPaymentProcessing::finish($transaction, AppointmentPaymentProcessingStatus::PENDING_REFUND, $e->getMessage());
+            }
+            $this->paymentTransactionRepository->save($transaction);
+
+            return $this->incomingPaymentResponse($transaction);
+        }, 3);
+    }
+
+    private function incomingPaymentResponse(PaymentTransaction $transaction): array
+    {
+        $metadata = AppointmentPaymentProcessing::read($transaction);
+
+        return AppointmentResponse::toResponse($transaction->paymentRecord->appointment) + [
+            'paymentTransactionId' => $transaction->getKey(),
+            'paymentProcessingStatus' => $metadata['processing']['status'] ?? AppointmentPaymentProcessingStatus::APPLIED->value,
+        ];
     }
 
     private function saveBeforeFlushResponse(Appointment $appointment): array
@@ -235,7 +310,7 @@ class AppointmentService
                 $appointment->cancelled_at = now();
                 $this->appointmentRepository->save($appointment);
             }
-        });
+        }, 3);
     }
 
     private function bookingInputs(array $request): array
@@ -392,22 +467,10 @@ class AppointmentService
         $payment->setAttribute('received_amount', (string) $request['transferAmount']);
         $payment->paid_at = $appointment->getAttribute('paid_at');
         $payment->payment_status = (BigDecimal::of($payment->getAttribute('received_amount'))->compareTo($payment->getAttribute('total_price')) < 0 ? PaymentStatus::PARTIAL : PaymentStatus::PAID)->value;
-        $gateway = Sepay::isBlank($request['gateway']) ? 'SEPAY' : $request['gateway'];
-        $transaction = $this->buildPaymentTransaction($payment, $request['id'], $gateway, $request['referenceCode'],
-            (string) $request['transferAmount'], $this->parseTransactionDate($request['transactionDate']), $request['accountNumber'],
-            $request['transferType'], $request['content'], $request['description'], $this->toRawJson($request), null, null);
-        try {
-            $this->paymentTransactionRepository->save($transaction);
-            $this->paymentRecordRepository->save($payment);
-            $this->appointmentRepository->saveAndFlush($appointment);
+        $this->paymentRecordRepository->save($payment);
+        $this->appointmentRepository->saveAndFlush($appointment);
 
-            return AppointmentResponse::toResponse($appointment->refresh());
-        } catch (QueryException $e) {
-            if ($this->isConstraintViolation($e)) {
-                throw new BusinessException('Payment confirmation conflict detected');
-            }
-            throw $e;
-        }
+        return AppointmentResponse::toResponse($appointment->refresh());
     }
 
     private function validateExactAmount(?string $received, string $expected): void
@@ -461,6 +524,14 @@ class AppointmentService
 
     private function parseTransactionDate(?string $date): ?DateTimeInterface
     {
+        if ($date !== null && preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/D', $date)) {
+            // Match Java LocalDateTime storage: keep the bank's wall-clock value.
+            $parsed = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $date, new DateTimeZone(config('app.timezone')));
+            $errors = DateTimeImmutable::getLastErrors();
+
+            return $parsed !== false && ($errors === false || ($errors['warning_count'] === 0 && $errors['error_count'] === 0))
+                ? $parsed : null;
+        }
         if (Sepay::isBlank($date) || ! preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}(?::\d{2}(?::\d{2})?)?)$/iD', $date)) {
             return null;
         }
@@ -472,20 +543,6 @@ class AppointmentService
         } catch (\Exception) {
             return null;
         }
-    }
-
-    private function toRawJson(array $request): string
-    {
-        $parts = [];
-        foreach (['id', 'gateway', 'transactionDate', 'accountNumber', 'code', 'content', 'transferType', 'transferAmount', 'accumulated', 'subAccount', 'referenceCode', 'description'] as $field) {
-            $value = $request[$field];
-            $quoted = $value === null ? 'null' : (in_array($field, ['id', 'transferAmount', 'accumulated'], true)
-                ? (string) $value : '"'.str_replace(['\\', '"'], ['\\\\', '\\"'], $value).'"');
-            // QUIRK-NEW: Java escapes quotes and backslashes only; control characters remain literal.
-            $parts[] = '"'.$field.'":'.$quoted;
-        }
-
-        return '{'.implode(',', $parts).'}';
     }
 
     private function buildPaymentTransaction(PaymentRecord $payment, ?int $transactionId, ?string $gateway, ?string $reference,
