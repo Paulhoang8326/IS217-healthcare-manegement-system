@@ -3,7 +3,7 @@
 ## Cấu trúc
 
 - `backend/`: Laravel API, module trong `app/Modules/`, hạ tầng trong `app/Shared/`.
-- `frontend/`: sẽ bổ sung ở giai đoạn frontend.
+- `frontend/`: React và Vite trên `develop` từ PR #86. Xem `frontend/README.md` và `frontend/.env.example` ở nhánh đó.
 - `contract-tests/`: collection Newman, fixture tổng hợp và bằng chứng HTTP Java đã pin.
 
 ## Chạy backend
@@ -53,9 +53,13 @@ Kiểm tra server bằng `GET http://localhost:8000/up`. `GET /api/health` trả
 
 Sau khi seed, `DemoAccountSeeder` tạo tài khoản `<role>.demo@healthcare.test` cho
 `admin`, `doctor`, `patient`, `receptionist`, `technician`, `pharmacist` và `accountant`.
-Nhận mật khẩu demo qua kênh riêng của nhóm. Frontend local gọi `http://localhost:8000/api`,
-đăng nhập qua `POST /api/auth/login` và gửi `Authorization: Bearer <access-token>` cho API bảo vệ.
+Nhận mật khẩu demo qua kênh riêng của nhóm. Đặt `VITE_API_URL=http://localhost:8000` trong `frontend/.env`.
+Frontend đã có tiền tố `/api` trong các service. Đăng nhập qua `POST /api/auth/login` và gửi
+`Authorization: Bearer <access-token>` cho API bảo vệ.
 `JavaCors` xử lý preflight trước JWT và trả lại origin. Chạy scheduler riêng theo mục bên dưới.
+Trên `develop`, cấu hình múi giờ mặc định của ứng dụng là `Asia/Ho_Chi_Minh` và MySQL session dùng `+07:00`.
+Giữ `APP_TIMEZONE` và `DB_TIMEZONE` tương ứng khi đặt giá trị riêng. Google OAuth và gửi mail thật cần
+cấu hình môi trường riêng. Có thể bắt đầu tích hợp frontend bằng tài khoản demo và mail log.
 
 ### Database test
 
@@ -205,6 +209,15 @@ Các EP verified theo số trong inventory gồm 005–010, 012, 015, 021, 026, 
 066–067, 073–076, 078–080, 085, 093, 100, 107, 114, 121, 127, 134, 139, 163, 168, 171, 173, 176, 178, 187–191.
 
 ### Giới hạn đối soát
+
+Để chạy lại 5 suite #19 và 9 suite #20 trong nghiệm thu #48, khởi động Laravel với MySQL test
+`healthcare_contract18` ở `127.0.0.1:13318` và server ở `127.0.0.1:18018` như phần kiểm tra
+snapshot. Dùng UTC cho ứng dụng và MySQL session của môi trường replay để khớp capture đã pin.
+Từ `contract-tests/`, chạy `node scripts/replay-acceptance48.mjs`. Script kiểm tra hash fixture,
+collection, trạng thái HTTP và các assertion hiện có. Kết quả ở `reports/acceptance48.json`
+giữ riêng `strict`, `approved`, `rejected` và `remaining`. Phạm vi duyệt nằm trong
+`acceptance48-scope.json` theo suite, case và field. Kết quả này đối chiếu PHP live với HTTP Java
+đã lưu và đọc lại DB test. Các finding #14 dùng báo cáo riêng.
 
 Lượt Newman local dùng fixture tổng hợp, seed riêng từng suite. Đã dùng bản sao tạm của runner cho PHP
 để ghi rõ không chạy Java live, giữ nguyên collection, expected và kiểm tra danh tính fixture.
