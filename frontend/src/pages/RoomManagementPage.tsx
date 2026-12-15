@@ -23,7 +23,7 @@ interface Room {
   floor: number;
   specialtyId?: number;
   specialtyName?: string;
-  status: 'AVAILABLE' | 'OCCUPIED' | 'MAINTENANCE';
+  status?: 'AVAILABLE' | 'OCCUPIED' | 'MAINTENANCE';
 }
 
 const RoomManagementPage: React.FC = () => {
@@ -51,16 +51,13 @@ const RoomManagementPage: React.FC = () => {
         getSpecialties().catch(() => [])
       ]);
       
-      const processed = (Array.isArray(roomsRes) ? roomsRes : []).map((r: any) => ({
-        ...r,
-        status: r.roomId % 8 === 0 ? 'MAINTENANCE' : (r.roomId % 3 === 0 ? 'OCCUPIED' : 'AVAILABLE')
-      }));
+      const processed: Room[] = Array.isArray(roomsRes) ? roomsRes : [];
 
       setRooms(processed);
       setRoomTypes(typesRes.data || typesRes);
       setSpecialties(specsRes.data || specsRes);
       
-      const floors = [...new Set(processed.map((r: any) => r.floor))].sort((a, b) => a - b);
+      const floors = [...new Set(processed.map(room => room.floor))].sort((a, b) => a - b);
       if (floors.length > 0 && !floors.includes(selectedFloor)) {
         setSelectedFloor(floors[0]);
       }
@@ -109,7 +106,8 @@ const RoomManagementPage: React.FC = () => {
   const availableRoomsCount = floorRooms.filter(r => r.status === 'AVAILABLE').length;
   const occupiedRoomsCount = floorRooms.filter(r => r.status === 'OCCUPIED').length;
   const maintenanceRoomsCount = floorRooms.filter(r => r.status === 'MAINTENANCE').length;
-  const occupancyPercentage = totalRoomsCount > 0 ? Math.round((occupiedRoomsCount / totalRoomsCount) * 100) : 0;
+  const hasRoomStatuses = totalRoomsCount > 0 && (availableRoomsCount + occupiedRoomsCount + maintenanceRoomsCount === totalRoomsCount);
+  const occupancyPercentage = hasRoomStatuses ? Math.round((occupiedRoomsCount / totalRoomsCount) * 100) : 0;
 
   // Group rooms by specialties for live charts list
   const specialtyDistribution = floorRooms.reduce((acc: { [key: string]: number }, room) => {
@@ -202,14 +200,14 @@ const RoomManagementPage: React.FC = () => {
                 <h3 className="font-display font-black text-slate-800 text-sm uppercase tracking-wider mb-1 flex items-center gap-2">
                   <TrendingUp className="text-indigo-600 w-4 h-4" /> Hiệu suất tầng 0{selectedFloor}
                 </h3>
-                <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Thông tin tổng hợp thời gian thực</p>
+                <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">{hasRoomStatuses ? 'Thông tin tổng hợp' : 'Trạng thái phòng chưa được cung cấp'}</p>
               </div>
 
               {/* Progress bar */}
               <div className="space-y-2">
                 <div className="flex justify-between items-end">
                   <span className="text-xs font-black text-slate-500 uppercase tracking-wide">Tỷ lệ lấp đầy</span>
-                  <span className="text-lg font-black text-indigo-600">{occupancyPercentage}%</span>
+                  <span className="text-lg font-black text-indigo-600">{hasRoomStatuses ? `${occupancyPercentage}%` : '—'}</span>
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200 shadow-inner">
                   <motion.div 
@@ -232,21 +230,21 @@ const RoomManagementPage: React.FC = () => {
                     <span className="text-[9px] font-black text-emerald-600 uppercase tracking-widest">Đang Trống</span>
                     <CheckCircle className="text-emerald-500 w-3.5 h-3.5" />
                   </div>
-                  <span className="text-2xl font-black text-emerald-600 mt-1">{availableRoomsCount}</span>
+                  <span className="text-2xl font-black text-emerald-600 mt-1">{hasRoomStatuses ? availableRoomsCount : '—'}</span>
                 </div>
                 <div className="bg-indigo-50/50 border border-indigo-100 rounded-2xl p-3.5 flex flex-col">
                   <div className="flex items-center justify-between">
                     <span className="text-[9px] font-black text-indigo-600 uppercase tracking-widest">Đang Khám</span>
                     <Building className="text-indigo-500 w-3.5 h-3.5" />
                   </div>
-                  <span className="text-2xl font-black text-indigo-600 mt-1">{occupiedRoomsCount}</span>
+                  <span className="text-2xl font-black text-indigo-600 mt-1">{hasRoomStatuses ? occupiedRoomsCount : '—'}</span>
                 </div>
                 <div className="bg-amber-50/50 border border-amber-100 rounded-2xl p-3.5 flex flex-col">
                   <div className="flex items-center justify-between">
                     <span className="text-[9px] font-black text-amber-600 uppercase tracking-widest">Bảo trì</span>
                     <AlertTriangle className="text-amber-500 w-3.5 h-3.5" />
                   </div>
-                  <span className="text-2xl font-black text-amber-600 mt-1">{maintenanceRoomsCount}</span>
+                  <span className="text-2xl font-black text-amber-600 mt-1">{hasRoomStatuses ? maintenanceRoomsCount : '—'}</span>
                 </div>
               </div>
 
@@ -495,6 +493,7 @@ const ArchitecturalRoom: React.FC<{ room: Room, index: number, onEdit: () => voi
       case 'AVAILABLE': return 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.3)]';
       case 'OCCUPIED': return 'bg-indigo-600 shadow-[0_0_10px_rgba(79,70,229,0.3)]';
       case 'MAINTENANCE': return 'bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.3)]';
+      default: return 'bg-slate-300';
     }
   };
 
