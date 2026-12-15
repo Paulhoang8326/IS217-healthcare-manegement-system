@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { getAppointments, startAppointment } from '../../services/appointmentService';
 import { getDoctorMe } from '../../services/doctorService';
-import { createMedicalRecordFromAppointment } from '../../services/medicalRecordService';
+import { createMedicalRecordFromAppointment, getMedicalRecords } from '../../services/medicalRecordService';
 import { getMedicalServices, createMedicalServiceRequest } from '../../services/medicalServiceService';
 import { getLabTests, createLabTestRequest } from '../../services/labService';
 import { toast } from 'react-hot-toast';
@@ -40,14 +40,16 @@ const AppointmentSelectionPage: React.FC = () => {
             const docRes = await getDoctorMe();
             setDoctorInfo(docRes);
             
-            // Get CHECKED_IN appointments for this doctor
-            const apptRes = await getAppointments({ 
-                doctorId: docRes.doctorId, 
-                status: 'CHECKED_IN' 
-            });
-            
-            // Sort by queue number
-            const sortedAppts = (apptRes.content || apptRes || []).sort((a: any, b: any) => 
+            const [checkedIn, inProgress, records] = await Promise.all([
+                getAppointments({ doctorId: docRes.doctorId, status: 'CHECKED_IN' }),
+                getAppointments({ doctorId: docRes.doctorId, status: 'IN_PROGRESS' }),
+                getMedicalRecords({ doctorId: docRes.doctorId }),
+            ]);
+            const recordedAppointments = new Set((records.content || records).map((record: any) => record.appointmentId));
+            const resumable = (inProgress.content || inProgress).filter((appointment: any) =>
+                !recordedAppointments.has(appointment.appointmentId),
+            );
+            const sortedAppts = [...(checkedIn.content || checkedIn), ...resumable].sort((a: any, b: any) =>
                 (a.queueNum || 0) - (b.queueNum || 0)
             );
             setAppointments(sortedAppts);
@@ -78,8 +80,9 @@ const AppointmentSelectionPage: React.FC = () => {
 
     const handleSelectPatient = async (appt: any) => {
         try {
-            // Call backend API to change status from CHECKED_IN to IN_PROGRESS
-            await startAppointment(appt.appointmentId);
+            if (appt.status === 'CHECKED_IN') {
+                await startAppointment(appt.appointmentId);
+            }
             
             setSelectedAppt(appt);
             setActiveTab('clinical'); // Reset workspace tab
@@ -280,7 +283,7 @@ const AppointmentSelectionPage: React.FC = () => {
                                                                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                                                             }`}
                                                         >
-                                                            {isSelected ? 'Đang chọn' : 'Chọn khám'}
+                                                            {isSelected ? 'Đang chọn' : appt.status === 'IN_PROGRESS' ? 'Tiếp tục khám' : 'Chọn khám'}
                                                         </button>
                                                     </td>
                                                 </tr>

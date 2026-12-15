@@ -13,6 +13,7 @@ const formatLocalISO = (date: Date) => {
 
 const InpatientAdmissionPage: React.FC = () => {
     const [searchParams] = useSearchParams();
+    const requestedRecordId = searchParams.get('medicalRecordId');
     const [records, setRecords] = useState<any[]>([]);
     const [selectedRecord, setSelectedRecord] = useState<any>(null);
     const [rooms, setRooms] = useState<any[]>([]);
@@ -48,9 +49,8 @@ const InpatientAdmissionPage: React.FC = () => {
                 let completedRecords = allRecords.filter((rec: any) => rec.status === 'COMPLETED' || rec.status === 'LOCKED');
 
                 // Check for pre-selected record from URL parameter
-                const medicalRecordIdParam = searchParams.get('medicalRecordId');
-                if (medicalRecordIdParam) {
-                    const matchedId = Number(medicalRecordIdParam);
+                if (requestedRecordId) {
+                    const matchedId = Number(requestedRecordId);
                     const hasMatched = completedRecords.some((rec: any) => rec.medicalRecordId === matchedId);
                     if (!hasMatched) {
                         try {
@@ -71,10 +71,12 @@ const InpatientAdmissionPage: React.FC = () => {
                 setRooms(Array.isArray(roomRes) ? roomRes : roomRes.content || []);
 
                 // Check for pre-selected record from URL parameter (to select it)
-                if (medicalRecordIdParam) {
-                    const matchedRecord = completedRecords.find((rec: any) => rec.medicalRecordId === Number(medicalRecordIdParam));
+                if (requestedRecordId) {
+                    const matchedRecord = completedRecords.find((rec: any) => rec.medicalRecordId === Number(requestedRecordId));
                     if (matchedRecord) {
-                        handleSelectRecord(matchedRecord);
+                        setSelectedRecord((previous: { medicalRecordId: number } | null) =>
+                            previous?.medicalRecordId === matchedRecord.medicalRecordId ? previous : matchedRecord,
+                        );
                     }
                 }
             } catch (error) {
@@ -85,7 +87,7 @@ const InpatientAdmissionPage: React.FC = () => {
             }
         };
         fetchInitialData();
-    }, [searchParams, filterDate]);
+    }, [requestedRecordId, filterDate]);
 
     // Fetch beds when selecting a room
     useEffect(() => {
@@ -112,8 +114,8 @@ const InpatientAdmissionPage: React.FC = () => {
     }, [selectedRoomId]);
 
     const handleSelectBed = (bedId: number, status: string) => {
-        if (status === 'occupied') {
-            toast.error("Giường này hiện đã có bệnh nhân nằm điều trị");
+        if (status !== 'AVAILABLE') {
+            toast.error('Giường này hiện không sẵn sàng');
             return;
         }
         setSelectedBedId(bedId);
@@ -298,15 +300,16 @@ const InpatientAdmissionPage: React.FC = () => {
                                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                             {beds.map((bed) => {
                                                 const isSelected = selectedBedId === bed.bedId;
-                                                const isOccupied = bed.status === 'occupied';
+                                                const unavailable = bed.status !== 'AVAILABLE';
                                                 
                                                 return (
                                                     <button
                                                         key={bed.bedId}
                                                         type="button"
+                                                        disabled={unavailable}
                                                         onClick={() => handleSelectBed(bed.bedId, bed.status)}
                                                         className={`p-4 rounded-2xl border flex flex-col items-center justify-center gap-2.5 transition-all active:scale-95 ${
-                                                            isOccupied
+                                                            unavailable
                                                             ? 'bg-rose-50 border-rose-100 text-rose-500 cursor-not-allowed opacity-60'
                                                             : isSelected
                                                             ? 'bg-indigo-600 border-indigo-600 text-white shadow-lg shadow-indigo-600/10'
@@ -314,13 +317,13 @@ const InpatientAdmissionPage: React.FC = () => {
                                                         }`}
                                                     >
                                                         {/* Bed icon representation */}
-                                                        <svg className={`w-8 h-8 ${isOccupied ? 'text-rose-400' : isSelected ? 'text-white' : 'text-slate-400'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <svg className={`w-8 h-8 ${unavailable ? 'text-rose-400' : isSelected ? 'text-white' : 'text-slate-400'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
                                                         </svg>
                                                         <div className="text-center">
                                                             <span className="block font-black text-xs">Giường {bed.bedId}</span>
                                                             <span className="block text-[9px] font-bold uppercase tracking-wider opacity-85 mt-0.5">
-                                                                {isOccupied ? 'Đang nằm' : isSelected ? 'Đã chọn' : 'Trống'}
+                                                                {unavailable ? (bed.status === 'OCCUPIED' ? 'Đang nằm' : 'Không sẵn sàng') : isSelected ? 'Đã chọn' : 'Trống'}
                                                             </span>
                                                         </div>
                                                     </button>
