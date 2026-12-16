@@ -100,7 +100,7 @@ const PaymentPage: React.FC = () => {
                 appointment.feePrice || 
                 150000;
   const transferContent = `DK${appointmentId}`;
-  const qrUrl = `https://img.vietqr.io/image/mbbank-556062006-compact2.jpg?amount=${price}&addInfo=${transferContent}`;
+  const qrUrl = `https://img.vietqr.io/image/mbbank-0939083098-compact2.jpg?amount=${price}&addInfo=${transferContent}`;
 
   // Success view
   if (pollingStatus === 'success') {

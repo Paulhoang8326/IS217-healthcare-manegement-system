@@ -412,7 +412,7 @@ const PrescriptionDispensingPage: React.FC = () => {
                           <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 flex flex-col items-center justify-center text-center">
                             <p className="font-body text-xs font-bold text-primary mb-2">Cách 1: Chuyển khoản QR (Auto webhook)</p>
                             <img 
-                              src={`https://img.vietqr.io/image/mbbank-556062006-compact2.jpg?amount=${selectedPrescription.totalPrice || 0}&addInfo=PR-${selectedPrescription.prescriptionId}`}
+                              src={`https://img.vietqr.io/image/mbbank-0939083098-compact2.jpg?amount=${selectedPrescription.totalPrice || 0}&addInfo=PR-${selectedPrescription.prescriptionId}`}
                               alt="VietQR"
                               className="w-36 h-36 object-contain mb-2 border border-outline-variant/30 rounded-lg shadow-sm"
                             />

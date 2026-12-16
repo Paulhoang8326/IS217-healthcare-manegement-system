@@ -100,7 +100,7 @@ const MedicalRecordPaymentPage: React.FC = () => {
 
   const price = Number(paymentRecord.totalPrice ?? medicalRecord?.totalPrice ?? 0);
   const transferContent = paymentRecord.requestCode || `MR-${medicalRecordId}`;
-  const qrUrl = `https://img.vietqr.io/image/mbbank-556062006-compact2.jpg?amount=${price}&addInfo=${transferContent}`;
+  const qrUrl = `https://img.vietqr.io/image/mbbank-0939083098-compact2.jpg?amount=${price}&addInfo=${transferContent}`;
 
   // Success view
   if (pollingStatus === 'success') {
