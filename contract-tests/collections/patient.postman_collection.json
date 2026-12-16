@@ -1,0 +1,725 @@
+{
+  "info": {
+    "name": "Issue 20 — Patient",
+    "description": "EP-128 through EP-139. Java b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8, issue18-v2 fixture. Seed the dedicated issue18-v2 database before each run. Run the complete collection in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!/^https?:\\/\\/(127\\.0\\.0\\.1|localhost|\\[::1\\])(?::\\d+)?$/.test(pm.environment.get('baseUrl') || '')) throw new Error('Loopback test origin required');",
+          "if (pm.environment.get('fixtureVersion') !== 'issue18-v2' || pm.environment.get('fixtureReady') !== 'true') throw new Error('Seed issue18-v2 fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "EP-132-walk-in",
+      "name": "EP-132-walk-in POST patients",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/patients",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"CT20 Walk In\",\n  \"phone\": \"0990000020\",\n  \"identityNum\": \"000000000020\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.patientId).to.be.a(\"number\");",
+              "    pm.expect(result).to.deep.eql({\"fullName\":\"CT20 Walk In\",\"phone\":\"0990000020\",\"identityNum\":\"000000000020\",\"patientId\":result.patientId,\"accountId\":null,\"email\":null,\"gender\":null,\"dateOfBirth\":null,\"address\":null,\"medicalHistory\":null,\"allergy\":null,\"isActive\":1});",
+              "    pm.variables.set(\"walk20\", result.patientId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-128-page",
+      "name": "EP-128-page GET patients?page=0&size=1&sort=patientId,desc",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/patients?page=0&size=1&sort=patientId,desc",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.number).to.eql(0);",
+              "    pm.expect(result.size).to.eql(1);",
+              "    pm.expect(result.content).to.deep.eql([{\"fullName\":\"CT20 Walk In\",\"phone\":\"0990000020\",\"identityNum\":\"000000000020\",\"patientId\":Number(pm.variables.get(\"walk20\")),\"accountId\":null,\"email\":null,\"gender\":null,\"dateOfBirth\":null,\"address\":null,\"medicalHistory\":null,\"allergy\":null,\"isActive\":1}]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-129-fetch",
+      "name": "EP-129-fetch GET patients/{{walk20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/patients/{{walk20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"fullName\":\"CT20 Walk In\",\"phone\":\"0990000020\",\"identityNum\":\"000000000020\",\"patientId\":Number(pm.variables.get(\"walk20\")),\"accountId\":null,\"email\":null,\"gender\":null,\"dateOfBirth\":null,\"address\":null,\"medicalHistory\":null,\"allergy\":null,\"isActive\":1});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-133-update",
+      "name": "EP-133-update PUT patients/{{walk20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/patients/{{walk20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"CT20 Walk In\",\n  \"allergy\": \"CT20\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"fullName\":\"CT20 Walk In\",\"phone\":\"0990000020\",\"identityNum\":\"000000000020\",\"patientId\":Number(pm.variables.get(\"walk20\")),\"accountId\":null,\"email\":null,\"gender\":null,\"dateOfBirth\":null,\"address\":null,\"medicalHistory\":null,\"allergy\":\"CT20\",\"isActive\":1});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-135-identity",
+      "name": "EP-135-identity GET patients/search?query=%20000000000020%20",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/patients/search?query=%20000000000020%20",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"fullName\":\"CT20 Walk In\",\"phone\":\"0990000020\",\"identityNum\":\"000000000020\",\"patientId\":Number(pm.variables.get(\"walk20\")),\"accountId\":null,\"email\":null,\"gender\":null,\"dateOfBirth\":null,\"address\":null,\"medicalHistory\":null,\"allergy\":\"CT20\",\"isActive\":1});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-135-phone",
+      "name": "EP-135-phone GET patients/search?query=%200990000020%20",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/patients/search?query=%200990000020%20",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"fullName\":\"CT20 Walk In\",\"phone\":\"0990000020\",\"identityNum\":\"000000000020\",\"patientId\":Number(pm.variables.get(\"walk20\")),\"accountId\":null,\"email\":null,\"gender\":null,\"dateOfBirth\":null,\"address\":null,\"medicalHistory\":null,\"allergy\":\"CT20\",\"isActive\":1});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-135-partial",
+      "name": "EP-135-partial GET patients/search?query=09900",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/patients/search?query=09900",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () {",
+              "    pm.expect(pm.response.code).to.eql(404);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy bệnh nhân với: 09900\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-137-create",
+      "name": "EP-137-create POST patient-insurances",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/patient-insurances",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": {{walk20}},\n  \"insuranceNum\": \"CT20-INS\",\n  \"coveragePercent\": 0,\n  \"expiryDate\": \"2032-06-01\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.patientInsuranceId).to.be.a(\"number\");",
+              "    pm.expect(result).to.deep.eql({\"patientId\":Number(pm.variables.get(\"walk20\")),\"insuranceNum\":\"CT20-INS\",\"coveragePercent\":0,\"expiryDate\":\"2032-06-01\",\"patientInsuranceId\":result.patientInsuranceId,\"status\":\"ACTIVE\",\"fullName\":\"CT20 Walk In\"});",
+              "    pm.variables.set(\"ins20\", result.patientInsuranceId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-137-second-active",
+      "name": "EP-137-second-active POST patient-insurances",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/patient-insurances",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": {{walk20}},\n  \"insuranceNum\": \"CT20-SECOND\",\n  \"coveragePercent\": 0,\n  \"expiryDate\": \"2032-06-01\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Patient already has an active insurance\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-138-range-1",
+      "name": "EP-138-range-1 PUT patient-insurances/{{ins20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/patient-insurances/{{ins20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": {{walk20}},\n  \"insuranceNum\": \"CT20-INS\",\n  \"coveragePercent\": -1,\n  \"expiryDate\": \"2032-06-01\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"coveragePercent\":\"Tỷ lệ thanh toán phải >= 0\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-138-range101",
+      "name": "EP-138-range101 PUT patient-insurances/{{ins20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/patient-insurances/{{ins20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": {{walk20}},\n  \"insuranceNum\": \"CT20-INS\",\n  \"coveragePercent\": 101,\n  \"expiryDate\": \"2032-06-01\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"coveragePercent\":\"Tỷ lệ thanh toán phải <= 100\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-138-retain-patient",
+      "name": "EP-138-retain-patient PUT patient-insurances/{{ins20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/patient-insurances/{{ins20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": {{patient}},\n  \"insuranceNum\": \"CT20-INS\",\n  \"coveragePercent\": 100,\n  \"expiryDate\": \"2032-06-01\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"patientId\":Number(pm.variables.get(\"walk20\")),\"insuranceNum\":\"CT20-INS\",\"coveragePercent\":100,\"expiryDate\":\"2032-06-01\",\"patientInsuranceId\":Number(pm.variables.get(\"ins20\")),\"status\":\"ACTIVE\",\"fullName\":\"CT20 Walk In\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-136-list",
+      "name": "EP-136-list GET patient-insurances/patient/{{walk20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/patient-insurances/patient/{{walk20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql([{\"patientId\":Number(pm.variables.get(\"walk20\")),\"insuranceNum\":\"CT20-INS\",\"coveragePercent\":100,\"expiryDate\":\"2032-06-01\",\"patientInsuranceId\":Number(pm.variables.get(\"ins20\")),\"status\":\"ACTIVE\",\"fullName\":\"CT20 Walk In\"}]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-139-delete",
+      "name": "EP-139-delete DELETE patient-insurances/{{ins20}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/patient-insurances/{{ins20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-134-deactivate",
+      "name": "EP-134-deactivate DELETE patients/{{walk20}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/patients/{{walk20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-129-inactive",
+      "name": "EP-129-inactive GET patients/{{walk20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/patients/{{walk20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () {",
+              "    pm.expect(pm.response.code).to.eql(404);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Không tìm thấy bệnh nhân với id: {{walk20}}\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-131-update-me",
+      "name": "EP-131-update-me PUT patients/me",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/patients/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Contract Patient\",\n  \"allergy\": \"CT20 me\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"fullName\":\"Contract Patient\",\"phone\":null,\"identityNum\":null,\"patientId\":Number(pm.variables.get(\"patient\")),\"accountId\":Number(pm.variables.get(\"accountPATIENT\")),\"email\":\"patient@contract18.test\",\"gender\":null,\"dateOfBirth\":null,\"address\":null,\"medicalHistory\":null,\"allergy\":\"CT20 me\",\"isActive\":1});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-134-deactivate-profile",
+      "name": "EP-134-deactivate-profile DELETE patients/{{patient}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/patients/{{patient}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-130-inactive-me",
+      "name": "EP-130-inactive-me GET patients/me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/patients/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"fullName\":\"Contract Patient\",\"phone\":null,\"identityNum\":null,\"patientId\":Number(pm.variables.get(\"patient\")),\"accountId\":Number(pm.variables.get(\"accountPATIENT\")),\"email\":\"patient@contract18.test\",\"gender\":null,\"dateOfBirth\":null,\"address\":null,\"medicalHistory\":null,\"allergy\":\"CT20 me\",\"isActive\":0});",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

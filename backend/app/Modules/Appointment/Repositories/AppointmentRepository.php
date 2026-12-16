@@ -24,6 +24,11 @@ class AppointmentRepository extends VersionedRepository
         return Appointment::where('appointment_code', $code)->lockForUpdate()->first();
     }
 
+    public function findByAppointmentCode(string $code): ?Appointment
+    {
+        return Appointment::where('appointment_code', $code)->first();
+    }
+
     public function existsByAppointmentCode(string $code): bool
     {
         return Appointment::where('appointment_code', $code)->exists();

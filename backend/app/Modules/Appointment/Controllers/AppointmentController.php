@@ -8,23 +8,31 @@ use App\Modules\Appointment\Requests\CreateAppointmentRequest;
 use App\Modules\Appointment\Requests\CreateWalkInAppointmentRequest;
 use App\Modules\Appointment\Requests\SepayWebhookRequest;
 use App\Modules\Appointment\Services\AppointmentService;
+use App\Modules\Payment\Services\PaymentRecordService;
+use App\Shared\Http\Middleware\RoleMiddleware;
 use App\Shared\Http\Requests\SpringParameters;
 use App\Shared\Support\Sepay;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class AppointmentController
 {
-    public function __construct(private AppointmentService $appointmentService) {}
+    public function __construct(
+        private AppointmentService $appointmentService,
+        private RoleMiddleware $roles,
+    ) {}
 
     public function create(CreateAppointmentRequest $request): JsonResponse
     {
         return response()->json($this->appointmentService->create($request->validated()), 201);
     }
 
-    public function createWalkInPaidAppointment(CreateWalkInAppointmentRequest $request): JsonResponse
+    public function createWalkInPaidAppointment(CreateWalkInAppointmentRequest $request): Response
     {
-        return response()->json($this->appointmentService->createWalkInPaidAppointment($request->validated()), 201);
+        return $this->roles->handle($request, fn () => response()->json(
+            $this->appointmentService->createWalkInPaidAppointment($request->validated()), 201,
+        ), 'RECEPTIONIST');
     }
 
     public function getById(string $id): JsonResponse
@@ -56,9 +64,14 @@ class AppointmentController
         return response()->json($this->appointmentService->cancel(SpringParameters::pathLong($id)));
     }
 
-    public function confirmManualPayment(string $id, ConfirmManualPaymentRequest $request): JsonResponse
+    public function confirmManualPayment(Request $request, string $id): Response
     {
-        return response()->json($this->appointmentService->confirmManualPayment(SpringParameters::pathLong($id), $request->validated()));
+        $appointmentId = SpringParameters::pathLong($id);
+        $body = app(ConfirmManualPaymentRequest::class)->validated();
+
+        return $this->roles->handle($request, fn () => response()->json(
+            $this->appointmentService->confirmManualPayment($appointmentId, $body),
+        ), 'RECEPTIONIST');
     }
 
     public function handleSepayWebhook(SepayWebhookRequest $request): JsonResponse
@@ -67,8 +80,7 @@ class AppointmentController
         $secret = Sepay::resolveSecret($request->header('X-Secret-Key'), $request->header('Authorization'));
         $code = $this->resolveWebhookCode($payload);
         if ($code !== null && (str_starts_with($code, 'MR-') || str_starts_with($code, 'PR-'))) {
-            // These two branches require PaymentRecordService from the Payment module.
-            $service = app()->make('App\\Modules\\Payment\\Services\\PaymentRecordService');
+            $service = app(PaymentRecordService::class);
             if (str_starts_with($code, 'MR-')) {
                 $response = $service->confirmMedicalRecordPaymentFromSepayWebhook($payload, $secret);
 
@@ -80,7 +92,13 @@ class AppointmentController
         }
         $response = $this->appointmentService->confirmPaymentFromSepayWebhook($payload, $secret);
 
-        return response()->json(['success' => true, 'appointmentId' => $response['appointmentId'], 'appointmentCode' => $response['appointmentCode']]);
+        $ack = ['success' => true, 'appointmentId' => $response['appointmentId'], 'appointmentCode' => $response['appointmentCode']];
+        if ($response['paymentProcessingStatus'] !== 'APPLIED') {
+            $ack['paymentTransactionId'] = $response['paymentTransactionId'];
+            $ack['paymentProcessingStatus'] = $response['paymentProcessingStatus'];
+        }
+
+        return response()->json($ack);
     }
 
     private function resolveWebhookCode(array $request): ?string

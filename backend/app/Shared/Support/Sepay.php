@@ -33,7 +33,8 @@ final class Sepay
         if ($request === null) {
             throw new BusinessException('SePay webhook payload must not be null');
         }
-        if (strcasecmp($request['transferType'] ?? '', 'in') !== 0) {
+        // QUIRK-NEW: Java equalsIgnoreCase also accepts dotted and dotless I.
+        if (! in_array(strtolower($request['transferType'] ?? ''), ['in', 'İn', 'ın'], true)) {
             throw new BusinessException('Only incoming transfers can confirm '.$context);
         }
         $account = config('sepay.account-number');

@@ -60,6 +60,8 @@ return [
             'strict' => true,
             'engine' => null,
             'isolation_level' => 'READ COMMITTED',
+            // Session time zone for useCurrent() column defaults; keep it equal to app.timezone.
+            'timezone' => env('DB_TIMEZONE', '+07:00'),
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],

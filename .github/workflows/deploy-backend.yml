@@ -31,6 +31,7 @@ jobs:
       DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
       DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+      DEPLOY_URL: ${{ vars.DEPLOY_URL }}
     steps:
       - name: Check out verified commit
         uses: actions/checkout@v4
@@ -124,6 +125,19 @@ jobs:
           php8.4 artisan up
           rm -- "$archive"
           DEPLOY
+
+      - name: Check backend is serving
+        if: steps.current.outputs.deploy == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_url="${DEPLOY_URL:-https://$DEPLOY_HOST}"
+          base_url="${base_url%/}"
+          [[ "$base_url" =~ ^https?://[a-zA-Z0-9.-]+(:[0-9]{1,5})?$ ]]
+          # /up returns 503 while the app is still in maintenance mode
+          curl --fail --silent --show-error --output /dev/null \
+            --retry 5 --retry-delay 5 --retry-all-errors --max-time 15 \
+            "$base_url/up"
 
       - name: Remove temporary SSH credentials
         if: always()

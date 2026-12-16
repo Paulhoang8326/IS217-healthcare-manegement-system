@@ -40,12 +40,14 @@ class JavaDateTest extends TestCase
     {
         yield 'leap day' => [new DateTimeImmutable('2000-02-29T12:34:56'), '2000-02-29', '2000-02-29T12:34:56'];
         yield 'midnight includes seconds' => [new DateTime('2026-11-15T00:00:00'), '2026-11-15', '2026-11-15T00:00:00'];
-        yield 'fractions do not round into next year' => [new DateTime('2026-12-31T23:59:59.999999'), '2026-12-31', '2026-12-31T23:59:59'];
+        yield 'fractions do not round into next year' => [new DateTime('2026-12-31T23:59:59.999999'), '2026-12-31', '2026-12-31T23:59:59.999999'];
+        yield 'trailing zeros omitted' => [new DateTimeImmutable('2026-11-15T12:34:56.120000'), '2026-11-15', '2026-11-15T12:34:56.12'];
+        yield 'smallest microsecond retained' => [new DateTimeImmutable('2026-11-15T12:34:56.000001'), '2026-11-15', '2026-11-15T12:34:56.000001'];
         yield 'positive offset keeps local day' => [new DateTimeImmutable('2026-01-01T00:30:00+14:00'), '2026-01-01', '2026-01-01T00:30:00'];
         yield 'negative offset keeps local day' => [new DateTime('2026-12-31T23:30:00-12:00'), '2026-12-31', '2026-12-31T23:30:00'];
         yield 'UTC has no suffix' => [new DateTimeImmutable('2026-11-15T12:34:56Z'), '2026-11-15', '2026-11-15T12:34:56'];
-        yield 'mutable Carbon' => [new Carbon('2026-11-15T12:34:56.123456', 'Asia/Ho_Chi_Minh'), '2026-11-15', '2026-11-15T12:34:56'];
-        yield 'immutable Carbon' => [new CarbonImmutable('2026-11-15T12:34:56.123456', 'Asia/Ho_Chi_Minh'), '2026-11-15', '2026-11-15T12:34:56'];
+        yield 'mutable Carbon' => [new Carbon('2026-11-15T12:34:56.123456', 'Asia/Ho_Chi_Minh'), '2026-11-15', '2026-11-15T12:34:56.123456'];
+        yield 'immutable Carbon' => [new CarbonImmutable('2026-11-15T12:34:56.123456', 'Asia/Ho_Chi_Minh'), '2026-11-15', '2026-11-15T12:34:56.123456'];
     }
 
     public function test_resource_mapping_formats_eloquent_casts_before_json_serialization(): void
