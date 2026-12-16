@@ -4,6 +4,7 @@ namespace App\Modules\Payment\Resources;
 
 use App\Models\PaymentRecord;
 use App\Models\PaymentTransaction;
+use App\Shared\Support\AppointmentPaymentProcessing;
 use App\Shared\Support\JavaDate;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Collection;
@@ -32,7 +33,7 @@ class PaymentRecordMapper
 
     private function toTransactionResponse(PaymentTransaction $transaction): array
     {
-        return [
+        $response = [
             'transactionId' => $transaction->transaction_id,
             'transferType' => $transaction->transfer_type,
             'gateway' => $transaction->gateway,
@@ -48,6 +49,20 @@ class PaymentRecordMapper
             'confirmedByEmail' => $transaction->confirmedBy?->email,
             'processStatus' => $transaction->getAttribute('process_status')?->value,
         ];
+        $metadata = AppointmentPaymentProcessing::read($transaction);
+        if ($metadata !== null) {
+            $response['processingStatus'] = $metadata['processing']['status'];
+            $response['processingReason'] = $metadata['processing']['reason'];
+            if (isset($metadata['refund'])) {
+                $response['refund'] = [
+                    'status' => $metadata['refund']['providerStatus'],
+                    'amount' => $metadata['refund']['amount'],
+                    'completedAt' => $metadata['refund']['completedAt'],
+                ];
+            }
+        }
+
+        return $response;
     }
 
     private function number(mixed $value): ?float

@@ -17,4 +17,12 @@ class PaymentTransactionRepository
 
         return $transaction;
     }
+
+    public function saveIncomingIfAbsent(PaymentTransaction $transaction): PaymentTransaction
+    {
+        // firstOrCreate also handles a concurrent insert using the existing unique ID.
+        return PaymentTransaction::firstOrCreate(
+            ['sepay_transaction_id' => $transaction->sepay_transaction_id], $transaction->getAttributes(),
+        );
+    }
 }

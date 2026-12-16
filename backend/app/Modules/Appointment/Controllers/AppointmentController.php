@@ -92,7 +92,13 @@ class AppointmentController
         }
         $response = $this->appointmentService->confirmPaymentFromSepayWebhook($payload, $secret);
 
-        return response()->json(['success' => true, 'appointmentId' => $response['appointmentId'], 'appointmentCode' => $response['appointmentCode']]);
+        $ack = ['success' => true, 'appointmentId' => $response['appointmentId'], 'appointmentCode' => $response['appointmentCode']];
+        if ($response['paymentProcessingStatus'] !== 'APPLIED') {
+            $ack['paymentTransactionId'] = $response['paymentTransactionId'];
+            $ack['paymentProcessingStatus'] = $response['paymentProcessingStatus'];
+        }
+
+        return response()->json($ack);
     }
 
     private function resolveWebhookCode(array $request): ?string
