@@ -6,6 +6,7 @@ import { baseline, root, runtime, readJson, writeJson, environmentValues, loopba
 import { captureResponse, sanitizedReport } from './snapshot.mjs';
 import {verifyJar} from './verify-jar.mjs';
 import {projectResponse} from './volatile.mjs';
+import {readPinnedCapture48} from './pinned48.mjs';
 
 export async function run(target, collectionName = 'bootstrap') {
   if (!['java', 'local'].includes(target) || !/^[a-z0-9-]+$/.test(collectionName)) throw new Error('Usage: node scripts/run.mjs java|local [collection-name]');
@@ -16,12 +17,23 @@ export async function run(target, collectionName = 'bootstrap') {
   const collectionFile = path.join(root, 'collections', `${collectionName}.postman_collection.json`);
   const collectionText = fs.readFileSync(collectionFile, 'utf8');
   const state = readJson(path.join(runtime, `${target}.fixture-state.json`));
-  const provenance = readJson(path.join(runtime, 'baseline-provenance.json'));
-  if (provenance.commit !== baseline.commit) throw new Error('Source archive baseline mismatch');
-  const build=verifyJar();
-  const javaProcess=readJson(path.join(runtime,'java-process.json'));
-  if(javaProcess.jarSha256!==build.jarSha256)throw new Error('Running Java process provenance differs from JAR');
-  if(target==='java')process.kill(javaProcess.pid,0);
+  const collectionHash = hash(collectionText);
+  let javaEvidence;
+  if (target === 'local' && process.env.CONTRACT_USE_PINNED_JAVA48 === '1') {
+    const pinned = readPinnedCapture48(collectionName).metadata;
+    if (pinned.collectionHash !== collectionHash || pinned.manifestHash !== state.manifestHash)
+      throw new Error('Pinned capture and replay inputs differ');
+    javaEvidence = { javaEvidence: 'pinned-java-capture', javaSourceArchiveSha256: pinned.javaSourceArchiveSha256,
+      javaJarSha256: pinned.javaJarSha256, javaBuild: pinned.javaBuild };
+  } else {
+    const provenance = readJson(path.join(runtime, 'baseline-provenance.json'));
+    if (provenance.commit !== baseline.commit) throw new Error('Source archive baseline mismatch');
+    const build=verifyJar();
+    const javaProcess=readJson(path.join(runtime,'java-process.json'));
+    if(javaProcess.jarSha256!==build.jarSha256)throw new Error('Running Java process provenance differs from JAR');
+    if(target==='java')process.kill(javaProcess.pid,0);
+    javaEvidence = { javaSourceArchiveSha256: provenance.archiveSha256, javaJarSha256: build.jarSha256, javaBuild: build.method };
+  }
   const collection = JSON.parse(collectionText);
   const policy=readJson(path.join(root,'normalization.json'));
   const projectionContext={aliases:state.aliases,jwtSecret:readJson(path.join(runtime,'secrets.json')).jwt,bindings:new Map()};
@@ -50,8 +62,8 @@ export async function run(target, collectionName = 'bootstrap') {
   const repoRoot=fs.existsSync(path.resolve(root,'../../../backend/composer.json')) ? path.resolve(root,'../../..') : path.resolve(root,'..');
   const phpCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:repoRoot,encoding:'utf8'}).trim();
   const report = { metadata: { target, baselineCommit: baseline.commit, phpCommit,
-    fixtureVersion: baseline.fixtureVersion, manifestHash: state.manifestHash, collectionHash: hash(collectionText), startedAt, finishedAt: new Date().toISOString(),
-    source: 'live-http', javaSourceArchiveSha256: provenance.archiveSha256, javaJarSha256:build.jarSha256, javaBuild:build.method, fixtureSeededAt: state.seededAt, assertions: summary.run.stats.assertions.total,
+    fixtureVersion: baseline.fixtureVersion, manifestHash: state.manifestHash, collectionHash, startedAt, finishedAt: new Date().toISOString(),
+    source: 'live-http', ...javaEvidence, fixtureSeededAt: state.seededAt, assertions: summary.run.stats.assertions.total,
     assertionFailures: summary.run.stats.assertions.failed, transportErrors: transportErrors.length,
     runtimeFailures: summary.run.failures.length, expectedCaseIds: collection.item.map(x => x.id), node: process.version }, aliases: state.aliases, cases: results, failures, transportErrors };
   const secrets = Object.entries(values).filter(([key]) => /token|secret|password/i.test(key)).map(([,value]) => value);

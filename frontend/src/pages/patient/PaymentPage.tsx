@@ -33,8 +33,7 @@ const PaymentPage: React.FC = () => {
           setAppointment(data);
           
           // Check for paid/confirmed status
-          const currentStatus = data.status;
-          if (currentStatus === 'CONFIRMED' || currentStatus === 'PAID' || currentStatus === 'CHECKED_IN') {
+          if (data.paymentStatus === 'PAID') {
             setPollingStatus('success');
             clearInterval(interval);
             toast.success('Giao dịch thành công! Đã ghi nhận thanh toán.');
@@ -54,10 +53,7 @@ const PaymentPage: React.FC = () => {
       const data = await getAppointmentById(appointmentId);
       setAppointment(data);
       
-      const currentStatus = data.status;
-      if (currentStatus === 'CONFIRMED' || currentStatus === 'PAID' || currentStatus === 'CHECKED_IN') {
-        setPollingStatus('success');
-      }
+      setPollingStatus(data.paymentStatus === 'PAID' ? 'success' : 'waiting');
     } catch (err: any) {
       console.error(err);
       toast.error('Không thể tải thông tin lịch hẹn.');
@@ -119,7 +115,7 @@ const PaymentPage: React.FC = () => {
               Thanh Toán Thành Công!
               <Sparkles size={20} className="text-yellow-300 animate-pulse" />
             </h2>
-            <p className="text-emerald-100 text-xs font-semibold tracking-wider uppercase mt-1">Đã kết nối với Cổng SePay Clinic</p>
+            <p className="text-emerald-100 text-xs font-semibold tracking-wider uppercase mt-1">Khoản thanh toán đã được ghi nhận</p>
           </div>
 
           {/* Ticket Information Section */}
@@ -178,7 +174,7 @@ const PaymentPage: React.FC = () => {
                 <div>
                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider leading-none mb-0.5">Ngày & Ca khám</p>
                   <p className="text-slate-800 leading-tight font-bold">
-                    {appointment.doctorScheduleDate || appointment.date || "Hôm nay"} ({appointment.shift === 'MORNING' ? 'Ca Sáng' : 'Ca Chiều'})
+                    {appointment.scheduleDate || '—'} ({appointment.shift === 'MORNING' ? 'Ca Sáng' : 'Ca Chiều'})
                   </p>
                 </div>
               </div>
@@ -305,7 +301,7 @@ const PaymentPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Calendar size={14} className="text-slate-400" />
                 <span className="text-slate-500">Ngày khám:</span>
-                <span className="text-slate-800 font-bold">{appointment.doctorScheduleDate || appointment.date || "Hôm nay"}</span>
+                <span className="text-slate-800 font-bold">{appointment.scheduleDate || '—'}</span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -320,7 +316,7 @@ const PaymentPage: React.FC = () => {
             <div className="bg-indigo-50/50 border border-indigo-100 rounded-2xl p-4 flex items-center gap-3">
               <RefreshCw className="animate-spin text-indigo-600" size={16} />
               <p className="text-[11px] font-bold text-indigo-950 leading-snug">
-                Hệ thống đang tự động kiểm tra trạng thái thanh toán thông qua SePay Webhook mỗi 3 giây. Trạng thái sẽ lập tức chuyển thành "Thành công" khi có thông tin chuyển khoản khớp lệnh.
+                Trang kiểm tra định kỳ và cập nhật khi bệnh viện ghi nhận thanh toán.
               </p>
             </div>
 

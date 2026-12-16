@@ -63,18 +63,11 @@ const PrescriptionDispensingPage: React.FC = () => {
       setMedicalRecords(records);
       setLots(allLots);
 
-      // Preserve selection if possible, otherwise select first
-      if (activePrescriptions.length > 0) {
-        setSelectedPrescription((prev: any) => {
-          if (prev) {
-            const stillActive = activePrescriptions.find((p: any) => p.prescriptionId === prev.prescriptionId);
-            if (stillActive) return stillActive;
-          }
-          return activePrescriptions[0];
-        });
-      } else {
-        setSelectedPrescription(null);
-      }
+      setSelectedPrescription((prev: any) => {
+        if (prev?.active === false) return prev;
+        return activePrescriptions.find((p: any) => p.prescriptionId === prev?.prescriptionId)
+          ?? activePrescriptions[0] ?? null;
+      });
     } catch (err: any) {
       console.error(err);
       setErrorMsg("Không thể tải dữ liệu từ server. Vui lòng kiểm tra kết nối.");

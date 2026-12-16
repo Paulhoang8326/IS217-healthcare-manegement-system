@@ -29,6 +29,19 @@ class SpecialtyTest extends PersonOneModuleTestCase
         ];
     }
 
+    public function test_create_specialty_binds_after_authentication_before_authorization(): void
+    {
+        $url = '/api/specialties';
+        $headers = $this->auth('TECHNICIAN');
+        $this->call('POST', $url, [], [], [], ['CONTENT_TYPE' => 'application/json'], '{')->assertUnauthorized();
+        $this->call('POST', $url, [], [], [], $this->transformHeadersToServerVars($headers + ['Content-Type' => 'application/json']), '{')
+            ->assertBadRequest()->assertContent(self::INVALID_BODY);
+        $this->postJson($url, $this->payload(['specialtyCode' => '']), $headers)
+            ->assertBadRequest()->assertExactJson(['specialtyCode' => 'Specialty code must not be blank']);
+        $this->postJson($url, $this->payload(), $headers)->assertForbidden()->assertContent(self::FORBIDDEN);
+        $this->assertDatabaseMissing('specialty', ['specialty_code' => 'CARDIO']);
+    }
+
     public function test_authentication_and_seven_role_authorization_matrix(): void
     {
         $specialty = Specialty::create([

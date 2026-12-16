@@ -214,7 +214,7 @@ const ExaminationPage: React.FC = () => {
         setSubmitting(true);
         try {
             // First save (update) with the latest values
-            await updateMedicalRecord(medicalRecord.medicalRecordId, {
+            const updated = await updateMedicalRecord(medicalRecord.medicalRecordId, {
                 version: medicalRecord.version,
                 initialDiagnosis,
                 clinicalNotes,
@@ -223,8 +223,9 @@ const ExaminationPage: React.FC = () => {
                 conclusionType
             });
             
-            // Then call complete
-            await completeMedicalRecord(medicalRecord.medicalRecordId);
+            if (updated.status !== 'COMPLETED') {
+                await completeMedicalRecord(medicalRecord.medicalRecordId);
+            }
             
             toast.success("Đã hoàn tất ca khám bệnh");
             

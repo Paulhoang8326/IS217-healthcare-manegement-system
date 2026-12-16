@@ -25,7 +25,12 @@ cp .env.example .env
 `DB_USERNAME=healthcare`, cùng `DB_PASSWORD` và `MYSQL_ROOT_PASSWORD` tự chọn.
 Đặt `CACHE_STORE=file`, `SESSION_DRIVER=file`, `QUEUE_CONNECTION=sync`, `MAIL_MAILER=log`.
 Các biến JWT, SePay, Google và mail chỉ điền bằng cấu hình của môi trường mình.
-Không đưa secret vào Git. `.env.example` chỉ liệt kê tên biến.
+Đặt `APP_MAINTENANCE_DRIVER=file`, `FILESYSTEM_DISK=local`, `BROADCAST_CONNECTION=null`
+và cho phép tiến trình PHP ghi vào `storage/`, `bootstrap/cache/`. Với queue `sync`, không cần worker riêng.
+Tạo `JWT_SECRET` ngẫu nhiên riêng cho máy local, khác `APP_KEY`. Đặt cả
+`JWT_ACCESS_TOKEN_EXPIRATION_MS` và `JWT_VERIFICATION_TOKEN_EXPIRATION_MS` theo mili giây
+(ví dụ `3600000` cho môi trường test). Để trống thời hạn sẽ làm bước phát token thất bại.
+Không đưa secret, file môi trường hoặc log chứa liên kết xác minh vào Git.
 
 ```sh
 php artisan key:generate
@@ -46,6 +51,16 @@ Schema, model, enum và seeder nghiệp vụ đã có. Sau khi MySQL sẵn sàng
 
 Kiểm tra server bằng `GET http://localhost:8000/up`. `GET /api/health` trả
 `{"status":"ok"}` khi có access token hợp lệ; thiếu token trả 401 như các API được bảo vệ khác.
+
+Sau khi seed, `DemoAccountSeeder` tạo tài khoản `<role>.demo@healthcare.test` cho
+`admin`, `doctor`, `patient`, `receptionist`, `technician`, `pharmacist` và `accountant`.
+Nhận mật khẩu demo qua kênh riêng của nhóm. Đặt `VITE_API_URL=http://localhost:8000` trong `frontend/.env`.
+Frontend đã có tiền tố `/api` trong các service. Đăng nhập qua `POST /api/auth/login` và gửi
+`Authorization: Bearer <access-token>` cho API bảo vệ.
+`JavaCors` xử lý preflight trước JWT và trả lại origin. Chạy scheduler riêng theo mục bên dưới.
+Trên `develop`, cấu hình múi giờ mặc định của ứng dụng là `Asia/Ho_Chi_Minh` và MySQL session dùng `+07:00`.
+Giữ `APP_TIMEZONE` và `DB_TIMEZONE` tương ứng khi đặt giá trị riêng. Google OAuth và gửi mail thật cần
+cấu hình môi trường riêng. Có thể bắt đầu tích hợp frontend bằng tài khoản demo và mail log.
 
 ### Database test
 
@@ -129,7 +144,12 @@ node ../.github/scripts/check-contract-snapshots.mjs reports/contract-snapshots-
 `docker compose @compose down` dừng project test. Thêm `--volumes` khi cần tạo lại volume test
 của project này. Chạy đối chiếu trực tiếp với Java/Oracle và các collection theo module bằng
 quy trình riêng. Các collection #19 dùng fixture chuyên biệt, trong đó Scheduling, Appointment
-và Revenue có mốc ngày ràng buộc với capture. Phạm vi #20 vẫn theo dõi ở issue tương ứng.
+và Revenue có mốc ngày ràng buộc với capture. Với [#20](contract-tests/evidence/issue20/),
+sau khi dựng cả hai server theo runbook, chạy trong `contract-tests/` cho mỗi module
+(`rbac`, `facility`, `catalog`, `pharmacy`, `auth`, `account`, `staff`, `patient`, `payment`).
+Chạy `node scripts/fixtures.mjs seed <target>` ngay trước `node scripts/run.mjs <target> <module>`,
+lần lượt với `java` và `local`. Seed thay dữ liệu schema contract riêng. Runner kiểm tra nguồn JAR
+ngay cả với target `local`. Chạy `node scripts/test-report.mjs` trên cây sạch trước khi tạo lại collection theo ngày.
 [Runbook Java/Oracle](contract-tests/RUNBOOK.md) · [Bằng chứng snapshot](contract-tests/evidence/STATUS.md)
 
 ### Tranh chấp Appointment qua HTTP
@@ -173,6 +193,84 @@ quan sát được; lỗi trả exit code 1.
 Workflow Backend chạy runner 3 lượt trên hai server PHP độc lập sau bộ PHPUnit, với database CI
 `healthcare_test` được tạo lại riêng cho bước HTTP.
 
+## Nghiệm thu backend #48
+
+Các luồng đã kiểm chứng trong [PR #85](https://github.com/Paulhoang8326/IS217-healthcare-manegement-system/pull/85)
+có thể dùng cho frontend UAT. [Checklist #48](https://github.com/Paulhoang8326/IS217-healthcare-manegement-system/issues/48#issuecomment-7728068245)
+ghi lượt chạy trên `2a1def1` với PHP/MySQL cô lập và snapshot Java `b5c002b`. Trong 14 suite #19/#20,
+Newman đạt 3.103/3.103 assertions và 168/168 DB checks. So strict ghi 75/630 khác biệt ở #19 và
+155/285 ở #20. Lượt cuối còn 0 khác biệt sau khi áp dụng đúng phạm vi đã duyệt trong
+[`acceptance48-scope.json`](contract-tests/acceptance48-scope.json). Xem issue #48 cho kết quả mới nhất
+về thanh toán muộn và trạng thái nghiệm thu provider thật.
+
+Bảng dưới lưu bằng chứng của lượt trước trên `86b070c`, nền `develop@a856066`.
+Đã cài sạch từ Git archive với PHP 8.4.27, Composer 2, MySQL 8.0.46 READ COMMITTED và Node 24.11.1.
+Đã chạy migration và seed trên DB test riêng. Docker Compose qua kiểm tra cấu hình.
+
+| Kiểm tra | Kết quả |
+|---|---|
+| [Backend CI](https://github.com/Paulhoang8326/IS217-healthcare-manegement-system/actions/runs/49391120612) | Composer validate/install, Pint và PHPStan pass. PHPUnit 1.166 pass, 7.866 assertions. HTTP concurrency 12/12, 74 checks, 12 lần quan sát khóa. |
+| [Contract CI](https://github.com/Paulhoang8326/IS217-healthcare-manegement-system/actions/runs/49391120675) | Framework 92/92. Snapshot Java 55/55, 144 assertions. |
+| HTTP liên module | 24 request từ lịch, đặt khám, thu tiền, check-in đến MR, Lab/Service, thanh toán và hoàn tất. Đơn thuốc PAID, xuất kho FEFO, xuất viện trả giường, tổng báo cáo khớp 3 giao dịch. |
+| Phân quyền | 12 probe Spring MockMvc và PHP cho POST roles/specialties khớp 401/400/403. Java dùng controller, JWT, security và validation gốc, giả lập repository và service. Doctor trả boolean `active` theo capture Staff. |
+| Tính toàn vẹn | Đã rà soát cập nhật có điều kiện version và lifecycle của DoctorSchedule, Appointment, MedicalRecord. Không thấy import Controller/Repository/Request/Resource chéo module. Suite bao gồm walk-in, bảo hiểm, 7 role, BCrypt, webhook offline, expiry, rollback và cấp phát trùng. |
+
+Đối chiếu `php artisan route:list --path=api --json` với [inventory và issue từng API](contract-tests/ENDPOINTS.md)
+và mã Java cho **35 controller, 194/194 cặp method/path**. Chỉ có hai route hạ tầng
+`/api/health`, `/v3/api-docs` ngoài danh sách. Mỗi API có case. Kết quả theo EP chỉ tính case gắn trực tiếp với EP đó.
+
+| Phân loại | Số EP | Căn cứ |
+|---|---:|---|
+| Verified trong các case đã chạy | 46 | Khớp assertion và so sánh snapshot áp dụng cho các EP bên dưới. |
+| Đã triển khai, chưa đủ bằng chứng parity | 127 | Các EP còn lại có khác biệt cần đối soát. |
+| Thiếu implementation | 0 | Không thiếu handler theo inventory. |
+| Chờ môi trường hoặc capture tương ứng | 21 | Google thật EP-077, fixture theo ngày EP-146–160 và EP-194, hash collection PDF EP-174/175/183/184 đổi sau đổi tên file upload. |
+
+Các EP verified theo số trong inventory gồm 005–010, 012, 015, 021, 026, 031, 035, 056–060,
+066–067, 073–076, 078–080, 085, 093, 100, 107, 114, 121, 127, 134, 139, 163, 168, 171, 173, 176, 178, 187–191.
+
+### Giới hạn đối soát
+
+Để chạy lại 5 suite #19 và 9 suite #20 trong nghiệm thu #48, khởi động Laravel với MySQL test
+`healthcare_contract18` ở `127.0.0.1:13318` và server ở `127.0.0.1:18018` như phần kiểm tra
+snapshot. Dùng UTC cho ứng dụng và MySQL session của môi trường replay để khớp capture đã pin.
+Khởi đầu với schema test vừa migrate, trước bước `node scripts/fixtures.mjs seed local` của quy trình snapshot.
+Từ `contract-tests/`, chạy `node scripts/replay-acceptance48.mjs`. Script kiểm tra hash fixture,
+collection, trạng thái HTTP và các assertion hiện có. Kết quả ở `reports/acceptance48.json`
+giữ riêng `strict`, `approved`, `rejected` và `remaining`. Phạm vi duyệt nằm trong
+`acceptance48-scope.json` theo suite, case và field. Kết quả này đối chiếu PHP live với HTTP Java
+đã lưu và đọc lại DB test. Các finding #14 dùng báo cáo riêng.
+
+Để chạy riêng Catalog #20 trên schema test vừa migrate, dùng `node scripts/replay-acceptance48.mjs catalog`.
+Runner seed hai lần trước lượt Catalog để tái lập thứ tự cấp ID của fixture Java. Sáu alias Catalog
+phải khớp capture trước khi gửi request. HTTP vẫn dùng collection và so sánh hiện có, ghi báo cáo
+riêng ở `reports/acceptance48-catalog.json`.
+
+Lượt Newman local dùng fixture tổng hợp, seed riêng từng suite. Đã dùng bản sao tạm của runner cho PHP
+để ghi rõ không chạy Java live, giữ nguyên collection, expected và kiểm tra danh tính fixture.
+Không dùng kết quả đó làm chứng nhận Java live. [Java #19](contract-tests/evidence/issue19-completion/FINAL_REVIEW19.md)
+và [Java #20](contract-tests/evidence/issue20/) là capture đã lưu. Oracle XE không khởi động được do giới hạn ổ đĩa.
+Google dùng fixture, mail dùng cấu hình test, SePay dùng callback tổng hợp. Chưa thử nhà cung cấp thật.
+
+- Newman #19 và #20 có 1.303 phản hồi, 0 lỗi transport, 4.399/4.405 assertions.
+  #19 đạt 243/243 kiểm tra DB, 12/12 kiểm tra PDF và 34/34 đối chiếu báo cáo.
+  Sáu assertion fail đều là diagnostic import Excel. Appointment đạt 583/583, Scheduling 348/354.
+- #20 đạt 834/834 assertions, 285/285 status khớp. So thêm bằng `compareRuns` với `normalization.json`
+  ghi 165/285 response khác, gồm ID sinh tự động, thời gian, thứ tự danh sách và text chứa ID.
+  Số này phụ thuộc fixture. Không suy ra 165 lỗi nghiệp vụ, không tự bỏ qua các trường khác.
+- #19 so strict với capture cùng hash cho MedicalRecord, các caller billing/workflow, Lab,
+  Medical Service và Admission lần lượt có 16/111, 29/45, 7/147, 13/140 và 10/187 response khác.
+  Cần rà lại precision, diagnostic, thứ tự item và danh sách. Không còn lệch `initialDiagnosis` trên 3 ca EP-164.
+- [#14](contract-tests/evidence/issue14/STATUS.md) giữ kết quả strict 18/279 khác biệt của cặp capture đã pin.
+  Chủ dự án duyệt đúng [18 ca và đường dẫn trường](contract-tests/evidence/issue14/findings.json).
+  Sáu diagnostic chỉ được khác khi cùng 400, cùng CHECK `chk_schedule_capacity` và rollback đầy đủ.
+  Mười hai ca thời gian động xét đến microsecond trong cửa sổ từng lượt chạy, giữ kiểm tra thứ tự.
+  Mọi giá trị cố định, thời gian seed, header và field khác vẫn so strict. Không sửa production hay policy chung.
+  Replay PHP mới vẫn gặp 6 CHECK. Đối chiếu riêng với capture cũ thấy 10 ca khác độ dài phần giây,
+  trong đó `SA19-146-today-inclusive` còn lệch `scheduleDate` do khác ngày chạy. Cần capture chung ngày để kết luận lại.
+- Giữ [sổ QUIRK](contract-tests/QUIRKS.md), gồm quyền ADMIN, NURSE, permission CRUD và ngoại lệ
+  `Doctor schedule is full`. EP-164 trả chẩn đoán rỗng ngay sau update nhưng lưu NULL khi đọc lại.
+
 ## Phần Người 1 đã triển khai
 
 - Hạ tầng: nạp module, JWT, principal, role middleware, exception renderer, BaseRequest,
@@ -186,9 +284,9 @@ Workflow Backend chạy runner 3 lượt trên hai server PHP độc lập sau b
 Các helper nằm trong `backend/app/Shared/`; code và test module nằm trong
 `backend/app/Modules/Scheduling/` và `backend/app/Modules/Appointment/`.
 
-Webhook Appointment còn hai nhánh MR/PR cần service
-`App\Modules\Payment\Services\PaymentRecordService` của Người 3. Service này chưa có;
-test điều hướng dùng stub không phải kết quả tích hợp Payment thực tế.
+Webhook Appointment chuyển mã MR/PR sang `App\Modules\Payment\Services\PaymentRecordService`.
+Xem [kết quả HTTP và DB readback](contract-tests/evidence/issue14/STATUS.md).
+Callback dùng fixture chỉ kiểm tra xử lý trong backend. Giao dịch SePay thật cần môi trường riêng.
 
 ### Scheduler reservation thanh toán
 

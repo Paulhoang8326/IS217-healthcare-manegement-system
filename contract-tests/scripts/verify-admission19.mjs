@@ -8,7 +8,7 @@ export async function verifyAdmission19(target){
   const db=await connect(target,prepare()),state=readJson(path.join(runtime,`${target}.fixture-state.json`)),a=state.aliases,http=readJson(path.join(root,'reports',`${target}-admission.json`)),checks=[];
   assert.deepStrictEqual(http.aliases,a,'Admission DB readback must match the seeded HTTP run');
   async function check(name,sql,binds,expected){
-    try{let n=0;const result=await db.query(sql.replaceAll('?',()=>target==='java'?`:${++n}`:'?'),binds),records=target==='java'?result.rows:result.map(row=>Object.values(row));
+    try{let n=0;const result=await db.query(target==='java'?sql.replaceAll('?',()=>`:${++n}`):{sql,rowsAsArray:true},binds),records=target==='java'?result.rows:result;
       const actual=await Promise.all(records.map(row=>Promise.all(row.map(async v=>{if(v&&typeof v.getData==='function')v=await v.getData();return v===null?null:typeof v==='number'?v:String(v);} ))));
       assert.deepStrictEqual(actual,expected);checks.push({name,expected,actual,pass:true});
     }catch(e){checks.push({name,expected,error:safeError(e),details:e.code==='ERR_ASSERTION'?e.message:'DB readback query failed',pass:false});}

@@ -48,10 +48,14 @@ export function buildRevenue19(today=new Date().toISOString().slice(0,10)){
   add('after-quantity-change',{quantity:3,category:'quantity-change'});
   add('after-quantity-change-filtered',{query:{...month,gateway:'missing-gateway',ownerType:'APPOINTMENT'},quantity:3,category:'quantity-change'});
   const collection={info:{name:'Issue 19 Revenue/Report',schema:'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',description:`One Revenue #45 primary contract plus supporting MedicineLot #28 call. Java ${baseline.commit}; #18 framework unchanged.`},event:[{listen:'prerequest',script:{type:'text/javascript',exec:["if(!['http://127.0.0.1:18018','http://127.0.0.1:18019','http://localhost:18018','http://localhost:18019'].includes(pm.environment.get('baseUrl')))throw new Error('Dedicated loopback required');",`if(pm.environment.get('r19FixtureVersion')!=='${revenueFixtureVersion}'||pm.environment.get('r19Today')!=='${today}'||pm.environment.get('fixtureReady')!=='true')throw new Error('Seed current Revenue19 fixture first');`]}}],item:items};
-  writeJson(path.join(root,'collections','revenue.postman_collection.json'),collection);
   const manifest={baselineCommit:baseline.commit,fixtureExtension:revenueFixtureVersion,today,todayZone:'UTC matches Java -Duser.timezone=UTC',primaryEndpointCount:1,primaryEndpoints:[{id:'EP-194',method:'GET',path:'/api/reports/revenue',issue:45}],supportingEndpoints:[{id:'EP-064',method:'PUT',path:'/api/medicine-lots/{id}',issue:28}],cases};
-  writeJson(path.join(root,'revenue-cases19.json'),manifest);
-  fs.writeFileSync(path.join(root,'REVENUE_MATRIX19.md'),['# Issue #19 — Revenue/Report endpoint matrix','',`Java ${baseline.commit}; one primary endpoint EP-194; supporting quantity change separate.`,'','| Endpoint | Method/path | Implementation | Primary | Case IDs |','|---|---|---|---|---|',...manifest.primaryEndpoints.concat(manifest.supportingEndpoints).map(e=>`| ${e.id} | ${e.method} \`${e.path}\` | #${e.issue} | ${e.id==='EP-194'} | ${cases.filter(c=>c.endpoint===e.id).map(c=>c.id).join(', ')} |`),'','Exact expected reports/statuses, query parameters and UTC date anchor: revenue-cases19.json.',''].join('\n'));
   return {items,manifest,collection};
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===path.join(root,'scripts','build-revenue19.mjs')){const r=buildRevenue19();console.log(`Revenue: ${r.items.length} cases (${r.manifest.cases.filter(c=>c.primary).length} primary / one supporting).`);}
+if(process.argv[1]&&path.resolve(process.argv[1])===path.join(root,'scripts','build-revenue19.mjs')){
+  const {items,manifest,collection}=buildRevenue19();
+  const {cases}=manifest;
+  writeJson(path.join(root,'collections','revenue.postman_collection.json'),collection);
+  writeJson(path.join(root,'revenue-cases19.json'),manifest);
+  fs.writeFileSync(path.join(root,'REVENUE_MATRIX19.md'),['# Issue #19 — Revenue/Report endpoint matrix','',`Java ${baseline.commit}; one primary endpoint EP-194; supporting quantity change separate.`,'','| Endpoint | Method/path | Implementation | Primary | Case IDs |','|---|---|---|---|---|',...manifest.primaryEndpoints.concat(manifest.supportingEndpoints).map(e=>`| ${e.id} | ${e.method} \`${e.path}\` | #${e.issue} | ${e.id==='EP-194'} | ${cases.filter(c=>c.endpoint===e.id).map(c=>c.id).join(', ')} |`),'','Exact expected reports/statuses, query parameters and UTC date anchor: revenue-cases19.json.',''].join('\n'));
+  console.log(`Revenue: ${items.length} cases (${cases.filter(c=>c.primary).length} primary / one supporting).`);
+}

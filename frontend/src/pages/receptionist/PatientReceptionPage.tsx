@@ -4,7 +4,7 @@ import {
   Clock, CheckCircle2, User,
   ArrowRight, RefreshCcw, Search, Calendar
 } from 'lucide-react';
-import { getAppointments, checkInAppointment } from '../../services/scheduleService';
+import { getAppointments, checkInAppointment, confirmAppointmentCash } from '../../services/scheduleService';
 import { toLocalDateString } from '../../utils/date';
 
 const PatientReceptionPage: React.FC = () => {
@@ -103,7 +103,7 @@ const PatientReceptionPage: React.FC = () => {
               <div className="p-2 rounded-xl bg-amber-500 bg-opacity-10 shadow-sm">
                 <Clock size={20} className="text-amber-500" />
               </div>
-              <h3 className="font-display font-black text-slate-800 uppercase tracking-wider text-sm">Đã check-in</h3>
+              <h3 className="font-display font-black text-slate-800 uppercase tracking-wider text-sm">Chờ khám / đã check-in</h3>
             </div>
             <span className="bg-white text-slate-500 font-black text-xs px-3 py-1 rounded-full border border-slate-200">
               {getStatusColumn('WAITING').length}
@@ -111,7 +111,7 @@ const PatientReceptionPage: React.FC = () => {
           </div>
           <div className="flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-4">
             {getStatusColumn('WAITING').map((app) => (
-              <PatientCard key={app.appointmentId} appointment={app} onCheckIn={handleCheckIn} />
+              <PatientCard key={app.appointmentId} appointment={app} onCheckIn={handleCheckIn} onCashCollected={fetchDailyQueue} />
             ))}
             {getStatusColumn('WAITING').length === 0 && <EmptyState text="Không có bệnh nhân chờ" />}
           </div>
@@ -164,7 +164,11 @@ const PatientReceptionPage: React.FC = () => {
   );
 };
 
-const PatientCard = ({ appointment, onCheckIn }: { appointment: any; onCheckIn?: (id: any) => void }) => (
+const PatientCard = ({ appointment, onCheckIn, onCashCollected }: {
+  appointment: any;
+  onCheckIn?: (id: any) => void;
+  onCashCollected?: () => Promise<void>;
+}) => (
   <div className="bg-white rounded-[28px] p-5 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group relative overflow-hidden">
     <div className="absolute top-0 right-0 p-3">
       <span className={`text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-tighter ${appointment.paymentStatus === 'PAID' ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600'
@@ -203,6 +207,14 @@ const PatientCard = ({ appointment, onCheckIn }: { appointment: any; onCheckIn?:
       </div>
     </div>
 
+    {onCashCollected && appointment.status === 'PENDING' && appointment.paymentStatus === 'UNPAID' && (
+      <CashPaymentForm
+        appointmentId={appointment.appointmentId}
+        amount={appointment.expectedPaymentAmount ?? appointment.feePrice}
+        onCollected={onCashCollected}
+      />
+    )}
+
     {onCheckIn && appointment.status === 'CONFIRMED' && (
       <button
         onClick={() => onCheckIn(appointment.appointmentId)}
@@ -214,6 +226,48 @@ const PatientCard = ({ appointment, onCheckIn }: { appointment: any; onCheckIn?:
     )}
   </div>
 );
+
+const CashPaymentForm = ({ appointmentId, amount, onCollected }: {
+  appointmentId: number;
+  amount: number;
+  onCollected: () => Promise<void>;
+}) => {
+  const [open, setOpen] = useState(false);
+  const [receipt, setReceipt] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!receipt.trim() || submitting) return;
+    setSubmitting(true);
+    try {
+      await confirmAppointmentCash(appointmentId, receipt.trim());
+      toast.success('Đã ghi nhận thanh toán tiền mặt');
+      await onCollected();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Không thể ghi nhận thanh toán');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (!open) {
+    return <button type="button" className="mt-4 w-full rounded-xl bg-indigo-600 py-3 text-xs font-bold text-white" onClick={() => setOpen(true)}>
+      Thu tiền mặt {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount)}
+    </button>;
+  }
+
+  return <form onSubmit={submit} className="mt-4 space-y-2">
+    <input aria-label="Số biên lai" placeholder="Số biên lai" required maxLength={100} value={receipt}
+      onChange={event => setReceipt(event.target.value)} className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+    <div className="flex gap-2">
+      <button type="button" disabled={submitting} onClick={() => setOpen(false)} className="rounded-xl border px-3 py-2 text-xs font-bold">Hủy</button>
+      <button type="submit" disabled={submitting || !receipt.trim()} className="rounded-xl bg-indigo-600 px-3 py-2 text-xs font-bold text-white disabled:opacity-50">
+        {submitting ? 'Đang ghi nhận…' : 'Xác nhận thu'}
+      </button>
+    </div>
+  </form>;
+};
 
 const EmptyState = ({ text }: { text: string }) => (
   <div className="py-12 flex flex-col items-center justify-center text-slate-300 gap-3 border-2 border-dashed border-slate-100 rounded-[32px]">

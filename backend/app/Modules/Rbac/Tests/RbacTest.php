@@ -31,12 +31,25 @@ class RbacTest extends PersonOneModuleTestCase
         ];
         foreach ($endpoints as [$method, $uri]) {
             $this->json($method, $uri)->assertUnauthorized();
+            $body = $method === 'POST' && $uri === '/api/roles' ? ['roleName' => 'EXTRA'] : [];
             foreach (['RECEPTIONIST', 'DOCTOR', 'PATIENT', 'ACCOUNTANT', 'TECHNICIAN', 'PHARMACIST'] as $role) {
-                $this->json($method, $uri, [], $this->auth($role))->assertForbidden()
+                $this->json($method, $uri, $body, $this->auth($role))->assertForbidden()
                     ->assertContent('You do not have permission to perform this action');
             }
         }
         $this->getJson('/api/roles', $this->auth())->assertOk();
+    }
+
+    public function test_create_role_binds_after_authentication_before_authorization(): void
+    {
+        $url = '/api/roles';
+        $headers = $this->auth('TECHNICIAN');
+        $this->call('POST', $url, [], [], [], ['CONTENT_TYPE' => 'application/json'], '{')->assertUnauthorized();
+        $this->call('POST', $url, [], [], [], $this->transformHeadersToServerVars($headers + ['Content-Type' => 'application/json']), '{')
+            ->assertBadRequest()->assertContent(self::NOT_READABLE);
+        $this->postJson($url, ['roleName' => ''], $headers)->assertBadRequest()->assertExactJson(['roleName' => 'Role name is required']);
+        $this->postJson($url, ['roleName' => 'EXTRA'], $headers)->assertForbidden();
+        $this->assertDatabaseMissing('role', ['role_name' => 'EXTRA']);
     }
 
     public function test_role_crud_uppercases_name_and_keeps_null_fields(): void

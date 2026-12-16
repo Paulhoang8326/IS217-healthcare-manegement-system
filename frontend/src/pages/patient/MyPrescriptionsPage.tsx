@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { getMedicalRecords } from '../../services/medicalRecordService';
-import { getPrescriptionByMedicalRecordId } from '../../services/prescriptionService';
+import { getPrescriptions } from '../../services/prescriptionService';
 import toast from 'react-hot-toast';
 
 const MyPrescriptionsPage: React.FC = () => {
@@ -18,7 +18,10 @@ const MyPrescriptionsPage: React.FC = () => {
   const fetchPrescriptions = async () => {
     try {
       setLoading(true);
-      const recordsResponse = await getMedicalRecords();
+      const [recordsResponse, activePrescriptions] = await Promise.all([
+        getMedicalRecords(),
+        getPrescriptions(),
+      ]);
       const records = recordsResponse.data || recordsResponse;
       
       if (!Array.isArray(records)) {
@@ -34,22 +37,12 @@ const MyPrescriptionsPage: React.FC = () => {
         const d = record.appointmentDate ? new Date(record.appointmentDate) : null;
         const dateStr = d ? `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}` : 'N/A';
 
-        let meds: any[] = [];
-        try {
-          const presRes = await getPrescriptionByMedicalRecordId(record.medicalRecordId);
-          const presData = presRes.data || presRes;
-          
-          if (presData && presData.prescriptionDetails) {
-            meds = presData.prescriptionDetails.map((detail: any) => ({
-              name: detail.medicineName,
-              usage: detail.instructions || `${detail.quantity} ${detail.unit}`,
-              quantity: detail.quantity,
-              unit: detail.unit
-            }));
-          }
-        } catch (err) {
-          console.warn('No prescription or error for record', record.medicalRecordId, err);
-        }
+        const prescription = activePrescriptions.find((item: any) => item.medicalRecordId === record.medicalRecordId);
+        const meds = (prescription?.details ?? []).map((detail: any) => ({
+          name: detail.medicineName,
+          usage: [detail.dosage, detail.frequency, detail.duration, detail.instruction].filter(Boolean).join(' · '),
+          quantity: detail.quantity,
+        }));
 
         // Only add if there are medicines prescribed
         if (meds.length > 0) {
