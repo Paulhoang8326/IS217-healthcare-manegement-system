@@ -1,0 +1,489 @@
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import type { Turn } from "../src/hms.js";
+import { test, type TestContext } from "node:test";
+import { ChatOpenAI } from "@langchain/openai";
+import Fastify from "fastify";
+import { createApp } from "../src/app.js";
+
+const filters = { startDate: "TOMORROW", specialty: "Da liễu", shift: "AFTERNOON" };
+const slot: Turn["response"]["schedules"][number] = {
+  doctorScheduleId: 12,
+  doctorName: "Nguyễn Minh Đức",
+  specialtyName: "Da liễu",
+  branchName: "Cơ sở 1",
+  roomCode: "P01",
+  scheduleDate: "2026-11-18",
+  shift: "AFTERNOON",
+  shiftStartTime: "13:00",
+  shiftEndTime: "17:00",
+  availableSlots: 2,
+};
+const found = { status: "FOUND", branches: [], schedules: [slot] };
+const empty = { status: "EMPTY", branches: [], schedules: [] };
+const offeredSpecialties = [
+  { specialtyId: 4, specialtyName: "Da liễu" },
+  { specialtyId: 7, specialtyName: "Tiêu hóa" },
+];
+
+function call(args: object, name = "search_available_schedules") {
+  return {
+    role: "assistant",
+    content: null,
+    tool_calls: [{ type: "function", id: "call_1", function: { name, arguments: JSON.stringify(args) } }],
+  };
+}
+
+async function fixture(t: TestContext, responses: object[], searches: object[] = [], bookingTimezone?: string) {
+  const gateway = Fastify();
+  const calls: string[] = [];
+  const queries: unknown[] = [];
+  let today = "2026-11-17";
+  let catalog = offeredSpecialties;
+  gateway.get("/api/booking-assistant/specialties", request => {
+    assert.equal(request.headers.authorization, "Bearer patient-test");
+    return catalog;
+  });
+  gateway.post("/v1/chat/completions", (request) => {
+    const content = JSON.stringify(request.body);
+    calls.push(content);
+    assert.equal(request.headers.authorization, "Bearer gateway-test");
+    assert.ok(!content.includes("patient-test"));
+    const message = responses.shift();
+    assert.ok(message);
+    return {
+      id: "chat-test", object: "chat.completion", created: 1, model: "test",
+      choices: [{ index: 0, message, finish_reason: "tool_calls" in message ? "tool_calls" : "stop" }],
+    };
+  });
+  gateway.get("/api/booking-assistant/context", (request, reply) => {
+    if (request.headers.authorization !== "Bearer patient-test") return reply.code(401).send();
+    return { today, timezone: "UTC", bookingTimezone };
+  });
+  gateway.get("/api/booking-assistant/schedules", (request) => {
+    assert.equal(request.headers.authorization, "Bearer patient-test");
+    queries.push({ ...(request.query as object) });
+    const result = searches.shift();
+    assert.ok(result);
+    return result;
+  });
+  const turns: Turn[] = [];
+  gateway.get<{ Params: { id: string } }>("/api/booking-assistant/turns/:id", request => {
+    assert.equal(request.headers.authorization, "Bearer patient-test");
+    return { turn: turns.find(turn => turn.messageId === request.params.id) ?? null };
+  });
+  function view(id?: string) {
+    const history = turns.filter(turn => turn.conversationId === id);
+    const last = history.at(-1);
+    if (!last) return null;
+    const status = last.sessionStatus ?? (last.response.status === "APPOINTMENT_CREATED"
+      ? "PENDING_PAYMENT" : "SEARCHING");
+    return {
+      conversationId: id, version: history.length, turns: history.slice(-5), current: last.response,
+      active: !["COMPLETED", "CANCELLED"].includes(status), status, hasMore: history.length > 5,
+    };
+  }
+  gateway.get("/api/booking-assistant/sessions/active", (request, reply) => {
+    if (request.headers.authorization !== "Bearer patient-test") return reply.code(401).send();
+    const session = view(turns.at(-1)?.conversationId);
+    return { session: session?.active ? session : null };
+  });
+  gateway.get<{ Params: { id: string } }>("/api/booking-assistant/sessions/:id", (request, reply) => {
+    assert.equal(request.headers.authorization, "Bearer patient-test");
+    return view(request.params.id) ?? reply.code(404).send();
+  });
+  gateway.post<{ Body: Turn & { expectedVersion: number } }>("/api/booking-assistant/turns", (request, reply) => {
+    assert.equal(request.headers.authorization, "Bearer patient-test");
+    const { conversationId = randomUUID(), messageId, expectedVersion, message, response } = request.body;
+    const version = turns.filter(turn => turn.conversationId === conversationId).length;
+    if (expectedVersion !== version) return reply.code(409).send();
+    const saved = { conversationId, messageId, version: version + 1, message, response };
+    turns.push(saved);
+    return saved;
+  });
+  const bookingCalls: { action: string; selection?: number; expectedVersion: number }[] = [];
+  const bookingResponses: Turn["response"][] = [];
+  gateway.post<{ Params: { id: string }; Body: {
+    action: string; message: string; messageId: string; selection?: number; expectedVersion: number;
+  } }>("/api/booking-assistant/sessions/:id/booking", request => {
+    assert.equal(request.headers.authorization, "Bearer patient-test");
+    bookingCalls.push(request.body);
+    const { expectedVersion, message, messageId } = request.body;
+    const response = bookingResponses.shift();
+    assert.ok(response);
+    const saved = { conversationId: request.params.id, version: expectedVersion + 1, message, messageId, response };
+    turns.push(saved);
+    return saved;
+  });
+  const url = await gateway.listen({ port: 0, host: "127.0.0.1" });
+  const model = new ChatOpenAI({
+    model: "test", apiKey: "gateway-test", configuration: { baseURL: url + "/v1" }, maxRetries: 0,
+  });
+  const app = createApp(model, url);
+  t.after(async () => {
+    await app.close();
+    await gateway.close();
+  });
+  return {
+    calls,
+    queries,
+    turns,
+    bookingCalls,
+    bookingResponses,
+    setToday: (date: string) => { today = date; },
+    setSpecialties: (choices: typeof offeredSpecialties) => { catalog = choices; },
+    send: (payload: object) => app.inject({
+      method: "POST", url: "/api/assistant/chat", headers: { authorization: "Bearer patient-test" }, payload,
+    }),
+    reload: (id: string) => app.inject({
+      method: "GET", url: "/api/assistant/sessions/" + id, headers: { authorization: "Bearer patient-test" },
+    }),
+    chat: (message: string, previous?: object, authorization = "Bearer patient-test") =>
+      app.inject({
+        method: "POST", url: "/api/assistant/chat", headers: { authorization },
+        payload: { message, filters: previous },
+      }),
+  };
+}
+
+test("uses the booking calendar for the prompt, query and saved dates across New Year", async t => {
+  const { chat, calls, queries, setToday } = await fixture(t,
+    [call({ ...filters, endDate: "DAY_AFTER_TOMORROW" })], [{ ...found, schedules: [{ ...slot, scheduleDate: "2027-01-01" }] }], "Asia/Ho_Chi_Minh");
+  setToday("2026-12-31");
+  const result = await chat("Tìm ca da liễu chiều mai đến ngày mốt");
+  assert.equal(result.statusCode, 200);
+  assert.match(calls[0]!, /2026-12-31 \(Asia\/Ho_Chi_Minh\)/);
+  const expected = { ...filters, startDate: "2027-01-01", endDate: "2027-01-02" };
+  assert.deepEqual(queries, [expected]);
+  assert.deepEqual(result.json().filters, expected);
+});
+
+test("maps only validated filters and HMS cards, keeping the patient token out of the model", async (t) => {
+  const { chat, queries, calls } = await fixture(t, [call({ ...filters, branch: null })], [
+    { ...found, schedules: [{ ...slot, note: "internal" }] },
+  ]);
+  const response = await chat("Tìm ca da liễu chiều mai");
+  assert.equal(response.statusCode, 200);
+  assert.deepEqual(response.json().schedules, [slot]);
+  assert.deepEqual(queries, [filters]);
+  assert.match(calls[0]!, /2026-11-17/);
+  assert.match(calls[0]!, /search_available_schedules/);
+});
+
+test("ambiguous branch pauses for selection and carries the previous filters", async (t) => {
+  const choices = ["Cơ sở 1", "Cơ sở 2"];
+  const { chat, calls } = await fixture(t, [
+    call({ ...filters, branch: "Cơ sở" }), call({ ...filters, branch: choices[0] }),
+  ], [{ status: "AMBIGUOUS_BRANCH", schedules: [], branches: choices }, found]);
+  const first = (await chat("Tìm lịch khám tại cơ sở")).json();
+  assert.deepEqual(first.branches, choices);
+  assert.deepEqual(first.schedules, []);
+  assert.equal(calls.length, 1);
+  const second = await chat("Cơ sở 1", first.filters);
+  assert.match(calls[1]!, /Da liễu/);
+  assert.deepEqual(second.json().schedules, [slot]);
+});
+
+test("empty result goes back to the model for an allowed alternative", async (t) => {
+  const { chat, queries, calls } = await fixture(t, [
+    call({ ...filters, branch: "Cơ sở 2" }), call(filters),
+  ], [empty, found]);
+  const response = await chat("Tìm da liễu chiều mai ở cơ sở 2, hết thì tìm cơ sở khác");
+  assert.match(calls[1]!, /EMPTY/);
+  assert.equal(queries.length, 2);
+  assert.deepEqual(queries[1], filters);
+  assert.deepEqual(response.json().schedules, [slot]);
+});
+
+test("missing search details trigger a question", async (t) => {
+  const { chat, queries } = await fixture(t, [{ role: "assistant", content: "Bạn muốn khám ngày nào?" }]);
+  const response = await chat("Tìm lịch Da liễu");
+  assert.equal(response.json().status, "CLARIFY");
+  assert.equal(queries.length, 0);
+});
+
+test("rejects missing or expired tokens and invalid input before the model", async (t) => {
+  const { chat, calls } = await fixture(t, []);
+  assert.equal((await chat("Tìm lịch", undefined, "")).statusCode, 401);
+  assert.equal((await chat("Tìm lịch", undefined, "Bearer expired")).statusCode, 401);
+  assert.equal((await chat("   ")).statusCode, 400);
+  assert.equal(calls.length, 0);
+});
+
+test("blocks other tools and malformed arguments before any schedule query", async (t) => {
+  const { chat, queries } = await fixture(t, [
+    call(filters, "create_appointment"), call({ ...filters, patientId: 5 }),
+  ]);
+  for (let i = 0; i < 2; i++) {
+    assert.equal((await chat("Tìm lịch")).statusCode, 502);
+  }
+  assert.equal(queries.length, 0);
+});
+
+test("stops after three searches even if the model keeps requesting tools", async (t) => {
+  const { chat, queries, calls } = await fixture(t, [
+    call({ ...filters, branch: "Cơ sở 1" }),
+    call({ ...filters, branch: "Cơ sở 2" }),
+    call(filters),
+  ], [empty, empty, empty]);
+  const response = await chat("Thử cơ sở 1, rồi 2, rồi cơ sở khác nếu hết lịch");
+  assert.equal(response.json().status, "EMPTY");
+  assert.equal(queries.length, 3);
+  assert.equal(calls.length, 3);
+});
+
+test("asks for the specialty when a model tries to search with only a date", async (t) => {
+  const { chat, queries } = await fixture(t, [call({ startDate: "TODAY" })]);
+  const response = await chat("Tôi muốn đặt lịch khám hôm nay");
+  assert.equal(response.json().status, "CLARIFY");
+  assert.match(response.json().message, /chuyên khoa/);
+  assert.equal(queries.length, 0);
+});
+
+test("reloads the last messages, freezes relative dates and merges a shift-only follow-up", async t => {
+  const { send, reload, queries, calls, setToday } = await fixture(t, [
+    call({ ...filters, shift: "MORNING", branch: "Cơ sở 1" }), call({ shift: "AFTERNOON" }),
+  ], [found, found]);
+  const first = (await send({ message: "Tìm Da liễu sáng mai ở cơ sở 1" })).json();
+  assert.equal(first.version, 1);
+  assert.equal(first.filters.startDate, "2026-11-18");
+  const { conversationId } = first;
+  setToday("2026-11-18");
+  const next = await send({ message: "Còn buổi chiều?", conversationId, expectedVersion: 1 });
+  assert.equal(next.statusCode, 200);
+  assert.deepEqual(queries[1], { ...filters, startDate: "2026-11-18", branch: "Cơ sở 1" });
+  assert.match(calls[1]!, /sáng mai ở cơ sở 1/);
+  assert.ok(!calls[1]!.includes(conversationId));
+  assert.ok(!calls[1]!.includes(slot.doctorName));
+  const history = await reload(conversationId);
+  assert.match(history.headers["cache-control"] as string, /no-store/);
+  assert.equal(history.json().version, 2);
+  assert.deepEqual(history.json().turns[1].response.schedules, [slot]);
+});
+
+test("uses prior clarification and ordered branch choices, and supports removing a filter", async t => {
+  const { send, calls, queries } = await fixture(t, [
+    { role: "assistant", content: "Bạn muốn khám ngày nào?" },
+    call({ ...filters, branch: "Trung Tâm" }), call({ branch: "Trung Tâm B" }), call({ branch: null }),
+  ], [{ status: "AMBIGUOUS_BRANCH", schedules: [], branches: ["Trung Tâm A", "Trung Tâm B"] }, found, found]);
+  const { conversationId } = (await send({ message: "Khám da liễu ở Trung Tâm" })).json();
+  await send({ conversationId, message: "Chiều mai" });
+  await send({ conversationId, message: "Cơ sở thứ hai" });
+  await send({ conversationId, message: "Cơ sở nào cũng được" });
+  assert.match(calls[1]!, /Khám da liễu ở Trung Tâm/);
+  assert.match(calls[2]!, /Trung Tâm A.*Trung Tâm B/);
+  assert.deepEqual(queries[1], { ...filters, startDate: "2026-11-18", branch: "Trung Tâm B" });
+  assert.deepEqual(queries[2], { ...filters, startDate: "2026-11-18" });
+});
+
+test("replays retries without a second model call and rejects stale or conflicting requests", async t => {
+  const { send, calls, turns } = await fixture(t, [call(filters)], [found]);
+  const payload = { messageId: randomUUID(), message: "Da liễu chiều mai" };
+  const first = (await send(payload)).json();
+  assert.deepEqual((await send(payload)).json(), first);
+  assert.equal((await send({ ...payload, message: "Ngày khác" })).statusCode, 409);
+  const next = { conversationId: first.conversationId, message: "Buổi sáng?" };
+  assert.equal((await send({ ...next, expectedVersion: 2 })).statusCode, 409);
+  assert.equal((await send({ ...next, filters })).statusCode, 400);
+  assert.equal((await send({ ...next, conversationId: randomUUID() })).statusCode, 404);
+  assert.equal((await send({ ...next, conversationId: "invalid" })).statusCode, 400);
+  assert.equal(turns.length, 1);
+  assert.equal(calls.length, 1);
+});
+
+test("a failed model call leaves no partial turn", async t => {
+  const { send, turns } = await fixture(t, [call(filters, "unexpected")]);
+  assert.equal((await send({ message: "Tìm lịch" })).statusCode, 502);
+  assert.equal(turns.length, 0);
+});
+
+const patient = { patientId: 15, patientName: "Tên bệnh nhân mẫu", feeName: "Khám", feePrice: 150000 };
+const details = {
+  ...patient, initialSymptoms: "Dữ liệu riêng tư", visitReason: "Lý do riêng tư", confirmationCode: "653210",
+};
+const preview: Turn["response"] = {
+  status: "AWAITING_CONFIRMATION", message: "Xác nhận 653210", draft: details, schedules: [slot], branches: [],
+};
+const created: Turn["response"] = {
+  status: "APPOINTMENT_CREATED", message: "Đã tạo lịch", schedules: [], branches: [],
+  appointment: {
+    appointmentId: 65, appointmentCode: "APT-A1B2C3D4", queueNum: 1, doctorScheduleId: 12,
+    doctorName: slot.doctorName, scheduleDate: slot.scheduleDate, shift: "AFTERNOON",
+    roomCode: "P01", appointmentTime: "13:00 - 17:00", status: "PENDING", paymentStatus: "UNPAID",
+    expectedPaymentAmount: 150000, paymentExpiresAt: "2026-11-17T09:10:00",
+  },
+};
+
+test("routes selection and confirmation outside the model and omits booking details on later searches", async t => {
+  const { send, reload, calls, bookingCalls, bookingResponses } = await fixture(t, [call(filters), call(filters)], [found, found]);
+  bookingResponses.push(
+    { ...preview, status: "ASK_SYMPTOMS", message: "Triệu chứng?", draft: patient },
+    { ...preview, status: "ASK_REASON", message: "Lý do?", draft: { ...patient, initialSymptoms: details.initialSymptoms } },
+    preview, preview, created,
+  );
+  const { conversationId } = (await send({ message: "Da liễu chiều mai" })).json();
+  for (const message of ["Tôi chọn ca thứ nhất", details.initialSymptoms, details.visitReason, "Tôi chưa xác nhận"]) {
+    assert.equal((await send({ message, conversationId })).statusCode, 200);
+  }
+  assert.equal(calls.length, 1);
+  assert.equal(bookingCalls[0]!.selection, 1);
+  const confirmation = { message: "Xác nhận 653210", conversationId, messageId: randomUUID() };
+  const saved = (await send(confirmation)).json();
+  assert.deepEqual(saved.appointment, created.appointment);
+  assert.deepEqual((await send(confirmation)).json(), saved);
+  assert.deepEqual(bookingCalls.map(c => c.action), ["SELECT", "REPLY", "REPLY", "REPLY", "CONFIRM"]);
+  assert.equal((await reload(conversationId)).json().version, 6);
+  assert.equal((await send({ message: "Tìm lịch da liễu chiều mai", conversationId })).statusCode, 200);
+  assert.equal(calls.length, 2);
+  for (const value of [patient.patientName, details.initialSymptoms, details.visitReason, "653210", "APT-A1B2C3D4"]) {
+    assert.ok(!calls[1]!.includes(value));
+  }
+});
+
+test("requires the displayed code or the exact preview version and rejects client-supplied booking fields", async t => {
+  const { send, calls, turns, bookingCalls, bookingResponses } = await fixture(t, []);
+  const conversationId = randomUUID();
+  turns.push({ conversationId, version: 1, messageId: randomUUID(), message: "Lý do", response: preview });
+  for (const forged of [{ patientId: 99 }, { doctorScheduleId: 22 }, { action: "CONFIRM" }, { feeId: 1 }]) {
+    assert.equal((await send({ message: "Xác nhận", conversationId, ...forged })).statusCode, 400);
+  }
+  bookingResponses.push(preview, preview, preview, created);
+  for (const message of ["Xác nhận 000000", "Xác nhận đặt lịch", "Xác nhận 653210 nhưng đổi ngày"]) {
+    assert.equal((await send({ message, conversationId })).json().status, "AWAITING_CONFIRMATION");
+  }
+  const payload = { message: "Xác nhận đặt lịch", conversationId };
+  assert.equal((await send({ ...payload, expectedVersion: 1 })).statusCode, 409);
+  assert.equal((await send({ ...payload, expectedVersion: 4 })).json().status, "APPOINTMENT_CREATED");
+  assert.deepEqual(bookingCalls.map(c => c.action), ["REPLY", "REPLY", "REPLY", "CONFIRM"]);
+  assert.equal(calls.length, 0);
+});
+
+test("offers active specialties and preserves the date and shift when the patient picks a number", async t => {
+  const { calls, queries, send, reload, setSpecialties } = await fixture(t, [
+    call({ startDate: "2027-01-07", shift: "MORNING" }),
+  ], [found]);
+  const first = (await send({ message: "Đặt lịch sáng ngày 7/1/2027 khám đau dạ dày" })).json();
+  assert.equal(first.status, "CLARIFY");
+  assert.deepEqual(first.specialties, offeredSpecialties);
+  assert.match(first.message, /2\. Tiêu hóa/);
+  assert.deepEqual(first.filters, { startDate: "2027-01-07", shift: "MORNING" });
+  assert.deepEqual((await reload(first.conversationId)).json().turns[0].response.specialties, offeredSpecialties);
+  setSpecialties([...offeredSpecialties].reverse());
+  const next = await send({ conversationId: first.conversationId, message: "Chọn khoa số 2" });
+  assert.equal(next.json().status, "FOUND");
+  assert.deepEqual(queries, [{ startDate: "2027-01-07", shift: "MORNING", specialty: "Tiêu hóa", specialtyId: "7" }]);
+  assert.equal(calls.length, 1);
+});
+
+test("keeps a specialty selected by name while asking for the date", async t => {
+  const { calls, queries, send } = await fixture(t, [call({ shift: "MORNING" }), call({ startDate: "TOMORROW" })], [found]);
+  const first = (await send({ message: "Muốn khám buổi sáng" })).json();
+  const next = (await send({ conversationId: first.conversationId, message: "tieu hoa" })).json();
+  assert.equal(next.message, "Bạn muốn khám vào ngày nào?");
+  assert.equal(next.filters.specialtyId, 7);
+  assert.equal(calls.length, 1);
+  const result = (await send({ conversationId: first.conversationId, message: "Ngày mai" })).json();
+  assert.equal(result.status, "FOUND");
+  assert.equal(queries.length, 1);
+  assert.deepEqual(queries[0], { startDate: "TOMORROW", specialty: "Tiêu hóa", specialtyId: "7", shift: "MORNING" });
+});
+
+test("refreshes the menu when a shown specialty has been deactivated", async t => {
+  const { queries, send, setSpecialties } = await fixture(t, [call({ startDate: "TOMORROW" })]);
+  const first = (await send({ message: "Muốn khám ngày mai" })).json();
+  setSpecialties([offeredSpecialties[0]!]);
+  const next = (await send({ conversationId: first.conversationId, message: "2" })).json();
+  assert.match(next.message, /chọn lại chuyên khoa/);
+  assert.deepEqual(next.specialties, [offeredSpecialties[0]]);
+  assert.equal(queries.length, 0);
+});
+
+test("resolves Vietnamese choices against the current specialty list, then the schedule list", async t => {
+  const second = { ...slot, doctorScheduleId: 35, doctorName: "Bác sĩ thứ hai", roomCode: "B02" };
+  const { calls, queries, send, reload, bookingCalls, bookingResponses } = await fixture(t, [
+    call({ startDate: slot.scheduleDate, shift: slot.shift }),
+  ], [{ ...found, schedules: [slot, second] }]);
+  const { conversationId } = (await send({ message: "Tôi muốn khám chiều mai" })).json();
+  const result = (await send({ conversationId, message: "hai" })).json();
+  assert.deepEqual(queries, [{ startDate: slot.scheduleDate, shift: slot.shift, specialtyId: "7", specialty: "Tiêu hóa" }]);
+  assert.match(result.message, /1\. .*Nguyễn Minh Đức.*P01/);
+  assert.match(result.message, /2\. .*Bác sĩ thứ hai.*B02/);
+  assert.equal((await reload(conversationId)).json().turns[1].response.message, result.message);
+  bookingResponses.push(
+    { ...preview, status: "ASK_SYMPTOMS", draft: patient, schedules: [second] },
+    { ...preview, status: "ASK_SYMPTOMS", draft: patient, schedules: [slot] },
+    { ...preview, status: "ASK_REASON", draft: { ...patient, initialSymptoms: "2" } },
+  );
+  const chosen = (await send({ conversationId, message: "hai" })).json();
+  assert.equal(chosen.status, "ASK_SYMPTOMS");
+  assert.equal(chosen.schedules[0].doctorScheduleId, 35);
+  await send({ conversationId, message: "Đổi ca 1" });
+  await send({ conversationId, message: "2" });
+  assert.deepEqual(bookingCalls.map(c => [c.action, c.selection]), [
+    ["SELECT", 2], ["SELECT", 1], ["REPLY", undefined],
+  ]);
+  assert.equal(calls.length, 1);
+});
+
+test("accepts equivalent choices for specialty two without a model inference", async t => {
+  const replies = ["chọn khoa 2", "2", "hai", "Tiêu hóa", "chọn chuyên khoa thứ hai", "tieu hoa"];
+  const { calls, send, turns, queries } = await fixture(t, [], replies.map(() => found));
+  for (const message of replies) {
+    const conversationId = randomUUID();
+    turns.push({
+      messageId: randomUUID(), conversationId, version: 1, message: "Tìm lịch",
+      response: {
+        status: "CLARIFY", message: "Bạn chọn khoa nào?", specialties: offeredSpecialties,
+        schedules: [], branches: [], filters: { startDate: "2027-01-07", shift: "MORNING" },
+      },
+    });
+    const response = (await send({ conversationId, message })).json();
+    assert.equal(response.filters.specialtyId, 7);
+    assert.equal(response.filters.specialty, "Tiêu hóa");
+  }
+  assert.equal(queries.length, replies.length);
+  assert.equal(calls.length, 0);
+});
+
+test("continues without a local ID, including retries, and starts an isolated conversation on request", async t => {
+  const { send, calls, reload } = await fixture(t, [call({ startDate: "TOMORROW" }), call(filters)], [found, found]);
+  const first = (await send({ message: "Tìm lịch ngày mai" })).json();
+  assert.equal((await reload("active")).json().session.conversationId, first.conversationId);
+  const choice = { message: "hai", messageId: randomUUID() };
+  const selected = (await send(choice)).json();
+  assert.equal(selected.conversationId, first.conversationId);
+  assert.equal(selected.version, 2);
+  assert.equal(selected.filters.specialty, "Tiêu hóa");
+  assert.deepEqual((await send(choice)).json(), selected);
+  assert.match((await reload("active")).json().session.current.message, /1\. .*Nguyễn Minh Đức/);
+  const reset = { conversationId: first.conversationId, message: "Tôi muốn đặt lịch mới", messageId: randomUUID() };
+  const next = (await send(reset)).json();
+  assert.notEqual(next.conversationId, first.conversationId);
+  assert.equal(next.version, 1);
+  assert.equal(next.status, "CLARIFY");
+  assert.deepEqual((await send(reset)).json(), next);
+  assert.equal(calls.length, 1);
+  const third = (await send({ message: "Da liễu chiều mai", newSession: true })).json();
+  assert.notEqual(third.conversationId, next.conversationId);
+  assert.ok(!calls[1]!.includes("Tiêu hóa"));
+});
+
+test("routes payment updates and retries directly to HMS, and keeps completed chats read-only", async t => {
+  const { send, turns, bookingCalls, bookingResponses, calls } = await fixture(t, [call(filters)], [found]);
+  const conversationId = randomUUID();
+  turns.push({ conversationId, version: 1, message: "Xác nhận", response: created, messageId: randomUUID() });
+  const expired = { ...created, status: "PAYMENT_EXPIRED" as const };
+  bookingResponses.push(expired, { ...found, status: "FOUND", message: "Chọn ca" });
+  assert.equal((await send({ message: "Đã thanh toán chưa?" })).json().status, "PAYMENT_EXPIRED");
+  turns.at(-1)!.sessionStatus = "PAYMENT_EXPIRED";
+  assert.equal((await send({ message: "Tìm lại ca tương tự" })).json().status, "FOUND");
+  assert.deepEqual(bookingCalls.map(c => c.action), ["REPLY", "RETRY"]);
+  turns.push({ conversationId, version: 4, message: "", sessionStatus: "COMPLETED",
+    response: { ...created, status: "COMPLETED" }, messageId: randomUUID() });
+  assert.equal((await send({ message: "Xác nhận", conversationId })).statusCode, 409);
+  assert.equal(calls.length, 0);
+  const next = (await send({ message: "Tìm lịch Da liễu chiều mai", conversationId })).json();
+  assert.notEqual(next.conversationId, conversationId);
+  assert.equal(next.version, 1);
+  assert.ok(!calls[0]!.includes("APT-A1B2C3D4"));
+});

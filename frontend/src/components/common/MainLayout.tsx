@@ -3,6 +3,8 @@ import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Header from './Header';
 
+const BookingChat = React.lazy(() => import('../booking/BookingChat'));
+
 const MainLayout: React.FC = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -19,6 +21,11 @@ const MainLayout: React.FC = () => {
             <Outlet />
           </div>
         </main>
+        {localStorage.getItem('role') === 'PATIENT' && (
+          <React.Suspense fallback={null}>
+            <BookingChat />
+          </React.Suspense>
+        )}
       </div>
     </div>
   );
