@@ -200,6 +200,16 @@ class MedicalRecordApiTest extends PersonOneModuleTestCase
         $this->assertSame(1, $record->appointment()->firstOrFail()->version_number);
     }
 
+    public function test_update_returns_empty_diagnosis_but_persists_null(): void
+    {
+        $record = $this->record();
+        $url = '/api/medical-records/'.$record->med_record_id;
+        $this->putJson($url, ['version' => 0, 'initialDiagnosis' => ''], $this->auth('DOCTOR'))
+            ->assertOk()->assertJsonPath('initialDiagnosis', '')->assertJsonPath('status', 'COMPLETED');
+        $this->assertNull($record->fresh()->initial_diagnosis);
+        $this->getJson($url, $this->auth('DOCTOR'))->assertOk()->assertJsonPath('initialDiagnosis', null);
+    }
+
     public function test_complete_and_lock_lifecycle_updates_both_entities_and_rejects_locked_edits(): void
     {
         $record = $this->record();

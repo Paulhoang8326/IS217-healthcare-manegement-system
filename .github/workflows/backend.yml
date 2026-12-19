@@ -48,7 +48,9 @@ jobs:
       - run: cp .env.example .env
       - name: Install PHP dependencies
         id: composer
-        run: composer install --no-interaction --prefer-dist --no-progress
+        run: |
+          composer validate
+          composer install --no-interaction --prefer-dist --no-progress
       - name: Check formatting with Pint
         id: pint
         run: vendor/bin/pint --test

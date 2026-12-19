@@ -6,10 +6,10 @@ use App\Modules\Rbac\Controllers\RoleController;
 use App\Modules\Rbac\Controllers\RolePermissionController;
 use Illuminate\Support\Facades\Route;
 
+Route::post('roles', [RoleController::class, 'create']);
 Route::prefix('roles')->controller(RoleController::class)->middleware('role:hasAuthority,ROLE_ADMIN')->group(function (): void {
     Route::get('/', 'getAll');
     Route::get('/{id}', 'getById');
-    Route::post('/', 'create');
     Route::put('/{id}', 'update');
     Route::delete('/{id}', 'delete');
 });

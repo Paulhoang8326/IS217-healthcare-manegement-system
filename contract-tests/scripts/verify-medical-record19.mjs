@@ -9,8 +9,8 @@ export async function verifyMedical19(target,suite) {
   assert.deepStrictEqual(http.aliases,a,'MedicalRecord DB evidence must belong to the exact seeded HTTP run');
   async function check(name,sql,binds,expected) {
     try {
-      let n=0;const result=await db.query(sql.replaceAll('?',()=>target==='java'?`:${++n}`:'?'),binds);
-      const rows=target==='java'?result.rows:result.map(r=>Object.values(r));
+      let n=0;const result=await db.query(target==='java'?sql.replaceAll('?',()=>`:${++n}`):{sql,rowsAsArray:true},binds);
+      const rows=target==='java'?result.rows:result;
       const actual=await Promise.all(rows.map(r=>Promise.all(r.map(async v=>{if(v&&typeof v.getData==='function')v=await v.getData();return v===null?null:typeof v==='number'?v:String(v);} ))));
       assert.deepStrictEqual(actual,expected);checks.push({name,pass:true,expected,actual});
     }catch(error){checks.push({name,pass:false,expected,error:safeError(error),details:error.code==='ERR_ASSERTION'?error.message:'Readback query failed'});}
