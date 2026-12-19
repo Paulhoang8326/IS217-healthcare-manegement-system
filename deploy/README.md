@@ -1,6 +1,6 @@
 # Hướng dẫn triển khai Production (VPS Ubuntu)
 
-Tài liệu này mô tả các bước thiết lập một lần trên VPS Ubuntu (Nginx, PHP 8.4-FPM, MySQL 8.0, Certbot) và cấu hình GitHub Actions cho cả backend (Laravel) lẫn frontend (React + Vite).
+Tài liệu này mô tả các bước thiết lập một lần trên VPS Ubuntu (Nginx, PHP 8.4-FPM, MySQL 8.0, Certbot) và cấu hình GitHub Actions cho backend (Laravel), frontend (React + Vite) và booking agent (Node, thư mục `ai-service/`).
 
 Thay các placeholder sau bằng giá trị thực tế khi thao tác trên server:
 - `<DOMAIN>`: tên miền production (ví dụ `healthcare.example.com`)
@@ -63,6 +63,8 @@ Backend và frontend dùng chung `<DEPLOY_PATH>`:
     ├── releases/<release-id>/    # Các bản release frontend (dist)
     └── current -> releases/<id>  # Symlink frontend đang chạy
 ```
+
+Booking agent nằm trong `<DEPLOY_PATH>/ai-service/`, xem mục 12.
 
 Tạo tài khoản deploy và phân quyền:
 
@@ -293,6 +295,7 @@ Vào **Settings -> Environments** của repository trên GitHub, tạo environme
 |---|---|
 | `DEPLOY_PATH` | Đường dẫn tuyệt đối trên VPS, ví dụ `/srv/healthcare` |
 | `VITE_GOOGLE_CLIENT_ID` | Google OAuth Client ID cho frontend build (phải trùng `GOOGLE_CLIENT_ID` trong `shared/.env`) |
+| `VITE_SEPAY_BANK` | Mã ngân hàng theo VietQR của tài khoản `SEPAY_ACCOUNT_NUMBER`, dùng để hiện mã QR trong khung chat đặt lịch. Bỏ trống thì không hiện QR. Đổi giá trị phải build lại frontend |
 | `DEPLOY_URL` | Không bắt buộc. URL gốc để kiểm tra sau deploy (`/up` cho backend, trang chủ cho frontend), ví dụ `https://<DOMAIN>`. Bỏ trống thì dùng `https://<DEPLOY_HOST>`, nên phải đặt biến này nếu `DEPLOY_HOST` là IP |
 
 Lưu ý: Không khai báo `VITE_API_URL` trên GitHub. Bản build production tự gọi API cùng origin (`/api/...`) qua Nginx.
@@ -303,6 +306,7 @@ Lưu ý: Không khai báo `VITE_API_URL` trên GitHub. Bản build production t�
 
 - `.github/workflows/deploy-backend.yml` chạy sau khi workflow `Backend` pass trên `push` vào `main` (có thay đổi trong `backend/`). Workflow chạy `migrate --force`, không tự seed và không chạy `migrate:fresh`; nếu lỗi sau khi bật maintenance mode thì giữ nguyên maintenance để kiểm tra thủ công và không tự rollback migration.
 - `.github/workflows/deploy-frontend.yml` chạy sau khi workflow `Frontend` pass trên `push` vào `main` (có thay đổi trong `frontend/`).
+- `.github/workflows/deploy-ai-service.yml` chạy sau khi workflow `AI service` pass trên `push` vào `main` (có thay đổi trong `ai-service/`). Cần làm xong mục 12 trước, nếu không workflow sẽ fail.
 - **Quy tắc `workflow_run`**: File workflow deploy phải đã tồn tại trên nhánh mặc định (`main`) thì GitHub mới nhận sự kiện `workflow_run`. Việc chỉ mới đưa file workflow lên `main` trong lần merge đầu sẽ chưa tự kích hoạt `workflow_run` cho chính commit đó trừ khi workflow CI tương ứng chạy trên `main` khi file deploy đã có mặt trên default branch.
 - Thứ tự merge khuyến nghị:
   1. Mở PR từ `feat/frontend` -> `develop`, chờ CI `Backend` và `Frontend` xanh rồi merge.
@@ -323,3 +327,61 @@ Sau mỗi lần deploy, kiểm tra:
 3. `cd <DEPLOY_PATH>/current && php8.4 artisan schedule:list` có lệnh `appointments:expire-payment-reservations`.
 4. Log Laravel (`<DEPLOY_PATH>/shared/storage/logs/`), log PHP-FPM và Nginx không có lỗi mới.
 5. PHP-FPM ghi được vào storage: `sudo -u www-data test -w <DEPLOY_PATH>/shared/storage/logs && echo ok`.
+
+---
+
+## 12. Booking agent (`ai-service`)
+
+Service Node phục vụ khung chat đặt lịch. Trình duyệt gọi `/api/assistant/...`, Nginx chuyển tới `127.0.0.1:3001`, service gọi LLM và gọi lại API Laravel. Làm các bước sau một lần trên VPS, **trước khi** merge `ai-service/` vào `main`.
+
+1. Cài Node 22 (cần từ 22.13) và kiểm tra `/usr/bin/node`:
+
+```sh
+curl -fsSL https://deb.nodesource.com/setup_22.x -o /tmp/nodesource_setup.sh
+sudo bash /tmp/nodesource_setup.sh
+sudo apt-get install -y nodejs
+/usr/bin/node -v
+```
+
+2. Tạo thư mục và file env:
+
+```sh
+sudo install -d -o <DEPLOY_USER> -g www-data -m 2750 \
+  <DEPLOY_PATH>/ai-service <DEPLOY_PATH>/ai-service/releases \
+  <DEPLOY_PATH>/ai-service/incoming <DEPLOY_PATH>/ai-service/shared
+sudo install -o root -g root -m 0600 /dev/null <DEPLOY_PATH>/ai-service/shared/.env
+sudo nano <DEPLOY_PATH>/ai-service/shared/.env
+```
+
+```dotenv
+HMS_BASE_URL=https://<DOMAIN>
+LLM_BASE_URL=<LLM_BASE_URL>
+LLM_API_KEY=<LLM_API_KEY>
+LLM_MODEL=<LLM_MODEL>
+PORT=3001
+```
+
+- `HMS_BASE_URL` phải là URL HTTPS cuối cùng, vì service báo lỗi khi gặp redirect. Trên VPS, `curl -I https://<DOMAIN>/up` phải trả 200.
+- Giữ `PORT=3001`, vì Nginx và workflow deploy dùng cố định cổng này.
+- systemd đọc file env bằng quyền root, nên file để `0600` của root.
+
+3. Sao chép `deploy/systemd/hms-booking-agent.service` lên `/etc/systemd/system/`, thay `<DEPLOY_PATH>` bằng giá trị thật, rồi bật service. Chưa cần start, lần deploy đầu tiên sẽ start:
+
+```sh
+sudo systemctl daemon-reload
+sudo systemctl enable hms-booking-agent
+```
+
+4. Thêm dòng sau vào `/etc/sudoers.d/healthcare-deploy` bằng `sudo visudo -f /etc/sudoers.d/healthcare-deploy`:
+
+```sudoers
+<DEPLOY_USER> ALL=(root) NOPASSWD: /usr/bin/systemctl restart hms-booking-agent
+```
+
+5. Thêm khối `location ^~ /api/assistant/` trong `deploy/nginx/healthcare.conf` vào file đang chạy trên VPS, trong khối `server` có `listen 443`. Không chép đè cả file, vì sẽ mất phần TLS do Certbot thêm vào. Sau đó:
+
+```sh
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+Sau khi đổi `ai-service/shared/.env`, chạy `sudo systemctl restart hms-booking-agent`. Xem log bằng `sudo journalctl -u hms-booking-agent -n 50`.

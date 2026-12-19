@@ -1,0 +1,21 @@
+[Unit]
+Description=HMS booking agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=<DEPLOY_PATH>/ai-service/current
+Environment=NODE_ENV=production
+EnvironmentFile=<DEPLOY_PATH>/ai-service/shared/.env
+ExecStart=/usr/bin/node dist/src/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
