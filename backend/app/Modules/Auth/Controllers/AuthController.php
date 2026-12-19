@@ -9,6 +9,7 @@ use App\Modules\Auth\Requests\GoogleLoginRequest;
 use App\Modules\Auth\Requests\RegisterRequest;
 use App\Modules\Auth\Requests\ResetPasswordRequest;
 use App\Modules\Auth\Resources\StringResponse;
+use App\Modules\Auth\Resources\VerificationEmailResponse;
 use App\Modules\Auth\Services\AuthService;
 use App\Shared\Auth\CurrentUser;
 use App\Shared\Exceptions\AccessDeniedException;
@@ -37,7 +38,16 @@ class AuthController
     {
         $this->authService->verifyEmail($this->requiredToken($request));
 
-        return redirect()->away(rtrim(config('app.frontend_url'), '/').'/login');
+        $loginUrl = rtrim(config('app.frontend_url'), '/').'/login';
+        if ($request->query('redirect') === 'login') {
+            return redirect()->away($loginUrl);
+        }
+
+        // Preserve the original HTML contract for existing verification links.
+        $response = $this->stringResponse($request, VerificationEmailResponse::toResponse());
+        $response->headers->set('Refresh', '0; url='.$loginUrl);
+
+        return $response;
     }
 
     public function login(AuthRequest $request): JsonResponse

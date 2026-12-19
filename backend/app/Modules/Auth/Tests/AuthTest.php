@@ -7,6 +7,7 @@ use App\Models\Patient;
 use App\Models\Role;
 use App\Modules\Auth\Mail\AuthMail;
 use App\Modules\Auth\Repositories\PatientRepository;
+use App\Modules\Auth\Resources\VerificationEmailResponse;
 use App\Modules\Auth\Services\GoogleIdTokenVerifier;
 use App\Shared\Auth\JwtServiceImpl;
 use Firebase\JWT\JWT;
@@ -150,12 +151,25 @@ class AuthTest extends TestCase
             ->assertOk()->assertContent('Mail sent successfully. Please check your email.');
     }
 
+    public function test_legacy_verification_link_keeps_html_and_refreshes_to_login(): void
+    {
+        config(['app.frontend_url' => 'https://ui.example.test/']);
+        $this->account(['is_active' => 0]);
+        $this->get('/api/auth/register/verification-email?token='.$this->verificationToken(), ['Accept' => 'text/html'])
+            ->assertOk()->assertContent(VerificationEmailResponse::toResponse())
+            ->assertHeader('Content-Type', 'text/html;charset=UTF-8')
+            ->assertHeader('Refresh', '0; url=https://ui.example.test/login');
+    }
+
     #[DataProvider('verificationMethods')]
     public function test_verify_email_activates_account_and_redirects_only_get(string $method): void
     {
         config(['app.frontend_url' => 'https://ui.example.test/']);
         $account = $this->account(['is_active' => 0]);
         $url = '/api/auth/register/verification-email?token='.$this->verificationToken();
+        if ($method === 'GET') {
+            $url .= '&redirect=login';
+        }
         $response = $this->call($method, $url, server: ['HTTP_ACCEPT' => $method === 'GET' ? 'text/html' : 'text/plain']);
         if ($method === 'GET') {
             $response->assertStatus(302)->assertRedirect('https://ui.example.test/login');

@@ -18,7 +18,7 @@ class EmailServiceTest extends TestCase
         app(EmailService::class)->sendVerificationEmail('patient@example.test', 'fixture-token');
         Mail::assertSent(AuthMail::class, function (AuthMail $mail) use ($expected): bool {
             $this->assertSame('Email verification', $mail->mailSubject);
-            $this->assertStringContainsString('href="'.$expected.'/api/auth/register/verification-email?token=fixture-token"', $mail->htmlBody);
+            $this->assertStringContainsString('href="'.$expected.'/api/auth/register/verification-email?token=fixture-token&amp;redirect=login"', $mail->htmlBody);
             $this->assertStringContainsString('Please click the button below to verify your email: ', $mail->htmlBody);
             $this->assertStringContainsString('This link will expire in 24 hours.', $mail->htmlBody);
             $this->assertStringEndsWith("</div>\n", $mail->htmlBody);

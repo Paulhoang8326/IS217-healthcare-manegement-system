@@ -15,7 +15,7 @@ class EmailService
     {
         $this->sendEmail($email, $token, 'Email verification',
             rtrim(config('app.url'), '/').'/api/auth/register/verification-email',
-            'Please click the button below to verify your email: ');
+            'Please click the button below to verify your email: ', ['redirect' => 'login']);
     }
 
     public function sendForgotPasswordEmail(string $email, string $token): void
@@ -25,10 +25,10 @@ class EmailService
             'Please click the button below to reset your password: ');
     }
 
-    public function sendEmail(string $email, string $token, string $subject, string $path, string $message): void
+    public function sendEmail(string $email, string $token, string $subject, string $path, string $message, array $query = []): void
     {
         try {
-            $url = $path.'?token='.rawurlencode($token);
+            $url = $path.'?'.http_build_query(['token' => $token] + $query, '', '&', PHP_QUERY_RFC3986);
             Log::info("==================================================\nEMAILING SYSTEM FALLBACK LOG:\nSubject: ".$subject
                 ."\nTo: ".$email."\nLink: ".$url."\n==================================================");
             // QUIRK-NEW: EmailServiceImpl.java:63-73 says 24 hours regardless of configured token expiration.
@@ -41,7 +41,7 @@ class EmailService
     <p style="font-size: 14px; color: #999;">If you did not request this email, please ignore it.</p>
     <p style="font-size: 14px; color: #999;">This is an automated email, please do not reply.</p>
 </div>
-HTML, $subject, $message, $url)."\n";
+HTML, $subject, $message, e($url))."\n";
             $this->mailer->to($email)->send(new AuthMail($subject, $html, (string) config('mail.from.address')));
         } catch (Exception $e) {
             // QUIRK-NEW: EmailServiceImpl.java:83 swallows mail failures instead of rolling back Auth.
