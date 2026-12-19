@@ -1,5 +1,7 @@
 <?php
 
+$appUrl = env('APP_URL') ?: 'http://localhost:8000';
+
 return [
 
     /*
@@ -52,7 +54,11 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://localhost'),
+    'url' => $appUrl,
+
+    'frontend_url' => env('FRONTEND_URL') ?: (env('APP_ENV') === 'local' || ! env('APP_URL')
+        ? 'http://localhost:5173'
+        : $appUrl),
 
     /*
     |--------------------------------------------------------------------------

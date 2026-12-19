@@ -13,26 +13,22 @@ class EmailService
 
     public function sendVerificationEmail(string $email, string $token): void
     {
-        $this->sendEmail($email, $token, 'Email verification', '/api/auth/register/verification-email',
-            'Please click the button below to verify your email: ');
+        $this->sendEmail($email, $token, 'Email verification',
+            rtrim(config('app.url'), '/').'/api/auth/register/verification-email',
+            'Please click the button below to verify your email: ', ['redirect' => 'login']);
     }
 
     public function sendForgotPasswordEmail(string $email, string $token): void
     {
-        $this->sendEmail($email, $token, 'Forgot your password', '/reset-password',
+        $this->sendEmail($email, $token, 'Forgot your password',
+            rtrim(config('app.frontend_url'), '/').'/reset-password',
             'Please click the button below to reset your password: ');
     }
 
-    public function sendEmail(string $email, string $token, string $subject, string $path, string $message): void
+    public function sendEmail(string $email, string $token, string $subject, string $path, string $message, array $query = []): void
     {
         try {
-            $request = request();
-            $url = $request->getSchemeAndHttpHost().$request->getBasePath().$path.'?token='.$token;
-            // QUIRK-NEW: EmailServiceImpl.java:43-60 retains its public-IP fallback and logs the full link.
-            if (str_contains($url, 'localhost:') || str_contains($url, '127.0.0.1')) {
-                $url = preg_replace(['~http://localhost:\d+~', '~https://localhost:\d+~', '~http://127\.0\.0\.1:\d+~'],
-                    'http://161.35.109.58', $url);
-            }
+            $url = $path.'?'.http_build_query(['token' => $token] + $query, '', '&', PHP_QUERY_RFC3986);
             Log::info("==================================================\nEMAILING SYSTEM FALLBACK LOG:\nSubject: ".$subject
                 ."\nTo: ".$email."\nLink: ".$url."\n==================================================");
             // QUIRK-NEW: EmailServiceImpl.java:63-73 says 24 hours regardless of configured token expiration.
@@ -45,7 +41,7 @@ class EmailService
     <p style="font-size: 14px; color: #999;">If you did not request this email, please ignore it.</p>
     <p style="font-size: 14px; color: #999;">This is an automated email, please do not reply.</p>
 </div>
-HTML, $subject, $message, $url)."\n";
+HTML, $subject, $message, e($url))."\n";
             $this->mailer->to($email)->send(new AuthMail($subject, $html, (string) config('mail.from.address')));
         } catch (Exception $e) {
             // QUIRK-NEW: EmailServiceImpl.java:83 swallows mail failures instead of rolling back Auth.
