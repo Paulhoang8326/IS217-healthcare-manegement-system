@@ -7,7 +7,6 @@ use App\Models\Patient;
 use App\Models\Role;
 use App\Modules\Auth\Mail\AuthMail;
 use App\Modules\Auth\Repositories\PatientRepository;
-use App\Modules\Auth\Resources\VerificationEmailResponse;
 use App\Modules\Auth\Services\GoogleIdTokenVerifier;
 use App\Shared\Auth\JwtServiceImpl;
 use Firebase\JWT\JWT;
@@ -152,21 +151,25 @@ class AuthTest extends TestCase
     }
 
     #[DataProvider('verificationMethods')]
-    public function test_verify_email_activates_account_and_keeps_method_specific_body(string $method): void
+    public function test_verify_email_activates_account_and_redirects_only_get(string $method): void
     {
+        config(['app.frontend_url' => 'https://ui.example.test/']);
         $account = $this->account(['is_active' => 0]);
         $url = '/api/auth/register/verification-email?token='.$this->verificationToken();
         $response = $this->call($method, $url, server: ['HTTP_ACCEPT' => $method === 'GET' ? 'text/html' : 'text/plain']);
-        $response->assertOk()->assertContent($method === 'GET' ? VerificationEmailResponse::toResponse() : 'Verify successfully.')
-            // Spring's UTF-8 StringHttpMessageConverter emits no space before charset.
-            ->assertHeader('Content-Type', $method === 'GET' ? 'text/html;charset=UTF-8' : 'text/plain;charset=UTF-8');
+        if ($method === 'GET') {
+            $response->assertStatus(302)->assertRedirect('https://ui.example.test/login');
+        } else {
+            $response->assertOk()->assertContent('Verify successfully.')
+                ->assertHeader('Content-Type', 'text/plain;charset=UTF-8');
+        }
         $this->assertSame(1, $account->fresh()->is_active);
         $this->call($method, $url)->assertStatus(400)->assertContent('Account is already active');
     }
 
     public static function verificationMethods(): iterable
     {
-        yield 'GET HTML' => ['GET'];
+        yield 'GET redirect' => ['GET'];
         yield 'POST string' => ['POST'];
     }
 
