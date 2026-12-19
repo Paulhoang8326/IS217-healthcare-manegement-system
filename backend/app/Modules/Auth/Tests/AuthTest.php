@@ -99,8 +99,12 @@ class AuthTest extends TestCase
             $mail->build();
             $this->assertSame('Email verification', $mail->mailSubject);
             $this->assertStringContainsString('Please click the button below to verify your email: ', $mail->htmlBody);
-            preg_match('/\?token=([^" ]+)/', $mail->htmlBody, $match);
-            $this->assertSame('new@example.test', app(JwtServiceImpl::class)->extractEmail($match[1]));
+            $this->assertSame(1, preg_match('/href="([^"]+)"/', $mail->htmlBody, $match));
+            $url = html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+            $this->assertSame('login', $query['redirect'] ?? null);
+            $this->assertIsString($query['token'] ?? null);
+            $this->assertSame('new@example.test', app(JwtServiceImpl::class)->extractEmail($query['token']));
             $this->assertStringContainsString('This link will expire in 24 hours.', $mail->htmlBody);
 
             return $mail->hasTo('new@example.test') && $mail->hasFrom('auth@example.test');
