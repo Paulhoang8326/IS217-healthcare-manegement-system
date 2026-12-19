@@ -33,6 +33,7 @@ jobs:
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
       DEPLOY_URL: ${{ vars.DEPLOY_URL }}
       VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+      VITE_SEPAY_BANK: ${{ vars.VITE_SEPAY_BANK }}
     steps:
       - name: Check out verified commit
         uses: actions/checkout@v4
@@ -69,6 +70,7 @@ jobs:
         working-directory: frontend
         env:
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+          VITE_SEPAY_BANK: ${{ vars.VITE_SEPAY_BANK }}
         run: |
           set -euo pipefail
           unset VITE_API_URL

@@ -1,0 +1,164 @@
+name: Deploy AI service
+
+on:
+  workflow_run:
+    workflows: [AI service]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-ai-service-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    env:
+      DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+      RELEASE_ID: ${{ github.event.workflow_run.head_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+      DEPLOY_URL: ${{ vars.DEPLOY_URL }}
+    steps:
+      - name: Check out verified commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Check AI service still matches main
+        id: current
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          verified_tree=$(git rev-parse "$DEPLOY_SHA:ai-service")
+          main_tree=$(gh api "repos/$GITHUB_REPOSITORY/git/trees/main" --jq '.tree[] | select(.path == "ai-service") | .sha')
+          if [[ "$verified_tree" == "$main_tree" ]]; then
+            echo 'deploy=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Skipping an outdated AI service revision.'
+            echo 'deploy=false' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node 22
+        if: steps.current.outputs.deploy == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: ai-service/package-lock.json
+
+      - name: Build AI service
+        if: steps.current.outputs.deploy == 'true'
+        working-directory: ai-service
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+          npm prune --omit=dev
+
+      - name: Prepare release and SSH
+        if: steps.current.outputs.deploy == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in DEPLOY_HOST DEPLOY_PORT DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS DEPLOY_PATH; do
+            if [[ -z "${!name}" ]]; then
+              printf 'Missing deployment setting: %s\n' "$name" >&2
+              exit 1
+            fi
+          done
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
+          [[ "$DEPLOY_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ "$DEPLOY_PORT" =~ ^[0-9]{1,5}$ ]]
+          (( 10#$DEPLOY_PORT >= 1 && 10#$DEPLOY_PORT <= 65535 ))
+          [[ "$DEPLOY_PATH" =~ ^/[a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)*$ ]]
+          [[ "$DEPLOY_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$RELEASE_ID" =~ ^[0-9a-f]{40}-[0-9]+-[0-9]+$ ]]
+          umask 077
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$RUNNER_TEMP/deploy_key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$RUNNER_TEMP/deploy_known_hosts"
+          ssh-keygen -y -f "$RUNNER_TEMP/deploy_key" > /dev/null
+          tar -czf "$RUNNER_TEMP/ai-service.tar.gz" -C ai-service dist/src node_modules package.json
+
+      - name: Upload and deploy release
+        if: steps.current.outputs.deploy == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          common=(-i "$RUNNER_TEMP/deploy_key" -o BatchMode=yes -o StrictHostKeyChecking=yes
+            -o "UserKnownHostsFile=$RUNNER_TEMP/deploy_known_hosts" -o ConnectTimeout=15)
+          target="$DEPLOY_USER@$DEPLOY_HOST"
+          ssh "${common[@]}" -p "$DEPLOY_PORT" "$target" bash -se -- "$DEPLOY_PATH" <<'PREPARE'
+          set -euo pipefail
+          root="$1/ai-service"
+          test -s "$root/shared/.env"
+          umask 0027
+          mkdir -p "$root/incoming" "$root/releases"
+          PREPARE
+          scp "${common[@]}" -P "$DEPLOY_PORT" "$RUNNER_TEMP/ai-service.tar.gz" "$target:$DEPLOY_PATH/ai-service/incoming/$RELEASE_ID.tar.gz"
+          ssh "${common[@]}" -p "$DEPLOY_PORT" "$target" bash -se -- "$DEPLOY_PATH" "$RELEASE_ID" <<'DEPLOY'
+          set -euo pipefail
+          umask 0027
+          root="$1/ai-service"
+          release_id="$2"
+          release="$root/releases/$release_id"
+          archive="$root/incoming/$release_id.tar.gz"
+          mkdir "$release"
+          tar -xzf "$archive" -C "$release"
+          chgrp -hR www-data "$release"
+          chmod -R u=rwX,g=rX,o= "$release"
+          ln -sT "$release" "$root/current.next.$release_id"
+          mv -Tf -- "$root/current.next.$release_id" "$root/current"
+          sudo -n /usr/bin/systemctl restart hms-booking-agent
+          rm -- "$archive"
+          # A request without a token must be rejected by the service itself
+          for attempt in 1 2 3 4 5 6; do
+            status=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 5 \
+              http://127.0.0.1:3001/api/assistant/sessions/active || true)
+            if [[ "$status" == 401 ]]; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo 'Booking agent did not start. Check: journalctl -u hms-booking-agent' >&2
+          exit 1
+          DEPLOY
+
+      - name: Check Nginx routes to the AI service
+        if: steps.current.outputs.deploy == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_url="${DEPLOY_URL:-https://$DEPLOY_HOST}"
+          base_url="${base_url%/}"
+          [[ "$base_url" =~ ^https?://[a-zA-Z0-9.-]+(:[0-9]{1,5})?$ ]]
+          # Laravel also answers 401 here; only the AI service sends no-store
+          headers=$(curl --silent --show-error --output /dev/null --dump-header - \
+            --retry 5 --retry-delay 5 --retry-all-errors --max-time 15 \
+            "$base_url/api/assistant/sessions/active")
+          if ! grep -qi '^cache-control:.*no-store' <<< "$headers"; then
+            echo 'Nginx does not proxy /api/assistant/ to the AI service.' >&2
+            exit 1
+          fi
+
+      - name: Remove temporary SSH credentials
+        if: always()
+        shell: bash
+        run: rm -f -- "$RUNNER_TEMP/deploy_key" "$RUNNER_TEMP/deploy_known_hosts"
