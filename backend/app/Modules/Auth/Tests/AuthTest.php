@@ -99,8 +99,12 @@ class AuthTest extends TestCase
             $mail->build();
             $this->assertSame('Email verification', $mail->mailSubject);
             $this->assertStringContainsString('Please click the button below to verify your email: ', $mail->htmlBody);
-            preg_match('/\?token=([^" ]+)/', $mail->htmlBody, $match);
-            $this->assertSame('new@example.test', app(JwtServiceImpl::class)->extractEmail($match[1]));
+            $this->assertSame(1, preg_match('/href="([^"]+)"/', $mail->htmlBody, $match));
+            $url = html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+            $this->assertSame('login', $query['redirect'] ?? null);
+            $this->assertIsString($query['token'] ?? null);
+            $this->assertSame('new@example.test', app(JwtServiceImpl::class)->extractEmail($query['token']));
             $this->assertStringContainsString('This link will expire in 24 hours.', $mail->htmlBody);
 
             return $mail->hasTo('new@example.test') && $mail->hasFrom('auth@example.test');
@@ -151,22 +155,39 @@ class AuthTest extends TestCase
             ->assertOk()->assertContent('Mail sent successfully. Please check your email.');
     }
 
-    #[DataProvider('verificationMethods')]
-    public function test_verify_email_activates_account_and_keeps_method_specific_body(string $method): void
+    public function test_legacy_verification_link_keeps_html_and_refreshes_to_login(): void
     {
+        config(['app.frontend_url' => 'https://ui.example.test/']);
+        $this->account(['is_active' => 0]);
+        $this->get('/api/auth/register/verification-email?token='.$this->verificationToken(), ['Accept' => 'text/html'])
+            ->assertOk()->assertContent(VerificationEmailResponse::toResponse())
+            ->assertHeader('Content-Type', 'text/html;charset=UTF-8')
+            ->assertHeader('Refresh', '0; url=https://ui.example.test/login');
+    }
+
+    #[DataProvider('verificationMethods')]
+    public function test_verify_email_activates_account_and_redirects_only_get(string $method): void
+    {
+        config(['app.frontend_url' => 'https://ui.example.test/']);
         $account = $this->account(['is_active' => 0]);
         $url = '/api/auth/register/verification-email?token='.$this->verificationToken();
+        if ($method === 'GET') {
+            $url .= '&redirect=login';
+        }
         $response = $this->call($method, $url, server: ['HTTP_ACCEPT' => $method === 'GET' ? 'text/html' : 'text/plain']);
-        $response->assertOk()->assertContent($method === 'GET' ? VerificationEmailResponse::toResponse() : 'Verify successfully.')
-            // Spring's UTF-8 StringHttpMessageConverter emits no space before charset.
-            ->assertHeader('Content-Type', $method === 'GET' ? 'text/html;charset=UTF-8' : 'text/plain;charset=UTF-8');
+        if ($method === 'GET') {
+            $response->assertStatus(302)->assertRedirect('https://ui.example.test/login');
+        } else {
+            $response->assertOk()->assertContent('Verify successfully.')
+                ->assertHeader('Content-Type', 'text/plain;charset=UTF-8');
+        }
         $this->assertSame(1, $account->fresh()->is_active);
         $this->call($method, $url)->assertStatus(400)->assertContent('Account is already active');
     }
 
     public static function verificationMethods(): iterable
     {
-        yield 'GET HTML' => ['GET'];
+        yield 'GET redirect' => ['GET'];
         yield 'POST string' => ['POST'];
     }
 
