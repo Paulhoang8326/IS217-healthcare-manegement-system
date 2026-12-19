@@ -3,9 +3,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import { register, loginWithGoogle } from '../services/authService';
 import { GoogleLogin } from '@react-oauth/google';
 
+const passwordPattern = /^(?=.*[A-Z])(?=.*[0-9]).{8,}$/u;
+const passwordRequirement = 'Mật khẩu phải có tối thiểu 8 ký tự, phải có ít nhất một chữ viết hoa và một số';
+
 const RegisterPage: React.FC = () => {
 	const [email, setEmail] = useState('');
 	const [password, setPassword] = useState('');
+	const [passwordInvalid, setPasswordInvalid] = useState(false);
 	const [confirmPassword, setConfirmPassword] = useState('');
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
@@ -94,19 +98,28 @@ const RegisterPage: React.FC = () => {
 
 	const handleRegister = async (e: React.FormEvent) => {
 		e.preventDefault();
+		setError(null);
+		setSuccess(null);
+		if (!passwordPattern.test(password)) {
+			setPasswordInvalid(true);
+			return;
+		}
 		if (password !== confirmPassword) {
 			setError('Mật khẩu xác nhận không khớp.');
 			return;
 		}
 		setLoading(true);
-		setError(null);
-		setSuccess(null);
 		try {
 			await register({ email, password });
 			setSuccess('Đăng ký thành công! Vui lòng kiểm tra email để xác thực tài khoản.');
 			setTimeout(() => navigate('/login'), 3000);
 		} catch (err: any) {
-			setError(err.response?.data?.message || 'Đăng ký thất bại. Vui lòng thử lại sau.');
+			const data = err.response?.data;
+			if (data?.password) {
+				setPasswordInvalid(true);
+			} else {
+				setError(data?.email || data?.message || 'Đăng ký thất bại. Vui lòng thử lại sau.');
+			}
 		} finally {
 			setLoading(false);
 		}
@@ -171,16 +184,28 @@ const RegisterPage: React.FC = () => {
 												/>
 											</div>
 											<div className="mb-3">
-												<label className="form-label">Mật khẩu</label>
+												<label className="form-label" htmlFor="register-password">Mật khẩu</label>
 												<div className="pass-group">
 													<input 
 														type="password" 
-														className="form-control pass-input"
+														id="register-password"
+														className={`form-control pass-input${passwordInvalid ? ' is-invalid' : ''}`}
+														aria-describedby="password-requirement"
+														aria-invalid={passwordInvalid}
 														value={password}
-														onChange={(e) => setPassword(e.target.value)}
+														onChange={(e) => {
+															setPassword(e.target.value);
+															setPasswordInvalid(!passwordPattern.test(e.target.value));
+														}}
+														onInvalid={(e) => {
+															e.preventDefault();
+															setPasswordInvalid(true);
+														}}
 														required
-														placeholder="Tối thiểu 8 ký tự, có chữ hoa & số"
 													/>
+												</div>
+												<div id="password-requirement" className={passwordInvalid ? 'form-text text-danger' : 'form-text'}>
+													{passwordRequirement}
 												</div>
 											</div>
 											<div className="mb-3">
