@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -10,9 +10,6 @@ import StaffPermissionsPage from './pages/admin/StaffPermissionsPage';
 import DoctorSchedulePage from './pages/DoctorSchedulePage';
 import RevenueReportsPage from './pages/accountant/RevenueReportsPage';
 import PatientReceptionPage from './pages/receptionist/PatientReceptionPage';
-import DailyPatientListPage from './pages/DailyPatientListPage';
-import ExaminationScreenPage from './pages/doctor/ExaminationScreenPage';
-import MedicalHistoryPage from './pages/MedicalHistoryPage';
 import AppointmentBookingPage from './pages/AppointmentBookingPage';
 import LabTestRequestsPage from './pages/technician/LabTestRequestsPage';
 import LabResultEntryPage from './pages/technician/LabResultEntryPage';
@@ -38,6 +35,11 @@ import MedicalRecordPaymentPage from './pages/patient/MedicalRecordPaymentPage';
 import MyLabTestsPage from './pages/patient/MyLabTestsPage';
 import MyPrescriptionsPage from './pages/patient/MyPrescriptionsPage';
 import MainLayout from './components/common/MainLayout';
+
+// Old demo routes, kept so existing links land on the real page for the role.
+const RoleRedirect = ({ targets }: { targets: Record<string, string> }) => (
+  <Navigate to={targets[localStorage.getItem('role') ?? ''] ?? '/unauthorized'} replace />
+);
 import ProtectedRoute from './components/common/ProtectedRoute';
 import { NotificationProvider } from './components/common/NotificationContext';
 import { Toaster } from 'react-hot-toast';
@@ -105,12 +107,12 @@ function App() {
           } />
           <Route path="/daily-patients" element={
             <ProtectedRoute allowedRoles={['ADMIN', 'RECEPTIONIST', 'DOCTOR']}>
-              <DailyPatientListPage />
+              <RoleRedirect targets={{ DOCTOR: '/doctor/appointments', RECEPTIONIST: '/patients', ADMIN: '/patients' }} />
             </ProtectedRoute>
           } />
           <Route path="/examination" element={
             <ProtectedRoute allowedRoles={['DOCTOR']}>
-              <ExaminationScreenPage />
+              <Navigate to="/doctor/appointments" replace />
             </ProtectedRoute>
           } />
           {/* New Doctor Routes */}
@@ -146,7 +148,7 @@ function App() {
           } />
           <Route path="/medical-history" element={
             <ProtectedRoute allowedRoles={['DOCTOR', 'RECEPTIONIST', 'ADMIN']}>
-              <MedicalHistoryPage />
+              <RoleRedirect targets={{ DOCTOR: '/doctor/status', RECEPTIONIST: '/patients', ADMIN: '/patients' }} />
             </ProtectedRoute>
           } />
           <Route path="/appointments" element={

@@ -40,12 +40,17 @@ const LoginPage: React.FC = () => {
 			injectedLinks.push(link);
 		});
 
+		const loadedScripts: Set<string> = ((window as any).__loadedLegacyScripts ??= new Set<string>());
+		let cancelled = false;
 		const loadScripts = async () => {
 			for (const src of jsFiles) {
+				if (cancelled || loadedScripts.has(src)) continue;
+				loadedScripts.add(src);
 				await new Promise((resolve) => {
 					const script = document.createElement('script');
 					script.src = src; script.async = false;
 					script.onload = resolve;
+					script.onerror = resolve;
 					document.body.appendChild(script);
 					injectedScripts.push(script);
 				});
@@ -55,9 +60,9 @@ const LoginPage: React.FC = () => {
 
 		return () => {
 			// Cleanup
+			cancelled = true;
 			document.body.classList.remove('account-page');
 			injectedLinks.forEach(l => l.parentNode?.removeChild(l));
-			injectedScripts.forEach(s => s.parentNode?.removeChild(s));
 		};
 	}, []);
 
@@ -180,20 +185,24 @@ const LoginPage: React.FC = () => {
 													{loading ? 'Đang xử lý...' : 'Đăng nhập'}
 												</button>
 											</div>
-											<div className="login-or">
-												<span className="or-line"></span>
-												<span className="span-or">hoặc</span>
-											</div>
-											<div className="social-login-btn d-flex justify-content-center">
-												<GoogleLogin
-													onSuccess={handleGoogleSuccess}
-													onError={() => setError('Đăng nhập bằng Google thất bại.')}
-													useOneTap
-													theme="filled_blue"
-													shape="rectangular"
-													width="100%"
-												/>
-											</div>
+											{(import.meta.env.VITE_GOOGLE_CLIENT_ID || '').trim() && (
+												<>
+													<div className="login-or">
+														<span className="or-line"></span>
+														<span className="span-or">hoặc</span>
+													</div>
+													<div className="social-login-btn d-flex justify-content-center">
+														<GoogleLogin
+															onSuccess={handleGoogleSuccess}
+															onError={() => setError('Đăng nhập bằng Google thất bại.')}
+															useOneTap
+															theme="filled_blue"
+															shape="rectangular"
+															width="100%"
+														/>
+													</div>
+												</>
+											)}
 											<div className="account-signup">
 												<p>Chưa có tài khoản? <Link to="/register">Đăng ký ngay</Link></p>
 											</div>

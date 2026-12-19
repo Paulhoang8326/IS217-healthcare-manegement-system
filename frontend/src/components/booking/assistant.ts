@@ -28,6 +28,7 @@ export type Answer = {
   appointment?: {
     appointmentId: number; appointmentCode: string; expectedPaymentAmount: number;
     paymentExpiresAt: string | null; queueNum: number | null;
+    paymentExpiresAtIso?: string | null; paymentAccountNumber?: string | null;
   };
 };
 

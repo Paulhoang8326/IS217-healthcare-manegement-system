@@ -1,0 +1,2313 @@
+{
+  "info": {
+    "name": "Issue 20 — Staff",
+    "description": "EP-087 through EP-127. Java b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8, issue18-v2 fixture. Seed the dedicated issue18-v2 database before each run. Run the complete collection in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!/^https?:\\/\\/(127\\.0\\.0\\.1|localhost|\\[::1\\])(?::\\d+)?$/.test(pm.environment.get('baseUrl') || '')) throw new Error('Loopback test origin required');",
+          "if (pm.environment.get('fixtureVersion') !== 'issue18-v2' || pm.environment.get('fixtureReady') !== 'true') throw new Error('Seed issue18-v2 fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "EP-088-fetch",
+      "name": "EP-088-fetch GET doctors/{{doctor}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctors/{{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.doctorId).to.eql(Number(pm.environment.get(\"doctor\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountDOCTOR\")));",
+              "    pm.expect(result.fullName).to.eql(\"Contract Doctor\");",
+              "    pm.expect(result.active).to.eql(true);",
+              "    pm.expect(result.experience).to.eql(\"Three years\");",
+              "    pm.expect(result).not.to.have.property(\"isActive\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-088-account-id",
+      "name": "EP-088-account-id GET doctors/{{accountDOCTOR}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctors/{{accountDOCTOR}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountDOCTOR\")));",
+              "    pm.expect(result.doctorId).to.eql(Number(pm.environment.get(\"doctor\")));",
+              "    pm.expect(result.doctorId).not.to.eql(result.accountId);",
+              "    pm.expect(result.active).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-089-me",
+      "name": "EP-089-me GET doctors/me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctors/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.doctorId).to.eql(Number(pm.environment.get(\"doctor\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountDOCTOR\")));",
+              "    pm.expect(result.fullName).to.eql(\"Contract Doctor\");",
+              "    pm.expect(result.active).to.eql(true);",
+              "    pm.expect(result.experience).to.eql(\"Three years\");",
+              "    pm.expect(result).not.to.have.property(\"isActive\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-090-update-me",
+      "name": "EP-090-update-me PUT doctors/me",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctors/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenDOCTOR}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"CT20 doctor\",\n  \"licenseNum\": \"CT18-DOCTOR\",\n  \"phone\": \"0990020020\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.doctorId).to.eql(Number(pm.environment.get(\"doctor\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountDOCTOR\")));",
+              "    pm.expect(result.fullName).to.eql(\"CT20 doctor\");",
+              "    pm.expect(result.phone).to.eql(\"0990020020\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-091-required",
+      "name": "EP-091-required POST doctors",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctors",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"fullName\":\"Họ tên không được để trống\",\"licenseNum\":\"Số giấy phép hành nghề không được để trống\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-091-create",
+      "name": "EP-091-create create doctor profile",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/doctors",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountId\": {{accountPATIENT}},\n  \"fullName\": \"CT20 New Doctor\",\n  \"identityNum\": \"020901000091\",\n  \"licenseNum\": \"CT20-NEW-DOCTOR\",\n  \"specialtyId\": {{specialtyActive}},\n  \"experience\": \"Three years\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.doctorId).to.be.a(\"number\").and.above(0);",
+              "    pm.expect(result.accountId).to.eql(Number(pm.variables.get(\"accountPATIENT\")));",
+              "    pm.expect(result.fullName).to.eql(\"CT20 New Doctor\");",
+              "    pm.expect(result.identityNum).to.eql(\"020901000091\");",
+              "    pm.expect(result.licenseNum).to.eql(\"CT20-NEW-DOCTOR\");",
+              "    pm.expect(result.active).to.eql(true);",
+              "    pm.expect(result.experience).to.eql(\"Three years\");",
+              "    pm.expect(result.specialtyId).to.eql(Number(pm.variables.get(\"specialtyActive\")));",
+              "    pm.variables.set(\"doctorCreated20\", result.doctorId);",
+              "    pm.variables.set(\"doctorCreatedResponse20\", JSON.stringify(result));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-088-read-created",
+      "name": "EP-088-read-created read created doctor profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctors/{{doctorCreated20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql(JSON.parse(pm.variables.get(\"doctorCreatedResponse20\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-092-partial",
+      "name": "EP-092-partial PUT doctors/{{doctor}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/doctors/{{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Updated doctor\",\n  \"licenseNum\": \"CT18-DOCTOR\",\n  \"specialtyId\": {{specialtyActive}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.doctorId).to.eql(Number(pm.environment.get(\"doctor\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountDOCTOR\")));",
+              "    pm.expect(result.fullName).to.eql(\"Updated doctor\");",
+              "    pm.expect(result.phone).to.eql(\"0990020020\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-093-deactivate",
+      "name": "EP-093-deactivate DELETE doctors/{{doctor}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/doctors/{{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-087-inactive-page",
+      "name": "EP-087-inactive-page GET doctors?size=20",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctors?size=20",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.number).to.eql(0);",
+              "    pm.expect(result.size).to.eql(20);",
+              "    const row = result.content.find(profile => profile.doctorId === Number(pm.environment.get(\"doctor\")));",
+              "    pm.expect(row).to.have.property(\"active\", false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-088-reactivates",
+      "name": "EP-088-reactivates GET doctors/{{doctor}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/doctors/{{doctor}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.doctorId).to.eql(Number(pm.environment.get(\"doctor\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountDOCTOR\")));",
+              "    pm.expect(result.fullName).to.eql(\"Updated doctor\");",
+              "    pm.expect(result.active).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-095-fetch",
+      "name": "EP-095-fetch GET administrators/{{profileADMIN}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/administrators/{{profileADMIN}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.administratorId).to.eql(Number(pm.environment.get(\"profileADMIN\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountADMIN\")));",
+              "    pm.expect(result.fullName).to.eql(\"Contract ADMIN\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-096-me",
+      "name": "EP-096-me GET administrators/me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/administrators/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.administratorId).to.eql(Number(pm.environment.get(\"profileADMIN\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountADMIN\")));",
+              "    pm.expect(result.fullName).to.eql(\"Contract ADMIN\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-097-update-me",
+      "name": "EP-097-update-me PUT administrators/me",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/administrators/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"CT20 administrator\",\n  \"phone\": \"0990020020\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.administratorId).to.eql(Number(pm.environment.get(\"profileADMIN\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountADMIN\")));",
+              "    pm.expect(result.fullName).to.eql(\"CT20 administrator\");",
+              "    pm.expect(result.phone).to.eql(\"0990020020\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-098-required",
+      "name": "EP-098-required POST administrators",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/administrators",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"fullName\":\"Họ tên không được để trống\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-098-create",
+      "name": "EP-098-create create administrator profile",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/administrators",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountId\": {{accountPATIENT}},\n  \"fullName\": \"CT20 New Administrator\",\n  \"identityNum\": \"020901000098\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.administratorId).to.be.a(\"number\").and.above(0);",
+              "    pm.expect(result.accountId).to.eql(Number(pm.variables.get(\"accountPATIENT\")));",
+              "    pm.expect(result.fullName).to.eql(\"CT20 New Administrator\");",
+              "    pm.expect(result.identityNum).to.eql(\"020901000098\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "    pm.variables.set(\"administratorCreated20\", result.administratorId);",
+              "    pm.variables.set(\"administratorCreatedResponse20\", JSON.stringify(result));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-095-read-created",
+      "name": "EP-095-read-created read created administrator profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/administrators/{{administratorCreated20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql(JSON.parse(pm.variables.get(\"administratorCreatedResponse20\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-099-partial",
+      "name": "EP-099-partial PUT administrators/{{profileADMIN}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/administrators/{{profileADMIN}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Updated administrator\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.administratorId).to.eql(Number(pm.environment.get(\"profileADMIN\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountADMIN\")));",
+              "    pm.expect(result.fullName).to.eql(\"Updated administrator\");",
+              "    pm.expect(result.phone).to.eql(\"0990020020\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-100-deactivate",
+      "name": "EP-100-deactivate DELETE administrators/{{profileADMIN}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/administrators/{{profileADMIN}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-094-inactive-page",
+      "name": "EP-094-inactive-page GET administrators?size=20",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/administrators?size=20",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.number).to.eql(0);",
+              "    pm.expect(result.size).to.eql(20);",
+              "    const row = result.content.find(profile => profile.administratorId === Number(pm.environment.get(\"profileADMIN\")));",
+              "    pm.expect(row).to.have.property(\"isActive\", 0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-102-fetch",
+      "name": "EP-102-fetch GET receptionists/{{profileRECEPTIONIST}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/receptionists/{{profileRECEPTIONIST}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.receptionistId).to.eql(Number(pm.environment.get(\"profileRECEPTIONIST\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountRECEPTIONIST\")));",
+              "    pm.expect(result.fullName).to.eql(\"Contract RECEPTIONIST\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-103-me",
+      "name": "EP-103-me GET receptionists/me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/receptionists/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.receptionistId).to.eql(Number(pm.environment.get(\"profileRECEPTIONIST\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountRECEPTIONIST\")));",
+              "    pm.expect(result.fullName).to.eql(\"Contract RECEPTIONIST\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-104-update-me",
+      "name": "EP-104-update-me PUT receptionists/me",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/receptionists/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenRECEPTIONIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"CT20 receptionist\",\n  \"identityNum\": \"200000000101\",\n  \"phone\": \"0990020020\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.receptionistId).to.eql(Number(pm.environment.get(\"profileRECEPTIONIST\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountRECEPTIONIST\")));",
+              "    pm.expect(result.fullName).to.eql(\"CT20 receptionist\");",
+              "    pm.expect(result.phone).to.eql(\"0990020020\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-105-required",
+      "name": "EP-105-required POST receptionists",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/receptionists",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"fullName\":\"Họ tên không được để trống\",\"identityNum\":\"Số CCCD không được để trống\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-105-create",
+      "name": "EP-105-create create receptionist profile",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/receptionists",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountId\": {{accountPATIENT}},\n  \"fullName\": \"CT20 New Receptionist\",\n  \"identityNum\": \"020901000105\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.receptionistId).to.be.a(\"number\").and.above(0);",
+              "    pm.expect(result.accountId).to.eql(Number(pm.variables.get(\"accountPATIENT\")));",
+              "    pm.expect(result.fullName).to.eql(\"CT20 New Receptionist\");",
+              "    pm.expect(result.identityNum).to.eql(\"020901000105\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "    pm.variables.set(\"receptionistCreated20\", result.receptionistId);",
+              "    pm.variables.set(\"receptionistCreatedResponse20\", JSON.stringify(result));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-102-read-created",
+      "name": "EP-102-read-created read created receptionist profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/receptionists/{{receptionistCreated20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql(JSON.parse(pm.variables.get(\"receptionistCreatedResponse20\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-106-partial",
+      "name": "EP-106-partial PUT receptionists/{{profileRECEPTIONIST}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/receptionists/{{profileRECEPTIONIST}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Updated receptionist\",\n  \"identityNum\": \"200000000101\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.receptionistId).to.eql(Number(pm.environment.get(\"profileRECEPTIONIST\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountRECEPTIONIST\")));",
+              "    pm.expect(result.fullName).to.eql(\"Updated receptionist\");",
+              "    pm.expect(result.phone).to.eql(\"0990020020\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-107-deactivate",
+      "name": "EP-107-deactivate DELETE receptionists/{{profileRECEPTIONIST}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/receptionists/{{profileRECEPTIONIST}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-101-inactive-page",
+      "name": "EP-101-inactive-page GET receptionists?size=20",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/receptionists?size=20",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.number).to.eql(0);",
+              "    pm.expect(result.size).to.eql(20);",
+              "    const row = result.content.find(profile => profile.receptionistId === Number(pm.environment.get(\"profileRECEPTIONIST\")));",
+              "    pm.expect(row).to.have.property(\"isActive\", 0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-102-absent",
+      "name": "EP-102-absent GET receptionists/-1",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/receptionists/-1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", function () {",
+              "    pm.expect(pm.response.code).to.eql(500);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"An unexpected error occurred: Receptionist not found with id: -1\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-109-fetch",
+      "name": "EP-109-fetch GET technicians/{{profileTECHNICIAN}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/technicians/{{profileTECHNICIAN}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.technicianId).to.eql(Number(pm.environment.get(\"profileTECHNICIAN\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountTECHNICIAN\")));",
+              "    pm.expect(result.fullName).to.eql(\"Contract TECHNICIAN\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-110-me",
+      "name": "EP-110-me GET technicians/me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/technicians/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.technicianId).to.eql(Number(pm.environment.get(\"profileTECHNICIAN\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountTECHNICIAN\")));",
+              "    pm.expect(result.fullName).to.eql(\"Contract TECHNICIAN\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-110-admin",
+      "name": "EP-110-admin GET technicians/me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/technicians/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-111-update-me",
+      "name": "EP-111-update-me PUT technicians/me",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/technicians/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"CT20 technician\",\n  \"identityNum\": \"200000000108\",\n  \"phone\": \"0990020020\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.technicianId).to.eql(Number(pm.environment.get(\"profileTECHNICIAN\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountTECHNICIAN\")));",
+              "    pm.expect(result.fullName).to.eql(\"CT20 technician\");",
+              "    pm.expect(result.phone).to.eql(\"0990020020\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-112-required",
+      "name": "EP-112-required POST technicians",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/technicians",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"fullName\":\"Họ tên không được để trống\",\"identityNum\":\"Số CCCD không được để trống\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-112-create",
+      "name": "EP-112-create create technician profile",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/technicians",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountId\": {{accountPATIENT}},\n  \"fullName\": \"CT20 New Technician\",\n  \"identityNum\": \"020901000112\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.technicianId).to.be.a(\"number\").and.above(0);",
+              "    pm.expect(result.accountId).to.eql(Number(pm.variables.get(\"accountPATIENT\")));",
+              "    pm.expect(result.fullName).to.eql(\"CT20 New Technician\");",
+              "    pm.expect(result.identityNum).to.eql(\"020901000112\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "    pm.variables.set(\"technicianCreated20\", result.technicianId);",
+              "    pm.variables.set(\"technicianCreatedResponse20\", JSON.stringify(result));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-109-read-created",
+      "name": "EP-109-read-created read created technician profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/technicians/{{technicianCreated20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql(JSON.parse(pm.variables.get(\"technicianCreatedResponse20\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-113-partial",
+      "name": "EP-113-partial PUT technicians/{{profileTECHNICIAN}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/technicians/{{profileTECHNICIAN}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Updated technician\",\n  \"identityNum\": \"200000000108\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.technicianId).to.eql(Number(pm.environment.get(\"profileTECHNICIAN\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountTECHNICIAN\")));",
+              "    pm.expect(result.fullName).to.eql(\"Updated technician\");",
+              "    pm.expect(result.phone).to.eql(\"0990020020\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-114-deactivate",
+      "name": "EP-114-deactivate DELETE technicians/{{profileTECHNICIAN}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/technicians/{{profileTECHNICIAN}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-108-inactive-page",
+      "name": "EP-108-inactive-page GET technicians?size=20",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/technicians?size=20",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.number).to.eql(0);",
+              "    pm.expect(result.size).to.eql(20);",
+              "    const row = result.content.find(profile => profile.technicianId === Number(pm.environment.get(\"profileTECHNICIAN\")));",
+              "    pm.expect(row).to.have.property(\"isActive\", 0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-109-absent",
+      "name": "EP-109-absent GET technicians/-1",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/technicians/-1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", function () {",
+              "    pm.expect(pm.response.code).to.eql(500);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"An unexpected error occurred: Technician not found with id: -1\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-116-fetch",
+      "name": "EP-116-fetch GET pharmacists/{{profilePHARMACIST}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/pharmacists/{{profilePHARMACIST}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.pharmacistId).to.eql(Number(pm.environment.get(\"profilePHARMACIST\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountPHARMACIST\")));",
+              "    pm.expect(result.fullName).to.eql(\"Contract PHARMACIST\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-117-me",
+      "name": "EP-117-me GET pharmacists/me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/pharmacists/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.pharmacistId).to.eql(Number(pm.environment.get(\"profilePHARMACIST\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountPHARMACIST\")));",
+              "    pm.expect(result.fullName).to.eql(\"Contract PHARMACIST\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-117-admin",
+      "name": "EP-117-admin GET pharmacists/me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/pharmacists/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () {",
+              "    pm.expect(pm.response.code).to.eql(403);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"You do not have permission to perform this action\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-118-update-me",
+      "name": "EP-118-update-me PUT pharmacists/me",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/pharmacists/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPHARMACIST}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"CT20 pharmacist\",\n  \"identityNum\": \"200000000115\",\n  \"licenseNum\": \"CT18-PHARMA\",\n  \"phone\": \"0990020020\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.pharmacistId).to.eql(Number(pm.environment.get(\"profilePHARMACIST\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountPHARMACIST\")));",
+              "    pm.expect(result.fullName).to.eql(\"CT20 pharmacist\");",
+              "    pm.expect(result.phone).to.eql(\"0990020020\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-119-required",
+      "name": "EP-119-required POST pharmacists",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/pharmacists",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.expect(pm.response.code).to.eql(400);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"fullName\":\"Họ tên không được để trống\",\"identityNum\":\"Số CCCD không được để trống\",\"licenseNum\":\"Số chứng chỉ hành nghề không được để trống\"});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-119-create",
+      "name": "EP-119-create create pharmacist profile",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/pharmacists",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountId\": {{accountPATIENT}},\n  \"fullName\": \"CT20 New Pharmacist\",\n  \"identityNum\": \"020901000119\",\n  \"licenseNum\": \"CT20-NEW-PHARMACIST\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.pharmacistId).to.be.a(\"number\").and.above(0);",
+              "    pm.expect(result.accountId).to.eql(Number(pm.variables.get(\"accountPATIENT\")));",
+              "    pm.expect(result.fullName).to.eql(\"CT20 New Pharmacist\");",
+              "    pm.expect(result.identityNum).to.eql(\"020901000119\");",
+              "    pm.expect(result.licenseNum).to.eql(\"CT20-NEW-PHARMACIST\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "    pm.variables.set(\"pharmacistCreated20\", result.pharmacistId);",
+              "    pm.variables.set(\"pharmacistCreatedResponse20\", JSON.stringify(result));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-116-read-created",
+      "name": "EP-116-read-created read created pharmacist profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/pharmacists/{{pharmacistCreated20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql(JSON.parse(pm.variables.get(\"pharmacistCreatedResponse20\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-120-partial",
+      "name": "EP-120-partial PUT pharmacists/{{profilePHARMACIST}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/pharmacists/{{profilePHARMACIST}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Updated pharmacist\",\n  \"identityNum\": \"200000000115\",\n  \"licenseNum\": \"CT18-PHARMA\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.pharmacistId).to.eql(Number(pm.environment.get(\"profilePHARMACIST\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountPHARMACIST\")));",
+              "    pm.expect(result.fullName).to.eql(\"Updated pharmacist\");",
+              "    pm.expect(result.phone).to.eql(\"0990020020\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-121-deactivate",
+      "name": "EP-121-deactivate DELETE pharmacists/{{profilePHARMACIST}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/pharmacists/{{profilePHARMACIST}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-115-inactive-page",
+      "name": "EP-115-inactive-page GET pharmacists?size=20",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/pharmacists?size=20",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.number).to.eql(0);",
+              "    pm.expect(result.size).to.eql(20);",
+              "    const row = result.content.find(profile => profile.pharmacistId === Number(pm.environment.get(\"profilePHARMACIST\")));",
+              "    pm.expect(row).to.have.property(\"isActive\", 0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-116-absent",
+      "name": "EP-116-absent GET pharmacists/-1",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/pharmacists/-1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", function () {",
+              "    pm.expect(pm.response.code).to.eql(500);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"An unexpected error occurred: Pharmacist not found with id: -1\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-123-fetch",
+      "name": "EP-123-fetch GET accountants/{{profileACCOUNTANT}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accountants/{{profileACCOUNTANT}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.accountantId).to.eql(Number(pm.environment.get(\"profileACCOUNTANT\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountACCOUNTANT\")));",
+              "    pm.expect(result.fullName).to.eql(\"Contract ACCOUNTANT\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-124-me",
+      "name": "EP-124-me GET accountants/me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accountants/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.accountantId).to.eql(Number(pm.environment.get(\"profileACCOUNTANT\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountACCOUNTANT\")));",
+              "    pm.expect(result.fullName).to.eql(\"Contract ACCOUNTANT\");",
+              "    pm.expect(result.isActive).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-125-update-me",
+      "name": "EP-125-update-me PUT accountants/me",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/accountants/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenACCOUNTANT}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"CT20 accountant\",\n  \"identityNum\": \"200000000122\",\n  \"phone\": \"0990020020\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.accountantId).to.eql(Number(pm.environment.get(\"profileACCOUNTANT\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountACCOUNTANT\")));",
+              "    pm.expect(result.fullName).to.eql(\"CT20 accountant\");",
+              "    pm.expect(result.phone).to.eql(\"0990020020\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-126-partial",
+      "name": "EP-126-partial PUT accountants/{{profileACCOUNTANT}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/accountants/{{profileACCOUNTANT}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Updated accountant\",\n  \"identityNum\": \"200000000122\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.accountantId).to.eql(Number(pm.environment.get(\"profileACCOUNTANT\")));",
+              "    pm.expect(result.accountId).to.eql(Number(pm.environment.get(\"accountACCOUNTANT\")));",
+              "    pm.expect(result.fullName).to.eql(\"Updated accountant\");",
+              "    pm.expect(result.phone).to.eql(\"0990020020\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-127-deactivate",
+      "name": "EP-127-deactivate DELETE accountants/{{profileACCOUNTANT}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/accountants/{{profileACCOUNTANT}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.expect(pm.response.code).to.eql(204);",
+              "});",
+              "pm.test(\"Empty response\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(\"\");",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-122-inactive-page",
+      "name": "EP-122-inactive-page GET accountants?size=20",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accountants?size=20",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.number).to.eql(0);",
+              "    pm.expect(result.size).to.eql(20);",
+              "    const row = result.content.find(profile => profile.accountantId === Number(pm.environment.get(\"profileACCOUNTANT\")));",
+              "    pm.expect(row).to.have.property(\"isActive\", 0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-123-absent",
+      "name": "EP-123-absent GET accountants/-1",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/accountants/-1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", function () {",
+              "    pm.expect(pm.response.code).to.eql(500);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"An unexpected error occurred: Accountant not found with id: -1\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -80,7 +80,7 @@ const AppointmentBookingPage: React.FC = () => {
 
     const connectWS = () => {
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? window.location.origin : "http://localhost:8080");
+        const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? window.location.origin : "http://localhost:8000");
         const wsProto = apiUrl.startsWith("https") ? "wss" : "ws";
         const wsHost = apiUrl.replace(/^https?:\/\//, "");
         const wsUrl = `${wsProto}://${wsHost}/ws/appointments`;
@@ -144,7 +144,7 @@ const AppointmentBookingPage: React.FC = () => {
     try {
       const data = await getConsultationFees();
       setConsultationFees(data);
-    } catch (err) {
+    } catch {
       toast.error('Không thể tải danh sách loại khám');
     }
   };
@@ -172,7 +172,7 @@ const AppointmentBookingPage: React.FC = () => {
       const patient = await searchPatient(searchQuery);
       setSelectedPatient(patient);
       toast.success('Đã chọn bệnh nhân: ' + patient.fullName);
-    } catch (err) {
+    } catch {
       toast.error('Không tìm thấy bệnh nhân. Vui lòng tạo hồ sơ mới.');
     } finally {
       setLoading(false);
@@ -568,7 +568,7 @@ const AppointmentBookingPage: React.FC = () => {
                     const isSelected = selectedDate === item.dateStr;
                     const isDisabled = item.isPast;
                     
-                    let buttonStyle = '';
+                    let buttonStyle: string;
                     if (isSelected) {
                       // Purple/Indigo active selected state
                       buttonStyle = 'bg-gradient-to-br from-indigo-500 to-indigo-700 border-indigo-500 text-white shadow-md shadow-indigo-150/40 scale-[1.02] transform -translate-y-0.5 font-bold';

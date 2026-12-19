@@ -22,7 +22,7 @@ const StaffListPage: React.FC = () => {
         acc.roleName !== 'PATIENT' && acc.roleName !== 'ROLE_PATIENT'
       );
       setStaffList(filteredStaff);
-    } catch (error) {
+    } catch {
       toast.error('Không thể tải danh sách nhân sự');
     } finally {
       setLoading(false);

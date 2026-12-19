@@ -86,11 +86,12 @@ const DoctorSchedulePage: React.FC = () => {
       const startDate = formatLocalISO(startOfWeek);
       const endDate = formatLocalISO(endOfWeek);
 
+      const canFetchStaffLists = isAdmin || userRole.includes('RECEPTIONIST');
       const [docsRes, roomsRes, schedRes, accountsRes] = await Promise.allSettled([
-        getDoctors(0, 1000),
+        canFetchStaffLists ? getDoctors(0, 1000) : Promise.resolve([]),
         getRooms(),
         getDoctorSchedules({ startDate, endDate }),
-        getAccounts(0, 1000)
+        canFetchStaffLists ? getAccounts(0, 1000) : Promise.resolve([])
       ]);
 
       let docs: Doctor[] = [];
@@ -225,7 +226,7 @@ const DoctorSchedulePage: React.FC = () => {
         await deleteDoctorSchedule(assignment.doctorScheduleId!);
         setAssignments(prev => prev.filter(a => a.doctorScheduleId !== assignment.doctorScheduleId));
         toast.success('Đã xóa lịch trực');
-      } catch (error) {
+      } catch {
         toast.error('Lỗi khi xóa lịch trực');
       }
     }
@@ -249,7 +250,7 @@ const DoctorSchedulePage: React.FC = () => {
       })));
       toast.success('Đã lưu tất cả thay đổi');
       fetchData();
-    } catch (error) {
+    } catch {
       toast.error('Có lỗi xảy ra khi lưu một số lịch trực');
       fetchData();
     } finally {
@@ -395,7 +396,7 @@ const DoctorSchedulePage: React.FC = () => {
                 </th>
                 {weekDays.map(day => (
                   <th key={day.dateStr} className="p-4 border-r border-slate-200 last:border-r-0">
-                    <div className={`flex flex-col items-center py-2 rounded-2xl ${day.dateStr === new Date().toISOString().split('T')[0] ? 'bg-indigo-50 text-indigo-600 ring-1 ring-indigo-200' : ''}`}>
+                    <div className={`flex flex-col items-center py-2 rounded-2xl ${day.dateStr === formatLocalISO(new Date()) ? 'bg-indigo-50 text-indigo-600 ring-1 ring-indigo-200' : ''}`}>
                       <span className="text-xs font-bold uppercase opacity-60">{day.label}</span>
                       <span className="text-2xl font-black">{day.dayNum}</span>
                     </div>

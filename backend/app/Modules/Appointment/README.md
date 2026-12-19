@@ -96,8 +96,10 @@ description. Webhook không có `@Valid`; không thêm constraints DTO. Sau khi 
    Nếu dùng Authorization, chỉ prefix chính xác `Apikey ` được bỏ rồi trim; `Bearer` được giữ nguyên.
 2. transferType bằng `in` không phân biệt hoa thường, không tự trim. Nếu cấu hình account-number
    không blank thì accountNumber phải khớp; transferAmount phải lớn hơn 0.
-3. Với APT/DK: tìm appointment, lấy các khóa, kiểm tra PENDING, hạn giữ chỗ, số tiền khớp chính xác
-   PaymentRecord.totalPrice và schedule chưa hết ngày. Hạn bằng now cũng bị xem là đã hết.
+3. Nhánh APT/DK bắt buộc có SePay transaction ID để chống ghi nhận trùng. Tìm hóa đơn rồi lưu
+   `payment_transaction` PENDING trước, dùng transaction riêng để áp dụng vào appointment.
+   Điều kiện xác nhận lịch vẫn là PENDING, chưa hết hạn, số tiền khớp PaymentRecord.totalPrice
+   và schedule chưa hết ngày. Hạn bằng now cũng bị xem là đã hết.
 
 Controller tìm loại mã theo content, rồi description, rồi code; trong từng field ưu tiên MR, PR,
 APT, DK. Service appointment trích `APT-[A-Z0-9]{8}` hoặc `DK` theo sau bởi ID appointment; không
@@ -108,23 +110,69 @@ thay đổi thứ tự tìm mã này. Nhánh APT/DK thành công trả đúng ba
 ```
 
 Appointment được CONFIRMED và ghi paidAt/SePay ID/reference/content; PaymentRecord cập nhật số
-tiền/status và PaymentTransaction được chèn atomically. Gateway mặc định là SEPAY, còn gateway
+tiền/status và PaymentTransaction chuyển SUCCESS atomically. Gateway mặc định là SEPAY, còn gateway
 không blank từ payload được giữ. transactionDate được thử parse như OffsetDateTime của Java,
-giữ phần ngày/giờ local; thiếu hoặc parse không được thì dùng now khi tạo transaction.
+giữ phần ngày/giờ local; bổ sung định dạng SePay `yyyy-MM-dd HH:mm:ss` cũng giữ giờ local theo
+quy ước LocalDateTime của Java. Thiếu hoặc parse không được thì PaymentTransaction dùng now như
+trước, còn payload gốc vẫn giữ nguyên. Không dùng giờ giao dịch để khôi phục lịch.
+
+### Tiền nhận và khoản chờ hoàn (thay đổi nghiệp vụ ngày 2026-12-15)
+
+Đã đối chiếu `AppointmentServiceImpl.confirmPaymentFromSepayWebhook`, `confirmPaymentInternal`,
+`expirePendingPaymentReservations`, entity PaymentTransaction và scheduler trong repo Java gốc.
+Java gộp ghi tiền và xác nhận lịch nên từ chối webhook hết hạn trước khi lưu giao dịch. Theo yêu cầu
+sửa bug, nhánh appointment chủ động khác baseline Java ở các điểm sau; MR/PR và thanh toán tiền mặt giữ nguyên.
+
+- Không thêm bảng, cột, DB enum hay migration. Dùng các cột và unique SePay ID hiện có trong
+  payment_transaction. Lưu số tiền thực nhận, thời điểm ngân hàng, payload gốc và metadata xử lý.
+  Insert PENDING commit trước transaction xử lý lịch; không bọc cả hai bước trong một transaction ngoài.
+- Enum AppointmentPaymentProcessingStatus là enum PHP lưu trong raw_data.processing, không phải
+  giá trị mới của cột process_status. raw_data có hai phần payload (gốc) và processing (type,
+  status, receivedAt, processedAt, reason). Dữ liệu Java cũ không bị viết lại.
+- RECEIVED: đã lưu tiền, chưa xử lý xong; lỗi DB/kỹ thuật rollback bước áp dụng và giữ PENDING.
+  Gửi lại cùng ID dùng payload đầu tiên để thử lại. Không ACK trước khi lưu và xử lý xong.
+- APPLIED: xác nhận lịch, cập nhật hóa đơn và chuyển giao dịch sang SUCCESS atomically.
+  Response webhook thành công vẫn có ba field như Java; replay SUCCESS cũ không cần metadata mới.
+- PENDING_REFUND: lịch hết hạn/hủy/đã thanh toán hoặc sai số tiền, khoản thu giữ process_status
+  PENDING và chờ hoàn tiền. Không hồi sinh lịch, không tăng sức chứa và không tính doanh thu SUCCESS.
+  Hóa đơn chỉ phản ánh tiền đã áp dụng, nên vẫn UNPAID/received_amount=0 nếu chưa có khoản áp dụng.
+- REFUNDED: trạng thái xử lý dành cho khoản đã xác nhận hoàn thành công. Cột process_status vẫn
+  PENDING vì khoản này không phải doanh thu khám SUCCESS. Replay không được xác nhận lại lịch.
+- Webhook chờ hoàn trả HTTP 200 success=true, thêm paymentTransactionId và paymentProcessingStatus.
+  ACK chỉ xác nhận đã xử lý thông báo, không có nghĩa lịch đã CONFIRMED. API xem hóa đơn bổ sung
+  processingStatus/processingReason cho giao dịch có metadata mới; response giao dịch Java cũ giữ nguyên.
+- Khóa giao dịch trước appointment; các khóa appointment, schedule, payment record và version vẫn
+  theo Java. Scheduler và bước xử lý retry tối đa ba lần khi deadlock. Nếu webhook thấy PENDING
+  đã quá hạn trước scheduler, nó expire và release một lần. Tiền chuyển trước hạn nhưng webhook
+  đến khi lịch đã hết hạn cũng chờ hoàn, kể cả khi chỗ vẫn còn trống.
+- Gửi lại cùng ID không tạo thêm khoản chờ hoàn. ID khác trên lịch đã thanh toán là khoản tiền
+  mới và được lưu chờ hoàn; không xem là replay của lần thanh toán trước.
+
+payment_record_id bắt buộc trong schema Java, nên giao dịch chưa khớp lịch/hóa đơn vẫn trả lỗi
+để đối soát/replay, không ACK giả và không tạo hóa đơn giả. Pending cũ không có metadata mới hoặc
+ID thuộc MR/PR không tự áp dụng vào appointment. RECEIVED cần retry/replay khi có lỗi kỹ thuật.
+Các capture contract Java đã pin là bằng chứng lịch sử, không sửa để coi hành vi mới là parity.
+
+Đã bổ sung API kế toán, RefundJob và scheduler recovery trong module Payment; mặc định tắt,
+test bằng mock SePay, chưa gọi chuyển tiền thật. Request và khóa chống trùng lưu trong raw_data;
+chỉ đổi REFUNDED khi nhà cung cấp xác nhận succeeded và dữ liệu hoàn khớp khoản gốc. Timeout
+không được tạo khóa mới. Xem [luồng hoàn tiền](../Payment/README.md) để biết API, cấu hình và test.
 
 Thanh toán thủ công cũng cần appointment PENDING, schedule chưa hết ngày và account thu ngân.
 Service thu đúng tổng tiền trong PaymentRecord, gán CONFIRMED/PAID, tạo transaction CASH với
 transferType `in`, receiptNumber từ request và nội dung `Manual payment confirmed at counter`.
-Lỗi integrity khi xác nhận SePay/thủ công được chuyển thành 400 `Payment confirmation conflict detected`.
+Thanh toán thủ công vẫn chuyển lỗi integrity thành 400 `Payment confirmation conflict detected`.
+Lỗi kỹ thuật khi áp dụng SePay rollback bước áp dụng và giữ giao dịch PENDING/RECEIVED để retry.
 
 Các QUIRK-NEW được giữ trong service/helper:
 
 - Tra transaction ID SePay toàn cục có thể trả appointment đã ghi nhận trước khi so code/số tiền
-  mới. Duplicate cùng ID được xử lý idempotent; không có ID thì lần gọi lại có thể bị từ chối vì đã CONFIRMED.
+  mới. Duplicate cùng ID được xử lý idempotent; nhánh appointment hiện yêu cầu ID trước khi ghi tiền.
 - Thanh toán thủ công không kiểm tra paymentExpiresAt; vẫn thu được khi PENDING dù đã qua hạn,
   nếu scheduler chưa chuyển sang PAYMENT_EXPIRED. Không tự áp dụng quy tắc SePay cho nhánh này.
 - feeId tường minh không bị kiểm tra specialty của bác sĩ như nhánh tự tìm phí.
-- Raw JSON nội bộ chỉ escape dấu nháy và backslash; control characters vẫn được giữ nguyên.
+- Giao dịch appointment mới dùng JSON hợp lệ chứa payload/processing để quản lý chờ hoàn.
+  Dữ liệu raw JSON cũ của Java và nhánh cash/MR/PR giữ nguyên.
 - Prefix Authorization chỉ bỏ `Apikey ` đúng chữ hoa/thường như mô tả trên.
 
 ### Hai nhánh còn chờ Payment
@@ -155,7 +203,7 @@ Lỗi check-in/start sai trạng thái lần lượt là `Only confirmed appoint
 
 ## Transaction, khóa và scheduler
 
-Mọi method ghi của service dùng DB::transaction theo Java. Booking khóa patient rồi schedule;
+Ngoại trừ insert tiền nhận độc lập, các method ghi dùng DB::transaction theo Java. Booking khóa patient rồi schedule;
 check-in/start khóa appointment; cancel/expire khóa appointment rồi schedule. Confirm payment
 khóa appointment, schedule và PaymentRecord, refresh appointment rồi kiểm tra lại trạng thái.
 Query PESSIMISTIC_WRITE được port thành lockForUpdate trong repository của module.
@@ -178,10 +226,18 @@ everyMinute. now/today lấy timezone của config app, hiện là UTC; chưa x�
 
 ## Kiểm chứng và nguồn đối chiếu
 
+Regression cho bản sửa không đổi schema ngày 2026-12-15: 97 test / 800 assertion đạt trên
+MySQL healthcare_test tạm, gồm Appointment, concurrency, Scheduling, Payment và RevenueReport.
+Hai PHPUnit notice thuộc mock không có expectation trong test Appointment/Scheduling có sẵn;
+không có error/failure. Pint đạt 12 file PHP sửa/thêm; PHPStan trên các file liên quan không lỗi.
+Đối chiếu Java bằng đọc source, không chạy lại HTTP baseline Java cho thay đổi nghiệp vụ này.
+Lượt bổ sung RefundJob/API sau đó đạt 125 test / 1048 assertion (124 test hồi quy và một test
+database queue với SePay mock); xem [kiểm chứng module Payment](../Payment/README.md).
+
 Trong `backend/`, trên database MySQL riêng `healthcare_test`:
 
 ```sh
-php artisan test --filter='Appointment(Test|ConcurrencyTest|PaymentConcurrencyTest)'
+php artisan test --filter='Appointment(Test|ConcurrencyTest|PaymentConcurrencyTest|SepayPaymentTest)'
 ```
 
 AppointmentTest kiểm tra HTTP/DTO, lỗi, transaction rollback và scheduler; AppointmentConcurrencyTest

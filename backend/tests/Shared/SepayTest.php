@@ -77,6 +77,8 @@ class SepayTest extends TestCase
         yield [['transferType' => 'in', 'transferAmount' => 0], null, 'appointments', 'Webhook transfer amount must be greater than zero'];
         yield [['transferType' => 'in', 'transferAmount' => -1], '', 'payments', 'Webhook transfer amount must be greater than zero'];
         yield [['transferType' => 'IN', 'transferAmount' => 1], null, 'appointments', null];
+        yield [['transferType' => "\u{0130}N", 'transferAmount' => 1], null, 'appointments', null];
+        yield [['transferType' => "\u{0131}n", 'transferAmount' => 1], null, 'payments', null];
         yield [['transferType' => 'in', 'transferAmount' => PHP_INT_MAX, 'accountNumber' => '123'], '123', 'payments', null];
     }
 }

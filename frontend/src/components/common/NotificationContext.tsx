@@ -75,7 +75,7 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
     const connectWS = () => {
       try {
         setSocketStatus('CONNECTING');
-        const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? window.location.origin : "http://localhost:8080");
+        const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? window.location.origin : "http://localhost:8000");
         const wsProto = apiUrl.startsWith("https") ? "wss" : "ws";
         const wsHost = apiUrl.replace(/^https?:\/\//, "");
         const wsUrl = `${wsProto}://${wsHost}/ws/appointments`;

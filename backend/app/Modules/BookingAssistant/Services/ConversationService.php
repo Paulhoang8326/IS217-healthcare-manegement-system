@@ -198,7 +198,7 @@ class ConversationService
         DB::table('booking_chat_turns')->insert([
             'account_id' => $session->account_id, 'conversation_id' => $session->conversation_id,
             'version' => $version + 1, 'message_id' => $messageId,
-            'payload' => Crypt::encryptString(json_encode($payload, JSON_THROW_ON_ERROR)), 'created_at' => now(),
+            'payload' => Crypt::encryptString(json_encode($payload, JSON_THROW_ON_ERROR)), 'created_at' => now('UTC'),
         ]);
         $this->sessions->save($session, $status);
 

@@ -5,6 +5,7 @@ namespace App\Modules\BookingAssistant\Tests;
 use App\Models\Branch;
 use App\Models\Specialty;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Testing\TestResponse;
 use Tests\Shared\PersonOneModuleTestCase;
 
@@ -29,14 +30,14 @@ class ScheduleSearchTest extends PersonOneModuleTestCase
 
     public function test_booking_calendar_rolls_over_at_vietnam_midnight(): void
     {
-        $this->travelTo(now()->setTime(16, 59, 59));
+        $this->travelTo(Carbon::parse('2026-11-17 16:59:59', 'UTC'));
         $this->getJson('/api/booking-assistant/context', $this->auth('PATIENT'))
             ->assertOk()->assertJsonPath('today', '2026-11-17')
             ->assertJsonPath('bookingTimezone', 'Asia/Ho_Chi_Minh');
         $this->travel(1)->second();
         $this->getJson('/api/booking-assistant/context', $this->auth('PATIENT'))
             ->assertOk()->assertJsonPath('today', '2026-11-18');
-        $this->assertSame('2026-11-17', today()->toDateString());
+        $this->assertSame('2026-11-17', now('UTC')->toDateString());
 
         foreach (['TODAY' => '2026-11-18', 'TOMORROW' => '2026-11-19', 'DAY_AFTER_TOMORROW' => '2026-11-20'] as $day => $date) {
             $this->schedule(['schedule_date' => $date]);
@@ -52,7 +53,7 @@ class ScheduleSearchTest extends PersonOneModuleTestCase
     {
         foreach (['MORNING' => 4, 'AFTERNOON' => 10] as $shift => $utcHour) {
             $this->schedule(['schedule_date' => '2026-11-17', 'shift' => $shift]);
-            $this->travelTo(now()->setTime($utcHour, 0)->subSecond());
+            $this->travelTo(now('UTC')->setTime($utcHour, 0)->subSecond());
             $params = ['startDate' => 'TODAY', 'shift' => $shift];
             $this->search($params)->assertOk()->assertJsonPath('status', 'FOUND');
             $this->travel(1)->second();

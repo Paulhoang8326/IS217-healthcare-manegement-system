@@ -58,6 +58,8 @@ const appointment = z.object({
   status: z.enum(["PENDING", "CONFIRMED", "CHECKED_IN", "IN_PROGRESS", "COMPLETED", "CANCELLED", "PAYMENT_EXPIRED"]),
   paymentStatus: z.enum(["UNPAID", "PARTIAL", "PAID"]),
   expectedPaymentAmount: z.number(), paymentExpiresAt: z.string().nullable(),
+  paymentExpiresAtIso: z.iso.datetime({ offset: true }).nullish(),
+  paymentAccountNumber: z.string().regex(/^\d+$/).nullish(),
 });
 
 export const searchStatus = z.enum([...result.shape.status.options, "CLARIFY"]);

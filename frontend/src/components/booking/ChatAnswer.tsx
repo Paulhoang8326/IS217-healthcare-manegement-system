@@ -19,11 +19,10 @@ function Payment({ booking }: { booking: NonNullable<Answer['appointment']> }) {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, []);
-  const { appointmentCode, paymentExpiresAt, expectedPaymentAmount } = booking;
-  // HMS serializes local timestamps in the Laravel application timezone (UTC).
-  const seconds = paymentExpiresAt ? Math.ceil((Date.parse(paymentExpiresAt + 'Z') - now) / 1000) : 0;
+  const { appointmentCode, paymentExpiresAtIso, expectedPaymentAmount, paymentAccountNumber } = booking;
+  const seconds = paymentExpiresAtIso ? Math.ceil((Date.parse(paymentExpiresAtIso) - now) / 1000) : 0;
   const bank = import.meta.env.VITE_SEPAY_BANK?.trim();
-  const account = import.meta.env.VITE_SEPAY_ACCOUNT_NUMBER?.trim();
+  const account = paymentAccountNumber;
   const qr = bank && account && expectedPaymentAmount > 0 && !failed
     ? 'https://img.vietqr.io/image/' + encodeURIComponent(bank) + '-' + encodeURIComponent(account)
       + '-compact2.jpg?' + new URLSearchParams({ amount: String(expectedPaymentAmount), addInfo: appointmentCode })

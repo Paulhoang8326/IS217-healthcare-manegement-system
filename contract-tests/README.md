@@ -74,6 +74,17 @@ Từ gốc repo sau khi khôi phục draft, giữ dạng yêu cầu của issue:
 `npx newman run contract-tests/collections/<module>.postman_collection.json -e contract-tests/env/<env>.json`.
 Runner Node được ưu tiên để tạo report không chứa request headers/token.
 
+## Kiểm tra snapshot trên GitHub Actions
+
+Workflow `Backend contract snapshots` chạy khi push hoặc pull request thay đổi
+`contract-tests/**`, kể cả khi không có thay đổi backend. Workflow chạy Newman
+trên Laravel/MySQL và so khớp `bootstrap`, `runtime-probes` và `controlled-smoke`
+với các snapshot Java đã ghim. Lỗi readiness hoặc mismatch làm job fail.
+
+Mở artifact `backend-contract-summaries` trên trang Actions để xem số ca, kết quả
+khớp và baseline trong `contract-snapshots.json`. `framework-tests.json` ghi kết quả
+test khung ở cùng lượt chạy. Đối chiếu trực tiếp Java/Oracle dùng các lệnh trong [RUNBOOK.md](RUNBOOK.md).
+
 ## Capture và so sánh
 
 - Report có source live-http, thời gian UTC, commit, archive hash, fixture hash,

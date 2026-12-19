@@ -231,7 +231,9 @@ class BookingTest extends PersonOneModuleTestCase
         $this->travelTo(Carbon::parse('2026-11-17 16:55:00', 'UTC'));
         $this->auth = $this->auth('PATIENT');
         $result = $this->send(4, 'Xác nhận', 'CONFIRM');
-        $this->assertSame('2026-11-17T17:05:00', $result['appointment']['paymentExpiresAt']);
+        $this->assertSame('2026-11-18T00:05:00+07:00', Carbon::parse($result['appointment']['paymentExpiresAtIso'])
+            ->setTimezone('Asia/Ho_Chi_Minh')->toIso8601String());
+        $this->assertSame('123456', $result['appointment']['paymentAccountNumber']);
         $this->assertStringContainsString('00:05:00 18/11/2026 (giờ Việt Nam)', $result['message']);
 
         $this->travel(599)->seconds();

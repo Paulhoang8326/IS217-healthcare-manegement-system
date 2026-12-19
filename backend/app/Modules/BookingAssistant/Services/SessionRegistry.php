@@ -64,7 +64,7 @@ class SessionRegistry
         }
         DB::table('booking_chat_sessions')->insert([
             'account_id' => $accountId, 'conversation_id' => $id,
-            'status' => 'SEARCHING', 'active' => true, 'created_at' => now(), 'updated_at' => now(),
+            'status' => 'SEARCHING', 'active' => true, 'created_at' => now('UTC'), 'updated_at' => now('UTC'),
         ]);
 
         return $this->get($accountId, $id);
@@ -86,7 +86,7 @@ class SessionRegistry
             $session->active = null;
         }
         $this->owned($session->account_id)->where('id', $session->id)->update([
-            'status' => $status, 'active' => $session->active, 'updated_at' => now(),
+            'status' => $status, 'active' => $session->active, 'updated_at' => now('UTC'),
         ]);
     }
 

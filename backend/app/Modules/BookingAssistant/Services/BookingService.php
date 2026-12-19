@@ -10,6 +10,7 @@ use App\Modules\Scheduling\Services\DoctorScheduleService;
 use App\Shared\Exceptions\BusinessException;
 use App\Shared\Exceptions\ResourceNotFoundException;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 class BookingService
@@ -201,10 +202,16 @@ class BookingService
 
     public static function appointmentSummary(array $appointment): array
     {
+        $expiresAt = $appointment['paymentExpiresAt'];
+        $account = config('sepay.account-number');
+
         return Arr::only($appointment, [
             'appointmentId', 'appointmentCode', 'queueNum', 'doctorScheduleId', 'doctorName', 'scheduleDate',
             'shift', 'roomCode', 'appointmentTime', 'status', 'paymentStatus', 'expectedPaymentAmount', 'paymentExpiresAt',
-        ]);
+        ]) + [
+            'paymentExpiresAtIso' => $expiresAt === null ? null : Carbon::parse($expiresAt, config('app.timezone'))->toIso8601String(),
+            'paymentAccountNumber' => is_string($account) && preg_match('/^\d+$/D', $account) ? $account : null,
+        ];
     }
 
     private function prompt(array $draft, array $card, ?string $previousCode = null): array

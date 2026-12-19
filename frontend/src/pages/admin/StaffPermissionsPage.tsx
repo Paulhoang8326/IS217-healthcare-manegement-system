@@ -74,7 +74,7 @@ const StaffPermissionsPage: React.FC = () => {
       if (rolesArray.length > 0 && !activeRoleId) {
         setActiveRoleId(rolesArray[0].roleId);
       }
-    } catch (error) {
+    } catch {
       toast.error('Không thể tải dữ liệu hệ thống');
     }
   };
@@ -92,7 +92,7 @@ const StaffPermissionsPage: React.FC = () => {
       const rolePermIds = new Set(rolePerms.map((rp: any) => rp.permissionId));
       setInitialPermissionIds(rolePermIds);
       groupPermissions(rolePermIds);
-    } catch (error: any) {
+    } catch {
       toast.error('Không thể tải quyền của vai trò');
     }
   };
@@ -157,7 +157,7 @@ const StaffPermissionsPage: React.FC = () => {
 
       toast.success('Cập nhật quyền hạn thành công');
       fetchRolePermissions(activeRoleId);
-    } catch (error) {
+    } catch {
       toast.error('Lỗi khi lưu thay đổi');
     } finally {
       setSaving(false);
@@ -187,7 +187,7 @@ const StaffPermissionsPage: React.FC = () => {
       await permissionService.deleteRole(roleId);
       toast.success('Đã xóa');
       fetchInitialData();
-    } catch (error) { toast.error('Lỗi khi xóa'); }
+    } catch { toast.error('Lỗi khi xóa'); }
   };
 
   const handleDeletePerm = async (permId: number) => {
@@ -205,7 +205,7 @@ const StaffPermissionsPage: React.FC = () => {
       await permissionService.deletePermission(permId);
       toast.success('Đã xóa');
       fetchInitialData();
-    } catch (error) { toast.error('Lỗi khi xóa'); }
+    } catch { toast.error('Lỗi khi xóa'); }
   };
 
   const filteredRoles = roles.filter(r => r.roleName.toLowerCase().includes(roleSearchTerm.toLowerCase()));

@@ -1,0 +1,1215 @@
+{
+  "metadata": {
+    "target": "java",
+    "baselineCommit": "b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8",
+    "phpCommit": "87de8ab7cadad729adcc9d9e2257836d1564cd1b",
+    "fixtureVersion": "issue18-v2",
+    "manifestHash": "6df63fef6913c8c8fc58a72d753a87d807dd1c04bfbcaef9c2db632a6c40abed",
+    "collectionHash": "03316932d4fc30d349f2856e328c058f3403ebece59938c1ec99754920875fb0",
+    "startedAt": "2026-12-14T07:49:04.884Z",
+    "finishedAt": "2026-12-14T07:49:09.232Z",
+    "source": "live-http",
+    "javaSourceArchiveSha256": "2bb44011357461ed6950c3054afd9de8aff62e6495fa353f29166ed6903692af",
+    "javaJarSha256": "b07831690750cedb31ca7b595780ecef981be1734db6af2f4c017ebf765934e1",
+    "javaBuild": "clean Maven package from freshly extracted pinned git archive",
+    "fixtureSeededAt": "2026-12-14T07:49:02.635Z",
+    "assertions": 90,
+    "assertionFailures": 0,
+    "transportErrors": 0,
+    "runtimeFailures": 0,
+    "expectedCaseIds": [
+      "EP-058-create",
+      "EP-056-list",
+      "EP-057-fetch",
+      "EP-059-price",
+      "EP-063-date-order",
+      "EP-063-create",
+      "EP-063-duplicate",
+      "EP-061-filter",
+      "EP-062-fetch",
+      "EP-060-stock-11",
+      "EP-064-stock-10",
+      "EP-060-stock-10",
+      "EP-065-deactivate",
+      "EP-062-hidden",
+      "EP-066-patient",
+      "EP-067-foreign",
+      "EP-068-record",
+      "EP-069-nested",
+      "EP-070-paid-price",
+      "EP-072-deactivate",
+      "EP-069-reactivate",
+      "EP-070-two-lines",
+      "EP-071-insufficient-second-line",
+      "EP-062-rollback-lot0",
+      "EP-062-rollback-lot1",
+      "EP-070-single-line",
+      "EP-071-dispense",
+      "EP-062-fefo-lot0",
+      "EP-062-fefo-lot1",
+      "EP-062-fefo-lot2"
+    ],
+    "node": "v23.6.0",
+    "redactions": 0
+  },
+  "aliases": {
+    "roleADMIN": 30,
+    "accountADMIN": 29,
+    "roleDOCTOR": 31,
+    "accountDOCTOR": 30,
+    "rolePATIENT": 32,
+    "accountPATIENT": 31,
+    "roleRECEPTIONIST": 33,
+    "accountRECEPTIONIST": 32,
+    "roleTECHNICIAN": 34,
+    "accountTECHNICIAN": 33,
+    "rolePHARMACIST": 35,
+    "accountPHARMACIST": 34,
+    "roleACCOUNTANT": 36,
+    "accountACCOUNTANT": 35,
+    "accountVerify": 36,
+    "profileADMIN": 4,
+    "profileRECEPTIONIST": 4,
+    "profileTECHNICIAN": 4,
+    "profilePHARMACIST": 4,
+    "profileACCOUNTANT": 4,
+    "specialtyActive": 8,
+    "specialtyInactive": 9,
+    "doctor": 7,
+    "inactiveAccount": 37,
+    "doctorInactive": 8,
+    "patient": 25,
+    "patientWalkIn": 26,
+    "patientInactive": 27,
+    "insurance": 4,
+    "branch": 5,
+    "roomType": 5,
+    "room": 5,
+    "bed": 5,
+    "fee": 9,
+    "feeInactive": 10,
+    "schedule": 7,
+    "scheduleLastSlot": 8,
+    "appointmentonline": 22,
+    "appointmentwalkIn": 23,
+    "patientdraft": 28,
+    "appointmentdraft": 24,
+    "recorddraft": 16,
+    "patientinProgress": 29,
+    "appointmentinProgress": 25,
+    "recordinProgress": 17,
+    "patientcompleted": 30,
+    "appointmentcompleted": 26,
+    "recordcompleted": 18,
+    "patientlocked": 31,
+    "appointmentlocked": 27,
+    "recordlocked": 19,
+    "patientadmission": 32,
+    "appointmentadmission": 28,
+    "recordadmission": 20,
+    "lab": 5,
+    "service": 5,
+    "labRequest0": 10,
+    "serviceRequest0": 10,
+    "labRequest1": 11,
+    "serviceRequest1": 11,
+    "labRequest2": 12,
+    "serviceRequest2": 12,
+    "labResult": 4,
+    "serviceResult": 4,
+    "medicine": 12,
+    "lot0": 10,
+    "lot1": 11,
+    "lot2": 12,
+    "prescription0": 7,
+    "prescriptionDetail0": 7,
+    "prescription1": 8,
+    "prescriptionDetail1": 8,
+    "admission": 4,
+    "vitals": 4,
+    "invoiceAppointment": 43,
+    "transactioninvoiceAppointment": 34,
+    "invoiceMR": 44,
+    "transactioninvoiceMR": 35,
+    "invoicePR": 45,
+    "transactioninvoicePR": 36,
+    "reportAfterBoundary": 37,
+    "reportFailed": 38,
+    "invoiceOnline": 46,
+    "invoicePRUnpaid": 47,
+    "invoiceMRdraft": 48,
+    "invoiceMRinProgress": 49,
+    "invoiceMRlocked": 50,
+    "invoiceMRadmission": 51,
+    "transactionMRPartial": 39,
+    "invoiceAPTdraft": 52,
+    "transactionAPTdraft": 40,
+    "invoiceAPTinProgress": 53,
+    "transactionAPTinProgress": 41,
+    "invoiceAPTcompleted": 54,
+    "transactionAPTcompleted": 42,
+    "invoiceAPTlocked": 55,
+    "transactionAPTlocked": 43,
+    "invoiceAPTadmission": 56,
+    "transactionAPTadmission": 44
+  },
+  "cases": [
+    {
+      "id": "EP-058-create",
+      "name": "EP-058-create POST medicines",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "activeIngredient": null,
+          "description": null,
+          "medicineId": {
+            "$number": "13e0"
+          },
+          "medicineName": "CT20 drug",
+          "sellingPrice": {
+            "$number": "15e0"
+          },
+          "unit": "tablet"
+        },
+        "numbers": {
+          "/medicineId": "13e0",
+          "/sellingPrice": "15e0"
+        }
+      }
+    },
+    {
+      "id": "EP-056-list",
+      "name": "EP-056-list GET medicines",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "active": true,
+            "activeIngredient": null,
+            "description": null,
+            "medicineId": {
+              "$number": "13e0"
+            },
+            "medicineName": "CT20 drug",
+            "sellingPrice": {
+              "$number": "15e0"
+            },
+            "unit": "tablet"
+          },
+          {
+            "active": true,
+            "activeIngredient": null,
+            "description": null,
+            "medicineId": {
+              "$number": "12e0"
+            },
+            "medicineName": "Contract medicine",
+            "sellingPrice": {
+              "$number": "12505e-1"
+            },
+            "unit": "tablet"
+          }
+        ],
+        "numbers": {
+          "/0/medicineId": "13e0",
+          "/0/sellingPrice": "15e0",
+          "/1/medicineId": "12e0",
+          "/1/sellingPrice": "12505e-1"
+        }
+      }
+    },
+    {
+      "id": "EP-057-fetch",
+      "name": "EP-057-fetch GET medicines/13",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "activeIngredient": null,
+          "description": null,
+          "medicineId": {
+            "$number": "13e0"
+          },
+          "medicineName": "CT20 drug",
+          "sellingPrice": {
+            "$number": "15e0"
+          },
+          "unit": "tablet"
+        },
+        "numbers": {
+          "/medicineId": "13e0",
+          "/sellingPrice": "15e0"
+        }
+      }
+    },
+    {
+      "id": "EP-059-price",
+      "name": "EP-059-price PUT medicines/13",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "activeIngredient": null,
+          "description": null,
+          "medicineId": {
+            "$number": "13e0"
+          },
+          "medicineName": "CT20 drug",
+          "sellingPrice": {
+            "$number": "12e0"
+          },
+          "unit": "tablet"
+        },
+        "numbers": {
+          "/medicineId": "13e0",
+          "/sellingPrice": "12e0"
+        }
+      }
+    },
+    {
+      "id": "EP-063-date-order",
+      "name": "EP-063-date-order POST medicine-lots",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Expiry date must be after manufacturing date",
+        "rawTextBase64": "RXhwaXJ5IGRhdGUgbXVzdCBiZSBhZnRlciBtYW51ZmFjdHVyaW5nIGRhdGU="
+      }
+    },
+    {
+      "id": "EP-063-create",
+      "name": "EP-063-create POST medicine-lots",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "expiryDate": "2032-12-01",
+          "importDate": "2030-01-02",
+          "importPrice": {
+            "$number": "8e0"
+          },
+          "lotNumber": "CT20-1",
+          "manufacturingDate": "2030-01-01",
+          "medicineId": {
+            "$number": "13e0"
+          },
+          "medicineLotId": {
+            "$number": "13e0"
+          },
+          "medicineName": "CT20 drug",
+          "quantity": {
+            "$number": "11e0"
+          }
+        },
+        "numbers": {
+          "/importPrice": "8e0",
+          "/medicineId": "13e0",
+          "/medicineLotId": "13e0",
+          "/quantity": "11e0"
+        }
+      }
+    },
+    {
+      "id": "EP-063-duplicate",
+      "name": "EP-063-duplicate POST medicine-lots",
+      "method": "POST",
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Medicine lot number already exists for this medicine",
+        "rawTextBase64": "TWVkaWNpbmUgbG90IG51bWJlciBhbHJlYWR5IGV4aXN0cyBmb3IgdGhpcyBtZWRpY2luZQ=="
+      }
+    },
+    {
+      "id": "EP-061-filter",
+      "name": "EP-061-filter GET medicine-lots?medicineId=13",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [
+          {
+            "active": true,
+            "expiryDate": "2032-12-01",
+            "importDate": "2030-01-02",
+            "importPrice": {
+              "$number": "8e0"
+            },
+            "lotNumber": "CT20-1",
+            "manufacturingDate": "2030-01-01",
+            "medicineId": {
+              "$number": "13e0"
+            },
+            "medicineLotId": {
+              "$number": "13e0"
+            },
+            "medicineName": "CT20 drug",
+            "quantity": {
+              "$number": "11e0"
+            }
+          }
+        ],
+        "numbers": {
+          "/0/importPrice": "8e0",
+          "/0/medicineId": "13e0",
+          "/0/medicineLotId": "13e0",
+          "/0/quantity": "11e0"
+        }
+      }
+    },
+    {
+      "id": "EP-062-fetch",
+      "name": "EP-062-fetch GET medicine-lots/13",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "expiryDate": "2032-12-01",
+          "importDate": "2030-01-02",
+          "importPrice": {
+            "$number": "8e0"
+          },
+          "lotNumber": "CT20-1",
+          "manufacturingDate": "2030-01-01",
+          "medicineId": {
+            "$number": "13e0"
+          },
+          "medicineLotId": {
+            "$number": "13e0"
+          },
+          "medicineName": "CT20 drug",
+          "quantity": {
+            "$number": "11e0"
+          }
+        },
+        "numbers": {
+          "/importPrice": "8e0",
+          "/medicineId": "13e0",
+          "/medicineLotId": "13e0",
+          "/quantity": "11e0"
+        }
+      }
+    },
+    {
+      "id": "EP-060-stock-11",
+      "name": "EP-060-stock-11 DELETE medicines/13",
+      "method": "DELETE",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Không thể ngừng kinh doanh thuốc này vì số lượng tồn kho (11 đơn vị) lớn hơn mức cho phép (<= 10 đơn vị)",
+        "rawTextBase64": "S2jDtG5nIHRo4buDIG5n4burbmcga2luaCBkb2FuaCB0aHXhu5FjIG7DoHkgdsOsIHPhu5EgbMaw4bujbmcgdOG7k24ga2hvICgxMSDEkcahbiB24buLKSBs4bubbiBoxqFuIG3hu6ljIGNobyBwaMOpcCAoPD0gMTAgxJHGoW4gduG7iyk="
+      }
+    },
+    {
+      "id": "EP-064-stock-10",
+      "name": "EP-064-stock-10 PUT medicine-lots/13",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "expiryDate": "2032-12-01",
+          "importDate": "2030-01-02",
+          "importPrice": {
+            "$number": "8e0"
+          },
+          "lotNumber": "CT20-1",
+          "manufacturingDate": "2030-01-01",
+          "medicineId": {
+            "$number": "13e0"
+          },
+          "medicineLotId": {
+            "$number": "13e0"
+          },
+          "medicineName": "CT20 drug",
+          "quantity": {
+            "$number": "1e1"
+          }
+        },
+        "numbers": {
+          "/importPrice": "8e0",
+          "/medicineId": "13e0",
+          "/medicineLotId": "13e0",
+          "/quantity": "1e1"
+        }
+      }
+    },
+    {
+      "id": "EP-060-stock-10",
+      "name": "EP-060-stock-10 DELETE medicines/13",
+      "method": "DELETE",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": false,
+          "activeIngredient": null,
+          "description": null,
+          "medicineId": {
+            "$number": "13e0"
+          },
+          "medicineName": "CT20 drug",
+          "sellingPrice": {
+            "$number": "12e0"
+          },
+          "unit": "tablet"
+        },
+        "numbers": {
+          "/medicineId": "13e0",
+          "/sellingPrice": "12e0"
+        }
+      }
+    },
+    {
+      "id": "EP-065-deactivate",
+      "name": "EP-065-deactivate DELETE medicine-lots/13",
+      "method": "DELETE",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": false,
+          "expiryDate": "2032-12-01",
+          "importDate": "2030-01-02",
+          "importPrice": {
+            "$number": "8e0"
+          },
+          "lotNumber": "CT20-1",
+          "manufacturingDate": "2030-01-01",
+          "medicineId": {
+            "$number": "13e0"
+          },
+          "medicineLotId": {
+            "$number": "13e0"
+          },
+          "medicineName": "CT20 drug",
+          "quantity": {
+            "$number": "1e1"
+          }
+        },
+        "numbers": {
+          "/importPrice": "8e0",
+          "/medicineId": "13e0",
+          "/medicineLotId": "13e0",
+          "/quantity": "1e1"
+        }
+      }
+    },
+    {
+      "id": "EP-062-hidden",
+      "name": "EP-062-hidden GET medicine-lots/13",
+      "method": "GET",
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Medicine lot not found with id: 13",
+        "rawTextBase64": "TWVkaWNpbmUgbG90IG5vdCBmb3VuZCB3aXRoIGlkOiAxMw=="
+      }
+    },
+    {
+      "id": "EP-066-patient",
+      "name": "EP-066-patient GET prescriptions",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": [],
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-067-foreign",
+      "name": "EP-067-foreign GET prescriptions/7",
+      "method": "GET",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Patient is not allowed to access this prescription",
+        "rawTextBase64": "UGF0aWVudCBpcyBub3QgYWxsb3dlZCB0byBhY2Nlc3MgdGhpcyBwcmVzY3JpcHRpb24="
+      }
+    },
+    {
+      "id": "EP-068-record",
+      "name": "EP-068-record GET prescriptions/medical-record/18",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "details": [
+            {
+              "dosage": "1 tablet",
+              "duration": "2 days",
+              "frequency": "Daily",
+              "instruction": null,
+              "medicineId": {
+                "$number": "12e0"
+              },
+              "medicineName": "Contract medicine",
+              "prescriptionDetailId": {
+                "$number": "7e0"
+              },
+              "quantity": {
+                "$number": "2e0"
+              }
+            }
+          ],
+          "medicalRecordId": {
+            "$number": "18e0"
+          },
+          "note": "Synthetic prescription",
+          "paymentStatus": "PAID",
+          "prescriptionId": {
+            "$number": "7e0"
+          },
+          "totalPrice": {
+            "$number": "2501e0"
+          },
+          "updatedAt": null
+        },
+        "numbers": {
+          "/details/0/medicineId": "12e0",
+          "/details/0/prescriptionDetailId": "7e0",
+          "/details/0/quantity": "2e0",
+          "/medicalRecordId": "18e0",
+          "/prescriptionId": "7e0",
+          "/totalPrice": "2501e0"
+        }
+      }
+    },
+    {
+      "id": "EP-069-nested",
+      "name": "EP-069-nested POST prescriptions",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "details[0].quantity": "Quantity must be greater than or equal to 1"
+        },
+        "numbers": {}
+      }
+    },
+    {
+      "id": "EP-070-paid-price",
+      "name": "EP-070-paid-price PUT prescriptions/7",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "details": [
+            {
+              "dosage": "1",
+              "duration": "12 days",
+              "frequency": "daily",
+              "instruction": null,
+              "medicineId": {
+                "$number": "12e0"
+              },
+              "medicineName": "Contract medicine",
+              "prescriptionDetailId": {
+                "$number": "9e0"
+              },
+              "quantity": {
+                "$number": "12e0"
+              }
+            }
+          ],
+          "medicalRecordId": {
+            "$number": "18e0"
+          },
+          "note": "CT20 note",
+          "paymentStatus": "PAID",
+          "prescriptionId": {
+            "$number": "7e0"
+          },
+          "totalPrice": {
+            "$number": "2501e0"
+          },
+          "updatedAt": "2026-12-14T07:49:07.726936"
+        },
+        "numbers": {
+          "/details/0/medicineId": "12e0",
+          "/details/0/prescriptionDetailId": "9e0",
+          "/details/0/quantity": "12e0",
+          "/medicalRecordId": "18e0",
+          "/prescriptionId": "7e0",
+          "/totalPrice": "2501e0"
+        }
+      }
+    },
+    {
+      "id": "EP-072-deactivate",
+      "name": "EP-072-deactivate DELETE prescriptions/7",
+      "method": "DELETE",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": false,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "details": [
+            {
+              "dosage": "1",
+              "duration": "12 days",
+              "frequency": "daily",
+              "instruction": null,
+              "medicineId": {
+                "$number": "12e0"
+              },
+              "medicineName": "Contract medicine",
+              "prescriptionDetailId": {
+                "$number": "9e0"
+              },
+              "quantity": {
+                "$number": "12e0"
+              }
+            }
+          ],
+          "medicalRecordId": {
+            "$number": "18e0"
+          },
+          "note": "CT20 note",
+          "paymentStatus": "PAID",
+          "prescriptionId": {
+            "$number": "7e0"
+          },
+          "totalPrice": {
+            "$number": "2501e0"
+          },
+          "updatedAt": "2026-12-14T07:49:07.731212"
+        },
+        "numbers": {
+          "/details/0/medicineId": "12e0",
+          "/details/0/prescriptionDetailId": "9e0",
+          "/details/0/quantity": "12e0",
+          "/medicalRecordId": "18e0",
+          "/prescriptionId": "7e0",
+          "/totalPrice": "2501e0"
+        }
+      }
+    },
+    {
+      "id": "EP-069-reactivate",
+      "name": "EP-069-reactivate POST prescriptions",
+      "method": "POST",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "details": [
+            {
+              "dosage": "1",
+              "duration": "12 days",
+              "frequency": "daily",
+              "instruction": null,
+              "medicineId": {
+                "$number": "12e0"
+              },
+              "medicineName": "Contract medicine",
+              "prescriptionDetailId": {
+                "$number": "1e1"
+              },
+              "quantity": {
+                "$number": "12e0"
+              }
+            }
+          ],
+          "medicalRecordId": {
+            "$number": "18e0"
+          },
+          "note": "CT20 note",
+          "paymentStatus": "PAID",
+          "prescriptionId": {
+            "$number": "7e0"
+          },
+          "totalPrice": {
+            "$number": "2501e0"
+          },
+          "updatedAt": "2026-12-14T07:49:07.9969345"
+        },
+        "numbers": {
+          "/details/0/medicineId": "12e0",
+          "/details/0/prescriptionDetailId": "1e1",
+          "/details/0/quantity": "12e0",
+          "/medicalRecordId": "18e0",
+          "/prescriptionId": "7e0",
+          "/totalPrice": "2501e0"
+        }
+      }
+    },
+    {
+      "id": "EP-070-two-lines",
+      "name": "EP-070-two-lines PUT prescriptions/7",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "details": [
+            {
+              "dosage": "1",
+              "duration": "12 days",
+              "frequency": "daily",
+              "instruction": null,
+              "medicineId": {
+                "$number": "12e0"
+              },
+              "medicineName": "Contract medicine",
+              "prescriptionDetailId": {
+                "$number": "11e0"
+              },
+              "quantity": {
+                "$number": "12e0"
+              }
+            },
+            {
+              "dosage": "1",
+              "duration": "12 days",
+              "frequency": "daily",
+              "instruction": null,
+              "medicineId": {
+                "$number": "12e0"
+              },
+              "medicineName": "Contract medicine",
+              "prescriptionDetailId": {
+                "$number": "12e0"
+              },
+              "quantity": {
+                "$number": "12e0"
+              }
+            }
+          ],
+          "medicalRecordId": {
+            "$number": "18e0"
+          },
+          "note": null,
+          "paymentStatus": "PAID",
+          "prescriptionId": {
+            "$number": "7e0"
+          },
+          "totalPrice": {
+            "$number": "2501e0"
+          },
+          "updatedAt": "2026-12-14T07:49:08.1599511"
+        },
+        "numbers": {
+          "/details/0/medicineId": "12e0",
+          "/details/0/prescriptionDetailId": "11e0",
+          "/details/0/quantity": "12e0",
+          "/details/1/medicineId": "12e0",
+          "/details/1/prescriptionDetailId": "12e0",
+          "/details/1/quantity": "12e0",
+          "/medicalRecordId": "18e0",
+          "/prescriptionId": "7e0",
+          "/totalPrice": "2501e0"
+        }
+      }
+    },
+    {
+      "id": "EP-071-insufficient-second-line",
+      "name": "EP-071-insufficient-second-line POST prescriptions/7/dispense",
+      "method": "POST",
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8"
+        },
+        "format": "text",
+        "body": "Dược phẩm 'Contract medicine' không đủ tồn kho khả dụng để cấp phát. Yêu cầu: 12, Có sẵn: 9",
+        "rawTextBase64": "RMaw4bujYyBwaOG6qW0gJ0NvbnRyYWN0IG1lZGljaW5lJyBraMO0bmcgxJHhu6cgdOG7k24ga2hvIGto4bqjIGThu6VuZyDEkeG7gyBj4bqlcCBwaMOhdC4gWcOqdSBj4bqndTogMTIsIEPDsyBz4bq1bjogOQ=="
+      }
+    },
+    {
+      "id": "EP-062-rollback-lot0",
+      "name": "EP-062-rollback-lot0 GET medicine-lots/10",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "expiryDate": "2032-02-01",
+          "importDate": "2026-11-30",
+          "importPrice": {
+            "$number": "1e3"
+          },
+          "lotNumber": "CT18-LOT-0",
+          "manufacturingDate": "2025-01-01",
+          "medicineId": {
+            "$number": "12e0"
+          },
+          "medicineLotId": {
+            "$number": "1e1"
+          },
+          "medicineName": "Contract medicine",
+          "quantity": {
+            "$number": "1e1"
+          }
+        },
+        "numbers": {
+          "/importPrice": "1e3",
+          "/medicineId": "12e0",
+          "/medicineLotId": "1e1",
+          "/quantity": "1e1"
+        }
+      }
+    },
+    {
+      "id": "EP-062-rollback-lot1",
+      "name": "EP-062-rollback-lot1 GET medicine-lots/11",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "expiryDate": "2032-03-01",
+          "importDate": "2026-12-01",
+          "importPrice": {
+            "$number": "1e3"
+          },
+          "lotNumber": "CT18-LOT-1",
+          "manufacturingDate": "2025-01-01",
+          "medicineId": {
+            "$number": "12e0"
+          },
+          "medicineLotId": {
+            "$number": "11e0"
+          },
+          "medicineName": "Contract medicine",
+          "quantity": {
+            "$number": "11e0"
+          }
+        },
+        "numbers": {
+          "/importPrice": "1e3",
+          "/medicineId": "12e0",
+          "/medicineLotId": "11e0",
+          "/quantity": "11e0"
+        }
+      }
+    },
+    {
+      "id": "EP-070-single-line",
+      "name": "EP-070-single-line PUT prescriptions/7",
+      "method": "PUT",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "details": [
+            {
+              "dosage": "1",
+              "duration": "12 days",
+              "frequency": "daily",
+              "instruction": null,
+              "medicineId": {
+                "$number": "12e0"
+              },
+              "medicineName": "Contract medicine",
+              "prescriptionDetailId": {
+                "$number": "13e0"
+              },
+              "quantity": {
+                "$number": "12e0"
+              }
+            }
+          ],
+          "medicalRecordId": {
+            "$number": "18e0"
+          },
+          "note": null,
+          "paymentStatus": "PAID",
+          "prescriptionId": {
+            "$number": "7e0"
+          },
+          "totalPrice": {
+            "$number": "2501e0"
+          },
+          "updatedAt": "2026-12-14T07:49:08.163421"
+        },
+        "numbers": {
+          "/details/0/medicineId": "12e0",
+          "/details/0/prescriptionDetailId": "13e0",
+          "/details/0/quantity": "12e0",
+          "/medicalRecordId": "18e0",
+          "/prescriptionId": "7e0",
+          "/totalPrice": "2501e0"
+        }
+      }
+    },
+    {
+      "id": "EP-071-dispense",
+      "name": "EP-071-dispense POST prescriptions/7/dispense",
+      "method": "POST",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": false,
+          "createdAt": "2026-12-01T10:20:30.123456",
+          "details": [
+            {
+              "dosage": "1",
+              "duration": "12 days",
+              "frequency": "daily",
+              "instruction": null,
+              "medicineId": {
+                "$number": "12e0"
+              },
+              "medicineName": "Contract medicine",
+              "prescriptionDetailId": {
+                "$number": "13e0"
+              },
+              "quantity": {
+                "$number": "12e0"
+              }
+            }
+          ],
+          "medicalRecordId": {
+            "$number": "18e0"
+          },
+          "note": null,
+          "paymentStatus": "PAID",
+          "prescriptionId": {
+            "$number": "7e0"
+          },
+          "totalPrice": {
+            "$number": "2501e0"
+          },
+          "updatedAt": "2026-12-14T07:49:08.163421"
+        },
+        "numbers": {
+          "/details/0/medicineId": "12e0",
+          "/details/0/prescriptionDetailId": "13e0",
+          "/details/0/quantity": "12e0",
+          "/medicalRecordId": "18e0",
+          "/prescriptionId": "7e0",
+          "/totalPrice": "2501e0"
+        }
+      }
+    },
+    {
+      "id": "EP-062-fefo-lot0",
+      "name": "EP-062-fefo-lot0 GET medicine-lots/10",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "expiryDate": "2032-02-01",
+          "importDate": "2026-11-30",
+          "importPrice": {
+            "$number": "1e3"
+          },
+          "lotNumber": "CT18-LOT-0",
+          "manufacturingDate": "2025-01-01",
+          "medicineId": {
+            "$number": "12e0"
+          },
+          "medicineLotId": {
+            "$number": "1e1"
+          },
+          "medicineName": "Contract medicine",
+          "quantity": {
+            "$number": "0e0"
+          }
+        },
+        "numbers": {
+          "/importPrice": "1e3",
+          "/medicineId": "12e0",
+          "/medicineLotId": "1e1",
+          "/quantity": "0e0"
+        }
+      }
+    },
+    {
+      "id": "EP-062-fefo-lot1",
+      "name": "EP-062-fefo-lot1 GET medicine-lots/11",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "expiryDate": "2032-03-01",
+          "importDate": "2026-12-01",
+          "importPrice": {
+            "$number": "1e3"
+          },
+          "lotNumber": "CT18-LOT-1",
+          "manufacturingDate": "2025-01-01",
+          "medicineId": {
+            "$number": "12e0"
+          },
+          "medicineLotId": {
+            "$number": "11e0"
+          },
+          "medicineName": "Contract medicine",
+          "quantity": {
+            "$number": "9e0"
+          }
+        },
+        "numbers": {
+          "/importPrice": "1e3",
+          "/medicineId": "12e0",
+          "/medicineLotId": "11e0",
+          "/quantity": "9e0"
+        }
+      }
+    },
+    {
+      "id": "EP-062-fefo-lot2",
+      "name": "EP-062-fefo-lot2 GET medicine-lots/12",
+      "method": "GET",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "format": "json",
+        "body": {
+          "active": true,
+          "expiryDate": "2026-01-01",
+          "importDate": "2026-12-02",
+          "importPrice": {
+            "$number": "1e3"
+          },
+          "lotNumber": "CT18-LOT-2",
+          "manufacturingDate": "2025-01-01",
+          "medicineId": {
+            "$number": "12e0"
+          },
+          "medicineLotId": {
+            "$number": "12e0"
+          },
+          "medicineName": "Contract medicine",
+          "quantity": {
+            "$number": "12e0"
+          }
+        },
+        "numbers": {
+          "/importPrice": "1e3",
+          "/medicineId": "12e0",
+          "/medicineLotId": "12e0",
+          "/quantity": "12e0"
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "transportErrors": []
+}

@@ -200,21 +200,25 @@ const RegisterPage: React.FC = () => {
 													{loading ? 'Đang xử lý...' : 'Đăng ký'}
 												</button>
 											</div>
-											<div className="login-or">
-												<span className="or-line"></span>
-												<span className="span-or">hoặc</span>
-											</div>
-											<div className="social-login-btn d-flex justify-content-center">
-												<GoogleLogin
-													onSuccess={handleGoogleSuccess}
-													onError={() => setError('Đăng nhập bằng Google thất bại.')}
-													useOneTap
-													theme="filled_blue"
-													shape="rectangular"
-													width="100%"
-													text="signin_with"
-												/>
-											</div>
+											{(import.meta.env.VITE_GOOGLE_CLIENT_ID || '').trim() && (
+												<>
+													<div className="login-or">
+														<span className="or-line"></span>
+														<span className="span-or">hoặc</span>
+													</div>
+													<div className="social-login-btn d-flex justify-content-center">
+														<GoogleLogin
+															onSuccess={handleGoogleSuccess}
+															onError={() => setError('Đăng nhập bằng Google thất bại.')}
+															useOneTap
+															theme="filled_blue"
+															shape="rectangular"
+															width="100%"
+															text="signin_with"
+														/>
+													</div>
+												</>
+											)}
 											<div className="account-signup">
 												<p>Đã có tài khoản? <Link to="/login">Đăng nhập</Link></p>
 											</div>

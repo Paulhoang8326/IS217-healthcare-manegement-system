@@ -261,7 +261,7 @@ const ProfilePage: React.FC = () => {
             <label className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Email (Không thể sửa)</label>
             <input
               type="text"
-              value={profile.email || ''}
+              value={profile.email || account?.email || ''}
               readOnly
               className="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface-container-low text-on-surface-variant cursor-not-allowed"
             />
@@ -434,10 +434,10 @@ const ProfilePage: React.FC = () => {
         {/* Profile Header */}
         <div className="bg-primary p-8 text-white flex items-center gap-6">
           <div className="w-24 h-24 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-4xl font-bold">
-            {account?.fullName?.charAt(0) || 'U'}
+            {(profile?.fullName || account?.fullName)?.charAt(0) || 'U'}
           </div>
           <div>
-            <h2 className="text-3xl font-display font-bold">{account?.fullName}</h2>
+            <h2 className="text-3xl font-display font-bold">{profile?.fullName || account?.fullName}</h2>
             <p className="text-white/70 font-body">{getRoleNameInVietnamese(account?.roleName)} • {account?.email}</p>
           </div>
         </div>

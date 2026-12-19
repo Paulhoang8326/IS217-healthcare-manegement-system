@@ -1,0 +1,1265 @@
+{
+  "info": {
+    "name": "Issue 20 — Catalog",
+    "description": "EP-036 through EP-055. Java b5c002bb6bea2e2af8ceb3c7823bb2d1eabee3c8, issue18-v2 fixture. Seed the dedicated issue18-v2 database before each run. Run the complete collection in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!/^https?:\\/\\/(127\\.0\\.0\\.1|localhost|\\[::1\\])(?::\\d+)?$/.test(pm.environment.get('baseUrl') || '')) throw new Error('Loopback test origin required');",
+          "if (pm.environment.get('fixtureVersion') !== 'issue18-v2' || pm.environment.get('fixtureReady') !== 'true') throw new Error('Seed issue18-v2 fixture first');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "id": "EP-043-zero-price",
+      "name": "EP-043-zero-price POST lab-tests",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-tests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"labTestName\": \" CT20 Lab test \",\n  \"price\": 0\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.labTestId).to.be.a(\"number\").and.above(0);",
+              "    pm.expect(result).to.deep.eql({\"labTestId\":result.labTestId,\"labTestName\":\"CT20 Lab test\",\"price\":0,\"active\":true});",
+              "    pm.variables.set(\"labTestId20\", result.labTestId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-043-duplicate",
+      "name": "EP-043-duplicate POST lab-tests",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/lab-tests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"labTestName\": \"CT20 LAB TEST\",\n  \"price\": 0\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () {",
+              "    pm.expect(pm.response.code).to.eql(409);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Lab test name already exists\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-041-listed",
+      "name": "EP-041-listed GET lab-tests",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-tests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.include({\"labTestId\":Number(pm.variables.get(\"labTestId20\")),\"labTestName\":\"CT20 Lab test\",\"price\":0,\"active\":true});",
+              "    pm.expect(result.every(row => row.active === true)).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-042-fetch",
+      "name": "EP-042-fetch GET lab-tests/{{labTestId20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-tests/{{labTestId20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"labTestId\":Number(pm.variables.get(\"labTestId20\")),\"labTestName\":\"CT20 Lab test\",\"price\":0,\"active\":true});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-044-update",
+      "name": "EP-044-update PUT lab-tests/{{labTestId20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/lab-tests/{{labTestId20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"labTestName\": \"CT20 Lab test v2\",\n  \"price\": 20.25\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"labTestId\":Number(pm.variables.get(\"labTestId20\")),\"labTestName\":\"CT20 Lab test v2\",\"price\":20.25,\"active\":true});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-045-deactivate",
+      "name": "EP-045-deactivate PATCH lab-tests/{{labTestId20}}/deactivate",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/lab-tests/{{labTestId20}}/deactivate",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"labTestId\":Number(pm.variables.get(\"labTestId20\")),\"labTestName\":\"CT20 Lab test v2\",\"price\":20.25,\"active\":false});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-042-inactive",
+      "name": "EP-042-inactive GET lab-tests/{{labTestId20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-tests/{{labTestId20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () {",
+              "    pm.expect(pm.response.code).to.eql(404);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Lab test not found with id: {{labTestId20}}\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-041-hidden",
+      "name": "EP-041-hidden GET lab-tests",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/lab-tests",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.map(row => row.labTestId)).not.to.include(Number(pm.variables.get(\"labTestId20\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-048-zero-price",
+      "name": "EP-048-zero-price POST medical-services",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-services",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicalServiceName\": \" CT20 Medical service \",\n  \"price\": 0\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.medServiceId).to.be.a(\"number\").and.above(0);",
+              "    pm.expect(result).to.deep.eql({\"medServiceId\":result.medServiceId,\"medicalServiceName\":\"CT20 Medical service\",\"price\":0,\"active\":true});",
+              "    pm.variables.set(\"medServiceId20\", result.medServiceId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-048-duplicate",
+      "name": "EP-048-duplicate POST medical-services",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/medical-services",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicalServiceName\": \"CT20 MEDICAL SERVICE\",\n  \"price\": 0\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () {",
+              "    pm.expect(pm.response.code).to.eql(409);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical service name already exists\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-046-listed",
+      "name": "EP-046-listed GET medical-services",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-services",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.include({\"medServiceId\":Number(pm.variables.get(\"medServiceId20\")),\"medicalServiceName\":\"CT20 Medical service\",\"price\":0,\"active\":true});",
+              "    pm.expect(result.every(row => row.active === true)).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-047-fetch",
+      "name": "EP-047-fetch GET medical-services/{{medServiceId20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-services/{{medServiceId20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"medServiceId\":Number(pm.variables.get(\"medServiceId20\")),\"medicalServiceName\":\"CT20 Medical service\",\"price\":0,\"active\":true});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-049-update",
+      "name": "EP-049-update PUT medical-services/{{medServiceId20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/medical-services/{{medServiceId20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicalServiceName\": \"CT20 Medical service v2\",\n  \"price\": 20.25\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"medServiceId\":Number(pm.variables.get(\"medServiceId20\")),\"medicalServiceName\":\"CT20 Medical service v2\",\"price\":20.25,\"active\":true});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-050-deactivate",
+      "name": "EP-050-deactivate PATCH medical-services/{{medServiceId20}}/deactivate",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/medical-services/{{medServiceId20}}/deactivate",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result).to.deep.eql({\"medServiceId\":Number(pm.variables.get(\"medServiceId20\")),\"medicalServiceName\":\"CT20 Medical service v2\",\"price\":20.25,\"active\":false});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-047-inactive",
+      "name": "EP-047-inactive GET medical-services/{{medServiceId20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-services/{{medServiceId20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () {",
+              "    pm.expect(pm.response.code).to.eql(404);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Medical service not found with id: {{medServiceId20}}\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-046-hidden",
+      "name": "EP-046-hidden GET medical-services",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/medical-services",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.map(row => row.medServiceId)).not.to.include(Number(pm.variables.get(\"medServiceId20\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-036-create",
+      "name": "EP-036-create POST specialties",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/specialties",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"specialtyCode\": \" CT20 \",\n  \"specialtyName\": \" CT20 Clinic \"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.specialtyId).to.be.a(\"number\").and.above(0);",
+              "    const timestamp = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?$/;",
+              "    pm.expect(result.createdAt).to.match(timestamp);",
+              "    pm.expect(result.updatedAt).to.eql(null);",
+              "    pm.expect(result).to.deep.eql({\"specialtyCode\":\"CT20\",\"specialtyName\":\"CT20 Clinic\",\"active\":true,\"specialtyId\":result.specialtyId,\"createdAt\":result.createdAt,\"updatedAt\":result.updatedAt});",
+              "    pm.variables.set(\"spec20\", result.specialtyId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-036-code",
+      "name": "EP-036-code POST specialties",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/specialties",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"specialtyCode\": \"ct20\",\n  \"specialtyName\": \"CT20 Clinic\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () {",
+              "    pm.expect(pm.response.code).to.eql(409);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Specialty code already exists\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-036-name",
+      "name": "EP-036-name POST specialties",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/specialties",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"specialtyCode\": \"x20\",\n  \"specialtyName\": \"ct20 clinic\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () {",
+              "    pm.expect(pm.response.code).to.eql(409);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Specialty name already exists\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-038-fetch",
+      "name": "EP-038-fetch GET specialties/{{spec20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/specialties/{{spec20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    const timestamp = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?$/;",
+              "    pm.expect(result.createdAt).to.match(timestamp);",
+              "    if (result.updatedAt !== null) pm.expect(result.updatedAt).to.match(timestamp);",
+              "    pm.expect(result).to.deep.eql({\"specialtyCode\":\"CT20\",\"specialtyName\":\"CT20 Clinic\",\"active\":true,\"specialtyId\":Number(pm.variables.get(\"spec20\")),\"createdAt\":result.createdAt,\"updatedAt\":result.updatedAt});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-039-rename",
+      "name": "EP-039-rename PUT specialties/{{spec20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/specialties/{{spec20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"specialtyCode\": \"CT20\",\n  \"specialtyName\": \"CT20 Ward\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    const timestamp = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?$/;",
+              "    pm.expect(result.createdAt).to.match(timestamp);",
+              "    if (result.updatedAt !== null) pm.expect(result.updatedAt).to.match(timestamp);",
+              "    pm.expect(result).to.deep.eql({\"specialtyCode\":\"CT20\",\"specialtyName\":\"CT20 Ward\",\"active\":true,\"specialtyId\":Number(pm.variables.get(\"spec20\")),\"createdAt\":result.createdAt,\"updatedAt\":result.updatedAt});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-051-fee20",
+      "name": "EP-051-fee20 POST consultation-fees",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/consultation-fees",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"feeCode\": \"CT20-FEE\",\n  \"feeName\": \"CT20 Fee\",\n  \"price\": 0,\n  \"specialtyId\": {{spec20}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.feeId).to.be.a(\"number\").and.above(0);",
+              "    const timestamp = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?$/;",
+              "    pm.expect(result.createdAt).to.match(timestamp);",
+              "    pm.expect(result.updatedAt).to.eql(null);",
+              "    pm.expect(result).to.deep.eql({\"feeCode\":\"CT20-FEE\",\"feeName\":\"CT20 Fee\",\"price\":0,\"specialtyId\":Number(pm.variables.get(\"spec20\")),\"specialty\":\"CT20 Ward\",\"specialtyName\":\"CT20 Ward\",\"specialtyCode\":\"CT20\",\"active\":true,\"feeId\":result.feeId,\"createdAt\":result.createdAt,\"updatedAt\":result.updatedAt});",
+              "    pm.variables.set(\"fee20\", result.feeId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-051-fee20second",
+      "name": "EP-051-fee20second POST consultation-fees",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/consultation-fees",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenTECHNICIAN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"feeCode\": \"CT20-FEE2\",\n  \"feeName\": \"CT20 Fee\",\n  \"price\": 0,\n  \"specialtyId\": {{spec20}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.expect(pm.response.code).to.eql(201);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.feeId).to.be.a(\"number\").and.above(0);",
+              "    const timestamp = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?$/;",
+              "    pm.expect(result.createdAt).to.match(timestamp);",
+              "    pm.expect(result.updatedAt).to.eql(null);",
+              "    pm.expect(result).to.deep.eql({\"feeCode\":\"CT20-FEE2\",\"feeName\":\"CT20 Fee\",\"price\":0,\"specialtyId\":Number(pm.variables.get(\"spec20\")),\"specialty\":\"CT20 Ward\",\"specialtyName\":\"CT20 Ward\",\"specialtyCode\":\"CT20\",\"active\":true,\"feeId\":result.feeId,\"createdAt\":result.createdAt,\"updatedAt\":result.updatedAt});",
+              "    pm.variables.set(\"fee20second\", result.feeId);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-051-duplicate",
+      "name": "EP-051-duplicate POST consultation-fees",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/consultation-fees",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"feeCode\": \" ct20-fee \",\n  \"feeName\": \"CT20 Fee\",\n  \"price\": 0,\n  \"specialtyId\": {{spec20}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", function () {",
+              "    pm.expect(pm.response.code).to.eql(409);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Consultation fee code already exists\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-053-fetch",
+      "name": "EP-053-fetch GET consultation-fees/{{fee20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/consultation-fees/{{fee20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenPATIENT}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    const timestamp = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?$/;",
+              "    pm.expect(result.createdAt).to.match(timestamp);",
+              "    if (result.updatedAt !== null) pm.expect(result.updatedAt).to.match(timestamp);",
+              "    pm.expect(result).to.deep.eql({\"feeCode\":\"CT20-FEE\",\"feeName\":\"CT20 Fee\",\"price\":0,\"specialtyId\":Number(pm.variables.get(\"spec20\")),\"specialty\":\"CT20 Ward\",\"specialtyName\":\"CT20 Ward\",\"specialtyCode\":\"CT20\",\"active\":true,\"feeId\":Number(pm.variables.get(\"fee20\")),\"createdAt\":result.createdAt,\"updatedAt\":result.updatedAt});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-054-update",
+      "name": "EP-054-update PUT consultation-fees/{{fee20}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/consultation-fees/{{fee20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"feeCode\": \"CT20-FEE\",\n  \"feeName\": \"CT20 Fee\",\n  \"price\": 50,\n  \"specialtyId\": {{spec20}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    const timestamp = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?$/;",
+              "    pm.expect(result.createdAt).to.match(timestamp);",
+              "    if (result.updatedAt !== null) pm.expect(result.updatedAt).to.match(timestamp);",
+              "    pm.expect(result).to.deep.eql({\"feeCode\":\"CT20-FEE\",\"feeName\":\"CT20 Fee\",\"price\":50,\"specialtyId\":Number(pm.variables.get(\"spec20\")),\"specialty\":\"CT20 Ward\",\"specialtyName\":\"CT20 Ward\",\"specialtyCode\":\"CT20\",\"active\":true,\"feeId\":Number(pm.variables.get(\"fee20\")),\"createdAt\":result.createdAt,\"updatedAt\":result.updatedAt});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-055-deactivate",
+      "name": "EP-055-deactivate PATCH consultation-fees/{{fee20}}/deactivate",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/consultation-fees/{{fee20}}/deactivate",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    const timestamp = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?$/;",
+              "    pm.expect(result.createdAt).to.match(timestamp);",
+              "    if (result.updatedAt !== null) pm.expect(result.updatedAt).to.match(timestamp);",
+              "    pm.expect(result).to.deep.eql({\"feeCode\":\"CT20-FEE\",\"feeName\":\"CT20 Fee\",\"price\":50,\"specialtyId\":Number(pm.variables.get(\"spec20\")),\"specialty\":\"CT20 Ward\",\"specialtyName\":\"CT20 Ward\",\"specialtyCode\":\"CT20\",\"active\":false,\"feeId\":Number(pm.variables.get(\"fee20\")),\"createdAt\":result.createdAt,\"updatedAt\":result.updatedAt});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-053-inactive",
+      "name": "EP-053-inactive GET consultation-fees/{{fee20}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/consultation-fees/{{fee20}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    const timestamp = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?$/;",
+              "    pm.expect(result.createdAt).to.match(timestamp);",
+              "    pm.expect(result.updatedAt).to.match(timestamp);",
+              "    pm.expect(result).to.deep.eql({\"feeCode\":\"CT20-FEE\",\"feeName\":\"CT20 Fee\",\"price\":50,\"specialtyId\":Number(pm.variables.get(\"spec20\")),\"specialty\":\"CT20 Ward\",\"specialtyName\":\"CT20 Ward\",\"specialtyCode\":\"CT20\",\"active\":false,\"feeId\":Number(pm.variables.get(\"fee20\")),\"createdAt\":result.createdAt,\"updatedAt\":result.updatedAt});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-052-both-fees",
+      "name": "EP-052-both-fees GET consultation-fees",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/consultation-fees",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    const fees = result.filter(row => row.specialtyId === Number(pm.variables.get(\"spec20\")));",
+              "    pm.expect(fees.map(row => row.feeId)).to.have.members([Number(pm.variables.get(\"fee20\")), Number(pm.variables.get(\"fee20second\"))]);",
+              "    pm.expect(fees.find(row => row.feeId === Number(pm.variables.get(\"fee20\"))).active).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-040-deactivate",
+      "name": "EP-040-deactivate PATCH specialties/{{spec20}}/deactivate",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/specialties/{{spec20}}/deactivate",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    const timestamp = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?$/;",
+              "    pm.expect(result.createdAt).to.match(timestamp);",
+              "    if (result.updatedAt !== null) pm.expect(result.updatedAt).to.match(timestamp);",
+              "    pm.expect(result).to.deep.eql({\"specialtyCode\":\"CT20\",\"specialtyName\":\"CT20 Ward\",\"active\":false,\"specialtyId\":Number(pm.variables.get(\"spec20\")),\"createdAt\":result.createdAt,\"updatedAt\":result.updatedAt});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-037-includes-inactive",
+      "name": "EP-037-includes-inactive GET specialties",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/specialties",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"application/json\");",
+              "});",
+              "pm.test(\"Response body\", function () {",
+              "    const result = pm.response.json();",
+              "    pm.expect(result.find(row => row.specialtyId === Number(pm.variables.get(\"spec20\")))).to.have.property(\"active\", false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "EP-051-inactive-specialty",
+      "name": "EP-051-inactive-specialty POST consultation-fees",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/consultation-fees",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenADMIN}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"feeCode\": \"CT20-X\",\n  \"feeName\": \"CT20 Fee\",\n  \"price\": 0,\n  \"specialtyId\": {{spec20}}\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", function () {",
+              "    pm.expect(pm.response.code).to.eql(404);",
+              "});",
+              "pm.test(\"Content-Type\", function () {",
+              "    pm.expect((pm.response.headers.get(\"Content-Type\") || \"\")).to.eql(\"text/plain;charset=UTF-8\");",
+              "});",
+              "pm.test(\"Exact error message\", function () {",
+              "    pm.expect(pm.response.text()).to.eql(pm.variables.replaceIn(\"Specialty not found with id: {{spec20}}\"));",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
