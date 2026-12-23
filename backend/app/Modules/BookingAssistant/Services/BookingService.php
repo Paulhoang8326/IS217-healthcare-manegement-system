@@ -5,6 +5,7 @@ namespace App\Modules\BookingAssistant\Services;
 use App\Models\ConsultationFee;
 use App\Models\DoctorSchedule;
 use App\Models\Patient;
+use App\Models\Specialty;
 use App\Modules\Appointment\Services\AppointmentService;
 use App\Modules\Scheduling\Services\DoctorScheduleService;
 use App\Shared\Exceptions\BusinessException;
@@ -131,8 +132,13 @@ class BookingService
                 return $unavailable;
             }
         }
+        // Keep the specialty active through the appointment transaction, even if the menu was loaded earlier.
+        $specialty = Specialty::whereKey($row['specialtyId'])->lockForUpdate()->first();
+        if (! $specialty?->isActive() || $specialty->specialty_name !== $row['specialtyName']) {
+            return ['status' => 'SCHEDULE_UNAVAILABLE', 'message' => 'Chuyên khoa này không còn khả dụng. Bạn vui lòng chọn lại chuyên khoa.'];
+        }
         $card['availableSlots'] = $row['maxCapacity'] - $row['currentBookingCount'];
-        $fee = $row['specialtyId'] === null ? null : ConsultationFee::where('specialty_id', $row['specialtyId'])
+        $fee = ConsultationFee::where('specialty_id', $row['specialtyId'])
             ->where('is_active', 1)->lockForUpdate()->first();
         if ($fee === null) {
             return ['status' => 'FEE_UNAVAILABLE', 'message' => 'Chưa có giá khám cho chuyên khoa này. Bạn vui lòng liên hệ cơ sở khám.'];

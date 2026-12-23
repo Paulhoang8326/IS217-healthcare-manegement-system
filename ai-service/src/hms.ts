@@ -70,6 +70,7 @@ const responseSchema = result.extend({
     "ACTIVE_APPOINTMENT", "APPOINTMENT_CREATED", "NO_DRAFT",
     "PENDING_PAYMENT", "PAYMENT_EXPIRED", "COMPLETED", "CANCELLED"]),
   message: z.string().trim().min(1).max(8000),
+  emergency: z.boolean().optional(),
   draft: draft.optional(),
   appointment: appointment.optional(),
   filters: filterStateSchema.optional(),

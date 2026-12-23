@@ -5,6 +5,7 @@ import { test, type TestContext } from "node:test";
 import { ChatOpenAI } from "@langchain/openai";
 import Fastify from "fastify";
 import { createApp } from "../src/app.js";
+import { SpecialtyMatcher, specialtyMatcher } from "../src/specialty-matcher.js";
 
 const filters = { startDate: "TOMORROW", specialty: "Da liễu", shift: "AFTERNOON" };
 const slot: Turn["response"]["schedules"][number] = {
@@ -356,6 +357,200 @@ test("requires the displayed code or the exact preview version and rejects clien
   assert.equal((await send({ ...payload, expectedVersion: 4 })).json().status, "APPOINTMENT_CREATED");
   assert.deepEqual(bookingCalls.map(c => c.action), ["REPLY", "REPLY", "REPLY", "CONFIRM"]);
   assert.equal(calls.length, 0);
+});
+
+function useTestEmbeddings(t: TestContext) {
+  const matcher = new SpecialtyMatcher(async () => async texts =>
+    texts.map(text => text === "ho, sổ mũi" ? [1, 0] : [0, 1]));
+  t.mock.method(specialtyMatcher, "match", matcher.match.bind(matcher));
+}
+
+test("recommends active specialties from symptoms and waits for a choice before searching", async t => {
+  useTestEmbeddings(t);
+  const ent = { specialtyId: 19, specialtyName: "Tai mũi họng" };
+  const { calls, queries, send, reload, setSpecialties, bookingCalls } = await fixture(t, [
+    call({ symptoms: ["ho, sổ mũi"], startDate: "TOMORROW", shift: "MORNING", branch: "Cơ sở 1" }, "recommend_specialties"),
+  ], [{ ...found, schedules: [{ ...slot, specialtyName: ent.specialtyName }] }]);
+  setSpecialties([...offeredSpecialties, ent]);
+  const response = await send({ message: "Tôi ho, sổ mũi, muốn khám sáng mai ở cơ sở 1" });
+  assert.equal(response.statusCode, 200);
+  const first = response.json();
+  assert.equal(first.status, "CLARIFY");
+  assert.deepEqual(first.specialties, [ent]);
+  assert.match(first.message, /1\. Tai mũi họng/);
+  assert.deepEqual(first.filters, { startDate: "2026-11-18", shift: "MORNING", branch: "Cơ sở 1" });
+  assert.equal(queries.length, 0);
+  assert.equal(calls.length, 1);
+  assert.match(calls[0]!, /recommend_specialties/);
+  assert.doesNotMatch(calls[0]!, /select_specialties|activeSpecialties/);
+  assert.deepEqual((await reload(first.conversationId)).json().current.specialties, [ent]);
+
+  const next = await send({ conversationId: first.conversationId, message: "Chọn khoa 1" });
+  assert.equal(next.json().status, "FOUND");
+  assert.deepEqual(queries, [{ ...first.filters, specialty: ent.specialtyName, specialtyId: String(ent.specialtyId) }]);
+  assert.equal(calls.length, 1);
+  assert.equal(bookingCalls.length, 0);
+});
+
+test("keeps the recommended choices when a patient supplies the date before choosing a specialty", async t => {
+  useTestEmbeddings(t);
+  const ent = { specialtyId: 19, specialtyName: "Tai mũi họng" };
+  const { send, queries, setSpecialties } = await fixture(t, [
+    call({ symptoms: ["ho, sổ mũi"], startDate: null, endDate: null, branch: null, shift: null }, "recommend_specialties"),
+    call({ startDate: "TOMORROW" }),
+  ], [{ ...found, schedules: [{ ...slot, specialtyName: ent.specialtyName }] }]);
+  setSpecialties([ent, ...offeredSpecialties]);
+  const first = (await send({ message: "Ho, sổ mũi" })).json();
+  assert.equal(first.filters, undefined);
+  const next = (await send({ conversationId: first.conversationId, message: "Tôi muốn khám ngày mai" })).json();
+  assert.equal(next.status, "CLARIFY");
+  assert.deepEqual(next.specialties, [ent]);
+  assert.deepEqual(queries, []);
+  await send({ conversationId: first.conversationId, message: "Tai mũi họng" });
+  assert.deepEqual(queries, [{ startDate: "2026-11-18", specialty: ent.specialtyName, specialtyId: "19" }]);
+});
+
+test("keeps prior search constraints and refreshes withdrawn recommendations", async t => {
+  useTestEmbeddings(t);
+  const ent = { specialtyId: 19, specialtyName: "Tai mũi họng" };
+  const { send, queries, setSpecialties } = await fixture(t, [
+    call({ startDate: "TOMORROW", shift: "MORNING", branch: "Cơ sở 1" }),
+    call({ symptoms: ["ho, sổ mũi"], startDate: null, endDate: null, shift: null, branch: null }, "recommend_specialties"),
+    call({ shift: "AFTERNOON" }),
+  ]);
+  setSpecialties([ent, ...offeredSpecialties]);
+  const first = (await send({ message: "Muốn khám sáng mai ở Cơ sở 1" })).json();
+  const next = (await send({ message: "Tôi ho, sổ mũi nên chọn khoa nào?" })).json();
+  assert.deepEqual(next.filters, first.filters);
+  assert.deepEqual(next.specialties, [ent]);
+  setSpecialties(offeredSpecialties);
+  const changed = (await send({ message: "Đổi sang buổi chiều" })).json();
+  assert.match(changed.message, /chọn lại chuyên khoa/);
+  assert.deepEqual(changed.specialties, offeredSpecialties);
+  assert.deepEqual(queries, []);
+});
+
+test("asks for more information when no specialty matches the active catalog", async t => {
+  useTestEmbeddings(t);
+  const { chat, queries, setSpecialties, calls } = await fixture(t, [
+    call({ symptoms: [] }, "recommend_specialties"),
+    call({ symptoms: ["ho, sổ mũi"] }, "recommend_specialties"),
+    call({ symptoms: ["ho"] }, "recommend_specialties"),
+  ]);
+  const first = (await chat("Tôi thấy trong người không khỏe")).json();
+  assert.equal(first.status, "CLARIFY");
+  assert.match(first.message, /mô tả rõ hơn triệu chứng chính/);
+  assert.equal(first.specialties, undefined);
+  const missing = (await chat("Ho và sổ mũi")).json();
+  assert.equal(missing.specialties, undefined);
+  assert.equal(missing.message, first.message);
+  setSpecialties([]);
+  const second = (await chat("Tôi bị ho, khám khoa nào?")).json();
+  assert.equal(second.message, first.message);
+  assert.equal(second.specialties, undefined);
+  assert.equal(calls.length, 3);
+  assert.deepEqual(queries, []);
+});
+
+test("opens the live specialty menu directly and preserves only time and location constraints", async t => {
+  const { calls, send, setSpecialties, queries } = await fixture(t, []);
+  const menu = (await send({ message: "Chọn chuyên khoa" })).json();
+  assert.deepEqual(menu.specialties, offeredSpecialties);
+  const picked = (await send({ message: "Chọn khoa 2" })).json();
+  assert.equal(picked.filters.specialtyId, 7);
+  setSpecialties([offeredSpecialties[0]!]);
+  const updated = (await send({ message: "CHON CHUYEN KHOA!" })).json();
+  assert.deepEqual(updated.specialties, [offeredSpecialties[0]]);
+  assert.equal(updated.filters, undefined);
+  setSpecialties([]);
+  const emptyMenu = (await send({ message: "Chọn chuyên khoa", newSession: true,
+    filters: { ...filters, doctor: "An", branch: "Cơ sở 1" } })).json();
+  assert.match(emptyMenu.message, /chưa có chuyên khoa/);
+  assert.deepEqual(emptyMenu.filters, { startDate: "2026-11-18", shift: "AFTERNOON", branch: "Cơ sở 1" });
+  assert.deepEqual(calls, []);
+  assert.deepEqual(queries, []);
+});
+
+test("revalidates the selected specialty when a later turn supplies a date", async t => {
+  const { send, setSpecialties, queries } = await fixture(t, [call({ startDate: "TOMORROW", shift: "MORNING" })], [found]);
+  await send({ message: "Chọn chuyên khoa" });
+  const picked = (await send({ message: "Chọn khoa 2" })).json();
+  assert.equal(picked.filters.specialtyId, 7);
+  setSpecialties([offeredSpecialties[0]!]);
+  const refreshed = (await send({ message: "Sáng mai" })).json();
+  assert.equal(refreshed.status, "CLARIFY");
+  assert.deepEqual(refreshed.specialties, [offeredSpecialties[0]]);
+  assert.deepEqual(refreshed.filters, { startDate: "2026-11-18", shift: "MORNING" });
+  assert.deepEqual(queries, []);
+  assert.equal((await send({ message: "Chọn khoa 1" })).json().status, "FOUND");
+  assert.deepEqual(queries, [{ ...refreshed.filters, specialty: "Da liễu", specialtyId: "4" }]);
+});
+
+test("prioritizes urgent free text before draft, confirmation and payment actions without calling the model", async t => {
+  const { calls, send, queries, turns, bookingCalls, reload } = await fixture(t, []);
+  for (const status of ["ASK_SYMPTOMS", "ASK_REASON", "AWAITING_CONFIRMATION", "APPOINTMENT_CREATED", "PAYMENT_EXPIRED"] as const) {
+    const conversationId = randomUUID();
+    const payment = status === "APPOINTMENT_CREATED" || status === "PAYMENT_EXPIRED";
+    turns.push({ conversationId, messageId: randomUUID(), version: 1, message: "Chọn ca 1",
+      sessionStatus: payment ? (status === "PAYMENT_EXPIRED" ? status : "PENDING_PAYMENT") : "COLLECTING_INFO",
+      response: { ...(payment ? created : preview), status } });
+    const input = { conversationId, messageId: randomUUID(), expectedVersion: 1,
+      message: "Mình ho sổ mũi và đang rất khó thở, không nói được trọn câu" };
+    const warning = (await send(input)).json();
+    assert.equal(warning.status, "CLARIFY");
+    assert.match(warning.message, /gọi cấp cứu/);
+    assert.equal(warning.draft, undefined);
+    assert.equal(warning.appointment, undefined);
+    assert.deepEqual(warning.schedules, []);
+    assert.deepEqual((await send(input)).json(), warning);
+    assert.equal((await reload(conversationId)).json().current.message, warning.message);
+  }
+  assert.deepEqual(bookingCalls, []);
+  assert.deepEqual(queries, []);
+  assert.deepEqual(calls, []);
+});
+
+test("an emergency takes priority over a new booking command and keeps the pending session", async t => {
+  const { calls, send, turns, bookingCalls } = await fixture(t, []);
+  const conversationId = randomUUID();
+  turns.push({ conversationId, version: 1, messageId: randomUUID(), message: "Xác nhận",
+    sessionStatus: "PENDING_PAYMENT", response: created });
+  const warning = (await send({ conversationId, message: "Đặt lịch mới vì tôi đang đau ngực dữ dội" })).json();
+  assert.equal(warning.conversationId, conversationId);
+  assert.equal(warning.version, 2);
+  assert.match(warning.message, /gọi cấp cứu/);
+  assert.deepEqual(calls, []);
+  assert.deepEqual(bookingCalls, []);
+});
+
+test("urgent details collected during booking stay out of later model calls", async t => {
+  const { calls, send, turns } = await fixture(t, [call(filters)], [found]);
+  const conversationId = randomUUID();
+  turns.push({ conversationId, version: 1, messageId: randomUUID(), message: "Chọn ca 1",
+    response: { ...preview, status: "ASK_SYMPTOMS", draft: patient } });
+  const message = "Thông tin riêng của tôi, hiện tôi rất khó thở";
+  assert.equal((await send({ message, conversationId })).json().emergency, true);
+  assert.equal((await send({ message: "Tìm lịch da liễu chiều mai", conversationId })).json().status, "FOUND");
+  assert.equal(calls.length, 1);
+  assert.ok(!calls[0]!.includes(message));
+});
+
+test("still accepts the model emergency tool for reports not covered by local rules", async t => {
+  const { chat, calls, queries } = await fixture(t, [call({}, "advise_emergency_care")]);
+  const response = (await chat("Tôi thấy lồng ngực như bị một tảng đá đè lên")).json();
+  assert.match(response.message, /gọi cấp cứu/);
+  assert.equal(calls.length, 1);
+  assert.deepEqual(queries, []);
+});
+
+test("shows urgent guidance without suggesting or searching for routine appointments", async t => {
+  const { chat, queries, bookingCalls } = await fixture(t, [call({}, "advise_emergency_care")]);
+  const response = (await chat("Tôi đang khó thở dữ dội, đặt lịch giúp tôi")).json();
+  assert.equal(response.status, "CLARIFY");
+  assert.match(response.message, /gọi cấp cứu/);
+  assert.equal(response.specialties, undefined);
+  assert.deepEqual(queries, []);
+  assert.deepEqual(bookingCalls, []);
 });
 
 test("offers active specialties and preserves the date and shift when the patient picks a number", async t => {

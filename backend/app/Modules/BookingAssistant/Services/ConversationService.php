@@ -6,6 +6,7 @@ use App\Shared\Exceptions\DuplicateResourceException;
 use Closure;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -160,7 +161,15 @@ class ConversationService
                     throw new DuplicateResourceException('Conversation closed');
                 }
 
-                if ($session->status === 'PENDING_PAYMENT' || ($session->status === 'PAYMENT_EXPIRED' && $action !== null)) {
+                if ($input['response']['emergency'] ?? false) {
+                    // Invalidate any unconfirmed draft. An existing reservation must still follow HMS payment updates.
+                    $response = $this->lifecycle->notice('CLARIFY', $input['response']['message']);
+                    if (isset($last['appointment'])) {
+                        $response['status'] = $session->status;
+                        $response += Arr::only($last, ['appointment', 'filters']);
+                    }
+                    $response['emergency'] = true;
+                } elseif ($session->status === 'PENDING_PAYMENT' || ($session->status === 'PAYMENT_EXPIRED' && $action !== null)) {
                     $response = $this->lifecycle->payment($accountId, $last);
                     if ($action === 'RETRY' && $response['status'] === 'PAYMENT_EXPIRED') {
                         $response = $this->lifecycle->searchAgain($last['filters'] ?? []);

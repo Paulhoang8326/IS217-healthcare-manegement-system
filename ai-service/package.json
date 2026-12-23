@@ -12,6 +12,7 @@
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
     "@langchain/core": "^1.5.4",
     "@langchain/langgraph": "^1.8.0",
     "@langchain/openai": "^1.8.8",
