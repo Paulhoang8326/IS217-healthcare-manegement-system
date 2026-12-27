@@ -43,7 +43,7 @@ class PaymentRecordService
         private MedicalServiceRequestRepository $medicalServiceRequestRepository,
     ) {}
 
-    public function getAll(?PaymentStatus $paymentStatus, ?int $appointmentId, ?int $medicalRecordId): array
+    public function getAll(?PaymentStatus $paymentStatus, ?int $appointmentId, ?int $medicalRecordId, bool $includeAppointmentStatus = false): array
     {
         return $this->paymentRecordRepository->findAllByFilters($paymentStatus, $appointmentId, $medicalRecordId)
             ->filter(function (PaymentRecord $paymentRecord): bool {
@@ -66,7 +66,14 @@ class PaymentRecordService
                 return true;
             })
             ->sortByDesc(fn (PaymentRecord $paymentRecord) => $paymentRecord->getAttribute('created_at'))
-            ->map(fn (PaymentRecord $paymentRecord) => $this->toResponseWithTransactions($paymentRecord))
+            ->map(function (PaymentRecord $paymentRecord) use ($includeAppointmentStatus): array {
+                $row = $this->toResponseWithTransactions($paymentRecord);
+                if ($includeAppointmentStatus) {
+                    $row['appointmentStatus'] = $paymentRecord->appointment?->getAttribute('status')?->value;
+                }
+
+                return $row;
+            })
             ->values()
             ->all();
     }

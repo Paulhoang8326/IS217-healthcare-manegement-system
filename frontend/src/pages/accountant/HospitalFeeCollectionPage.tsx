@@ -26,10 +26,17 @@ const TYPE_LABELS: Record<Exclude<TypeFilter, 'ALL'>, string> = {
 };
 
 const STATUS_LABELS: Record<string, { label: string; className: string }> = {
+  CANCELLED: { label: 'Lịch đã hủy', className: 'bg-slate-50 text-slate-600 border-slate-200' },
+  PAYMENT_EXPIRED: { label: 'Lịch hết hạn', className: 'bg-slate-50 text-slate-600 border-slate-200' },
   UNPAID: { label: 'Chờ thanh toán', className: 'bg-amber-50 text-amber-700 border-amber-200' },
   PARTIAL: { label: 'Thanh toán một phần', className: 'bg-sky-50 text-sky-700 border-sky-200' },
   PAID: { label: 'Đã thanh toán', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
 };
+
+const voidBooking = (record: any) => record.paymentStatus === 'UNPAID' &&
+  ['CANCELLED', 'PAYMENT_EXPIRED'].includes(record.appointmentStatus);
+
+const billingStatus = (record: any) => STATUS_LABELS[voidBooking(record) ? record.appointmentStatus : record.paymentStatus];
 
 const linkedId = (record: any) => {
   if (record.prescriptionId) return `Đơn thuốc #${record.prescriptionId}`;
@@ -53,7 +60,7 @@ const HospitalFeeCollectionPage: React.FC = () => {
     try {
       setLoading(true);
       setErrorMsg(null);
-      const params = statusFilter === 'ALL' ? undefined : { paymentStatus: statusFilter };
+      const params = statusFilter === 'ALL' ? { includeAppointmentStatus: true } : { paymentStatus: statusFilter };
       const data = await getPaymentRecords(params);
       setRecords(Array.isArray(data) ? data : []);
     } catch (err: any) {
@@ -86,7 +93,7 @@ const HospitalFeeCollectionPage: React.FC = () => {
 
   const totals = useMemo(() => ({
     count: filtered.length,
-    amount: filtered.reduce((sum, record) => sum + (Number(record.totalPrice) || 0), 0),
+    amount: filtered.reduce((sum, record) => sum + (voidBooking(record) ? 0 : Number(record.totalPrice) || 0), 0),
   }), [filtered]);
 
   const canCollectCash = (record: any) =>
@@ -204,7 +211,7 @@ const HospitalFeeCollectionPage: React.FC = () => {
                   <tr><td colSpan={6} className="py-12 text-center text-on-surface-variant">Không có hóa đơn nào phù hợp.</td></tr>
                 ) : (
                   filtered.map((record) => {
-                    const status = STATUS_LABELS[record.paymentStatus] ?? { label: record.paymentStatus, className: 'bg-slate-50 text-slate-600 border-slate-200' };
+                    const status = billingStatus(record) ?? { label: record.paymentStatus, className: 'bg-slate-50 text-slate-600 border-slate-200' };
                     const isSelected = record.paymentRecordId === selectedId;
                     return (
                       <tr
@@ -246,7 +253,7 @@ const HospitalFeeCollectionPage: React.FC = () => {
                 <dt className="text-on-surface-variant">Đã nhận</dt>
                 <dd className="text-right font-bold text-emerald-600">{formatMoney(selected.receivedAmount)}</dd>
                 <dt className="text-on-surface-variant">Trạng thái</dt>
-                <dd className="text-right font-bold text-on-surface">{STATUS_LABELS[selected.paymentStatus]?.label ?? selected.paymentStatus}</dd>
+                <dd className="text-right font-bold text-on-surface">{billingStatus(selected)?.label ?? selected.paymentStatus}</dd>
                 <dt className="text-on-surface-variant">Tạo lúc</dt>
                 <dd className="text-right text-on-surface">{formatDateTime(selected.createdAt)}</dd>
                 <dt className="text-on-surface-variant">Thanh toán lúc</dt>
@@ -295,6 +302,8 @@ const HospitalFeeCollectionPage: React.FC = () => {
                     {submitting ? 'Đang ghi nhận...' : `Thu tiền mặt ${formatMoney(selected.totalPrice)}`}
                   </button>
                 </div>
+              ) : voidBooking(selected) ? (
+                <p className="mt-auto text-xs text-on-surface-variant">Lịch không còn hiệu lực. Không thu khoản này.</p>
               ) : selected.paymentStatus !== 'PAID' ? (
                 <p className="mt-auto text-xs text-on-surface-variant">Phí khám theo lịch hẹn được thu tại quầy lễ tân hoặc qua chuyển khoản.</p>
               ) : null}

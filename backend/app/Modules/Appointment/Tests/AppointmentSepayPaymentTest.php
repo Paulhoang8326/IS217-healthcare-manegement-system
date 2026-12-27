@@ -2,6 +2,7 @@
 
 namespace App\Modules\Appointment\Tests;
 
+use App\Enums\PaymentStatus;
 use App\Enums\PaymentTransactionStatus;
 use App\Models\Appointment;
 use App\Models\Patient;
@@ -9,6 +10,7 @@ use App\Models\PaymentTransaction;
 use App\Modules\Appointment\Repositories\PaymentRecordRepository;
 use App\Modules\Appointment\Repositories\PaymentTransactionRepository;
 use App\Modules\Appointment\Services\AppointmentService;
+use App\Modules\Payment\Repositories\PaymentRecordRepository as BillingRepository;
 use App\Modules\Report\Repositories\PaymentTransactionRepository as RevenueTransactionRepository;
 use App\Shared\Support\AppointmentPaymentProcessing;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
@@ -21,6 +23,25 @@ use Tests\Shared\PersonOneModuleTestCase;
 class AppointmentSepayPaymentTest extends PersonOneModuleTestCase
 {
     use DatabaseMigrations;
+
+    public function test_cancelled_and_expired_bills_leave_receivables_but_remain_in_history(): void
+    {
+        $service = app(AppointmentService::class);
+        $billing = app(BillingRepository::class);
+        $schedule = $this->schedule();
+        foreach (['cancel', 'expire'] as $action) {
+            $id = $service->create($this->booking($schedule))['appointmentId'];
+            $this->assertCount(1, $billing->findAllByFilters(PaymentStatus::UNPAID, $id, null));
+            if ($action === 'cancel') {
+                $service->cancel($id);
+            } else {
+                Carbon::setTestNow('2026-11-17 09:11:00');
+                $service->expirePendingPaymentReservations();
+            }
+            $this->assertCount(0, $billing->findAllByFilters(PaymentStatus::UNPAID, $id, null));
+            $this->assertCount(1, $billing->findAllByFilters(null, $id, null));
+        }
+    }
 
     private function webhook(array $appointment, array $overrides = []): array
     {

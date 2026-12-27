@@ -57,7 +57,7 @@ if (($argv[1] ?? '') === 'guard') {
     }
     exit(0);
 }
-if (in_array($argv[1] ?? '', ['shifts', 'probe'], true)) {
+if (($argv[1] ?? '') === 'shifts') {
     if (!DB::table($marker)->where('identity', $identity)->where('seeded', true)->exists()) {
         throw new RuntimeException('Unverified demo');
     }
@@ -66,10 +66,6 @@ if (in_array($argv[1] ?? '', ['shifts', 'probe'], true)) {
     $room = DB::table('room')->where('room_code', 'TD-101')->first();
     if (!$room || !$doctor || ($doctor->specialty_id && $doctor->specialty_id != $room->specialty_id)) {
         throw new RuntimeException('Incompatible demo doctor or room');
-    }
-    if ($argv[1] === 'probe') {
-        require __DIR__.'/probe.php';
-        exit(0);
     }
     DB::transaction(function () use ($doctor, $room, $marker, $identity) {
         DB::table($marker)->where('identity', $identity)->lockForUpdate()->firstOrFail();

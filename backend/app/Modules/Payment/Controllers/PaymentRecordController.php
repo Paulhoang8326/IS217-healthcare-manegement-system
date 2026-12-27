@@ -41,6 +41,7 @@ class PaymentRecordController
         // Spring resolves controller arguments before applying @PreAuthorize.
         return $this->roles->handle($request, fn () => response()->json($this->paymentRecordService->getAll(
             $paymentStatus === null ? null : PaymentStatus::from($paymentStatus), $appointmentId, $medicalRecordId,
+            $request->boolean('includeAppointmentStatus'),
         )), 'hasAnyAuthority', 'ROLE_ADMIN', 'ROLE_ACCOUNTANT', 'ROLE_RECEPTIONIST', 'ROLE_PATIENT');
     }
 
