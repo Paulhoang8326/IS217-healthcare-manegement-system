@@ -8,7 +8,22 @@ $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 // Fail closed if the console exception handler would otherwise return successfully.
-set_exception_handler(static function (Throwable $e): void { fwrite(STDERR, "Render demo initialization failed: ".get_class($e).PHP_EOL); exit(1); });
+set_exception_handler(static function (Throwable $e): void {
+    $detail = '';
+    for ($cause = $e; $cause; $cause = $cause->getPrevious()) {
+        if ($cause instanceof PDOException) {
+            $detail = ' driver='.(int) ($cause->errorInfo[1] ?? $cause->getCode());
+            foreach (['certificate verify failed', 'Access denied', 'Unknown database', 'timed out', 'Connection refused', 'getaddrinfo', 'SSL', 'secure transport', 'IP address', 'syntax error', 'Unknown system variable'] as $label) {
+                if (stripos($cause->getMessage(), $label) !== false) {
+                    $detail .= ' '.$label;
+                    break;
+                }
+            }
+        }
+    }
+    fwrite(STDERR, "Render demo initialization failed: ".get_class($e).$detail.PHP_EOL);
+    exit(1);
+});
 
 if (getenv('HMS_RENDER_DEMO') !== '1' || config('database.default') !== 'mysql') {
     throw new RuntimeException('Expected isolated Render demo MySQL');
