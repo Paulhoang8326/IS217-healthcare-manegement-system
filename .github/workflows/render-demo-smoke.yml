@@ -66,6 +66,8 @@ jobs:
             return 1
           }
           check
+          if output=$(docker exec -e HMS_RENDER_DEMO=0 hms php /app/render/init-demo.php guard 2>&1); then echo "Guard unexpectedly succeeded" >&2; exit 1; fi
+          [[ "$output" == *"Render demo initialization failed: RuntimeException"* ]]
           docker restart hms
           check
       - name: Diagnostics
