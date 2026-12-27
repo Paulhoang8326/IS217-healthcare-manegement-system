@@ -1,3 +1,4 @@
+import { formatAppointmentDate } from '../../utils/formatAppointmentDate';
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
@@ -178,7 +179,7 @@ const PaymentPage: React.FC = () => {
                 <div>
                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider leading-none mb-0.5">Ngày & Ca khám</p>
                   <p className="text-slate-800 leading-tight font-bold">
-                    {appointment.doctorScheduleDate || appointment.date || "Hôm nay"} ({appointment.shift === 'MORNING' ? 'Ca Sáng' : 'Ca Chiều'})
+                    {formatAppointmentDate(appointment.scheduleDate)} ({appointment.shift === 'MORNING' ? 'Ca Sáng' : 'Ca Chiều'})
                   </p>
                 </div>
               </div>
@@ -305,7 +306,7 @@ const PaymentPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Calendar size={14} className="text-slate-400" />
                 <span className="text-slate-500">Ngày khám:</span>
-                <span className="text-slate-800 font-bold">{appointment.doctorScheduleDate || appointment.date || "Hôm nay"}</span>
+                <span className="text-slate-800 font-bold">{formatAppointmentDate(appointment.scheduleDate)}</span>
               </div>
 
               <div className="flex items-center gap-2">
