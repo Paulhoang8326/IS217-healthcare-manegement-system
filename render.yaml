@@ -1,0 +1,80 @@
+services:
+  - type: web
+    name: hms-uit-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: chore/render-demo
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    autoDeployTrigger: "off"
+    healthCheckPath: /up
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: HMS_RENDER_DEMO
+        value: "1"
+      - key: APP_NAME
+        value: Healthcare Demo
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_TOKEN_EXPIRATION_MS
+        value: "86400000"
+      - key: JWT_VERIFICATION_TOKEN_EXPIRATION_MS
+        value: "86400000"
+      - key: HMS_DEMO_DB_TOKEN
+        generateValue: true
+      - key: HMS_DEMO_PASSWORD
+        generateValue: true
+      - key: SEPAY_WEBHOOK_SECRET
+        generateValue: true
+      - key: SEPAY_REFUND_ENABLED
+        value: "false"
+      - key: SEPAY_REFUND_AUTOMATIC
+        value: "false"
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_DATABASE
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: MYSQL_ATTR_SSL_CA
+        value: /etc/ssl/certs/ca-certificates.crt
+      - key: APP_TIMEZONE
+        value: Asia/Ho_Chi_Minh
+      - key: DB_TIMEZONE
+        value: "+07:00"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: FILESYSTEM_DISK
+        value: local
+      - key: MAIL_MAILER
+        value: array
+      - key: BROADCAST_CONNECTION
+        value: "null"
+      - key: LLM_BASE_URL
+        value: http://127.0.0.1:9/v1
+      - key: LLM_MODEL
+        value: disabled
+      - key: LLM_API_KEY
+        value: disabled
