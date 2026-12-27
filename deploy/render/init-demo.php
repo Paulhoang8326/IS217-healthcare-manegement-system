@@ -7,6 +7,8 @@ $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+// Fail closed if the console exception handler would otherwise return successfully.
+set_exception_handler(static function (Throwable $e): void { fwrite(STDERR, "Render demo initialization failed: ".get_class($e).PHP_EOL); exit(1); });
 
 if (getenv('HMS_RENDER_DEMO') !== '1' || config('database.default') !== 'mysql') {
     throw new RuntimeException('Expected isolated Render demo MySQL');
