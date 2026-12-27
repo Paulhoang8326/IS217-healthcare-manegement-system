@@ -36,6 +36,6 @@ COPY deploy/render/nginx.conf /etc/nginx/sites-enabled/default
 COPY deploy/render/supervisord.conf /etc/supervisor/conf.d/hms.conf
 COPY deploy/render/php.ini /usr/local/etc/php/conf.d/99-hms.ini
 COPY deploy/render/fpm.conf /usr/local/etc/php-fpm.d/zz-hms.conf
-COPY deploy/render/start.sh deploy/render/init-demo.php /app/render/
+COPY deploy/render/start.sh deploy/render/init-demo.php deploy/render/probe.php /app/render/
 EXPOSE 10000
 CMD ["bash", "/app/render/start.sh"]

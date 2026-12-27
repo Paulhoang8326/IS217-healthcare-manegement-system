@@ -10,3 +10,7 @@ Artisan::command('inspire', function () {
 
 Schedule::command('appointments:expire-payment-reservations')->everyMinute()->withoutOverlapping();
 Schedule::command('payments:dispatch-pending-refunds')->everyMinute()->withoutOverlapping();
+
+if (is_file('/app/render/init-demo.php') && getenv('HMS_RENDER_DEMO') === '1') {
+    Schedule::exec('php /app/render/init-demo.php shifts')->hourly()->withoutOverlapping(10);
+}

@@ -57,6 +57,42 @@ if (($argv[1] ?? '') === 'guard') {
     }
     exit(0);
 }
+if (in_array($argv[1] ?? '', ['shifts', 'probe'], true)) {
+    if (!DB::table($marker)->where('identity', $identity)->where('seeded', true)->exists()) {
+        throw new RuntimeException('Unverified demo');
+    }
+    $doctor = DB::table('doctor')->join('account', 'doctor.account_id', '=', 'account.account_id')
+        ->where('account.email', 'doctor.demo@healthcare.test')->first(['doctor_id', 'specialty_id']);
+    $room = DB::table('room')->where('room_code', 'TD-101')->first();
+    if (!$room || !$doctor || ($doctor->specialty_id && $doctor->specialty_id != $room->specialty_id)) {
+        throw new RuntimeException('Incompatible demo doctor or room');
+    }
+    if ($argv[1] === 'probe') {
+        require __DIR__.'/probe.php';
+        exit(0);
+    }
+    DB::transaction(function () use ($doctor, $room, $marker, $identity) {
+        DB::table($marker)->where('identity', $identity)->lockForUpdate()->firstOrFail();
+        DB::table('doctor')->where('doctor_id', $doctor->doctor_id)->whereNull('specialty_id')
+            ->update(['specialty_id' => $room->specialty_id]);
+        $today = now('Asia/Ho_Chi_Minh')->startOfDay();
+        $added = 0;
+        for ($i = 1; $i <= 7; $i++) {
+            $day = $today->copy()->addDays($i);
+            if ($day->isSunday()) continue;
+            $slot = ['schedule_date' => $day->toDateString(), 'shift' => 'MORNING'];
+            if (DB::table('doctor_schedule')->where($slot)->where(fn ($q) =>
+                $q->where('doctor_id', $doctor->doctor_id)->orWhere('room_id', $room->room_id))->exists()) continue;
+            DB::table('doctor_schedule')->insert($slot + [
+                'room_id' => $room->room_id, 'doctor_id' => $doctor->doctor_id,
+                'max_capacity' => 20, 'note' => 'HMS Render demo',
+            ]);
+            $added++;
+        }
+        echo "Demo morning shifts added: $added\n";
+    });
+    exit(0);
+}
 if (($argv[1] ?? '') !== 'seed') {
     throw new RuntimeException('Unknown bootstrap action');
 }

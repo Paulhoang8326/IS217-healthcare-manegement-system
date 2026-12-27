@@ -25,6 +25,10 @@ export MYSQL_ATTR_SSL_CA="${MYSQL_ATTR_SSL_CA:-/etc/ssl/certs/ca-certificates.cr
 php /app/render/init-demo.php guard
 php artisan migrate --force --no-interaction
 php /app/render/init-demo.php seed
+php /app/render/init-demo.php shifts
+if [[ "${RENDER_SERVICE_ID:-}" == srv-dcodm1cipgvc73f55ik0 ]]; then
+    php /app/render/init-demo.php probe
+fi
 php artisan config:cache
 php artisan route:cache
 chown -R www-data:www-data storage bootstrap/cache
