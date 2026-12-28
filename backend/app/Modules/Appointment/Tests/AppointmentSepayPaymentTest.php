@@ -69,6 +69,27 @@ class AppointmentSepayPaymentTest extends PersonOneModuleTestCase
         $this->assertSame('150000.00', Appointment::findOrFail($appointment['appointmentId'])->paymentRecord->getAttribute('received_amount'));
     }
 
+    public function test_live_webhook_accepts_bank_message_without_appointment_hyphen_once(): void
+    {
+        config(['sepay.mode' => 'live', 'sepay.bank' => 'BIDV', 'sepay.account-number' => '123456',
+            'sepay.virtual-account' => '96247EXAMPLE', 'sepay.live-webhook-secret' => 'live-test-only']);
+        $appointment = app(AppointmentService::class)->create($this->booking($this->schedule()));
+        $compact = str_replace('-', '', $appointment['appointmentCode']);
+        $payload = $this->webhook($appointment, [
+            'gateway' => 'BIDV', 'subAccount' => '96247EXAMPLE', 'content' => $compact,
+        ]);
+        $headers = ['Authorization' => 'Apikey live-test-only'];
+        $this->postJson('/api/appointments/sepay/webhook', array_replace($payload, ['content' => $compact.'A']), $headers)
+            ->assertBadRequest();
+        $this->assertDatabaseCount('payment_transaction', 0);
+        $this->postJson('/api/appointments/sepay/webhook', $payload, $headers)->assertOk();
+        $this->postJson('/api/appointments/sepay/webhook', $payload, $headers)->assertOk();
+        $this->assertDatabaseCount('payment_transaction', 1);
+        $stored = Appointment::findOrFail($appointment['appointmentId']);
+        $this->assertSame('CONFIRMED', $stored->getAttribute('status')->value);
+        $this->assertSame('150000.00', $stored->paymentRecord->getAttribute('received_amount'));
+    }
+
     private function send(array $payload): TestResponse
     {
         return $this->postJson('/api/appointments/sepay/webhook', $payload, ['X-Secret-Key' => 'webhook-test-secret']);
