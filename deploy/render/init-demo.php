@@ -114,3 +114,26 @@ DB::transaction(function () use ($marker, $identity, $app) {
         ->update(['password_hash' => Hash::make((string) getenv('HMS_DEMO_PASSWORD'))]);
     DB::table($marker)->where('identity', $identity)->update(['seeded' => true]);
 });
+
+
+// A separate demo patient keeps chatbot tests independent of the paid SePay booking.
+DB::transaction(function () use ($marker, $identity) {
+    DB::table($marker)->where('identity', $identity)->where('seeded', true)->lockForUpdate()->firstOrFail();
+    $email = 'chatbot.demo@healthcare.test';
+    if (DB::table('account')->where('email', $email)->exists()) {
+        return;
+    }
+    $account = \App\Models\Account::create([
+        'email' => $email,
+        'password_hash' => Hash::make((string) getenv('HMS_DEMO_PASSWORD')),
+        'role_id' => \App\Models\Role::where('role_name', 'PATIENT')->firstOrFail()->role_id,
+        'is_active' => 1,
+    ]);
+    \App\Models\Patient::create([
+        'account_id' => $account->account_id,
+        'full_name' => 'Demo Chatbot',
+        'gender' => 'FEMALE',
+        'date_of_birth' => '1995-01-01',
+        'identity_num' => '000000000008',
+    ]);
+});
