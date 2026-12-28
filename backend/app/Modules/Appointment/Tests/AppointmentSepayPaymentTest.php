@@ -35,7 +35,7 @@ class AppointmentSepayPaymentTest extends PersonOneModuleTestCase
             if ($action === 'cancel') {
                 $service->cancel($id);
             } else {
-                Carbon::setTestNow('2026-11-17 09:11:00');
+                Carbon::setTestNow('2026-11-17 09:31:00');
                 $service->expirePendingPaymentReservations();
             }
             $this->assertCount(0, $billing->findAllByFilters(PaymentStatus::UNPAID, $id, null));
