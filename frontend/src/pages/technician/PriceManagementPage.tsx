@@ -249,6 +249,9 @@ const PriceManagementPage: React.FC = () => {
   };
 
   // Filter & Search Logic
+  const itemIdField = activeTab === 'lab' ? 'labTestId'
+    : activeTab === 'service' ? 'medServiceId' : 'feeId';
+
   const getFilteredItems = () => {
     const list = activeTab === 'lab' 
       ? labTests 
@@ -281,7 +284,7 @@ const PriceManagementPage: React.FC = () => {
         (statusFilter === 'INACTIVE' && !itemStatus);
 
       return matchesSearch && matchesStatus;
-    });
+    }).sort((a, b) => Number(a[itemIdField]) - Number(b[itemIdField]));
   };
 
   const filteredItems = getFilteredItems();
@@ -444,11 +447,7 @@ const PriceManagementPage: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-surface-container-low">
                 {filteredItems.map((item, idx) => {
-                  const itemId = activeTab === 'lab' 
-                    ? item.labTestId 
-                    : activeTab === 'service' 
-                      ? item.medServiceId 
-                      : item.feeId;
+                  const itemId = item[itemIdField];
 
                   const itemName = activeTab === 'lab' 
                     ? item.labTestName 
