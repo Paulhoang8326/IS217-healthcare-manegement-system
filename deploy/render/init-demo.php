@@ -137,3 +137,71 @@ DB::transaction(function () use ($marker, $identity) {
         'identity_num' => '000000000008',
     ]);
 });
+
+
+// Extend the verified demo only. Keep existing appointments and profiles intact.
+DB::transaction(function () use ($marker, $identity, $app) {
+    DB::table($marker)->where('identity', $identity)->where('seeded', true)->lockForUpdate()->firstOrFail();
+    foreach (['THAN' => 'Thần kinh', 'XK' => 'Cơ xương khớp'] as $code => $name) {
+        $spec = \App\Models\Specialty::firstOrCreate(['specialty_code' => $code], ['specialty_name' => $name]);
+        \App\Models\ConsultationFee::firstOrCreate(['fee_code' => 'KB-'.$code], [
+            'fee_name' => 'Khám '.$name, 'specialty' => $name,
+            'specialty_id' => $spec->specialty_id, 'price' => 200000,
+        ]);
+    }
+    $app->make(\Database\Seeders\RoomSeeder::class)->run();
+    $roles = DB::table('role')->pluck('role_id', 'role_name');
+    $names = ['Minh An','Hoài Anh','Gia Bảo','Ngọc Chi','Quốc Dũng','Thu Hà','Đức Huy','Lan Hương','Tuấn Kiệt','Thảo Linh'];
+    $today = now('Asia/Ho_Chi_Minh')->startOfDay();
+    $rows = [];
+    for ($i = 0; $i < 40; $i++) {
+        $patient = $i >= 30;
+        $email = sprintf('%s%02d.demo@healthcare.test', $patient ? 'patient' : 'doctor', $patient ? $i-29 : $i+1);
+        $profile = [
+            'full_name' => ['Nguyễn','Trần','Lê','Phạm'][intdiv($i,10)].' '.$names[$i%10],
+            'gender' => $i%2 ? 'FEMALE' : 'MALE',
+            'identity_num' => sprintf('000099%06d', $i+1),
+            'date_of_birth' => sprintf('%d-%02d-10', 1978+$i%14, 1+$i%12),
+        ];
+        if (!$patient) {
+            $number = 100*(1+intdiv($i%10,4))+1+($i%10)%4;
+            $room = DB::table('room')->where('room_code', ['TD','Q1','BT'][intdiv($i,10)].'-'.$number)->firstOrFail();
+        }
+        $account = \App\Models\Account::where('email', $email)->first();
+        if (!$account) {
+            $account = \App\Models\Account::create([
+                'email' => $email, 'password_hash' => Hash::make((string) getenv('HMS_DEMO_PASSWORD')),
+                'role_id' => $roles[$patient ? 'PATIENT' : 'DOCTOR'], 'is_active' => 1,
+            ]);
+            $profile['account_id'] = $account->account_id;
+            if ($patient) {
+                \App\Models\Patient::create($profile);
+            } else {
+                \App\Models\Doctor::create($profile + [
+                    'qualification' => 'MD', 'license_num' => sprintf('DEMO-DOC-%04d', 101+$i),
+                    'specialty_id' => $room->specialty_id, 'hire_date' => '2019-03-01',
+                    'experience' => (7+$i%5).' năm',
+                ]);
+            }
+        }
+        if ($patient) continue;
+        $doc = DB::table('doctor')->where('account_id', $account->account_id)
+            ->where('identity_num', $profile['identity_num'])->where('is_active', 1)
+            ->where('specialty_id', $room->specialty_id)->first();
+        if (!$doc) continue;
+        $busy = DB::table('doctor_schedule')->where('schedule_date', '>', $today->toDateString())
+            ->where(fn ($q) => $q->where('doctor_id', $doc->doctor_id)->orWhere('room_id', $room->room_id))
+            ->get()->keyBy(fn ($v) => $v->schedule_date.'-'.$v->shift);
+        for ($d = 1; $d <= 14; $d++) {
+            $day = $today->copy()->addDays($d);
+            if ($day->isSunday()) continue;
+            $shift = ($i === 0 || ($day->dayOfYear+intdiv($i,10)+$i%10)%2) ? 'AFTERNOON' : 'MORNING';
+            if (isset($busy[$day->toDateString().'-'.$shift])) continue;
+            $rows[] = ['doctor_id' => $doc->doctor_id, 'room_id' => $room->room_id,
+                'schedule_date' => $day->toDateString(), 'shift' => $shift,
+                'max_capacity' => 20, 'note' => 'HMS Render demo'];
+        }
+    }
+    foreach (array_chunk($rows, 80) as $chunk) DB::table('doctor_schedule')->insert($chunk);
+    echo 'Render demo shifts inserted: '.count($rows).PHP_EOL;
+});
