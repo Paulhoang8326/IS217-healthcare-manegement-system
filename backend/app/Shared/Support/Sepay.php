@@ -23,7 +23,7 @@ final class Sepay
         if (self::isBlank($configured)) {
             throw new BusinessException('SePay webhook secret is not configured');
         }
-        if ($secretKey === null || ! hash_equals($configured, $secretKey)) {
+        if ($secretKey === null || hash_equals($configured, $secretKey) === false) {
             throw new BusinessException('Invalid SePay webhook secret');
         }
     }
@@ -35,6 +35,7 @@ final class Sepay
             return $sandbox;
         }
         $live = config('sepay.live-webhook-secret');
+
         return self::isBlank($live) || $live === $sandbox ? null : $live;
     }
 
@@ -49,7 +50,7 @@ final class Sepay
         }
         $account = config('sepay.account-number');
         $mode = config('sepay.mode');
-        if (! self::isBlank($mode)) {
+        if (self::isBlank($mode) === false) {
             $payment = self::paymentConfig();
             if ($payment['mode'] === 'disabled') {
                 throw new BusinessException('SePay payment configuration is disabled or invalid');
@@ -60,7 +61,7 @@ final class Sepay
                     || $payment['account'] !== ($request['subAccount'] ?? null)) {
                     throw new BusinessException('Webhook bank or virtual account does not match configured SePay account');
                 }
-                if (! is_int($request['id'] ?? null) || $request['id'] <= 0) {
+                if (is_int($request['id'] ?? null) === false || $request['id'] <= 0) {
                     throw new BusinessException('SePay transaction ID is required');
                 }
             }
