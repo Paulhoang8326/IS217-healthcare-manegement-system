@@ -50,6 +50,25 @@ class AppointmentSepayPaymentTest extends PersonOneModuleTestCase
             'transactionDate' => '2026-11-17 09:00:00'];
     }
 
+    public function test_bidv_live_webhook_requires_matching_va_and_separate_secret(): void
+    {
+        config(['sepay.mode' => 'live', 'sepay.bank' => 'BIDV', 'sepay.account-number' => '123456',
+            'sepay.virtual-account' => '96247EXAMPLE', 'sepay.live-webhook-secret' => 'live-test-only']);
+        $appointment = app(AppointmentService::class)->create($this->booking($this->schedule()));
+        $payload = $this->webhook($appointment, ['gateway' => 'BIDV', 'subAccount' => '96247EXAMPLE']);
+        $this->getJson('/api/payment-records/sepay/config', $this->auth('ACCOUNTANT'))->assertOk()
+            ->assertExactJson(['mode' => 'live', 'bank' => 'BIDV', 'account' => '96247EXAMPLE']);
+        $this->send($payload)->assertBadRequest();
+        $headers = ['Authorization' => 'Apikey live-test-only'];
+        $this->postJson('/api/appointments/sepay/webhook', array_replace($payload, ['subAccount' => '96247WRONG']), $headers)->assertBadRequest();
+        $this->assertDatabaseCount('payment_transaction', 0);
+        $this->postJson('/api/appointments/sepay/webhook', $payload, $headers)->assertOk();
+        $this->postJson('/api/appointments/sepay/webhook', $payload, $headers)->assertOk();
+        $this->assertDatabaseCount('payment_transaction', 1);
+        $this->assertSame('96247EXAMPLE', PaymentTransaction::firstOrFail()->getAttribute('account_number'));
+        $this->assertSame('150000.00', Appointment::findOrFail($appointment['appointmentId'])->paymentRecord->getAttribute('received_amount'));
+    }
+
     private function send(array $payload): TestResponse
     {
         return $this->postJson('/api/appointments/sepay/webhook', $payload, ['X-Secret-Key' => 'webhook-test-secret']);
