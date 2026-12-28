@@ -5,6 +5,7 @@ services:
     build: ./backend
     command: sh -c "composer install --no-interaction --prefer-dist && php artisan serve --no-reload --host=0.0.0.0 --port=8000"
     environment:
+      PHP_CLI_SERVER_WORKERS: "4"
       DB_HOST: mysql
       DB_PORT: "3306"
     ports:
@@ -14,6 +15,23 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 8000) ? 0 : 1);"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  scheduler:
+    build: ./backend
+    volumes_from:
+      - backend
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+    depends_on:
+      backend:
+        condition: service_healthy
+    command: php artisan schedule:work
 
   mysql:
     image: mysql:8.0

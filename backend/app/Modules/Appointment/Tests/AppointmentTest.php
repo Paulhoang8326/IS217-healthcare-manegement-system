@@ -42,7 +42,7 @@ class AppointmentTest extends PersonOneModuleTestCase
         $this->assertSame(150000, $data['feePrice']);
         $this->assertSame(150000, $data['expectedPaymentAmount']);
         $this->assertSame(0, $data['receivedPaymentAmount']);
-        $this->assertSame('2026-11-17T09:10:00', $data['paymentExpiresAt']);
+        $this->assertSame('2026-11-17T09:30:00', $data['paymentExpiresAt']);
         $this->assertSame('07:00 - 11:00', $data['appointmentTime']);
         $this->assertNull($data['paidAt']);
         $this->assertMatchesRegularExpression('/^APT-[A-Z0-9]{8}$/D', $data['appointmentCode']);
@@ -149,7 +149,7 @@ class AppointmentTest extends PersonOneModuleTestCase
         Carbon::setTestNow(Carbon::parse('2026-11-17 09:00:00.123456'));
         $data = $this->createBooking();
         $this->assertSame('2026-11-17T09:00:00.123456', $data['createdAt']);
-        $this->assertSame('2026-11-17T09:10:00.123456', $data['paymentExpiresAt']);
+        $this->assertSame('2026-11-17T09:30:00.123456', $data['paymentExpiresAt']);
         Carbon::setTestNow(Carbon::parse('2026-11-17 09:01:00.654321'));
         $this->postJson('/api/appointments/'.$data['appointmentId'].'/cancel', [], $this->auth())
             ->assertOk()->assertJsonPath('updatedAt', null)->assertJsonPath('cancelledAt', '2026-11-17T09:01:00.654321');
@@ -186,7 +186,7 @@ class AppointmentTest extends PersonOneModuleTestCase
     public function test_manual_payment_keeps_the_expired_reservation_quirk(): void
     {
         $data = $this->createBooking();
-        Carbon::setTestNow(Carbon::parse('2026-11-17 09:11:00'));
+        Carbon::setTestNow(Carbon::parse('2026-11-17 09:31:00'));
         $url = '/api/appointments/'.$data['appointmentId'].'/confirm-payment-manual';
         $receptionist = $this->auth('RECEPTIONIST');
         $this->postJson($url, ['receiptNumber' => 'R1'], $this->auth('DOCTOR'))->assertForbidden();
@@ -245,7 +245,7 @@ class AppointmentTest extends PersonOneModuleTestCase
     public function test_sepay_records_refund_at_exact_expiry_boundary_and_supports_dk_code(): void
     {
         $data = $this->createBooking();
-        Carbon::setTestNow(Carbon::parse('2026-11-17 09:10:00'));
+        Carbon::setTestNow(Carbon::parse('2026-11-17 09:30:00'));
         $body = $this->webhook($data, ['content' => 'DK'.$data['appointmentId']]);
         $this->postJson('/api/appointments/sepay/webhook', $body, ['X-Secret-Key' => 'webhook-test-secret'])
             ->assertOk()->assertJsonPath('paymentProcessingStatus', 'PENDING_REFUND');
@@ -289,7 +289,7 @@ class AppointmentTest extends PersonOneModuleTestCase
         $paid = $this->postJson('/api/appointments', $this->booking($schedule, ['patientId' => $otherPatient->patient_id]), $this->auth())
             ->assertCreated()->json();
         $this->postJson('/api/appointments/'.$paid['appointmentId'].'/confirm-payment-manual', ['receiptNumber' => 'PAID'], $this->auth())->assertOk();
-        Carbon::setTestNow(Carbon::parse('2026-11-17 09:10:00'));
+        Carbon::setTestNow(Carbon::parse('2026-11-17 09:30:00'));
         $this->artisan('appointments:expire-payment-reservations')->assertExitCode(0);
         $this->assertSame('PAYMENT_EXPIRED', Appointment::first()->getAttribute('status')->value);
         $this->assertSame('CONFIRMED', Appointment::find($paid['appointmentId'])->getAttribute('status')->value);

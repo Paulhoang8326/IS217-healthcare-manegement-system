@@ -76,7 +76,7 @@ class BookingTest extends PersonOneModuleTestCase
         $this->assertSame('APPOINTMENT_CREATED', $result['status']);
         $this->assertSame('PENDING', $result['appointment']['status']);
         $this->assertSame('UNPAID', $result['appointment']['paymentStatus']);
-        $this->assertSame('2026-11-17T09:10:00', $result['appointment']['paymentExpiresAt']);
+        $this->assertSame('2026-11-17T09:30:00', $result['appointment']['paymentExpiresAt']);
         $this->assertSame($result, $this->send(4, $message, 'CONFIRM', ['messageId' => $id]));
         $this->assertSame('NO_DRAFT', $this->send(5, $message, 'CONFIRM')['status']);
         $this->assertSame(1, Appointment::count());
@@ -310,7 +310,7 @@ class BookingTest extends PersonOneModuleTestCase
         $appointment = $this->send(4, 'Xác nhận', 'CONFIRM')['appointment'];
         $url = self::BASE.'/sessions/active';
         $this->getJson($url, $this->auth)->assertOk()->assertJsonPath('session.status', 'PENDING_PAYMENT')
-            ->assertJsonPath('session.current.appointment.paymentExpiresAt', '2026-11-17T09:10:00');
+            ->assertJsonPath('session.current.appointment.paymentExpiresAt', '2026-11-17T09:30:00');
         $this->assertSame('PENDING_PAYMENT', $this->send(5, 'Tôi đã thanh toán')['status']);
         $this->postJson('/api/appointments/sepay/webhook', [
             'id' => 1234, 'transferType' => 'in', 'transferAmount' => 150000,
@@ -327,7 +327,7 @@ class BookingTest extends PersonOneModuleTestCase
     {
         $this->preview();
         $this->send(4, 'Xác nhận', 'CONFIRM');
-        $this->travel(10)->minutes();
+        $this->travel(30)->minutes();
         $this->auth = $this->auth('PATIENT');
         $url = self::BASE.'/sessions/active';
         $this->getJson($url, $this->auth)->assertOk()->assertJsonPath('session.status', 'PAYMENT_EXPIRED')

@@ -47,7 +47,7 @@ export function prepareComparison19(input,manifest) {
       }
     }
     // Volatile fields are enumerated per case. Preserve null and fractional precision.
-    // Ten-minute expiry relation is asserted against createdAt by the collection.
+    // Thirty-minute expiry relation is asserted against createdAt by the collection.
     for(const key of new Set([...spec.volatile,...(spec.volatile.length?['updatedAt']:[])])) {
       if(r.body[key]===null||r.body[key]===undefined)continue;
       r.body[key]=projectValue(r.body[key],{kind:'timestampNow',clockSkewSeconds:key==='paymentExpiresAt'?950:350},contexts);

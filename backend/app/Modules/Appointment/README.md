@@ -78,7 +78,7 @@ Nếu truyền feeId trực tiếp, tìm theo ID rồi kiểm tra phí active, g
 
 Online tăng currentBookingCount và lastQueueNumber, cấp queueNum, tạo mã `APT-` với 8 ký tự đầu từ
 UUID đã bỏ dấu gạch, thử tối đa 10 lần để tránh trùng. Appointment có status PENDING,
-paymentExpiresAt bằng now cộng 10 phút; PaymentRecord có requestCode bằng mã appointment,
+paymentExpiresAt bằng now cộng 30 phút; PaymentRecord có requestCode bằng mã appointment,
 receivedAmount bằng 0, paymentStatus UNPAID. Tên và giá phí được snapshot tại lúc đặt.
 
 Walk-in dùng cùng kiểm tra patient/schedule/phí và chỉ chấp nhận receivedAmount bằng đúng giá phí.
