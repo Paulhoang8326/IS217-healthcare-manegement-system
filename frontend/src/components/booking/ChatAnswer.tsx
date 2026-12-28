@@ -31,6 +31,8 @@ function Payment({ booking }: { booking: NonNullable<Answer['appointment']> }) {
     <strong>{price(expectedPaymentAmount)}</strong>
     {seconds > 0 ? <>
       <span><Clock3 size={14}/> Còn {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')} để thanh toán</span>
+      {import.meta.env.VITE_SEPAY_SANDBOX === '1' &&
+        <strong>SePay Sandbox · Chỉ mô phỏng giao dịch. Không quét bằng ứng dụng ngân hàng thật.</strong>}
       {qr ? <>
         <img width="200" src={qr} referrerPolicy="no-referrer" alt="Mã QR thanh toán lịch khám" onError={() => setFailed(true)}/>
         <small>{bank} · {account}</small>
