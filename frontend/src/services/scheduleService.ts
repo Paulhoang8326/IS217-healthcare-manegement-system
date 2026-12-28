@@ -45,8 +45,8 @@ export const createWalkInAppointment = async (data: any): Promise<any> => {
   return api.post("/api/appointments/walk-in", data);
 };
 
-export const getAppointmentById = async (id: any): Promise<any> => {
-  return api.get(`/api/appointments/${id}`);
+export const getAppointmentById = async (id: any, signal?: AbortSignal): Promise<any> => {
+  return api.get(`/api/appointments/${id}`, { signal, timeout: 10000 });
 };
 
 export const getAppointments = async (params?: any): Promise<any> => {

@@ -105,7 +105,7 @@ Private env/token chỉ nằm trong draft ignored; không đưa raw env/request 
 Capture giữ nguyên status, meaningful headers, JSON numbers lossless, null/extra/missing keys,
 array order, text/charset/raw bytes và fractional seconds. Dùng comparator #18;
 `compare19` chỉ bổ sung alias ID sinh mới, requestCode và timestamp được whitelist theo case.
-ID vẫn phải JSON number, code APT đúng format và binding lặp; expiry được assert cách createdAt 10 phút.
+ID vẫn phải JSON number, code APT đúng format và binding lặp; expiry được assert cách createdAt 30 phút.
 Timestamp null giữ null, số chữ số phần lẻ giữ nguyên. ID trong lỗi chỉ alias khi toàn bộ message
 khớp exact expected template; không thay số tùy tiện trong thông báo.
 Không normalize giá tiền, status, enum, kết quả nghiệp vụ, CORS, charset hoặc độ chính xác ngày giờ.

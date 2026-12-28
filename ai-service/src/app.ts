@@ -3,6 +3,7 @@ import Fastify, { type FastifyRequest } from "fastify";
 import { ChatOpenAI } from "@langchain/openai";
 import { z } from "zod";
 import { sessionCommand } from "./choices.js";
+import { emergencyGuidance, hasEmergencySignal } from "./emergency.js";
 import { runTurn } from "./booking.js";
 import { filtersSchema, hmsClient, HmsError, type ChatResponse, type Session, type Turn } from "./hms.js";
 
@@ -29,6 +30,7 @@ function presentSession(session: Session) {
 }
 
 function displayResponse(response: ChatResponse): ChatResponse {
+  if (response.emergency) return emergencyGuidance();
   let choices: string[];
   if (response.status === "FOUND") {
     choices = response.schedules.map(slot => {
@@ -150,13 +152,22 @@ export function createApp(model: ChatOpenAI, hmsBaseUrl: string) {
     const previous = conversationId ? await hms.session(conversationId, false)
       : await hms.active(false);
     if (expectedVersion !== undefined && previous?.version !== expectedVersion) throw new HmsError(409);
+    const urgent = hasEmergencySignal(message);
     const newSearch = command.search && previous && (!previous.active || previous.status === "PENDING_PAYMENT");
     if (previous && !previous.active && !restart && !newSearch) throw new HmsError(409);
-    const session = restart || newSearch ? null : previous;
+    // An urgent message starting with "Đặt lịch mới" must not close a pending payment.
+    const replace = (restart || newSearch) && !(urgent && previous?.active);
+    const session = replace ? null : previous;
     const replaces = session ? undefined : previous?.active
       ? { conversationId: previous.conversationId, version: previous.version } : null;
     const history = session?.turns ?? [];
     const filters = input.data.filters ?? session?.current?.filters;
+    const turn = { message, messageId: messageId ?? randomUUID(), expectedVersion: session?.version ?? 0 };
+    if (urgent) {
+      return present(await hms.append({
+        ...turn, conversationId: session?.conversationId, replaces, response: emergencyGuidance(),
+      }));
+    }
     if (command.confirm && !session?.current) {
       return reply.code(409).send({ message: "Chưa có bản nháp để xác nhận. Hãy chọn ca khám trước." });
     }
@@ -164,7 +175,6 @@ export function createApp(model: ChatOpenAI, hmsBaseUrl: string) {
       return reply.code(400).send({ message: "Tin nhắn tìm lịch tối đa 2000 ký tự." });
     }
 
-    const turn = { message, messageId: messageId ?? randomUUID(), expectedVersion: session?.version ?? 0 };
     if (command.emptyRestart) {
       return present(await hms.append({ ...turn, replaces, response: {
         status: "CLARIFY", message: "Bạn muốn khám vào ngày nào?", branches: [], schedules: [],
