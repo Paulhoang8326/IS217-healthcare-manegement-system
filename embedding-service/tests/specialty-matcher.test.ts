@@ -72,3 +72,16 @@ test("skips empty requests and retries initialization after a failed model load"
   assert.deepEqual(await matcher.match(["đau mắt"], [eyes]), [eyes]);
   assert.equal(attempts, 2);
 });
+
+test("uses the built index for long symptoms without encoding samples again", async () => {
+  const cached = specialtySamples.map(({ samples }) =>
+    samples.map(text => text === "mỏi mắt" ? [1, 0] : [0, 1]));
+  const calls: string[][] = [];
+  const matcher = new SpecialtyMatcher(async () => async texts => {
+    calls.push(texts);
+    return texts.map(() => [1, 0]);
+  }, cached);
+  const long = "mỏi mắt ".repeat(20).trim();
+  assert.deepEqual(await matcher.match([long, "mỏi mắt"], [eyes]), [eyes]);
+  assert.deepEqual(calls, [[long], ["mỏi mắt"]]);
+});

@@ -5,7 +5,7 @@ import { test, type TestContext } from "node:test";
 import { ChatOpenAI } from "@langchain/openai";
 import Fastify from "fastify";
 import { createApp } from "../src/app.js";
-import { SpecialtyMatcher, specialtyMatcher } from "../src/specialty-matcher.js";
+import { specialtyMatcher } from "../src/specialty-matcher.js";
 
 const filters = { startDate: "TOMORROW", specialty: "Da liễu", shift: "AFTERNOON" };
 const slot: Turn["response"]["schedules"][number] = {
@@ -360,9 +360,8 @@ test("requires the displayed code or the exact preview version and rejects clien
 });
 
 function useTestEmbeddings(t: TestContext) {
-  const matcher = new SpecialtyMatcher(async () => async texts =>
-    texts.map(text => text === "ho, sổ mũi" ? [1, 0] : [0, 1]));
-  t.mock.method(specialtyMatcher, "match", matcher.match.bind(matcher));
+  t.mock.method(specialtyMatcher, "match", async (symptoms: string[], active: typeof offeredSpecialties) =>
+    symptoms.includes("ho, sổ mũi") ? active.filter(item => item.specialtyName === "Tai mũi họng") : []);
 }
 
 test("recommends active specialties from symptoms and waits for a choice before searching", async t => {
@@ -681,4 +680,16 @@ test("routes payment updates and retries directly to HMS, and keeps completed ch
   assert.notEqual(next.conversationId, conversationId);
   assert.equal(next.version, 1);
   assert.ok(!calls[0]!.includes("APT-A1B2C3D4"));
+});
+
+test("keeps manual booking available when embedding is unavailable", async t => {
+  t.mock.method(specialtyMatcher, "match", async () => { throw new Error("Unavailable"); });
+  const { send, queries } = await fixture(t, [
+    call({ symptoms: ["ho"], startDate: "TOMORROW" }, "recommend_specialties"),
+  ]);
+  const result = await send({ message: "Tôi ho, muốn khám ngày mai" });
+  assert.equal(result.statusCode, 200);
+  assert.match(result.json().message, /Tạm thời chưa thể gợi ý chuyên khoa/);
+  assert.equal(result.json().filters.startDate, "2026-11-18");
+  assert.deepEqual(queries, []);
 });

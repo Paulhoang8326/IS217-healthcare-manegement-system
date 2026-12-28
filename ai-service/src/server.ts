@@ -1,7 +1,6 @@
 import { ChatOpenAI } from "@langchain/openai";
 import { z } from "zod";
 import { createApp } from "./app.js";
-import { specialtyMatcher } from "./specialty-matcher.js";
 
 const config = z.object({
   HMS_BASE_URL: z.url(),
@@ -21,8 +20,5 @@ const model = new ChatOpenAI({
 });
 
 const app = createApp(model, config.HMS_BASE_URL);
-void specialtyMatcher.prepare().catch(() => {
-  console.warn("Specialty embeddings unavailable. The next recommendation will retry loading them.");
-});
 const address = await app.listen({ host: "127.0.0.1", port: config.PORT });
 console.log("Booking agent listening on", address);

@@ -67,7 +67,7 @@ async function recommendSpecialties(
   const active = await hms.specialties();
   let specialties;
   try {
-    specialties = await specialtyMatcher.match(symptoms, active);
+    specialties = await specialtyMatcher.match(symptoms, active, signal);
   } catch {
     signal.throwIfAborted();
     return clarify("Tạm thời chưa thể gợi ý chuyên khoa. Bạn có thể nhập tên khoa, tên bác sĩ hoặc liên hệ lễ tân.", filters);
