@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
 import { login, loginWithGoogle, resendVerificationEmail } from '../services/authService';
 
 const LoginPage: React.FC = () => {
-	const [email, setEmail] = useState('');
+	const location = useLocation();
+	const [email, setEmail] = useState(typeof location.state?.registeredEmail === 'string' ? location.state.registeredEmail : '');
 	const [password, setPassword] = useState('');
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);

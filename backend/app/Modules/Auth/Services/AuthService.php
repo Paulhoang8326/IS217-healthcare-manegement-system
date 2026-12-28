@@ -33,11 +33,11 @@ class AuthService
     public function register(array $request): array
     {
         return DB::transaction(function () use ($request) {
-            if (config('services.brevo.enabled') && $this->emailService->isBlockedRecipient($request['email'])) {
-                throw new BusinessException('Email is reserved for demo or invalid');
-            }
             if ($this->accountRepository->existsByEmail($request['email'])) {
                 throw new DuplicateResourceException('Email already exists: '.$request['email']);
+            }
+            if (config('services.brevo.enabled') && $this->emailService->isBlockedRecipient($request['email'])) {
+                throw new BusinessException('Email is reserved for demo or invalid');
             }
             $role = $this->roleRepository->findByRoleName('PATIENT')
                 ?? throw new ResourceNotFoundException('Role PATIENT not found');

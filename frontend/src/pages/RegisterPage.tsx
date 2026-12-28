@@ -112,7 +112,7 @@ const RegisterPage: React.FC = () => {
 		try {
 			await register({ email, password });
 			setSuccess('Đăng ký thành công! Vui lòng kiểm tra email để xác thực tài khoản.');
-			setTimeout(() => navigate('/login'), 3000);
+			setTimeout(() => navigate('/login', { state: { registeredEmail: email } }), 3000);
 		} catch (err: any) {
 			const data = err.response?.data;
 			if (data?.password) {

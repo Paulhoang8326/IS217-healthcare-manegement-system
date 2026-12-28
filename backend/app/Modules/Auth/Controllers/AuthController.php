@@ -16,6 +16,7 @@ use App\Shared\Auth\CurrentUser;
 use App\Shared\Exceptions\AccessDeniedException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -30,6 +31,11 @@ class AuthController
 
     public function resendVerificationEmail(ResendVerificationRequest $request): JsonResponse
     {
+        $ipKey = 'auth:resend-verification:'.hash('sha256', (string) $request->ip());
+        if (RateLimiter::hit($ipKey, 60) > 6) {
+            return response()->json(['message' => 'Too many requests. Please try again later.'], 429);
+        }
+
         $this->authService->resendVerificationEmail($request->validated()['email']);
 
         // Do not reveal whether an address belongs to an existing or activated account.

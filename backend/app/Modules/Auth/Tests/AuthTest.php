@@ -115,7 +115,7 @@ class AuthTest extends TestCase
     public function test_resend_uses_generic_response_and_only_sends_for_inactive_patients(): void
     {
         $pending = $this->account(['email' => 'pending@example.test', 'is_active' => 0]);
-        $this->account(['email' => 'active@example.test']);
+        $active = $this->account(['email' => 'active@example.test']);
         $this->account(['email' => 'staff@example.test', 'is_active' => 0], 'DOCTOR');
         $endpoint = '/api/auth/register/resend-verification-email';
         $response = ['message' => 'If the account is awaiting verification, please check your email.'];
@@ -123,6 +123,7 @@ class AuthTest extends TestCase
         foreach ([$pending->email, 'active@example.test', 'staff@example.test', 'unknown@example.test'] as $email) {
             $this->postJson($endpoint, ['email' => $email])->assertOk()->assertExactJson($response);
         }
+        $this->postJson($endpoint, ['email' => $active->email], $this->auth($active))->assertOk()->assertExactJson($response);
         Mail::assertSent(AuthMail::class, 1);
         Mail::assertSent(AuthMail::class, function (AuthMail $mail) use ($pending): bool {
             $this->assertSame('Email verification', $mail->mailSubject);
@@ -139,7 +140,7 @@ class AuthTest extends TestCase
     {
         $endpoint = '/api/auth/register/resend-verification-email';
         $this->postJson($endpoint, ['email' => 'not-an-email'])->assertStatus(400);
-        for ($i = 0; $i < 5; $i++) {
+        for ($i = 0; $i < 6; $i++) {
             $this->postJson($endpoint, ['email' => 'unknown@example.test'])->assertOk();
         }
         $this->postJson($endpoint, ['email' => 'unknown@example.test'])->assertStatus(429);
