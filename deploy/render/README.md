@@ -1,11 +1,11 @@
 # HMS Render demo (isolated, no production data)
 
-This deploy-only configuration packages React/Vite, Laravel/PHP 8.4-FPM, Node 22 booking agent and the Laravel scheduler in one Free Docker web service. Nginx keeps the existing same-origin API routing. Azure deployment workflows and source files are unchanged.
+This deploy-only configuration packages React/Vite, Laravel/PHP 8.4-FPM, Node 22 booking agent and the Laravel scheduler in one Free Docker web service. Nginx keeps the existing same-origin API routing. Render handles CD natively. The legacy Azure SSH deployment workflows are disabled in GitHub Actions and removed from this demo branch; Git history retains them for reference.
 
 ## Before deploying on iPhone
 
 1. Use a **new empty MySQL 8 database** on a separate provider, not the Azure DB. Clever Cloud MySQL DEV is one candidate (free, no SLA/backups). Confirm the checkout shows $0, supports remote verified TLS and the database credentials grant CREATE/ALTER/INDEX/REFERENCES and write privileges. Do not use a real patient database. Aiven's MySQL free tier has been retired. If free MySQL cannot provide verified TLS, stop and choose another provider or approve a paid option separately.
-2. Open https://dashboard.render.com/ in Safari; sign in with GitHub and authorize only the HMS repository. Select New > Blueprint, connect HMS, select branch `chore/render-demo`, path `render.yaml`. Review one **Free** web service, no disk, paid service, or database. Disable Blueprint auto-sync. If a paid plan or charge is shown, do not continue.
+2. Open https://dashboard.render.com/ in Safari; sign in with GitHub and authorize only the HMS repository. Select New > Blueprint, connect HMS, select branch `chore/render-demo`, path `render.yaml`. Review one **Free** web service, no disk, paid service, or database. Keep Blueprint auto-sync disabled to avoid unintended infrastructure changes. Verify the service's Auto-Deploy setting is **After CI Checks Pass**, matching `autoDeployTrigger: checksPass` in `render.yaml`. If a paid plan or charge is shown, do not continue.
 3. Fill DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME and DB_PASSWORD with the **new** database credentials. Render generates APP_KEY, JWT_SECRET, HMS_DEMO_DB_TOKEN, HMS_DEMO_PASSWORD and SEPAY_WEBHOOK_SECRET independently. Never paste them into chat or GitHub. MYSQL_ATTR_SSL_CA defaults to the system CA bundle. If the DB provider supplies a separate trusted CA, add it in Render Environment > Secret Files as `mysql-ca.pem` and set MYSQL_ATTR_SSL_CA=/etc/secrets/mysql-ca.pem before retrying. Never disable verification.
 4. Deploy. On startup the DB guard requires encrypted MySQL, refuses a nonempty unbound DB, then runs migrations (not migrate:fresh). A transactional one-time seed creates the existing seven demo users and catalog data, replacing the bundled password hash with the Render-generated private password. Keep HMS_DEMO_DB_TOKEN and APP_KEY stable across restarts. If setup fails, inspect logs; don't delete a populated DB or bypass the identity marker. This is for a dedicated disposable demo only.
 5. Open the service URL, then /up, /login and test login with admin.demo@healthcare.test and the HMS_DEMO_PASSWORD from the Environment tab. Other roles use doctor, patient, receptionist, technician, pharmacist and accountant with the same suffix. Do not publicly distribute the password. Confirm startup, login, CRUD persistence after a restart, and all seven role flows before use.
@@ -19,6 +19,10 @@ This deploy-only configuration packages React/Vite, Laravel/PHP 8.4-FPM, Node 22
 - SePay refund automation disabled; no production bank account, real webhook or existing secrets should be reused. QR/payment integration requires a separate sandbox account and separately approved setup.
 - Frankfurt is chosen to reduce DB latency if using Clever Cloud France. A different region may be appropriate for a different database. Free quotas are shared per Render workspace and resource limits may cause OOM; only proceed after smoke tests and review.
 - If Render requires billing or the provider cannot meet free/TLS requirements, stop. Do not switch to PostgreSQL or SQLite as a shortcut: HMS schema and contract rely on MySQL semantics.
+
+## CI-gated continuous deployment
+
+Every push to `chore/render-demo` triggers `render-demo-smoke.yml`. Render deploys the linked branch automatically only after the commit's detected CI checks pass; failed or missing checks block automatic deploys. Existing component CI workflows also run when their path filters match. Do not use On Commit or manual deploy to bypass CI. Check the GitHub commit's checks and the Render deploy history for the same SHA. The service uses the existing Free Docker instance; no deploy hook or Render API key is required.
 
 ## Smoke checks
 
