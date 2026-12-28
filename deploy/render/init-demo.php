@@ -233,7 +233,13 @@ $staffResults = DB::transaction(function () use ($marker, $identity, $app, $staf
         throw new RuntimeException('Demo Gmail aliases require Google login disabled and array mailer');
     }
 
-    $password = (string) getenv('HMS_DEMO_PASSWORD');
+    // A separate, explicitly enabled rotation never resets other demo accounts.
+    $staffPassword = getenv('HMS_DEMO_STAFF_PASSWORD');
+    $rotate = $staffPassword !== false;
+    if ($rotate && strlen($staffPassword) < 16) {
+        throw new RuntimeException('Missing strong staff demo credentials');
+    }
+    $password = $staffPassword === false ? (string) getenv('HMS_DEMO_PASSWORD') : $staffPassword;
     $auth = $app->make(\App\Modules\Auth\Services\AuthService::class);
     $results = [];
     $index = 0;
@@ -242,6 +248,9 @@ $staffResults = DB::transaction(function () use ($marker, $identity, $app, $staf
         $role = \App\Models\Role::where('role_name', $roleName)->firstOrFail();
         $account = \App\Models\Account::where('email', $email)->first();
         $created = $account === null;
+        if ($rotate && $created) {
+            throw new RuntimeException('Cannot rotate a missing demo staff account');
+        }
         if ($created) {
             $account = \App\Models\Account::create([
                 'email' => $email,
@@ -261,19 +270,40 @@ $staffResults = DB::transaction(function () use ($marker, $identity, $app, $staf
         }
         $index++;
 
-        // Do not reset, change roles, or attach profiles to existing accounts.
+        // Existing accounts are immutable unless an explicit rotation was requested
+        // and the seeded synthetic profile matches exactly.
         $profileOk = $account->role_id === (int) $role->role_id
             && $account->is_active === 1
             && DB::table($table)->where('account_id', $account->account_id)->where('is_active', 1)->exists();
         if (!$profileOk) {
-            if ($created) throw new RuntimeException('Invalid new demo staff profile');
+            if ($created || $rotate) throw new RuntimeException('Invalid demo staff profile');
             $results[] = "$email $roleName BLOCKED (existing account or profile conflict)";
             continue;
+        }
+        $rotated = false;
+        if ($rotate) {
+            $syntheticProfile = DB::table($table)->where('account_id', $account->account_id)
+                ->where('identity_num', sprintf('000098%06d', $index))->where('is_active', 1)->exists();
+            if (!$syntheticProfile) {
+                throw new RuntimeException('Refusing to reset a non-demo staff profile');
+            }
+            if (!Hash::check($password, $account->password_hash)) {
+                // Only migrate the original demo password. Preserve subsequent user changes.
+                if (!Hash::check((string) getenv('HMS_DEMO_PASSWORD'), $account->password_hash)) {
+                    $results[] = "$email $roleName BLOCKED (custom password preserved)";
+                    continue;
+                }
+                $changed = DB::table('account')->where('account_id', $account->account_id)
+                    ->where('password_hash', $account->password_hash)
+                    ->update(['password_hash' => Hash::make($password)]);
+                if ($changed !== 1) throw new RuntimeException('Concurrent staff password change');
+                $rotated = true;
+            }
         }
         try {
             $response = $auth->login(['email' => $email, 'password' => $password]);
         } catch (\App\Shared\Exceptions\BusinessException $e) {
-            if ($created) throw new RuntimeException('New demo staff authentication failed', 0, $e);
+            if ($created || $rotate) throw new RuntimeException('Demo staff authentication failed', 0, $e);
             $results[] = "$email $roleName BLOCKED (existing credentials differ)";
             continue;
         }
@@ -281,7 +311,7 @@ $staffResults = DB::transaction(function () use ($marker, $identity, $app, $staf
             throw new RuntimeException('Unexpected demo staff authentication response');
         }
         // Only log role/account outcome, never password, token, or hash.
-        $results[] = "$email $roleName PASS (".($created ? 'created' : 'existing').')';
+        $results[] = "$email $roleName PASS (".($rotated ? 'rotated' : ($created ? 'created' : 'existing')).')';
         unset($response);
     }
     return $results;
