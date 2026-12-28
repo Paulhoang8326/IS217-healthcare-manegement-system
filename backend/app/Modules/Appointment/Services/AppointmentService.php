@@ -37,6 +37,8 @@ use Illuminate\Support\Str;
 
 class AppointmentService
 {
+    private const WEBHOOK_GRACE_SECONDS = 60;
+
     private const ACTIVE_STATUSES = ['PENDING', 'CONFIRMED', 'CHECKED_IN', 'IN_PROGRESS'];
 
     public function __construct(
@@ -57,7 +59,7 @@ class AppointmentService
             $appointment = $this->populateAppointmentForBooking($request, $patient, $schedule, $fee);
             $appointment->queue_num = $queue;
             $appointment->status = AppointmentStatus::PENDING->value;
-            $appointment->payment_expires_at = now()->addMinutes(10);
+            $appointment->payment_expires_at = now()->addMinutes(30);
             $this->appointmentRepository->saveAndFlush($appointment);
             $this->initializePaymentRecord($appointment);
 
@@ -94,7 +96,21 @@ class AppointmentService
 
     public function getById(int $id): array
     {
-        return AppointmentResponse::toResponse($this->findAppointmentOrThrow($id));
+        $appointment = $this->findAppointmentOrThrow($id);
+        $response = AppointmentResponse::toResponse($appointment);
+        if ($appointment->paymentRecord && $response['paymentStatus'] !== 'PAID') {
+            $latest = PaymentTransaction::where('payment_record_id', $appointment->paymentRecord->getKey())
+                ->whereNotNull('sepay_transaction_id')->latest('transaction_id')->first();
+            if ($latest) {
+                $response['paymentProcessingStatus'] = AppointmentPaymentProcessing::read($latest)['processing']['status'] ?? null;
+            }
+            $expires = $appointment->getAttribute('payment_expires_at');
+            $response['paymentExpired'] = $expires?->lessThanOrEqualTo(now()) ?? false;
+            $response['awaitingDelayedWebhook'] = $response['paymentExpired'] && $response['status'] === 'PENDING'
+                && now()->lt($expires->copy()->addSeconds(self::WEBHOOK_GRACE_SECONDS));
+        }
+
+        return $response;
     }
 
     public function getAll(?int $patientId, ?int $doctorId, ?int $doctorScheduleId, ?string $status): array
@@ -183,6 +199,11 @@ class AppointmentService
             $transaction = $this->paymentTransactionRepository->saveIncomingIfAbsent($incoming);
         }
 
+        return $this->applyReceivedPayment($transaction);
+    }
+
+    public function applyReceivedPayment(PaymentTransaction $transaction): array
+    {
         try {
             $response = $this->processIncomingPayment($transaction);
             if ($response['paymentProcessingStatus'] === AppointmentPaymentProcessingStatus::PENDING_REFUND->value
@@ -221,8 +242,14 @@ class AppointmentService
             // Replays always use the original persisted payload and invoice owner.
             $request = $metadata['payload'];
             $appointment = $this->findAppointmentForUpdateOrThrow($transaction->paymentRecord->appointment_id);
+            $expires = $appointment->getAttribute('payment_expires_at');
+            $bankTime = $this->parseTransactionDate($request['transactionDate'] ?? null);
+            // Allow a delayed notification only while this appointment still owns the slot.
+            $onTime = $expires && $bankTime && $bankTime < $expires
+                && $bankTime >= $appointment->getAttribute('created_at')->copy()->startOfSecond()
+                && now()->lt($expires->copy()->addSeconds(self::WEBHOOK_GRACE_SECONDS));
             if ($appointment->getAttribute('status') === AppointmentStatus::PENDING
-                && $appointment->getAttribute('payment_expires_at')?->lessThanOrEqualTo(now())) {
+                && $expires?->lessThanOrEqualTo(now()) && ! $onTime) {
                 $this->releaseReservedDoctorScheduleSlot($appointment);
                 $appointment->status = AppointmentStatus::PAYMENT_EXPIRED->value;
                 $appointment->cancelled_at = now();
@@ -230,7 +257,7 @@ class AppointmentService
             }
             try {
                 // A savepoint prevents a business rejection from leaving partial writes.
-                DB::transaction(fn () => $this->confirmPaymentInternal($appointment, $request));
+                DB::transaction(fn () => $this->confirmPaymentInternal($appointment, $request, $onTime));
                 $transaction->process_status = PaymentTransactionStatus::SUCCESS->value;
                 AppointmentPaymentProcessing::finish($transaction, AppointmentPaymentProcessingStatus::APPLIED);
             } catch (BusinessException|ResourceNotFoundException $e) {
@@ -302,15 +329,20 @@ class AppointmentService
 
     public function expirePendingPaymentReservations(): void
     {
-        DB::transaction(function () {
-            $appointments = $this->appointmentRepository->findExpiredPaymentReservationsForUpdate(AppointmentStatus::PENDING, now());
-            foreach ($appointments as $appointment) {
+        $cutoff = now();
+        foreach ($this->appointmentRepository->expiredReservationIds($cutoff) as $id) {
+            DB::transaction(function () use ($id, $cutoff) {
+                $appointment = $this->appointmentRepository->findByIdForUpdate($id);
+                if ($appointment?->getAttribute('status') !== AppointmentStatus::PENDING
+                    || ! $appointment->getAttribute('payment_expires_at')?->lessThanOrEqualTo($cutoff)) {
+                    return;
+                }
                 $this->releaseReservedDoctorScheduleSlot($appointment);
                 $appointment->status = AppointmentStatus::PAYMENT_EXPIRED->value;
                 $appointment->cancelled_at = now();
                 $this->appointmentRepository->save($appointment);
-            }
-        }, 3);
+            }, 3);
+        }
     }
 
     private function bookingInputs(array $request): array
@@ -435,7 +467,7 @@ class AppointmentService
         ]));
     }
 
-    private function confirmPaymentInternal(Appointment $appointment, array $request): array
+    private function confirmPaymentInternal(Appointment $appointment, array $request, bool $onTime): array
     {
         $this->validatePendingAppointmentForPayment($appointment);
         $schedule = $this->findDoctorScheduleForUpdateOrThrow($appointment->doctor_schedule_id);
@@ -445,7 +477,7 @@ class AppointmentService
             return AppointmentResponse::toResponse($appointment);
         }
         $this->validatePendingAppointmentForPayment($appointment);
-        if ($appointment->getAttribute('payment_expires_at') !== null && $appointment->getAttribute('payment_expires_at')->lessThanOrEqualTo(now())) {
+        if (! $onTime && $appointment->getAttribute('payment_expires_at')?->lessThanOrEqualTo(now())) {
             throw new BusinessException('Appointment payment reservation has expired');
         }
         if ($request['transferAmount'] === null) {

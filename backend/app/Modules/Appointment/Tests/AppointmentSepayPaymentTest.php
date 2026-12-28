@@ -65,18 +65,18 @@ class AppointmentSepayPaymentTest extends PersonOneModuleTestCase
         $service = app(AppointmentService::class);
         $schedule = $this->schedule(['max_capacity' => 1]);
         $first = $service->create($this->booking($schedule));
-        Carbon::setTestNow('2026-11-17 09:11:00');
+        Carbon::setTestNow('2026-11-17 09:31:00');
         $service->expirePendingPaymentReservations();
-        Carbon::setTestNow('2026-11-17 09:15:00');
+        Carbon::setTestNow('2026-11-17 09:35:00');
         $otherPatient = Patient::create(['full_name' => 'Second patient']);
         $second = $service->create($this->booking($schedule, ['patientId' => $otherPatient->patient_id]));
-        Carbon::setTestNow('2026-11-17 09:20:00');
-        $payload = $this->webhook($first, ['transactionDate' => '2026-11-17 09:20:00']);
+        Carbon::setTestNow('2026-11-17 09:40:00');
+        $payload = $this->webhook($first, ['transactionDate' => '2026-11-17 09:40:00']);
         $this->send($payload)->assertOk()->assertJsonPath('paymentProcessingStatus', 'PENDING_REFUND');
         $transaction = PaymentTransaction::firstOrFail();
         $this->assertSame(PaymentTransactionStatus::PENDING, $transaction->getAttribute('process_status'));
         $this->assertSame('150000.00', $transaction->getAttribute('transfer_amount'));
-        $this->assertSame('2026-11-17 09:20:00', $transaction->getAttribute('transaction_date')->format('Y-m-d H:i:s'));
+        $this->assertSame('2026-11-17 09:40:00', $transaction->getAttribute('transaction_date')->format('Y-m-d H:i:s'));
         $this->assertSame($first['appointmentId'], $transaction->paymentRecord->appointment_id);
         $this->assertSame($payload['content'], AppointmentPaymentProcessing::read($transaction)['payload']['content']);
         $this->assertNotNull($this->processing($transaction)['reason']);
@@ -108,14 +108,14 @@ class AppointmentSepayPaymentTest extends PersonOneModuleTestCase
     {
         $service = app(AppointmentService::class);
         $appointment = $service->create($this->booking($this->schedule()));
-        Carbon::setTestNow('2026-11-17 09:11:00');
+        Carbon::setTestNow('2026-11-17 09:31:00');
         $service->expirePendingPaymentReservations();
-        Carbon::setTestNow('2026-11-17 09:20:00');
-        $this->send($this->webhook($appointment, ['transactionDate' => '2026-11-17 09:09:00']))
+        Carbon::setTestNow('2026-11-17 09:40:00');
+        $this->send($this->webhook($appointment, ['transactionDate' => '2026-11-17 09:29:00']))
             ->assertOk()->assertJsonPath('paymentProcessingStatus', 'PENDING_REFUND');
         $transaction = PaymentTransaction::firstOrFail();
-        $this->assertSame('09:09:00', $transaction->getAttribute('transaction_date')->format('H:i:s'));
-        $this->assertSame('2026-11-17T09:20:00+07:00', $this->processing($transaction)['receivedAt']);
+        $this->assertSame('09:29:00', $transaction->getAttribute('transaction_date')->format('H:i:s'));
+        $this->assertSame('2026-11-17T09:40:00+07:00', $this->processing($transaction)['receivedAt']);
         $this->assertSame('PAYMENT_EXPIRED', $transaction->paymentRecord->appointment->getAttribute('status')->value);
         $this->assertSame(0, $transaction->paymentRecord->appointment->doctorSchedule->current_booking_count);
         $this->assertSame(PaymentTransactionStatus::PENDING, $transaction->getAttribute('process_status'));
@@ -224,7 +224,7 @@ class AppointmentSepayPaymentTest extends PersonOneModuleTestCase
         $appointment = $service->create($this->booking($this->schedule()));
         $payload = $this->webhook($appointment);
         $this->send($payload)->assertOk();
-        Carbon::setTestNow('2026-11-17 09:20:00');
+        Carbon::setTestNow('2026-11-17 09:40:00');
         $service->expirePendingPaymentReservations();
         $this->send($payload)->assertOk()->assertJsonMissingPath('paymentProcessingStatus');
         $this->assertSame('CONFIRMED', Appointment::findOrFail($appointment['appointmentId'])->getAttribute('status')->value);
@@ -269,6 +269,50 @@ class AppointmentSepayPaymentTest extends PersonOneModuleTestCase
         $this->assertDatabaseCount('payment_transaction', 1);
     }
 
+    public function test_scheduler_recovers_interrupted_payment_only_once(): void
+    {
+        $appointment = app(AppointmentService::class)->create($this->booking($this->schedule()));
+        $repository = $this->createPartialMock(PaymentRecordRepository::class, ['save']);
+        $repository->expects($this->once())->method('save')->willThrowException(new RuntimeException('Temporary failure'));
+        $this->app->instance(PaymentRecordRepository::class, $repository);
+        $this->send($this->webhook($appointment))->assertStatus(500);
+        $this->app->forgetInstance(PaymentRecordRepository::class);
+        $service = app(AppointmentService::class);
+        $this->assertSame('RECEIVED', $service->getById($appointment['appointmentId'])['paymentProcessingStatus']);
+        $this->artisan('appointments:retry-sepay')->assertExitCode(0);
+        $this->artisan('appointments:retry-sepay')->assertExitCode(0);
+        $result = $service->getById($appointment['appointmentId']);
+        $this->assertSame('PAID', $result['paymentStatus']);
+        $this->assertSame('CONFIRMED', $result['status']);
+        $this->assertSame('APPLIED', $this->processing(PaymentTransaction::firstOrFail())['status']);
+        $this->assertDatabaseCount('payment_transaction', 1);
+    }
+
+    public function test_delayed_notification_accepts_on_time_transfer_while_slot_is_held(): void
+    {
+        $service = app(AppointmentService::class);
+        $appointment = $service->create($this->booking($this->schedule()));
+        Carbon::setTestNow('2026-11-17 09:30:05');
+        $this->send($this->webhook($appointment, ['transactionDate' => '2026-11-17 09:29:50']))->assertOk();
+        $service->expirePendingPaymentReservations();
+        $this->assertSame('CONFIRMED', $service->getById($appointment['appointmentId'])['status']);
+        $this->assertSame(1, Appointment::firstOrFail()->doctorSchedule->current_booking_count);
+    }
+
+    public function test_transfer_at_deadline_is_not_applied_by_retry(): void
+    {
+        $service = app(AppointmentService::class);
+        $appointment = $service->create($this->booking($this->schedule()));
+        Carbon::setTestNow('2026-11-17 09:30:05');
+        $this->send($this->webhook($appointment, ['transactionDate' => '2026-11-17 09:30:00']))
+            ->assertOk()->assertJsonPath('paymentProcessingStatus', 'PENDING_REFUND');
+        $this->artisan('appointments:retry-sepay')->assertExitCode(0);
+        $result = $service->getById($appointment['appointmentId']);
+        $this->assertSame('PENDING_REFUND', $result['paymentProcessingStatus']);
+        $this->assertSame('PAYMENT_EXPIRED', $result['status']);
+        $this->assertTrue($result['paymentExpired']);
+    }
+
     public function test_received_payment_retried_after_expiry_becomes_pending_refund(): void
     {
         $appointment = app(AppointmentService::class)->create($this->booking($this->schedule()));
@@ -278,7 +322,7 @@ class AppointmentSepayPaymentTest extends PersonOneModuleTestCase
         $payload = $this->webhook($appointment);
         $this->send($payload)->assertStatus(500);
         $this->assertSame('RECEIVED', $this->processing(PaymentTransaction::firstOrFail())['status']);
-        Carbon::setTestNow('2026-11-17 09:20:00');
+        Carbon::setTestNow('2026-11-17 09:40:00');
         $this->send($payload)->assertOk()->assertJsonPath('paymentProcessingStatus', 'PENDING_REFUND');
         $stored = Appointment::findOrFail($appointment['appointmentId']);
         $this->assertSame('PAYMENT_EXPIRED', $stored->getAttribute('status')->value);

@@ -3705,7 +3705,7 @@
               "pm.test(\"paidAt\",function(){pm.expect(pm.response.json()[\"paidAt\"]).to.eql(null);});",
               "pm.test(\"checkedInAt\",function(){pm.expect(pm.response.json()[\"checkedInAt\"]).to.eql(null);});",
               "pm.test(\"cancelledAt\",function(){pm.expect(pm.response.json()[\"cancelledAt\"]).to.eql(null);});",
-              "pm.test(\"ten minute reservation\",function(){const b=pm.response.json();const delta=Date.parse(b.paymentExpiresAt+'Z')-Date.parse(b.createdAt+'Z');pm.expect(delta).to.be.within(599000,601000);});",
+              "pm.test(\"thirty minute reservation\",function(){const b=pm.response.json();const delta=Date.parse(b.paymentExpiresAt+'Z')-Date.parse(b.createdAt+'Z');pm.expect(delta).to.be.within(1799000,1801000);});",
               "pm.test(\"bind generated ID for subsequent reads\",function(){const b=pm.response.json();pm.expect(b.appointmentId).to.be.a('number').above(0);pm.environment.set('s19CreatedOnline',String(b.appointmentId));pm.environment.set('s19CreatedOnlineCode',b.appointmentCode);});"
             ]
           }

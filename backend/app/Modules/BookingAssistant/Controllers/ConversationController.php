@@ -92,6 +92,7 @@ class ConversationController
     public function append(Request $request): JsonResponse
     {
         $name = ['nullable', 'string', 'max:150', 'regex:/[\p{L}\p{N}]/u'];
+        $emergency = $request->input('response.emergency') === true;
         $input = $request->validate([
             'conversationId' => ['sometimes', 'required', 'uuid'],
             'expectedVersion' => ['required', 'integer', $request->has('conversationId') ? 'min:0' : 'in:0', 'max:2147483646'],
@@ -99,8 +100,9 @@ class ConversationController
             'replaces.conversationId' => ['required_with:replaces', 'uuid'],
             'replaces.version' => ['required_with:replaces', 'integer', 'min:0'],
             'messageId' => ['required', 'uuid'],
-            'message' => ['required', 'string', 'max:2000'],
-            'response' => ['required', 'array:message,status,filters,branches,schedules,specialties'],
+            'message' => ['required', 'string', $emergency ? 'max:4000' : 'max:2000'],
+            'response' => ['required', 'array:message,status,filters,branches,schedules,specialties,emergency'],
+            'response.emergency' => ['sometimes', 'boolean:strict', 'prohibited_unless:response.status,CLARIFY'],
             'response.message' => ['required', 'string', 'max:2000'],
             'response.status' => ['required', 'in:CLARIFY,FOUND,EMPTY,UNKNOWN_BRANCH,AMBIGUOUS_BRANCH'],
             'response.filters' => ['sometimes', 'required', 'array:startDate,endDate,branch,specialty,doctor,shift,specialtyId'],

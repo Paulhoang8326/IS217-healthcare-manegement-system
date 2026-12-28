@@ -8,64 +8,69 @@ import {
 } from 'lucide-react';
 import { getAppointmentById } from '../../services/scheduleService';
 
+import { paymentView, watchPaymentExpiry } from './paymentView';
+
 const PaymentPage: React.FC = () => {
   const { appointmentId } = useParams<{ appointmentId: string }>();
   const navigate = useNavigate();
   const [appointment, setAppointment] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [copiedText, setCopiedText] = useState<'amount' | 'content' | null>(null);
-  const [pollingStatus, setPollingStatus] = useState<string>('waiting'); // 'waiting', 'success', 'failed'
+  const [pollingStatus, setPollingStatus] = useState('waiting');
+  const [attempt, retry] = useState(0);
 
   useEffect(() => {
-    if (appointmentId) {
-      fetchAppointment();
-    }
-  }, [appointmentId]);
+    const controller = new AbortController();
+    const expiry = watchPaymentExpiry(() => {
+      setPollingStatus(current => current === 'waiting' ? 'verifying' : current);
+    });
+    document.addEventListener('visibilitychange', expiry.check);
+    window.addEventListener('pageshow', expiry.check);
+    let timer: number | undefined;
+    let failures = 0;
+    const deadline = Date.now() + (30 + 1) * 60_000; // Reservation plus webhook grace period.
+    setLoading(true);
+    setPollingStatus('waiting');
+    setAppointment(null);
 
-  // Polling appointment status every 3 seconds
-  useEffect(() => {
-    if (!appointmentId || pollingStatus === 'success') return;
-
-    const interval = setInterval(async () => {
+    async function poll() {
       try {
-        const data = await getAppointmentById(appointmentId);
-        if (data) {
-          // Update appointment details
-          setAppointment(data);
-          
-          // Check for paid/confirmed status
-          const currentStatus = data.status;
-          if (currentStatus === 'CONFIRMED' || currentStatus === 'PAID' || currentStatus === 'CHECKED_IN') {
-            setPollingStatus('success');
-            clearInterval(interval);
-            toast.success('Giao dịch thành công! Đã ghi nhận thanh toán.');
-          }
+        const data = await getAppointmentById(appointmentId, controller.signal);
+        if (controller.signal.aborted) return;
+        if (!data?.status) throw new Error('Missing appointment status');
+        failures = 0;
+        setAppointment(data);
+        setLoading(false);
+        const view = paymentView(data);
+        const state = view === 'waiting' ? expiry.update(data.paymentExpiresAt) : view;
+        setPollingStatus(state);
+        if (!['waiting', 'processing', 'verifying'].includes(state)) return;
+      } catch {
+        if (controller.signal.aborted) return;
+        expiry.check();
+        if (++failures >= 3) {
+          setLoading(false);
+          setPollingStatus('unavailable');
+          return;
         }
-      } catch (err) {
-        console.error('Polling error:', err);
       }
-    }, 3000);
-
-    return () => clearInterval(interval);
-  }, [appointmentId, pollingStatus]);
-
-  const fetchAppointment = async () => {
-    try {
-      setLoading(true);
-      const data = await getAppointmentById(appointmentId);
-      setAppointment(data);
-      
-      const currentStatus = data.status;
-      if (currentStatus === 'CONFIRMED' || currentStatus === 'PAID' || currentStatus === 'CHECKED_IN') {
-        setPollingStatus('success');
+      if (Date.now() >= deadline) {
+        setLoading(false);
+        setPollingStatus('unavailable');
+        return;
       }
-    } catch (err: any) {
-      console.error(err);
-      toast.error('Không thể tải thông tin lịch hẹn.');
-    } finally {
-      setLoading(false);
+      timer = window.setTimeout(poll, 3000 * Math.max(1, failures));
     }
-  };
+
+    void poll();
+    return () => {
+      controller.abort();
+      expiry.stop();
+      document.removeEventListener('visibilitychange', expiry.check);
+      window.removeEventListener('pageshow', expiry.check);
+      window.clearTimeout(timer);
+    };
+  }, [appointmentId, attempt]);
 
   const handleCopy = (text: string, type: 'amount' | 'content') => {
     navigator.clipboard.writeText(text);
@@ -83,23 +88,29 @@ const PaymentPage: React.FC = () => {
     );
   }
 
-  if (!appointment) {
+  const price = Number(appointment?.expectedPaymentAmount ?? appointment?.feePrice);
+  if (!appointment || !['waiting', 'success'].includes(pollingStatus) ||
+      (pollingStatus === 'waiting' && !(Number.isFinite(price) && price > 0))) {
+    const messages: Record<string, string> = {
+      verifying: 'Đã hết hạn chuyển khoản. Hệ thống đang kiểm tra kết quả cuối cùng.',
+      processing: 'Đã nhận giao dịch. Hệ thống đang đối soát khoản thanh toán.',
+      expired: 'Đã hết thời gian giữ chỗ. Lịch khám chưa được xác nhận.',
+      cancelled: 'Lịch khám đã bị hủy.',
+      refund: 'Khoản thanh toán đang chờ hoàn tiền.',
+      refunded: 'Khoản thanh toán đã được hoàn lại.',
+    };
     return (
-      <div className="min-h-[500px] flex flex-col items-center justify-center text-slate-500 gap-4">
-        <p className="text-base font-bold text-red-500">Không tìm thấy thông tin lịch hẹn!</p>
-        <button onClick={() => navigate('/appointments')} className="px-4 py-2 bg-slate-900 text-white rounded-xl font-bold">
-          Quay lại đặt lịch
-        </button>
+      <div role="status" className="min-h-[500px] flex flex-col items-center justify-center text-center gap-4">
+        <p className="font-bold">{messages[pollingStatus] ?? 'Chưa thể xác minh thông tin thanh toán.'}</p>
+        <p>Nếu đã chuyển tiền, vui lòng không chuyển lại. Hãy giữ biên lai và liên hệ phòng khám nếu cần đối soát.</p>
+        {!['processing', 'verifying'].includes(pollingStatus) && (
+          <button onClick={() => retry(n => n + 1)} className="text-indigo-700 font-bold">Kiểm tra lại</button>
+        )}
+        <button onClick={() => navigate('/patient/appointments')}>Xem lịch khám</button>
       </div>
     );
   }
 
-  const price = appointment.consultationFee?.price || 
-                appointment.fee?.price || 
-                appointment.consultationFeePrice || 
-                appointment.price || 
-                appointment.feePrice || 
-                150000;
   const transferContent = `DK${appointmentId}`;
   const qrUrl = `https://img.vietqr.io/image/mbbank-0939083098-compact2.jpg?amount=${price}&addInfo=${transferContent}`;
 

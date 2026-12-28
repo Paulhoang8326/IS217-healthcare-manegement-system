@@ -55,13 +55,13 @@ class AppointmentRefundTest extends PersonOneModuleTestCase
     {
         $service = app(AppointmentService::class);
         $appointment = $service->create($this->booking($this->schedule(['max_capacity' => 1])));
-        Carbon::setTestNow('2026-11-17 09:11:00');
+        Carbon::setTestNow('2026-11-17 09:31:00');
         $service->expirePendingPaymentReservations();
-        Carbon::setTestNow('2026-11-17 09:20:00');
+        Carbon::setTestNow('2026-11-17 09:40:00');
         $this->postJson('/api/appointments/sepay/webhook', ['id' => 9001, 'transferType' => 'in',
             'transferAmount' => 150000, 'accountNumber' => '123456', 'gateway' => 'VietinBank',
             'content' => $appointment['appointmentCode'], 'referenceCode' => 'FT-REFUND-9001',
-            'transactionDate' => '2026-11-17 09:20:00'], ['X-Secret-Key' => 'webhook-test-secret'])
+            'transactionDate' => '2026-11-17 09:40:00'], ['X-Secret-Key' => 'webhook-test-secret'])
             ->assertOk()->assertJsonPath('paymentProcessingStatus', 'PENDING_REFUND');
 
         return PaymentTransaction::firstOrFail();
@@ -133,7 +133,7 @@ class AppointmentRefundTest extends PersonOneModuleTestCase
         Queue::assertPushed(RefundJob::class, 1);
         $this->artisan('payments:dispatch-pending-refunds')->assertExitCode(0);
         Queue::assertPushed(RefundJob::class, 1);
-        Carbon::setTestNow('2026-11-17 09:21:01');
+        Carbon::setTestNow('2026-11-17 09:41:01');
         $this->artisan('payments:dispatch-pending-refunds')->assertExitCode(0);
         Queue::assertPushed(RefundJob::class, 2);
         $this->assertSame($key, $this->metadata($transaction)['refund']['idempotencyKey']);
@@ -160,7 +160,7 @@ class AppointmentRefundTest extends PersonOneModuleTestCase
         $this->assertSame('pending', $this->metadata($transaction)['refund']['providerStatus']);
         $this->assertNull($this->metadata($transaction)['refund']['completedAt']);
         Http::assertSentCount(2);
-        Carbon::setTestNow('2026-11-17 09:21:00');
+        Carbon::setTestNow('2026-11-17 09:41:00');
         (new RefundJob($transaction->transaction_id))->handle(app(AppointmentRefundService::class));
         Http::assertSentCount(3);
         $this->getJson($this->url($transaction), $this->auth('ACCOUNTANT'))->assertOk()
@@ -198,7 +198,7 @@ class AppointmentRefundTest extends PersonOneModuleTestCase
         $this->assertTrue($service->process($transaction->transaction_id));
         $this->assertSame('unknown', $this->metadata($transaction)['refund']['providerStatus']);
         $this->assertSame(self::PROVIDER_ID, $this->metadata($transaction)['refund']['providerTransactionId']);
-        Carbon::setTestNow('2026-11-17 09:21:00');
+        Carbon::setTestNow('2026-11-17 09:41:00');
         $this->assertFalse($service->process($transaction->transaction_id));
         $this->assertSame('REFUNDED', $this->metadata($transaction)['processing']['status']);
         $this->assertSame(2, $this->postAttempts);
@@ -314,7 +314,7 @@ class AppointmentRefundTest extends PersonOneModuleTestCase
         $this->assertSame('PENDING_REFUND', $this->metadata($transaction)['processing']['status']);
         $this->assertSame(self::PROVIDER_ID, $this->metadata($transaction)['refund']['providerTransactionId']);
         $this->failCompletionWrite = false;
-        Carbon::setTestNow('2026-11-17 09:21:01');
+        Carbon::setTestNow('2026-11-17 09:41:01');
         $this->assertFalse($service->process($transaction->transaction_id));
         $this->assertSame('REFUNDED', $this->metadata($transaction)['processing']['status']);
         $posts = Http::recorded(fn ($http) => $http->method() === 'POST')->values();
@@ -338,7 +338,7 @@ class AppointmentRefundTest extends PersonOneModuleTestCase
             Bus::swap($dispatcher);
         }
         $key = $this->metadata($transaction)['refund']['idempotencyKey'];
-        Carbon::setTestNow('2026-11-17 09:21:01');
+        Carbon::setTestNow('2026-11-17 09:41:01');
         $this->artisan('payments:dispatch-pending-refunds')->assertExitCode(0);
         Queue::assertPushed(RefundJob::class, 1);
         $this->assertSame($key, $this->metadata($transaction)['refund']['idempotencyKey']);
@@ -397,7 +397,7 @@ class AppointmentRefundTest extends PersonOneModuleTestCase
                 : $this->providerRefund('succeeded', ['refund_id' => 'RF-WRONG']));
         });
         $this->assertTrue($service->process($transaction->transaction_id));
-        Carbon::setTestNow('2026-11-17 09:21:00');
+        Carbon::setTestNow('2026-11-17 09:41:00');
         $this->assertFalse($service->process($transaction->transaction_id));
         $this->assertSame('PENDING_REFUND', $this->metadata($transaction)['processing']['status']);
         $this->assertSame('review_required', $this->metadata($transaction)['refund']['providerStatus']);

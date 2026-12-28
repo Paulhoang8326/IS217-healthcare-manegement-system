@@ -3,6 +3,7 @@
 namespace App\Modules\BookingAssistant\Services;
 
 use App\Modules\BookingAssistant\Repositories\BranchRepository;
+use App\Modules\Catalog\Services\SpecialtyService;
 use App\Modules\Scheduling\Services\DoctorScheduleService;
 use App\Shared\Exceptions\BusinessException;
 use Illuminate\Support\Arr;
@@ -14,7 +15,20 @@ class ScheduleSearchService
     public function __construct(
         private DoctorScheduleService $schedules,
         private BranchRepository $branches,
+        private SpecialtyService $specialties,
     ) {}
+
+    public function activeSpecialties(): array
+    {
+        $choices = [];
+        foreach ($this->specialties->getAll() as $specialty) {
+            if ($specialty['active']) {
+                $choices[$specialty['specialtyId']] = Arr::only($specialty, ['specialtyId', 'specialtyName']);
+            }
+        }
+
+        return $choices;
+    }
 
     public function search(array $filters): array
     {
@@ -40,9 +54,11 @@ class ScheduleSearchService
         }
 
         $rows = $this->schedules->getAll(null, $start->toDateString(), $end->toDateString(), null, null);
+        $active = $this->activeSpecialties();
         $cards = [];
         foreach ($rows as $row) {
-            if ($row['currentBookingCount'] >= $row['maxCapacity']
+            if (! isset($active[$row['specialtyId']])
+                || $row['currentBookingCount'] >= $row['maxCapacity']
                 || BookingCalendar::hasEnded($row, $now)
                 || ($branchId !== null && $row['branchId'] !== $branchId)
                 || (isset($filters['shift']) && $row['shift'] !== $filters['shift'])
