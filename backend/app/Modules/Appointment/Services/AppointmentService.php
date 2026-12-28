@@ -536,6 +536,11 @@ class AppointmentService
                         return $match[0];
                     }
                 }
+                // Some banks strip punctuation from the VietQR transfer message.
+                // Only accept a complete generated hexadecimal code in Live mode.
+                if (config('sepay.mode') === 'live' && preg_match('/(?<![A-Z0-9])APT([A-F0-9]{8})(?![A-Z0-9])/', $text, $match)) {
+                    return 'APT-'.$match[1];
+                }
                 if ($field === 'code') {
                     return Sepay::trim($text);
                 }
