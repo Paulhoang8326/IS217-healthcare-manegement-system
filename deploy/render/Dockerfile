@@ -4,7 +4,7 @@ COPY frontend/package*.json ./
 RUN npm ci
 COPY frontend/ ./
 ARG VITE_GOOGLE_CLIENT_ID=""
-ARG VITE_SEPAY_BANK=""
+ENV VITE_SEPAY_BANK=MB VITE_SEPAY_SANDBOX=1
 RUN npm run build
 
 FROM node:22-bookworm-slim AS agent
@@ -37,5 +37,7 @@ COPY deploy/render/supervisord.conf /etc/supervisor/conf.d/hms.conf
 COPY deploy/render/php.ini /usr/local/etc/php/conf.d/99-hms.ini
 COPY deploy/render/fpm.conf /usr/local/etc/php-fpm.d/zz-hms.conf
 COPY deploy/render/start.sh deploy/render/init-demo.php /app/render/
+# Synthetic account in SePay Test Mode only
+ENV SEPAY_ACCOUNT_NUMBER=0000000001
 EXPOSE 10000
 CMD ["bash", "/app/render/start.sh"]
