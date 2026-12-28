@@ -19,6 +19,8 @@ return [
         'key' => env('BREVO_API_KEY'),
         'sender_email' => env('BREVO_SENDER_EMAIL'),
         'allowed_recipients' => env('BREVO_ALLOWED_RECIPIENTS', ''),
+        'public_recipients' => env('BREVO_PUBLIC_RECIPIENTS', false),
+        'blocked_recipients' => env('BREVO_BLOCKED_RECIPIENTS', ''),
     ],
 
     'postmark' => [

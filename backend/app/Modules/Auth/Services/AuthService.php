@@ -33,6 +33,9 @@ class AuthService
     public function register(array $request): array
     {
         return DB::transaction(function () use ($request) {
+            if (config('services.brevo.enabled') && $this->emailService->isBlockedRecipient($request['email'])) {
+                throw new BusinessException('Email is reserved for demo or invalid');
+            }
             if ($this->accountRepository->existsByEmail($request['email'])) {
                 throw new DuplicateResourceException('Email already exists: '.$request['email']);
             }
@@ -47,6 +50,16 @@ class AuthService
 
             return RegisterResponse::toResponse($request['email']);
         });
+    }
+
+    public function resendVerificationEmail(string $email): void
+    {
+        $account = $this->accountRepository->findByEmailAndIsActive($email, 0);
+        if ($account === null || $account->role->role_name !== 'PATIENT') {
+            return;
+        }
+
+        $this->emailService->sendVerificationEmail($account->email, $this->jwtService->generateVerificationToken($account->email));
     }
 
     public function verifyEmail(string $token): void
