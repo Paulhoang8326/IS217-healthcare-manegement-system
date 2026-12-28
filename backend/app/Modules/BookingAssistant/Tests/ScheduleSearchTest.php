@@ -74,6 +74,20 @@ class ScheduleSearchTest extends PersonOneModuleTestCase
         ]);
     }
 
+    public function test_inactive_specialty_is_never_offered_even_for_doctor_or_unfiltered_searches(): void
+    {
+        $this->schedule();
+        $params = ['startDate' => 'TOMORROW'];
+        $this->search($params)->assertOk()->assertJsonPath('status', 'FOUND');
+        $this->doctor->specialty->update(['is_active' => 0]);
+        foreach ([
+            [], ['specialtyId' => $this->doctor->specialty_id], ['specialty' => 'Test specialty'],
+            ['doctor' => $this->doctor->full_name],
+        ] as $filters) {
+            $this->search($params + $filters)->assertOk()->assertJsonPath('status', 'EMPTY')->assertJsonCount(0, 'schedules');
+        }
+    }
+
     public function test_specialty_id_excludes_other_departments_even_when_names_match(): void
     {
         $this->doctor->specialty->update(['specialty_name' => 'Ngoại Tiêu hóa']);

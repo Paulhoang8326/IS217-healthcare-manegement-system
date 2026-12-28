@@ -3,6 +3,7 @@
 namespace App\Modules\BookingAssistant\Tests;
 
 use App\Models\Account;
+use App\Models\Specialty;
 use App\Shared\Auth\JwtServiceImpl;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -105,6 +106,31 @@ class ConversationTest extends PersonOneModuleTestCase
         $this->getJson(self::SESSIONS.$id, $auth)->assertOk()
             ->assertJsonPath('turns.0.response.specialties', $turn['response']['specialties'])
             ->assertJsonPath('turns.0.response.filters', $turn['response']['filters']);
+    }
+
+    public function test_resume_replaces_a_withdrawn_menu_or_selection_and_keeps_the_shift(): void
+    {
+        $auth = $this->auth('PATIENT');
+        $replacement = Specialty::create(['specialty_code' => 'GI', 'specialty_name' => 'Tiêu hóa']);
+        $choice = ['specialtyId' => $this->doctor->specialty_id, 'specialtyName' => 'Test specialty'];
+        foreach ([true, false] as $menu) {
+            $this->doctor->specialty->update(['is_active' => 1]);
+            $turn = $this->turn();
+            $turn['response'] = ['status' => 'CLARIFY', 'message' => 'Chọn khoa', 'branches' => [], 'schedules' => [],
+                'filters' => ['shift' => 'MORNING']];
+            if ($menu) {
+                $turn['response']['specialties'] = [$choice];
+            } else {
+                $turn['response']['filters'] += ['specialtyId' => $choice['specialtyId'], 'specialty' => $choice['specialtyName']];
+            }
+            $id = $this->postJson(self::TURNS, $turn, $auth)->assertOk()->json('conversationId');
+            $this->doctor->specialty->update(['is_active' => 0]);
+            $this->getJson(self::SESSIONS.$id, $auth)->assertOk()->assertJsonPath('version', 2)
+                ->assertJsonPath('current.filters', ['shift' => 'MORNING'])
+                ->assertJsonCount(1, 'current.specialties')
+                ->assertJsonPath('current.specialties.0.specialtyId', $replacement->specialty_id);
+            $this->getJson(self::SESSIONS.$id, $auth)->assertOk()->assertJsonPath('version', 2);
+        }
     }
 
     public function test_turn_validation_rejects_extra_fields_and_accepts_clarification_without_filters(): void

@@ -36,7 +36,13 @@ class SessionService
     public function resume(int $accountId, array $last): array
     {
         if (isset($last['appointment'])) {
-            return $this->payment($accountId, $last);
+            $fresh = $this->payment($accountId, $last);
+            if (($last['emergency'] ?? false) && $fresh['status'] === $last['status']) {
+                $fresh['emergency'] = true;
+                $fresh['message'] = $last['message'];
+            }
+
+            return $fresh;
         }
         $filters = $last['filters'] ?? [];
         if (isset($filters['startDate']) && ($filters['endDate'] ?? $filters['startDate']) < BookingCalendar::now()->toDateString()) {
@@ -44,6 +50,22 @@ class SessionService
         }
         if (isset($last['draft'])) {
             return $this->booking->review($accountId, $last);
+        }
+        if (isset($last['specialties']) || isset($filters['specialtyId'])) {
+            $active = $this->search->activeSpecialties();
+            $choices = $last['specialties'] ?? [];
+            if (isset($filters['specialtyId'])) {
+                $choices[] = ['specialtyId' => $filters['specialtyId'], 'specialtyName' => $filters['specialty'] ?? null];
+            }
+            foreach ($choices as $choice) {
+                if (($active[$choice['specialtyId']] ?? null) != $choice) {
+                    $message = $active ? 'Danh mục đã thay đổi. Bạn chọn lại chuyên khoa nhé.'
+                        : 'Hiện danh mục chưa có chuyên khoa để chọn. Bạn vui lòng liên hệ lễ tân.';
+
+                    return $this->notice('CLARIFY', $message, Arr::except($filters, ['specialtyId', 'specialty', 'doctor']))
+                        + ['specialties' => array_values($active)];
+                }
+            }
         }
         if (isset($filters['startDate']) && in_array($last['status'], ['FOUND', 'EMPTY'], true)) {
             return $this->searchAgain($filters);
