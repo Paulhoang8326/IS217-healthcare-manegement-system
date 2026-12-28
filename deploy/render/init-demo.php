@@ -205,3 +205,85 @@ DB::transaction(function () use ($marker, $identity, $app) {
     foreach (array_chunk($rows, 80) as $chunk) DB::table('doctor_schedule')->insert($chunk);
     echo 'Render demo shifts inserted: '.count($rows).PHP_EOL;
 });
+
+
+// Requested staff aliases are demo-only. Gmail addresses are not verified
+// identities; never provision them with Google sign-in or real mail enabled.
+$staffAliases = [
+    'admin' => ['ADMIN', 'administrator', 'Demo Administrator (Gmail)', []],
+    'doctor' => ['DOCTOR', 'doctor', 'Demo Doctor (Gmail)', [
+        'qualification' => 'MD', 'license_num' => 'DEMO-DOC-GMAIL',
+        'specialty_id' => DB::table('room')->where('room_code', 'TD-101')->value('specialty_id'),
+        'experience' => '10 years',
+    ]],
+    'receptionist' => ['RECEPTIONIST', 'receptionist', 'Demo Receptionist (Gmail)', ['shift' => 'Morning']],
+    'technician' => ['TECHNICIAN', 'technician', 'Demo Technician (Gmail)', [
+        'specialty_area' => 'Laboratory', 'license_num' => 'DEMO-TEC-GMAIL', 'experience' => 3,
+    ]],
+    'pharmacist' => ['PHARMACIST', 'pharmacist', 'Demo Pharmacist (Gmail)', [
+        'license_num' => 'DEMO-PHA-GMAIL', 'experience' => 6,
+    ]],
+    'accountant' => ['ACCOUNTANT', 'accountant', 'Demo Accountant (Gmail)', ['experience' => 5]],
+];
+
+$staffResults = DB::transaction(function () use ($marker, $identity, $app, $staffAliases) {
+    DB::table($marker)->where('identity', $identity)->where('seeded', true)->lockForUpdate()->firstOrFail();
+
+    if ((string) config('google.client-id') !== '' || config('mail.default') !== 'array') {
+        throw new RuntimeException('Demo Gmail aliases require Google login disabled and array mailer');
+    }
+
+    $password = (string) getenv('HMS_DEMO_PASSWORD');
+    $auth = $app->make(\App\Modules\Auth\Services\AuthService::class);
+    $results = [];
+    $index = 0;
+    foreach ($staffAliases as $localPart => [$roleName, $table, $name, $fields]) {
+        $email = $localPart.'@gmail.com';
+        $role = \App\Models\Role::where('role_name', $roleName)->firstOrFail();
+        $account = \App\Models\Account::where('email', $email)->first();
+        $created = $account === null;
+        if ($created) {
+            $account = \App\Models\Account::create([
+                'email' => $email,
+                'password_hash' => Hash::make($password),
+                'role_id' => $role->role_id,
+                'is_active' => 1,
+            ]);
+            DB::table($table)->insert($fields + [
+                'account_id' => $account->account_id,
+                'full_name' => $name,
+                'identity_num' => sprintf('000098%06d', $index + 1),
+                'gender' => 'OTHER',
+                'date_of_birth' => '1985-01-01',
+                'hire_date' => '2020-01-01',
+                'is_active' => 1,
+            ]);
+        }
+        $index++;
+
+        // Do not reset, change roles, or attach profiles to existing accounts.
+        $profileOk = $account->role_id === (int) $role->role_id
+            && $account->is_active === 1
+            && DB::table($table)->where('account_id', $account->account_id)->where('is_active', 1)->exists();
+        if (!$profileOk) {
+            if ($created) throw new RuntimeException('Invalid new demo staff profile');
+            $results[] = "$email $roleName BLOCKED (existing account or profile conflict)";
+            continue;
+        }
+        try {
+            $response = $auth->login(['email' => $email, 'password' => $password]);
+        } catch (\App\Shared\Exceptions\BusinessException $e) {
+            if ($created) throw new RuntimeException('New demo staff authentication failed', 0, $e);
+            $results[] = "$email $roleName BLOCKED (existing credentials differ)";
+            continue;
+        }
+        if (($response['role'] ?? null) !== $roleName || empty($response['accessToken'])) {
+            throw new RuntimeException('Unexpected demo staff authentication response');
+        }
+        // Only log role/account outcome, never password, token, or hash.
+        $results[] = "$email $roleName PASS (".($created ? 'created' : 'existing').')';
+        unset($response);
+    }
+    return $results;
+});
+foreach ($staffResults as $result) echo "Render staff login: $result".PHP_EOL;

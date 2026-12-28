@@ -58,6 +58,13 @@ jobs:
             curl -fsS http://127.0.0.1:10000/up >/dev/null
             curl -fsS http://127.0.0.1:10000/login | grep -q '<script'
             curl -fsS -H 'Content-Type: application/json' -d '{"email":"admin.demo@healthcare.test","password":"smoke-test-password-0001"}' http://127.0.0.1:10000/api/auth/login >/dev/null
+            for role in ADMIN DOCTOR RECEPTIONIST TECHNICIAN PHARMACIST ACCOUNTANT; do
+              email="$(printf '%s' "$role" | tr '[:upper:]' '[:lower:]')@gmail.com"
+              payload=$(jq -cn --arg email "$email" --arg password "smoke-test-password-0001" '{email:$email,password:$password}')
+              curl -fsS -H 'Content-Type: application/json' -d "$payload" http://127.0.0.1:10000/api/auth/login \
+                | jq -e --arg role "$role" '.role == $role and (.accessToken | type == "string" and length > 0)' >/dev/null
+              printf 'Login %s: PASS (%s)\n' "$email" "$role"
+            done
             for i in {1..20}; do
               status=$(curl -s -D headers -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/api/assistant/sessions/active || true)
               if [[ "$status" == 401 ]] && grep -qi '^cache-control:.*no-store' headers; then return 0; fi
