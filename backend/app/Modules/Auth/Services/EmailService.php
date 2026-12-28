@@ -5,6 +5,7 @@ namespace App\Modules\Auth\Services;
 use App\Modules\Auth\Mail\AuthMail;
 use Exception;
 use Illuminate\Contracts\Mail\Mailer;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class EmailService
@@ -29,8 +30,6 @@ class EmailService
     {
         try {
             $url = $path.'?'.http_build_query(['token' => $token] + $query, '', '&', PHP_QUERY_RFC3986);
-            Log::info("==================================================\nEMAILING SYSTEM FALLBACK LOG:\nSubject: ".$subject
-                ."\nTo: ".$email."\nLink: ".$url."\n==================================================");
             // QUIRK-NEW: EmailServiceImpl.java:63-73 says 24 hours regardless of configured token expiration.
             $html = sprintf(<<<'HTML'
 <div style="font-family: Time New Roman, san-serif; max-width: 600px; margin: auto; padding: 20px; border-radius: 10px; background-color: #f9f9f9;">
@@ -42,10 +41,49 @@ class EmailService
     <p style="font-size: 14px; color: #999;">This is an automated email, please do not reply.</p>
 </div>
 HTML, $subject, $message, e($url))."\n";
+            if (config('services.brevo.enabled')) {
+                $this->sendViaBrevo($email, $subject, $html);
+
+                return;
+            }
             $this->mailer->to($email)->send(new AuthMail($subject, $html, (string) config('mail.from.address')));
         } catch (Exception $e) {
             // QUIRK-NEW: EmailServiceImpl.java:83 swallows mail failures instead of rolling back Auth.
-            Log::error('Failed to send email: '.$e->getMessage());
+            Log::error('Failed to send email.', ['exception' => $e::class]);
+        }
+    }
+
+    private function sendViaBrevo(string $email, string $subject, string $html): void
+    {
+        // The demo contains seed addresses that may belong to unrelated people.
+        $allowed = array_map('trim', explode(',', strtolower((string) config('services.brevo.allowed_recipients'))));
+        if (! in_array(strtolower(trim($email)), $allowed, true)) {
+            Log::warning('Brevo email suppressed: recipient not in allowlist.');
+
+            return;
+        }
+
+        $key = (string) config('services.brevo.key');
+        $sender = (string) config('services.brevo.sender_email');
+        if ($key === '' || $sender === '') {
+            Log::error('Brevo email configuration incomplete.');
+
+            return;
+        }
+
+        $response = Http::withHeaders(['api-key' => $key])
+            ->acceptJson()
+            ->connectTimeout(5)
+            ->timeout(10)
+            ->post('https://api.brevo.com/v3/smtp/email', [
+                'sender' => ['name' => 'HMS', 'email' => $sender],
+                'to' => [['email' => $email]],
+                'subject' => $subject,
+                'htmlContent' => $html,
+            ]);
+
+        if (! $response->successful()) {
+            Log::warning('Brevo rejected transactional email.', ['status' => $response->status()]);
         }
     }
 }
