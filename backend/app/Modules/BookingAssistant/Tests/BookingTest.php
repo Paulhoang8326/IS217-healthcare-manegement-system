@@ -231,15 +231,15 @@ class BookingTest extends PersonOneModuleTestCase
         $this->travelTo(Carbon::parse('2026-11-17 16:55:00', 'UTC'));
         $this->auth = $this->auth('PATIENT');
         $result = $this->send(4, 'Xác nhận', 'CONFIRM');
-        $this->assertSame('2026-11-18T00:05:00+07:00', Carbon::parse($result['appointment']['paymentExpiresAtIso'])
+        $this->assertSame('2026-11-18T00:25:00+07:00', Carbon::parse($result['appointment']['paymentExpiresAtIso'])
             ->setTimezone('Asia/Ho_Chi_Minh')->toIso8601String());
         $this->assertSame('123456', $result['appointment']['paymentAccountNumber']);
-        $this->assertStringContainsString('00:05:00 18/11/2026 (giờ Việt Nam)', $result['message']);
+        $this->assertStringContainsString('00:25:00 18/11/2026 (giờ Việt Nam)', $result['message']);
 
-        $this->travel(599)->seconds();
+        $this->travel(1799)->seconds();
         $pending = $this->getJson(self::BASE.'/sessions/active', $this->auth('PATIENT'))
             ->assertOk()->assertJsonPath('session.status', 'PENDING_PAYMENT');
-        $this->assertStringContainsString('00:05:00 18/11/2026', $pending->json('session.current.message'));
+        $this->assertStringContainsString('00:25:00 18/11/2026', $pending->json('session.current.message'));
         $this->travel(1)->second();
         $this->getJson(self::BASE.'/sessions/active', $this->auth('PATIENT'))
             ->assertOk()->assertJsonPath('session.status', 'PAYMENT_EXPIRED');

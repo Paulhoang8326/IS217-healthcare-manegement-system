@@ -49,12 +49,16 @@ class AppointmentRepository extends VersionedRepository
             ->when($status !== null, fn ($q) => $q->where('status', $status))->get();
     }
 
-    /** @return Collection<int, Appointment> */
+    /** @return iterable<int, int> */
     public function expiredReservationIds(DateTimeInterface $now): iterable
     {
-        return Appointment::where('status', AppointmentStatus::PENDING->value)
+        $appointments = Appointment::where('status', AppointmentStatus::PENDING->value)
             ->where('payment_expires_at', '<=', $now)->select('appointment_id')
-            ->lazyById(100, 'appointment_id')->pluck('appointment_id');
+            ->lazyById(100, 'appointment_id');
+
+        foreach ($appointments as $appointment) {
+            yield (int) $appointment->getKey();
+        }
     }
 
     public function save(Appointment $appointment): Appointment
