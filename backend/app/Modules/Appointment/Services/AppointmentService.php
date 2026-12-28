@@ -190,7 +190,7 @@ class AppointmentService
             $payment = $appointment->paymentRecord
                 ?? throw new ResourceNotFoundException('Appointment payment record not found for appointment id: '.$appointment->appointment_id);
             $incoming = $this->buildPaymentTransaction($payment, $request['id'], $request['gateway'], $request['referenceCode'],
-                (string) $request['transferAmount'], $this->parseTransactionDate($request['transactionDate']), $request['accountNumber'],
+                (string) $request['transferAmount'], $this->parseTransactionDate($request['transactionDate']), Sepay::receivingAccount($request),
                 $request['transferType'], $request['content'], $request['description'], AppointmentPaymentProcessing::received($request), null, null);
             $incoming->gateway = Sepay::isBlank($request['gateway']) ? 'SEPAY' : $request['gateway'];
             $incoming->process_status = PaymentTransactionStatus::PENDING->value;

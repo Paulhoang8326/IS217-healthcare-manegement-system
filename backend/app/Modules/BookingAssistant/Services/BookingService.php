@@ -209,7 +209,8 @@ class BookingService
     public static function appointmentSummary(array $appointment): array
     {
         $expiresAt = $appointment['paymentExpiresAt'];
-        $account = config('sepay.account-number');
+        // Live account details are delivered directly to the authenticated payment UI, not via the agent.
+        $account = config('sepay.mode') === 'live' ? null : config('sepay.account-number');
 
         return Arr::only($appointment, [
             'appointmentId', 'appointmentCode', 'queueNum', 'doctorScheduleId', 'doctorName', 'scheduleDate',

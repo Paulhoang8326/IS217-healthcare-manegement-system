@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Box, Info, CalendarDays, MapPin, Clock3, Check, ChevronRight, Stethoscope } from 'lucide-react';
 import type { Answer } from './assistant';
+import { PaymentQr } from '../PaymentQr';
 
 const price = (amount: number) => amount.toLocaleString('vi-VN') + ' ₫';
 const date = (day: string) => day.split('-').reverse().join('/');
@@ -14,30 +15,18 @@ export function Divider({ children, hint }: { children: string; hint: string }) 
 
 function Payment({ booking }: { booking: NonNullable<Answer['appointment']> }) {
   const [now, setNow] = useState(Date.now);
-  const [failed, setFailed] = useState(false);
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, []);
-  const { appointmentCode, paymentExpiresAtIso, expectedPaymentAmount, paymentAccountNumber } = booking;
+  const { appointmentCode, paymentExpiresAtIso, expectedPaymentAmount } = booking;
   const seconds = paymentExpiresAtIso ? Math.ceil((Date.parse(paymentExpiresAtIso) - now) / 1000) : 0;
-  const bank = import.meta.env.VITE_SEPAY_BANK?.trim();
-  const account = paymentAccountNumber;
-  const qr = bank && account && expectedPaymentAmount > 0 && !failed
-    ? 'https://img.vietqr.io/image/' + encodeURIComponent(bank) + '-' + encodeURIComponent(account)
-      + '-compact2.jpg?' + new URLSearchParams({ amount: String(expectedPaymentAmount), addInfo: appointmentCode })
-    : null;
   return <div className="bc-card bc-payment">
     <strong>{price(expectedPaymentAmount)}</strong>
     {seconds > 0 ? <>
       <span><Clock3 size={14}/> Còn {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')} để thanh toán</span>
-      {import.meta.env.VITE_SEPAY_SANDBOX === '1' &&
-        <strong>SePay Sandbox · Chỉ mô phỏng giao dịch. Không quét bằng ứng dụng ngân hàng thật.</strong>}
-      {qr ? <>
-        <img width="200" src={qr} referrerPolicy="no-referrer" alt="Mã QR thanh toán lịch khám" onError={() => setFailed(true)}/>
-        <small>{bank} · {account}</small>
-        <small>Nội dung chuyển khoản · {appointmentCode}</small>
-      </> : <small>QR chưa khả dụng. Vui lòng liên hệ cơ sở khám để được hỗ trợ thanh toán.</small>}
+      <PaymentQr amount={expectedPaymentAmount} code={appointmentCode} imageClassName="w-48 max-w-full object-contain" />
+      <small>Nội dung chuyển khoản · {appointmentCode}</small>
       <small>Tự động kiểm tra thanh toán</small>
     </> : <small>Đang kiểm tra hạn giữ chỗ với HMS…</small>}
   </div>;

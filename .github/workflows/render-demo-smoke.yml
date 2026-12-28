@@ -2,6 +2,8 @@ name: Render demo smoke
 on:
   push:
     branches: [chore/render-demo]
+  pull_request:
+    branches: [chore/render-demo]
 permissions:
   contents: read
 jobs:
@@ -58,6 +60,8 @@ jobs:
             curl -fsS http://127.0.0.1:10000/up >/dev/null
             curl -fsS http://127.0.0.1:10000/login | grep -q '<script'
             curl -fsS -H 'Content-Type: application/json' -d '{"email":"admin.demo@healthcare.test","password":"smoke-test-password-0001"}' http://127.0.0.1:10000/api/auth/login >/dev/null
+            token=$(curl -fsS -H 'Content-Type: application/json' -d '{"email":"admin.demo@healthcare.test","password":"smoke-test-password-0001"}' http://127.0.0.1:10000/api/auth/login | jq -er '.accessToken')
+            curl -fsS -H "Authorization: Bearer $token" http://127.0.0.1:10000/api/payment-records/sepay/config | jq -e '.mode == "sandbox" and .bank == "MB" and .account == "0000000001"' >/dev/null
             for role in ADMIN DOCTOR RECEPTIONIST TECHNICIAN PHARMACIST ACCOUNTANT; do
               email="$(printf '%s' "$role" | tr '[:upper:]' '[:lower:]')@gmail.com"
               payload=$(jq -cn --arg email "$email" --arg password "smoke-test-password-0001" '{email:$email,password:$password}')

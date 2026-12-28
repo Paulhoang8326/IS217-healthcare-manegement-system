@@ -1,3 +1,4 @@
+import { PaymentQr } from '../../components/PaymentQr';
 import { formatAppointmentDate } from '../../utils/formatAppointmentDate';
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -111,8 +112,7 @@ const PaymentPage: React.FC = () => {
     );
   }
 
-  const transferContent = `DK${appointmentId}`;
-  const qrUrl = `https://img.vietqr.io/image/mbbank-0939083098-compact2.jpg?amount=${price}&addInfo=${transferContent}`;
+  const transferContent = String(appointment.appointmentCode ?? '');
 
   // Success view
   if (pollingStatus === 'success') {
@@ -238,16 +238,12 @@ const PaymentPage: React.FC = () => {
             </div>
 
             {/* QR Image Frame */}
-            <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 flex items-center justify-center relative overflow-hidden w-full aspect-square group shadow-inner">
-              <img 
-                src={qrUrl} 
-                alt="VietQR Payment Code" 
-                className="max-h-full max-w-full rounded-lg transition-transform group-hover:scale-[1.02] duration-300"
-              />
+            <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 flex items-center justify-center relative overflow-hidden w-full min-h-[220px] group shadow-inner">
+              <PaymentQr amount={price} code={transferContent} imageClassName="w-56 max-w-full rounded-lg" />
             </div>
 
             <p className="text-[10px] text-slate-400 font-medium text-center mt-4">
-              Sử dụng App Ngân hàng bất kỳ (MBBank, Vietcombank, Techcombank, ...) để quét mã VietQR tự động điền thông tin chuyển khoản.
+              Kiểm tra chế độ thanh toán, tên người nhận, số tiền và nội dung trước khi chuyển khoản.
             </p>
 
           </div>

@@ -1,3 +1,4 @@
+import { PaymentQr } from '../../components/PaymentQr';
 import React, { useState, useEffect } from 'react';
 import { getPrescriptions, dispensePrescription, getMedicineLots, recordPrescriptionCashPayment } from '../../services/prescriptionService';
 import { getMedicalRecords } from '../../services/medicalRecordService';
@@ -411,11 +412,7 @@ const PrescriptionDispensingPage: React.FC = () => {
                           {/* Option 1: QR Code */}
                           <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 flex flex-col items-center justify-center text-center">
                             <p className="font-body text-xs font-bold text-primary mb-2">Cách 1: Chuyển khoản QR (Auto webhook)</p>
-                            <img 
-                              src={`https://img.vietqr.io/image/mbbank-0939083098-compact2.jpg?amount=${selectedPrescription.totalPrice || 0}&addInfo=PR-${selectedPrescription.prescriptionId}`}
-                              alt="VietQR"
-                              className="w-36 h-36 object-contain mb-2 border border-outline-variant/30 rounded-lg shadow-sm"
-                            />
+                            <PaymentQr amount={Number(selectedPrescription.totalPrice)} code={`PR-${selectedPrescription.prescriptionId}`} imageClassName="w-36 h-36 object-contain mb-2 rounded-lg" />
                             <p className="font-body text-[10px] text-on-surface-variant leading-relaxed">
                               Quét mã QR để tự động thanh toán.<br/>Nội dung bắt buộc: <span className="font-bold text-primary">PR-{selectedPrescription.prescriptionId}</span>
                             </p>
