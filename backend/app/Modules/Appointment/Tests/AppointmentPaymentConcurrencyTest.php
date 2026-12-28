@@ -69,12 +69,12 @@ class AppointmentPaymentConcurrencyTest extends PersonOneModuleTestCase
         $schedule = $this->schedule();
         $appointment = app(AppointmentService::class)->create($this->booking($schedule));
         $webhook = $this->webhookJob($appointment, 903);
-        $expire = ['operation' => 'expire', 'now' => '2026-11-17 09:10:00'];
+        $expire = ['operation' => 'expire', 'now' => '2026-11-17 09:30:00'];
         if ($paymentFirst) {
             [$paymentResult, $expiryResult] = $this->race($webhook, $expire);
             $this->assertWebhookSuccess($paymentResult, $appointment);
         } else {
-            $webhook['now'] = '2026-11-17 09:10:00';
+            $webhook['now'] = '2026-11-17 09:30:00';
             [$expiryResult, $paymentResult] = $this->race($expire, $webhook);
             $this->assertSame(200, $paymentResult['status']);
             $this->assertSame('PENDING_REFUND', json_decode($paymentResult['body'], true)['paymentProcessingStatus']);
@@ -97,7 +97,7 @@ class AppointmentPaymentConcurrencyTest extends PersonOneModuleTestCase
         $this->assertSame(1, $schedule->fresh()->last_queue_number);
         $this->assertSame($paymentFirst ? 1 : 2, $schedule->fresh()->version_number);
 
-        Carbon::setTestNow(Carbon::parse('2026-11-17 09:10:00'));
+        Carbon::setTestNow(Carbon::parse('2026-11-17 09:30:00'));
         app(AppointmentService::class)->expirePendingPaymentReservations();
         $this->assertSame(1, $stored->fresh()->version_number);
         $this->assertSame($paymentFirst ? 1 : 0, $schedule->fresh()->current_booking_count);
@@ -115,10 +115,10 @@ class AppointmentPaymentConcurrencyTest extends PersonOneModuleTestCase
         $service = app(AppointmentService::class);
         $schedule = $this->schedule();
         $appointment = $service->create($this->booking($schedule));
-        Carbon::setTestNow('2026-11-17 09:11:00');
+        Carbon::setTestNow('2026-11-17 09:31:00');
         $service->expirePendingPaymentReservations();
         $firstJob = $this->webhookJob($appointment, 905);
-        $firstJob['now'] = '2026-11-17 09:20:00';
+        $firstJob['now'] = '2026-11-17 09:40:00';
         $secondJob = $firstJob + ['waitTable' => 'payment_transaction'];
         [$first, $second] = $this->race($firstJob, $secondJob);
         foreach ([$first, $second] as $result) {
@@ -168,7 +168,7 @@ class AppointmentPaymentConcurrencyTest extends PersonOneModuleTestCase
 
     private function webhookJob(array $appointment, ?int $transactionId): array
     {
-        return ['operation' => 'webhook', 'now' => '2026-11-17 09:09:59', 'payload' => [
+        return ['operation' => 'webhook', 'now' => '2026-11-17 09:29:59', 'payload' => [
             'id' => $transactionId, 'transferType' => 'in', 'transferAmount' => 150000, 'accountNumber' => '123456',
             'content' => 'Payment '.$appointment['appointmentCode'],
         ]];
