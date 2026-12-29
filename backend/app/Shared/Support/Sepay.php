@@ -3,6 +3,9 @@
 namespace App\Shared\Support;
 
 use App\Shared\Exceptions\BusinessException;
+use Brick\Math\BigDecimal;
+use Brick\Math\Exception\MathException;
+use Illuminate\Support\Facades\Log;
 
 final class Sepay
 {
@@ -64,6 +67,9 @@ final class Sepay
                 if (is_int($request['id'] ?? null) === false || $request['id'] <= 0) {
                     throw new BusinessException('SePay transaction ID is required');
                 }
+                if (($request['transferAmount'] ?? null) !== null) {
+                    self::validateLiveAmount((string) $request['transferAmount']);
+                }
             }
         }
         if (! self::isBlank($account) && $account !== ($request['accountNumber'] ?? null)) {
@@ -72,6 +78,64 @@ final class Sepay
         if (($request['transferAmount'] ?? 0) <= 0) {
             throw new BusinessException('Webhook transfer amount must be greater than zero');
         }
+    }
+
+    private static function validateLiveAmount(string $amount): void
+    {
+        // Bound the exponent before converting to a whole number of đồng.
+        if (preg_match('/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?0*[0-9]{1,2})?$/D', $amount)) {
+            try {
+                $whole = BigDecimal::of($amount)->toBigInteger();
+                if ($whole->isLessThanOrEqualTo('9999999999999')) {
+                    return;
+                }
+            } catch (MathException) {
+                // Fractional values cannot be stored as whole đồng.
+            }
+        }
+
+        throw new BusinessException('Live SePay transfer amount must be a whole VND amount within range');
+    }
+
+    public static function liveReference(array $request): string
+    {
+        $references = [];
+        // code is derived by SePay. The bank memo and description can repeat it.
+        $pattern = '/(?<![\p{L}\p{N}\p{M}_])(?:APT-[A-Z0-9]{8}|APT([A-F0-9]{8})|(DK|MR-|PR-)([0-9]+))(?![\p{L}\p{N}\p{M}_])/u';
+        foreach (['content', 'description', 'code'] as $field) {
+            preg_match_all($pattern, strtoupper($request[$field] ?? ''), $matches, PREG_SET_ORDER | PREG_UNMATCHED_AS_NULL);
+            foreach ($matches as [$token, $compact, $prefix, $digits]) {
+                $reference = match (true) {
+                    $compact !== null => 'APT-'.$compact,
+                    $prefix !== null => $prefix.ltrim($digits, '0'),
+                    default => $token,
+                };
+                if ($digits !== null && ! self::validReferenceId(ltrim($digits, '0'))) {
+                    throw self::reconciliationRequired($request, 'invalid reference ID');
+                }
+                $references[$reference] = true;
+            }
+        }
+        if (count($references) !== 1) {
+            throw self::reconciliationRequired($request, $references === [] ? 'missing reference' : 'ambiguous reference');
+        }
+
+        return array_key_first($references);
+    }
+
+    private static function validReferenceId(string $digits): bool
+    {
+        return $digits !== '' && (strlen($digits) < 19 || (strlen($digits) === 19 && strcmp($digits, (string) PHP_INT_MAX) <= 0));
+    }
+
+    public static function reconciliationRequired(array $request, string $reason): BusinessException
+    {
+        Log::warning('Live SePay payment requires reconciliation', [
+            'sepay_transaction_id' => $request['id'],
+            'reason' => $reason,
+        ]);
+
+        return new BusinessException('Live SePay payment requires reconciliation: '.$reason);
     }
 
     /**

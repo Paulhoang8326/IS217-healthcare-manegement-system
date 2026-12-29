@@ -8,8 +8,8 @@ export const updateDoctorMe = async (data: any): Promise<any> => {
   return api.put("/api/doctors/me", data);
 };
 
-export const getPatientMe = async (): Promise<any> => {
-  return api.get("/api/patients/me");
+export const getPatientMe = async (signal?: AbortSignal): Promise<any> => {
+  return api.get("/api/patients/me", { signal, timeout: signal ? 10000 : 0 });
 };
 
 export const updatePatientMe = async (data: any): Promise<any> => {

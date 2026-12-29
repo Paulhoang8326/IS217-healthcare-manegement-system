@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUp, CalendarDays, ChevronRight, History, MessageCircleP
   Minus, Plus, RefreshCw, SquarePen, Stethoscope, X, type LucideIcon } from 'lucide-react';
 import { assistant, labels, mergeSession, type HistoryPage, type Session } from './assistant';
 import { ChatAnswer, Divider } from './ChatAnswer';
+import { paymentView } from '../../utils/appointmentPaymentStatus';
 import './booking-chat.css';
 
 const suggestions: [LucideIcon, string][] = [
@@ -44,6 +45,12 @@ export default function BookingChat() {
   const ended = session && !session.active;
   const id = session?.conversationId;
   const pending = session?.active && session.status === 'PENDING_PAYMENT';
+  const appointment = session?.current?.appointment;
+  const payment = pending && appointment ? paymentView(appointment) : null;
+  const paymentLabel = payment === 'processing' || payment === 'verifying' ? 'Đang đối soát'
+    : payment === 'refund' ? 'Đang chờ hoàn tiền'
+      : payment === 'refunded' ? 'Đã hoàn tiền'
+        : payment === 'unavailable' ? 'Chưa thể xác minh' : null;
 
   async function run(operation: () => Promise<void>, message = '') {
     if (lock.current) return;
@@ -185,7 +192,7 @@ export default function BookingChat() {
       {history ? <button aria-label="Quay lại" onClick={() => setHistory(null)}><ArrowLeft/></button>
         : <div className="bc-logo"><MessageCirclePlus size={23}/></div>}
       <div><h2>{history ? 'Lịch sử trò chuyện' : 'Trợ lý đặt lịch'}</h2>
-        <small>{history ? 'Các phiên của bạn' : session ? labels[session.status] : 'Hỗ trợ đặt lịch khám'}</small>
+        <small>{history ? 'Các phiên của bạn' : session ? paymentLabel ?? labels[session.status] : 'Hỗ trợ đặt lịch khám'}</small>
       </div>
       {!history && <button aria-label="Lịch sử" title="Lịch sử" disabled={busy} onClick={() => list()}><History/></button>}
       <button aria-label="Phiên mới" title="Phiên mới" disabled={busy} onClick={start}><SquarePen/></button>

@@ -5,8 +5,8 @@ export const getAppointments = async (params?: {
   doctorId?: any;
   doctorScheduleId?: any;
   status?: string;
-}): Promise<any> => {
-  return api.get("/api/appointments", { params });
+}, signal?: AbortSignal): Promise<any> => {
+  return api.get("/api/appointments", { params, signal, timeout: signal ? 10000 : 0 });
 };
 
 export const getAppointmentById = async (id: any): Promise<any> => {

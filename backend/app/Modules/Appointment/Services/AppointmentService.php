@@ -168,7 +168,7 @@ class AppointmentService
         });
     }
 
-    public function confirmPaymentFromSepayWebhook(?array $request, ?string $secretKeyHeader): array
+    public function confirmPaymentFromSepayWebhook(?array $request, ?string $secretKeyHeader, ?string $liveReference = null): array
     {
         Sepay::validateSepaySecret($secretKeyHeader);
         Sepay::validateIncomingTransfer($request);
@@ -176,27 +176,50 @@ class AppointmentService
             throw new BusinessException('SePay transaction ID is required');
         }
 
+        if (config('sepay.mode') === 'live') {
+            $liveReference ??= Sepay::liveReference($request);
+            if (! str_starts_with($liveReference, 'APT-') && ! str_starts_with($liveReference, 'DK')) {
+                throw Sepay::reconciliationRequired($request, 'unexpected payment type');
+            }
+        }
+
         $transaction = $this->paymentTransactionRepository->findBySepayTransactionId((string) $request['id']);
         if ($transaction === null) {
-            $code = $this->extractAppointmentCode($request);
+            $code = $liveReference ?? $this->extractAppointmentCode($request);
             if (str_starts_with($code, 'DK')) {
                 $id = $this->parseAppointmentId(substr($code, 2));
                 $appointment = $this->appointmentRepository->findById($id)
-                    ?? throw new ResourceNotFoundException('Appointment not found with ID: '.$id);
+                    ?? throw ($liveReference === null
+                    ? new ResourceNotFoundException('Appointment not found with ID: '.$id)
+                    : Sepay::reconciliationRequired($request, 'appointment not found'));
             } else {
                 $appointment = $this->appointmentRepository->findByAppointmentCode($code)
-                    ?? throw new ResourceNotFoundException('Appointment not found with code: '.$code);
+                    ?? throw ($liveReference === null
+                    ? new ResourceNotFoundException('Appointment not found with code: '.$code)
+                    : Sepay::reconciliationRequired($request, 'appointment not found'));
             }
             $payment = $appointment->paymentRecord
-                ?? throw new ResourceNotFoundException('Appointment payment record not found for appointment id: '.$appointment->appointment_id);
+                ?? throw ($liveReference === null
+                    ? new ResourceNotFoundException('Appointment payment record not found for appointment id: '.$appointment->appointment_id)
+                    : Sepay::reconciliationRequired($request, 'appointment invoice not found'));
+            $amount = $liveReference === null
+                ? (string) $request['transferAmount']
+                : (string) BigDecimal::of($request['transferAmount'])->toBigInteger();
             $incoming = $this->buildPaymentTransaction($payment, $request['id'], $request['gateway'], $request['referenceCode'],
-                (string) $request['transferAmount'], $this->parseTransactionDate($request['transactionDate']), Sepay::receivingAccount($request),
+                $amount, $this->parseTransactionDate($request['transactionDate']), Sepay::receivingAccount($request),
                 $request['transferType'], $request['content'], $request['description'], AppointmentPaymentProcessing::received($request), null, null);
             $incoming->gateway = Sepay::isBlank($request['gateway']) ? 'SEPAY' : $request['gateway'];
             $incoming->process_status = PaymentTransactionStatus::PENDING->value;
             // Commit the incoming PENDING row before attempting any appointment writes.
             // Do not wrap both stages in an outer transaction.
             $transaction = $this->paymentTransactionRepository->saveIncomingIfAbsent($incoming);
+        }
+
+        if ($liveReference !== null) {
+            $owner = $transaction->paymentRecord->appointment;
+            if ($owner === null || ! in_array($liveReference, [$owner->appointment_code, 'DK'.$owner->appointment_id], true)) {
+                throw Sepay::reconciliationRequired($request, 'transaction belongs to another payment');
+            }
         }
 
         return $this->applyReceivedPayment($transaction);

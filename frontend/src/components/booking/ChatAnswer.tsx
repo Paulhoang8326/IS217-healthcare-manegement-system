@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Box, Info, CalendarDays, MapPin, Clock3, Check, ChevronRight, Stethoscope } from 'lucide-react';
 import type { Answer } from './assistant';
 import { PaymentQr } from '../PaymentQr';
+import { paymentView } from '../../utils/appointmentPaymentStatus';
 
 const price = (amount: number) => amount.toLocaleString('vi-VN') + ' ₫';
 const date = (day: string) => day.split('-').reverse().join('/');
@@ -70,7 +71,7 @@ export function ChatAnswer({ answer, current, send, close }: Props) {
         <span><CalendarDays size={14}/>{date(s.scheduleDate)} · {s.shiftStartTime} – {s.shiftEndTime}</span>
         <span><MapPin size={14}/>{[s.branchName,s.roomCode && 'Phòng ' + s.roomCode].filter(Boolean).join(' · ')}</span>
       </button>)}
-    {current && pending && appointment && <Payment booking={appointment}/>}
+    {current && pending && appointment && paymentView(appointment) === 'waiting' && <Payment booking={appointment}/>}
     {current && status === 'PAYMENT_EXPIRED' && <div className="bc-options">
       <button onClick={() => send('Tìm lại')}>Tìm lại ca tương tự</button>
       <button onClick={close}>Kết thúc phiên</button>
