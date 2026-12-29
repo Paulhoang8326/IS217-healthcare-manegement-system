@@ -22,6 +22,7 @@ class SpecialtySeeder extends Seeder
             ['MAT', 'Mắt'],
             ['DALIEU', 'Da liễu'],
             ['RHM', 'Răng hàm mặt'],
+            ['SUR', 'Ngoại tổng quát'],
         ];
 
         foreach ($rows as [$code, $name]) {
