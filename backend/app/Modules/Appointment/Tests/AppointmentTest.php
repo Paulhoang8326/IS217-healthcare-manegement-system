@@ -3,11 +3,14 @@
 namespace App\Modules\Appointment\Tests;
 
 use App\Models\Appointment;
+use App\Models\ConsultationFee;
 use App\Models\Patient;
 use App\Models\PaymentRecord;
 use App\Models\PaymentTransaction;
 use App\Modules\Appointment\Repositories\PaymentRecordRepository;
 use App\Modules\Payment\Services\PaymentRecordService;
+use Database\Seeders\ConsultationFeeSeeder;
+use Database\Seeders\SpecialtySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Schedule;
@@ -42,7 +45,7 @@ class AppointmentTest extends PersonOneModuleTestCase
         $this->assertSame(150000, $data['feePrice']);
         $this->assertSame(150000, $data['expectedPaymentAmount']);
         $this->assertSame(0, $data['receivedPaymentAmount']);
-        $this->assertSame('2026-11-17T09:10:00', $data['paymentExpiresAt']);
+        $this->assertSame('2026-11-17T09:30:00', $data['paymentExpiresAt']);
         $this->assertSame('07:00 - 11:00', $data['appointmentTime']);
         $this->assertNull($data['paidAt']);
         $this->assertMatchesRegularExpression('/^APT-[A-Z0-9]{8}$/D', $data['appointmentCode']);
@@ -50,6 +53,43 @@ class AppointmentTest extends PersonOneModuleTestCase
         $this->assertSame(1, $schedule->current_booking_count);
         $this->assertSame(1, $schedule->last_queue_number);
         $this->assertSame(1, $schedule->version_number);
+    }
+
+    public function test_general_surgery_booking_is_confirmed_after_a_15000_vnd_transfer(): void
+    {
+        $this->seed([SpecialtySeeder::class, ConsultationFeeSeeder::class]);
+        $fee = ConsultationFee::where('fee_code', 'KB-SUR')->firstOrFail();
+        $this->doctor->update(['specialty_id' => $fee->specialty_id]);
+        $this->getJson('/api/consultation-fees', $this->auth('PATIENT'))->assertOk()
+            ->assertJsonFragment(['feeId' => $fee->fee_id, 'specialtyName' => 'Ngoại tổng quát', 'price' => 15000]);
+
+        $data = $this->createBooking(['feeId' => $fee->fee_id]);
+        $this->assertSame(15000, $data['feePrice']);
+        $this->assertSame(15000, $data['expectedPaymentAmount']);
+        $body = $this->webhook($data, ['transferAmount' => 15000, 'content' => 'DK'.$data['appointmentId']]);
+        $this->postJson('/api/appointments/sepay/webhook', $body, ['X-Secret-Key' => 'webhook-test-secret'])
+            ->assertOk()->assertJsonPath('success', true);
+        $this->getJson('/api/appointments/'.$data['appointmentId'], $this->auth())->assertOk()
+            ->assertJsonPath('status', 'CONFIRMED')->assertJsonPath('paymentStatus', 'PAID')
+            ->assertJsonPath('receivedPaymentAmount', 15000);
+    }
+
+    public function test_general_surgery_price_change_preserves_existing_payment_amounts(): void
+    {
+        $this->seed([SpecialtySeeder::class, ConsultationFeeSeeder::class]);
+        $fee = ConsultationFee::where('fee_code', 'KB-SUR')->firstOrFail();
+        $fee->specialtyRef->update(['specialty_code' => 'NGOAI', 'specialty_name' => 'Ngoại Tổng Quát']);
+        $fee->update(['price' => 200000]);
+        $this->doctor->update(['specialty_id' => $fee->specialty_id]);
+        $existing = $this->createBooking();
+
+        $migration = require database_path('migrations/2026_12_29_000001_set_general_surgery_consultation_fee.php');
+        $migration->up();
+
+        $this->assertSame('15000.00', $fee->refresh()->price);
+        $this->assertDatabaseHas('consultation_fee', ['fee_code' => 'KB-NOI', 'price' => 150000]);
+        $this->getJson('/api/appointments/'.$existing['appointmentId'], $this->auth())->assertOk()
+            ->assertJsonPath('feePrice', 200000)->assertJsonPath('expectedPaymentAmount', 200000);
     }
 
     public function test_duplicate_active_booking_is_rejected_without_consuming_another_slot(): void
@@ -149,7 +189,7 @@ class AppointmentTest extends PersonOneModuleTestCase
         Carbon::setTestNow(Carbon::parse('2026-11-17 09:00:00.123456'));
         $data = $this->createBooking();
         $this->assertSame('2026-11-17T09:00:00.123456', $data['createdAt']);
-        $this->assertSame('2026-11-17T09:10:00.123456', $data['paymentExpiresAt']);
+        $this->assertSame('2026-11-17T09:30:00.123456', $data['paymentExpiresAt']);
         Carbon::setTestNow(Carbon::parse('2026-11-17 09:01:00.654321'));
         $this->postJson('/api/appointments/'.$data['appointmentId'].'/cancel', [], $this->auth())
             ->assertOk()->assertJsonPath('updatedAt', null)->assertJsonPath('cancelledAt', '2026-11-17T09:01:00.654321');
@@ -186,7 +226,7 @@ class AppointmentTest extends PersonOneModuleTestCase
     public function test_manual_payment_keeps_the_expired_reservation_quirk(): void
     {
         $data = $this->createBooking();
-        Carbon::setTestNow(Carbon::parse('2026-11-17 09:11:00'));
+        Carbon::setTestNow(Carbon::parse('2026-11-17 09:31:00'));
         $url = '/api/appointments/'.$data['appointmentId'].'/confirm-payment-manual';
         $receptionist = $this->auth('RECEPTIONIST');
         $this->postJson($url, ['receiptNumber' => 'R1'], $this->auth('DOCTOR'))->assertForbidden();
@@ -245,7 +285,7 @@ class AppointmentTest extends PersonOneModuleTestCase
     public function test_sepay_records_refund_at_exact_expiry_boundary_and_supports_dk_code(): void
     {
         $data = $this->createBooking();
-        Carbon::setTestNow(Carbon::parse('2026-11-17 09:10:00'));
+        Carbon::setTestNow(Carbon::parse('2026-11-17 09:30:00'));
         $body = $this->webhook($data, ['content' => 'DK'.$data['appointmentId']]);
         $this->postJson('/api/appointments/sepay/webhook', $body, ['X-Secret-Key' => 'webhook-test-secret'])
             ->assertOk()->assertJsonPath('paymentProcessingStatus', 'PENDING_REFUND');
@@ -289,7 +329,7 @@ class AppointmentTest extends PersonOneModuleTestCase
         $paid = $this->postJson('/api/appointments', $this->booking($schedule, ['patientId' => $otherPatient->patient_id]), $this->auth())
             ->assertCreated()->json();
         $this->postJson('/api/appointments/'.$paid['appointmentId'].'/confirm-payment-manual', ['receiptNumber' => 'PAID'], $this->auth())->assertOk();
-        Carbon::setTestNow(Carbon::parse('2026-11-17 09:10:00'));
+        Carbon::setTestNow(Carbon::parse('2026-11-17 09:30:00'));
         $this->artisan('appointments:expire-payment-reservations')->assertExitCode(0);
         $this->assertSame('PAYMENT_EXPIRED', Appointment::first()->getAttribute('status')->value);
         $this->assertSame('CONFIRMED', Appointment::find($paid['appointmentId'])->getAttribute('status')->value);

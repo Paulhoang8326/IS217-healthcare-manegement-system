@@ -37,7 +37,7 @@ const LandingPage: React.FC = () => {
 
 			setConsultationFees([
 				{ feeName: 'Nội khoa tổng quát', price: 150000, feeCode: 'INT', specialty: { specialtyName: 'Nội khoa' } },
-				{ feeName: 'Ngoại khoa', price: 200000, feeCode: 'SUR', specialty: { specialtyName: 'Ngoại khoa' } },
+				{ feeName: 'Ngoại khoa', price: 15000, feeCode: 'SUR', specialty: { specialtyName: 'Ngoại khoa' } },
 				{ feeName: 'Nhi khoa (Tư vấn dinh dưỡng)', price: 250000, feeCode: 'PED', specialty: { specialtyName: 'Nhi khoa' } },
 				{ feeName: 'Sản phụ khoa định kỳ', price: 300000, feeCode: 'OBG', specialty: { specialtyName: 'Sản phụ khoa' } },
 				{ feeName: 'Da liễu (Soi da)', price: 180000, feeCode: 'DER', specialty: { specialtyName: 'Da liễu' } },

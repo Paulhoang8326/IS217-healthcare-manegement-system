@@ -23,6 +23,7 @@ class ConsultationFeeSeeder extends Seeder
             'MAT' => 150000,
             'DALIEU' => 150000,
             'RHM' => 200000,
+            'SUR' => 15000,
         ];
 
         foreach ($prices as $code => $price) {
