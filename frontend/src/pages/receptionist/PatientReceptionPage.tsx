@@ -1,44 +1,24 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { toast } from 'react-hot-toast';
 import {
   Clock, CheckCircle2, User,
   ArrowRight, RefreshCcw, Search, Calendar
 } from 'lucide-react';
-import { getAppointments, checkInAppointment } from '../../services/scheduleService';
-import { toLocalDateString } from '../../utils/date';
+import { checkInAppointment } from '../../services/scheduleService';
+import { useAppointmentList, type Appointment } from '../../hooks/useAppointmentList';
+import { receptionGroups } from '../../utils/appointmentPaymentStatus';
 
 const PatientReceptionPage: React.FC = () => {
-  const [appointments, setAppointments] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { appointments, loading, failed, refresh, applyAppointment } = useAppointmentList('reception');
   const [searchTerm, setSearchTerm] = useState('');
 
-  const handleCheckIn = async (appointmentId: any) => {
+  const handleCheckIn = async (appointmentId: number) => {
     try {
-      await checkInAppointment(appointmentId);
+      applyAppointment(await checkInAppointment(appointmentId));
       toast.success('Đã tiếp nhận bệnh nhân vào phòng khám!');
-      fetchDailyQueue();
-    } catch (err: any) {
-      toast.error('Lỗi tiếp nhận: ' + (err.response?.data?.message || err.message));
-    }
-  };
-
-  useEffect(() => {
-    fetchDailyQueue();
-    const interval = setInterval(fetchDailyQueue, 30000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const fetchDailyQueue = async () => {
-    try {
-      setLoading(true);
-      const today = toLocalDateString();
-      // GET /api/appointments has no date filter, so keep today's queue here.
-      const data = await getAppointments();
-      setAppointments(Array.isArray(data) ? data.filter((a: any) => a.scheduleDate === today) : []);
     } catch (err) {
-      console.error("Lỗi tải danh sách hàng đợi:", err);
-    } finally {
-      setLoading(false);
+      toast.error('Lỗi tiếp nhận: ' + (err instanceof Error ? err.message : String(err)));
+      refresh();
     }
   };
 
@@ -47,17 +27,12 @@ const PatientReceptionPage: React.FC = () => {
     app.appointmentCode?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const getStatusColumn = (status: string) => {
-    return filteredAppointments.filter(app => {
-      if (status === 'WAITING') return app.status === 'CONFIRMED' || app.status === 'CHECKED_IN' || app.status === 'PENDING';
-      if (status === 'IN_PROGRESS') return app.status === 'IN_PROGRESS';
-      if (status === 'COMPLETED') return app.status === 'COMPLETED';
-      return false;
-    });
-  };
+  const getStatusColumn = (status: string) => filteredAppointments.filter(app => app.status === status);
+  const groups = receptionGroups.map(group => ({ ...group, items: getStatusColumn(group.status) }));
+  const receptionCount = groups.reduce((count, group) => count + group.items.length, 0);
 
   return (
-    <div className="h-[calc(100vh-100px)] flex flex-col animate-fade-in pb-4">
+    <div className="lg:h-[calc(100vh-100px)] lg:min-h-[560px] flex flex-col animate-fade-in pb-4">
 
       {/* Header Area */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
@@ -85,7 +60,8 @@ const PatientReceptionPage: React.FC = () => {
             />
           </div>
           <button
-            onClick={fetchDailyQueue}
+            onClick={refresh}
+            aria-label="Làm mới danh sách tiếp nhận"
             className="p-4 bg-white border-2 border-slate-100 rounded-[20px] text-slate-500 hover:text-primary hover:border-primary transition-all shadow-sm active:scale-95"
           >
             <RefreshCcw size={20} className={loading ? 'animate-spin' : ''} />
@@ -93,8 +69,13 @@ const PatientReceptionPage: React.FC = () => {
         </div>
       </div>
 
+      {(failed || appointments.some(app => app.status === 'UNAVAILABLE')) && (
+        <p role="alert" className="mb-4 text-sm text-amber-700">
+          Chưa thể xác minh đầy đủ danh sách tiếp nhận. Vui lòng làm mới.
+        </p>
+      )}
       {/* Kanban Board */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-8 overflow-hidden min-h-0">
+      <div className="lg:flex-1 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:overflow-hidden min-h-0">
 
         {/* Column: Waiting */}
         <div className="flex flex-col bg-slate-50/50 rounded-[40px] p-6 border border-slate-100 shadow-inner overflow-hidden">
@@ -103,17 +84,22 @@ const PatientReceptionPage: React.FC = () => {
               <div className="p-2 rounded-xl bg-amber-500 bg-opacity-10 shadow-sm">
                 <Clock size={20} className="text-amber-500" />
               </div>
-              <h3 className="font-display font-black text-slate-800 uppercase tracking-wider text-sm">Đã check-in</h3>
+              <h3 className="font-display font-black text-slate-800 uppercase tracking-wider text-sm">Tiếp nhận</h3>
             </div>
             <span className="bg-white text-slate-500 font-black text-xs px-3 py-1 rounded-full border border-slate-200">
-              {getStatusColumn('WAITING').length}
+              {receptionCount}
             </span>
           </div>
-          <div className="flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-4">
-            {getStatusColumn('WAITING').map((app) => (
-              <PatientCard key={app.appointmentId} appointment={app} onCheckIn={handleCheckIn} />
+          <div className="flex-1 max-h-[65vh] lg:max-h-none overflow-y-auto custom-scrollbar pr-2 space-y-4">
+            {groups.map(({ status, label, items }) => items.length > 0 && (
+              <section key={status} className="space-y-3">
+                <h4 className="sticky top-0 z-10 bg-slate-50 px-2 py-1 text-xs font-bold uppercase text-slate-600">{label} ({items.length})</h4>
+                {items.map(app => (
+                  <PatientCard key={app.appointmentId} appointment={app} onCheckIn={failed ? undefined : handleCheckIn} />
+                ))}
+              </section>
             ))}
-            {getStatusColumn('WAITING').length === 0 && <EmptyState text="Không có bệnh nhân chờ" />}
+            {receptionCount === 0 && <EmptyState text="Không có bệnh nhân chờ" />}
           </div>
         </div>
 
@@ -164,21 +150,21 @@ const PatientReceptionPage: React.FC = () => {
   );
 };
 
-const PatientCard = ({ appointment, onCheckIn }: { appointment: any; onCheckIn?: (id: any) => void }) => (
+const PatientCard = ({ appointment, onCheckIn }: { appointment: Appointment; onCheckIn?: (id: number) => void }) => (
   <div className="bg-white rounded-[28px] p-5 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group relative overflow-hidden">
-    <div className="absolute top-0 right-0 p-3">
-      <span className={`text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-tighter ${appointment.paymentStatus === 'PAID' ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600'
-        }`}>
-        {appointment.paymentStatus === 'PAID' ? 'Đã thanh toán' : 'Chờ thu tiền'}
-      </span>
-    </div>
-    <div className="flex gap-4 items-center mb-4">
-      <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-primary group-hover:text-white transition-colors">
+    <div className="flex gap-3 items-center mb-4">
+      <div className="w-12 h-12 shrink-0 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-primary group-hover:text-white transition-colors">
         <User size={20} />
       </div>
-      <div>
-        <h4 className="font-display font-black text-slate-800 text-base leading-none mb-1">{appointment.patientName}</h4>
-        <p className="font-body text-[10px] text-slate-400 font-bold uppercase tracking-widest">Mã: {appointment.appointmentCode}</p>
+      <div className="flex-1 min-w-0 break-words">
+        <h5 className="font-display font-black text-slate-800 text-base leading-tight mb-1">{appointment.patientName}</h5>
+        <div className="flex flex-wrap items-center justify-between gap-1">
+          <p className="font-body text-[10px] text-slate-400 font-bold uppercase tracking-widest">Mã: {appointment.appointmentCode}</p>
+          <span className={`text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-tighter ${appointment.paymentStatus === 'PAID' ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600'}`}>
+            {appointment.paymentStatus === 'PAID' ? 'Đã thanh toán' :
+              appointment.status === 'VERIFYING' ? 'Đang đối soát' : 'Chờ thu tiền'}
+          </span>
+        </div>
       </div>
     </div>
 
