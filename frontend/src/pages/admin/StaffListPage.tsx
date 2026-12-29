@@ -1,32 +1,50 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { ArrowDownAZ, ArrowUpZA, Search } from 'lucide-react';
 import StaffFormModal from '../../components/staff/StaffFormModal';
-import { getAccounts, deleteAccount } from '../../services/accountService';
+import { notifyAccountNameSaved } from '../../hooks/useHeaderAccount';
+import { deleteAccount } from '../../services/accountService';
+import { getStaffAccounts, type StaffAccount } from '../../services/staffAccountService';
 import { toast } from 'react-hot-toast';
 import { showConfirm } from '../../components/common/ConfirmModal';
 
+const collator = new Intl.Collator('vi', { sensitivity: 'accent', numeric: true });
+
+function normalizeSearch(value: string) {
+  return value.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/\s+/g, ' ');
+}
+
 const StaffListPage: React.FC = () => {
-  const [staffList, setStaffList] = useState<any[]>([]);
+  const [staffList, setStaffList] = useState<StaffAccount[]>([]);
+  const [search, setSearch] = useState('');
+  const [ascending, setAscending] = useState(true);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedStaff, setSelectedStaff] = useState<any>(null);
+  const [selectedStaff, setSelectedStaff] = useState<StaffAccount | null>(null);
+
+  const query = normalizeSearch(search);
+  const visibleStaff = useMemo(() => staffList
+    .filter(account => !query || normalizeSearch(account.fullName).includes(query)
+      || account.email.toLowerCase().includes(query) || String(account.accountId).includes(query))
+    .sort((a, b) => (ascending ? 1 : -1) * collator.compare(a.fullName.trim(), b.fullName.trim())
+      || a.accountId - b.accountId), [staffList, query, ascending]);
 
   useEffect(() => {
-    fetchStaff();
+    let active = true;
+    getStaffAccounts()
+      .then(accounts => { if (active) setStaffList(accounts); })
+      .catch(() => { if (active) toast.error('Không thể tải danh sách nhân sự'); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
-  const fetchStaff = async () => {
-    setLoading(true);
-    try {
-      const res = await getAccounts(0, 100);
-      const filteredStaff = (res.content || []).filter((acc: any) => 
-        acc.roleName !== 'PATIENT' && acc.roleName !== 'ROLE_PATIENT'
-      );
-      setStaffList(filteredStaff);
-    } catch {
-      toast.error('Không thể tải danh sách nhân sự');
-    } finally {
-      setLoading(false);
-    }
+  const handleSaved = (saved: StaffAccount) => {
+    if (selectedStaff) notifyAccountNameSaved(saved);
+    setStaffList(list => {
+      const others = list.filter(account => account.accountId !== saved.accountId);
+      return saved.isActive ? [...others, saved] : others;
+    });
+    setSearch('');
+    setIsModalOpen(false);
   };
 
   const openAddModal = () => {
@@ -34,12 +52,12 @@ const StaffListPage: React.FC = () => {
     setIsModalOpen(true);
   };
 
-  const openEditModal = (staff: any) => {
+  const openEditModal = (staff: StaffAccount) => {
     setSelectedStaff(staff);
     setIsModalOpen(true);
   };
 
-  const handleDelete = async (id: any) => {
+  const handleDelete = async (id: number) => {
     const confirmDelete = await showConfirm(
       'Bạn có chắc chắn muốn xóa nhân sự này?',
       {
@@ -54,9 +72,9 @@ const StaffListPage: React.FC = () => {
       try {
         await deleteAccount(id);
         toast.success('Xóa nhân sự thành công');
-        fetchStaff();
-      } catch (error: any) {
-        toast.error(error.response?.data?.message || 'Không thể xóa nhân sự');
+        setStaffList(list => list.filter(account => account.accountId !== id));
+      } catch {
+        toast.error('Không thể xóa nhân sự');
       }
     }
   };
@@ -87,10 +105,22 @@ const StaffListPage: React.FC = () => {
   return (
     <div className="pb-20 px-4 md:px-8 max-w-7xl mx-auto animate-fade-in space-y-8">
       {/* Action Section */}
-      <div className="flex justify-end pt-4">
+      <div className="flex flex-col gap-4 pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative w-full sm:max-w-md">
+          <Search aria-hidden="true" className="absolute left-5 top-1/2 -translate-y-1/2 text-on-surface-variant" size={19} />
+          <input
+            type="search"
+            aria-label="Tìm nhân sự"
+            placeholder="Tìm theo họ tên, email hoặc ID"
+            value={search}
+            onChange={event => setSearch(event.target.value)}
+            className="w-full rounded-2xl border border-outline-variant/40 bg-surface-container-lowest py-4 pl-12 pr-4 text-sm font-body text-on-surface outline-none focus:border-primary focus:ring-4 focus:ring-primary/10"
+          />
+        </div>
         <button 
+          disabled={loading}
           onClick={openAddModal}
-          className="group relative bg-primary text-white font-body font-bold text-sm px-8 py-4 rounded-2xl shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5 transition-all flex items-center gap-3 overflow-hidden"
+          className="group relative shrink-0 justify-center bg-primary text-white font-body font-bold text-sm px-8 py-4 rounded-2xl shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5 transition-all flex items-center gap-3 overflow-hidden"
         >
           <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
           <svg className="w-5 h-5 relative" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -106,7 +136,16 @@ const StaffListPage: React.FC = () => {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-surface-container-low/40">
-                <th className="py-6 px-8 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/20">Nhân viên</th>
+                <th aria-sort={ascending ? 'ascending' : 'descending'} className="py-6 px-8 text-[10px] font-bold text-on-surface-variant border-b border-outline-variant/20">
+                  <button
+                    className="inline-flex items-center gap-2 uppercase tracking-widest whitespace-nowrap hover:text-primary"
+                    onClick={() => setAscending(value => !value)}
+                    title={ascending ? 'Sắp xếp Z–A' : 'Sắp xếp A–Z'}
+                  >
+                    Nhân viên
+                    {ascending ? <ArrowDownAZ size={17} /> : <ArrowUpZA size={17} />}
+                  </button>
+                </th>
                 <th className="py-6 px-8 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/20">Liên hệ</th>
                 <th className="py-6 px-8 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/20 text-center">Vai trò</th>
                 <th className="py-6 px-8 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest border-b border-outline-variant/20 text-center">Trạng thái</th>
@@ -123,13 +162,13 @@ const StaffListPage: React.FC = () => {
                     </div>
                   </td>
                 </tr>
-              ) : staffList.length === 0 ? (
+              ) : visibleStaff.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="py-20 text-center font-body text-sm text-on-surface-variant">
-                    Không có dữ liệu nhân sự nào.
+                    {query ? 'Không tìm thấy nhân sự phù hợp.' : 'Không có dữ liệu nhân sự nào.'}
                   </td>
                 </tr>
-              ) : staffList.map((account) => (
+              ) : visibleStaff.map((account) => (
                 <tr key={account.accountId} className="group hover:bg-surface-container-low/40 transition-all duration-300">
                   <td className="py-5 px-8">
                     <div className="flex items-center gap-4">
@@ -185,17 +224,18 @@ const StaffListPage: React.FC = () => {
         </div>
         <div className="bg-surface-container-low/20 py-4 px-8 border-t border-outline-variant/10">
           <p className="font-body text-[10px] text-on-surface-variant/60 font-bold uppercase tracking-widest">
-            Tổng cộng: {staffList.length} nhân viên y tế
+            {query ? `Tìm thấy ${visibleStaff.length} / ${staffList.length}` : `Tổng cộng: ${staffList.length}`} nhân viên y tế
           </p>
         </div>
       </div>
 
-      <StaffFormModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
-        onSuccess={fetchStaff}
-        staffData={selectedStaff}
-      />
+      {isModalOpen && (
+        <StaffFormModal
+          onClose={() => setIsModalOpen(false)}
+          onSuccess={handleSaved}
+          staffData={selectedStaff}
+        />
+      )}
     </div>
   );
 };
