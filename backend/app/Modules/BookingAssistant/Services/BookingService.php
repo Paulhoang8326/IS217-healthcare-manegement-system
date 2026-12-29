@@ -215,6 +215,7 @@ class BookingService
         return Arr::only($appointment, [
             'appointmentId', 'appointmentCode', 'queueNum', 'doctorScheduleId', 'doctorName', 'scheduleDate',
             'shift', 'roomCode', 'appointmentTime', 'status', 'paymentStatus', 'expectedPaymentAmount', 'paymentExpiresAt',
+            'paymentProcessingStatus', 'paymentExpired', 'awaitingDelayedWebhook',
         ]) + [
             'paymentExpiresAtIso' => $expiresAt === null ? null : Carbon::parse($expiresAt, config('app.timezone'))->toIso8601String(),
             'paymentAccountNumber' => is_string($account) && preg_match('/^\d+$/D', $account) ? $account : null,
