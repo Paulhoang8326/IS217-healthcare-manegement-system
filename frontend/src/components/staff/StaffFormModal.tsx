@@ -1,64 +1,44 @@
 import React, { useState, useEffect } from 'react';
 import { getRoles } from '../../services/staffService';
-import { createAccount, updateAccount } from '../../services/accountService';
+import { createAccount } from '../../services/accountService';
+import { updateStaffAccount, type StaffAccount } from '../../services/staffAccountService';
 import { toast } from 'react-hot-toast';
 
 interface StaffFormModalProps {
-  isOpen: boolean;
   onClose: () => void;
-  onSuccess: () => void;
-  staffData?: any; 
+  onSuccess: (saved: StaffAccount) => void;
+  staffData: StaffAccount | null;
 }
 
-const StaffFormModal: React.FC<StaffFormModalProps> = ({ isOpen, onClose, onSuccess, staffData }) => {
-  const [roles, setRoles] = useState<any[]>([]);
+interface Role {
+  roleId: number;
+  roleName: string;
+  description?: string;
+}
+
+const StaffFormModal: React.FC<StaffFormModalProps> = ({ onClose, onSuccess, staffData }) => {
+  const [roles, setRoles] = useState<Role[]>([]);
   const [formData, setFormData] = useState({
-    email: '',
+    email: staffData?.email ?? '',
     password: '',
-    fullName: '',
-    roleId: '',
-    isActive: 1
+    fullName: staffData?.fullName ?? '',
+    roleId: staffData?.roleId ?? '',
+    isActive: staffData?.isActive ?? 1,
   });
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (isOpen) {
-      fetchRoles();
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (isOpen && staffData) {
-      setFormData({
-        email: staffData.email || '',
-        password: '',
-        fullName: staffData.fullName || '',
-        roleId: staffData.role?.roleId || staffData.roleId || '',
-        isActive: staffData.isActive !== undefined ? staffData.isActive : 1
-      });
-    } else if (isOpen) {
-      setFormData({
-        email: '',
-        password: '',
-        fullName: '',
-        roleId: roles.length > 0 ? roles[0].roleId : '',
-        isActive: 1
-      });
-    }
-  }, [isOpen, staffData, roles]);
-
-  const fetchRoles = async () => {
-    try {
-      const res = await getRoles();
-      const filteredRoles = res.filter((r: any) => r.roleName !== 'PATIENT');
-      setRoles(filteredRoles);
-      if (!formData.roleId && filteredRoles.length > 0 && !staffData) {
-        setFormData(prev => ({ ...prev, roleId: filteredRoles[0].roleId }));
+    let active = true;
+    getRoles().then((data: Role[]) => {
+      if (!active) return;
+      const available = data.filter(role => !['PATIENT', 'ROLE_PATIENT'].includes(role.roleName));
+      setRoles(available);
+      if (available.length) {
+        setFormData(prev => ({ ...prev, roleId: prev.roleId || available[0].roleId }));
       }
-    } catch {
-      toast.error('Không thể tải danh sách vai trò');
-    }
-  };
+    }).catch(() => { if (active) toast.error('Không thể tải danh sách vai trò'); });
+    return () => { active = false; };
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -71,23 +51,28 @@ const StaffFormModal: React.FC<StaffFormModalProps> = ({ isOpen, onClose, onSucc
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const data = {
+      ...formData,
+      fullName: formData.fullName.trim(),
+      roleId: Number(formData.roleId),
+      password: formData.password || undefined,
+    };
+    if (!data.fullName) {
+      toast.error('Họ tên không được để trống');
+      return;
+    }
     setLoading(true);
     try {
-      if (staffData) {
-        // Prepare data for update (optionally omit password if empty)
-        const updateData = { ...formData };
-        if (!updateData.password) {
-          delete (updateData as any).password;
-        }
-        await updateAccount(staffData.accountId, updateData);
-      } else {
-        await createAccount(formData);
-      }
+      const saved: StaffAccount = staffData
+        ? await updateStaffAccount(staffData.accountId, data)
+        : await createAccount(data);
       toast.success(staffData ? 'Cập nhật thành công' : 'Thêm nhân sự thành công');
-      onSuccess();
-      onClose();
-    } catch (error: any) {
-      toast.error(error.response?.data?.message || 'Có lỗi xảy ra');
+      // QUIRK-NEW: AccountMapper omits the administrator profile in the create response.
+      onSuccess(!staffData && saved.roleName === 'ADMIN' ? { ...saved, fullName: data.fullName } : saved);
+    } catch (error) {
+      const body = (error as { response?: { data?: string | Record<string, string> } }).response?.data;
+      const message = typeof body === 'string' ? body : Object.values(body ?? {})[0];
+      toast.error(message || 'Không thể lưu nhân sự');
     } finally {
       setLoading(false);
     }
@@ -116,8 +101,6 @@ const StaffFormModal: React.FC<StaffFormModalProps> = ({ isOpen, onClose, onSucc
     }
   };
 
-  if (!isOpen) return null;
-
   return (
     <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 sm:p-6">
       <div className="absolute inset-0 bg-surface-container-highest/60 backdrop-blur-md transition-opacity animate-fade-in" onClick={onClose}></div>
@@ -138,11 +121,12 @@ const StaffFormModal: React.FC<StaffFormModalProps> = ({ isOpen, onClose, onSucc
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-8 space-y-8">
           <div className="grid grid-cols-1 gap-8">
             <div className="space-y-3">
-              <label className="block text-[10px] font-bold tracking-widest uppercase text-on-surface-variant ml-1">Họ và tên nhân viên</label>
+              <label htmlFor="staff-name" className="block text-[10px] font-bold tracking-widest uppercase text-on-surface-variant ml-1">Họ và tên nhân viên</label>
               <div className="relative">
                 <input 
                   required
                   name="fullName"
+                  id="staff-name"
                   value={formData.fullName}
                   onChange={handleChange}
                   placeholder="Ví dụ: Nguyễn Văn An" 
@@ -171,6 +155,7 @@ const StaffFormModal: React.FC<StaffFormModalProps> = ({ isOpen, onClose, onSucc
                   required={!staffData}
                   type="password"
                   name="password"
+                  autoComplete="new-password"
                   value={formData.password}
                   onChange={handleChange}
                   placeholder={staffData ? "Để trống nếu không đổi" : "••••••••"} 
@@ -183,6 +168,7 @@ const StaffFormModal: React.FC<StaffFormModalProps> = ({ isOpen, onClose, onSucc
                 <div className="relative">
                   <select 
                     name="roleId"
+                    required
                     value={formData.roleId}
                     onChange={handleChange}
                     className="w-full bg-surface-container-low/50 border border-outline-variant/20 text-sm font-body font-semibold px-5 py-4 rounded-2xl outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary/30 transition-all text-on-surface appearance-none cursor-pointer"
@@ -202,11 +188,16 @@ const StaffFormModal: React.FC<StaffFormModalProps> = ({ isOpen, onClose, onSucc
               <div className="flex items-center justify-between p-5 rounded-2xl bg-surface-container-low/30 border border-outline-variant/10">
                 <div>
                   <p className="font-body text-sm font-bold text-on-surface">Trạng thái tài khoản</p>
-                  <p className="font-body text-[10px] text-on-surface-variant font-medium uppercase tracking-wider mt-0.5">Cho phép truy cập hệ thống</p>
+                  <p className="font-body text-xs text-on-surface-variant mt-0.5">
+                    {formData.isActive ? 'Cho phép truy cập hệ thống' : 'Khi lưu, tài khoản sẽ bị khóa và ẩn khỏi danh sách.'}
+                  </p>
                 </div>
                 <button 
                   type="button"
                   onClick={handleToggleActive}
+                  role="switch"
+                  aria-label="Trạng thái tài khoản"
+                  aria-checked={formData.isActive === 1}
                   className={`relative w-14 h-8 rounded-full transition-all duration-300 ${formData.isActive === 1 ? 'bg-emerald-500' : 'bg-outline-variant/40'}`}
                 >
                   <div className={`absolute top-1 left-1 w-6 h-6 rounded-full bg-white shadow-sm transition-all duration-300 ${formData.isActive === 1 ? 'translate-x-6' : 'translate-x-0'}`}></div>
@@ -221,7 +212,7 @@ const StaffFormModal: React.FC<StaffFormModalProps> = ({ isOpen, onClose, onSucc
             </button>
             <button 
               type="submit"
-              disabled={loading}
+              disabled={loading || !roles.length}
               className="px-10 py-4 rounded-2xl font-body text-sm font-bold bg-primary text-white shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:translate-y-0"
             >
               {loading ? (
