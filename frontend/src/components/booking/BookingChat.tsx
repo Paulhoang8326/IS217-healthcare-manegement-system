@@ -12,13 +12,14 @@ const suggestions: [LucideIcon, string][] = [
 ];
 
 function Welcome({ send }: { send: (text: string) => void }) {
-  return <div className="bc-welcome">
-    <div className="bc-art"><CalendarDays size={42} strokeWidth={1.6}/><Plus size={22}/></div>
-    <h3>Bạn muốn khám khi nào?</h3>
-    <p>Cho tôi biết ngày khám, chuyên khoa hoặc bác sĩ bạn muốn gặp để tìm ca phù hợp.</p>
-    {suggestions.map(([Icon, text]) => <button key={text} onClick={() => send(text)}>
-      <Icon size={18}/>{text}<ChevronRight size={16}/>
-    </button>)}
+  return <div className="bc-answer">
+    <p className="bc-bubble">Chào bạn! Mình là trợ lý đặt lịch của HMS.</p>
+    <p className="bc-bubble">Hôm nay mình có thể giúp gì cho bạn? Nếu chưa biết nên khám khoa nào, bạn cứ mô tả triệu chứng để mình gợi ý nhé.</p>
+    <div className="bc-options">
+      {suggestions.map(([Icon, text]) => <button key={text} onClick={() => send(text)}>
+        <Icon size={16} aria-hidden="true"/>{text}
+      </button>)}
+    </div>
   </div>;
 }
 
@@ -33,7 +34,6 @@ export default function BookingChat() {
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState('');
   const [busy, setBusy] = useState(false);
-  const [boundary, setBoundary] = useState(false);
   const [error, setError] = useState('');
   const [retry, setRetry] = useState<(() => void) | null>(null);
   const lock = useRef(false);
@@ -78,8 +78,7 @@ export default function BookingChat() {
     }
   }
 
-  function show(next: Session | null, separator = false) {
-    setBoundary(separator);
+  function show(next: Session | null) {
     setHistory(null);
     setSession(next);
     setDraft('');
@@ -92,12 +91,15 @@ export default function BookingChat() {
   function openChat() {
     setOpen(true);
     if (retry) return;
-    if (session) {
+    if (session?.active) {
       void run(async () => {
         const fresh = await assistant.load(session.conversationId);
         setSession(mergeSession(session, fresh));
       });
-    } else restore();
+    } else {
+      setSession(null);
+      restore();
+    }
   }
 
   function minimize() {
@@ -107,7 +109,7 @@ export default function BookingChat() {
 
   function start() {
     const requestId = crypto.randomUUID();
-    void run(async () => show(await assistant.start(requestId), Boolean(session?.turns.length)));
+    void run(async () => show(await assistant.start(requestId)));
   }
 
   function closeSession() {
@@ -120,8 +122,7 @@ export default function BookingChat() {
     const messageId = crypto.randomUUID();
     setDraft('');
     void run(async () => {
-      const next = await assistant.send(session, message, messageId);
-      show(next, id !== undefined && id !== next.conversationId);
+      show(await assistant.send(session, message, messageId));
     }, message);
   }
 
@@ -210,9 +211,8 @@ export default function BookingChat() {
         {history.hasMore && <button className="bc-more" disabled={busy} onClick={() => list(history.sessions.length / 20)}>Xem thêm</button>}
       </> : <>
         {session?.hasMore && <button className="bc-more" disabled={busy} onClick={older}>Xem tin nhắn trước</button>}
-        {boundary && <EndNotice/>}
-        {!count && !busy && !ended && !retry && <Welcome send={send}/>}
         <div role="log" aria-label="Tin nhắn">
+          {!count && !busy && !ended && !retry && <Welcome send={send}/>}
           {session?.turns.map((turn, index) => {
             const last = turn.version === session.version;
             const answer = last && session.current ? session.current : turn.response;

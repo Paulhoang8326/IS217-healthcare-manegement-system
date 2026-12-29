@@ -16,9 +16,11 @@ use Illuminate\Support\Str;
 
 class BookingService
 {
+    public const CANCELLED_DRAFT_MESSAGE = 'Mình đã bỏ bản nháp. Chưa có lịch khám nào được tạo. Khi nào bạn muốn đặt, mình sẽ tìm ca mới nhé.';
+
     private const QUESTIONS = [
-        'ASK_SYMPTOMS' => 'Bạn đang có triệu chứng gì? Nếu không có, hãy nhập “Không có triệu chứng”.',
-        'ASK_REASON' => 'Bạn muốn đi khám vì lý do gì? Vui lòng nhập tối đa 500 ký tự.',
+        'ASK_SYMPTOMS' => 'Bạn đang gặp triệu chứng gì và bắt đầu từ khi nào?',
+        'ASK_REASON' => 'Bạn muốn bác sĩ hỗ trợ điều gì trong lần khám này?',
     ];
 
     public function __construct(
@@ -43,14 +45,16 @@ class BookingService
         $message = trim($input['message']);
         $command = Str::lower(Str::ascii($message, 'vi'));
         if ($draft !== null && in_array($command, ['huy', 'huy dat lich', 'huy ban nhap', 'toi muon huy', 'huy di', 'thoi', 'khong dat'], true)) {
-            return ['status' => 'DRAFT_CANCELLED', 'message' => 'Đã bỏ bản nháp. Bạn chưa đặt lịch. Bạn muốn tìm ca khác không?'];
+            return ['status' => 'DRAFT_CANCELLED', 'message' => self::CANCELLED_DRAFT_MESSAGE];
         }
 
         if ($input['action'] === 'SELECT' && ($status === 'FOUND' || $draft !== null)) {
             $choices = $draft['choices'] ?? ($status === 'FOUND' ? $last['schedules'] : []);
             $card = $choices[(int) $input['selection'] - 1] ?? null;
             if ($card === null) {
-                return ['message' => 'Hãy chọn số thứ tự trong danh sách ca đã hiển thị.'] + $last;
+                $help = 'Bạn chọn số thứ tự của một ca trong danh sách vừa rồi nhé.';
+
+                return ['message' => $help, 'previewNote' => $help] + $last;
             }
 
             return $this->prepare($accountId, $card, $last);
@@ -69,13 +73,21 @@ class BookingService
                 ? 'Hãy nhập “Đổi ca” kèm số thứ tự trong danh sách ban đầu, ví dụ “Đổi ca 2”.'
                 : 'Bạn có thể nhập “Hủy” rồi tìm lại lịch để chọn ca khác.';
 
-            return ['message' => $help] + $last;
+            return ['message' => $help, 'previewNote' => $help] + $last;
         }
         if (in_array($command, ['sua trieu chung', 'sua ly do', 'sua ly do kham'], true)) {
             $field = $command === 'sua trieu chung' ? 'initialSymptoms' : 'visitReason';
-            unset($draft[$field], $draft['confirmationCode']);
+            if ($field === 'visitReason' && ! isset($draft['initialSymptoms'])) {
+                return $this->prompt($draft, $card, lead: 'Mình sẽ hỏi lý do khám sau phần triệu chứng nhé.');
+            }
+            $draft['editing'] = isset($draft[$field]);
+            unset($draft[$field], $draft['confirmationCode'], $draft['suggestedSymptoms']);
 
-            return $this->prompt($draft, $card);
+            $question = $field === 'initialSymptoms'
+                ? 'Bạn muốn đổi phần triệu chứng thành gì?'
+                : 'Bạn muốn ghi lý do khám mới như thế nào?';
+
+            return $this->prompt($draft, $card, question: $question);
         }
 
         if ($status === 'AWAITING_CONFIRMATION') {
@@ -85,20 +97,39 @@ class BookingService
                 return $this->prepare($accountId, $card, $last, confirm: true);
             }
 
-            return $this->prompt($draft, $card);
+            return $this->prompt($draft, $card, lead: 'Mình chưa đặt lịch. Bạn muốn sửa thông tin, xác nhận đặt lịch hay hủy bản nháp?');
         }
 
         if ($input['action'] !== 'REPLY' || str_starts_with($command, 'xac nhan')) {
             return $this->prompt($draft, $card);
         }
         $symptoms = $status === 'ASK_SYMPTOMS';
+        if ($symptoms && isset($draft['suggestedSymptoms'])) {
+            $answer = rtrim($command, '.!');
+            if (in_array($answer, ['giu trieu chung', 'giu nguyen', 'dung roi', 'dung', 'co', 'co nhe', 'dong y', 'ok'], true)) {
+                $message = $draft['suggestedSymptoms'];
+            } elseif (in_array($answer, ['khong', 'khong dung', 'nhap lai'], true)) {
+                unset($draft['suggestedSymptoms']);
+
+                return $this->prompt($draft, $card, question: 'Bạn mô tả lại triệu chứng giúp mình nhé.');
+            }
+            unset($draft['suggestedSymptoms']);
+        }
         $limit = $symptoms ? 4000 : 500;
         if (strlen(mb_convert_encoding($message, 'UTF-16LE', 'UTF-8')) > $limit * 2) {
             return ['message' => "Vui lòng nhập tối đa $limit ký tự. ".self::QUESTIONS[$status]] + $last;
         }
         $draft[$symptoms ? 'initialSymptoms' : 'visitReason'] = $message;
 
-        return $this->prompt($draft, $card);
+        $lead = match (true) {
+            $symptoms && isset($draft['visitReason']) => 'Mình đã cập nhật triệu chứng. Bạn xem lại thông tin nhé.',
+            $symptoms => 'Mình đã ghi nhận phần triệu chứng.',
+            $draft['editing'] ?? false => 'Mình đã cập nhật lý do khám. Bạn xem lại thông tin nhé.',
+            default => 'Bạn kiểm tra giúp mình thông tin bên dưới trước khi đặt lịch nhé.',
+        };
+        unset($draft['editing']);
+
+        return $this->prompt($draft, $card, lead: $lead);
     }
 
     public function review(int $accountId, array $last): array
@@ -162,13 +193,18 @@ class BookingService
             if ($review) {
                 $draft['feePrice'] = (float) $draft['feePrice'];
                 if (Arr::only($draft, array_keys($details)) == $details) {
-                    return $this->prompt($draft, $card);
+                    return ['schedules' => [$card]] + $last;
                 }
             }
             $details['choices'] = $draft['choices'] ?? $last['schedules'];
-            $details += Arr::only($draft, ['initialSymptoms', 'visitReason']);
+            $details += Arr::only($draft, ['initialSymptoms', 'visitReason', 'suggestedSymptoms', 'editing']);
+            if (! $draft && ! empty($last['symptomGroups'])) {
+                $details['suggestedSymptoms'] = implode(', ', $last['symptomGroups']);
+            }
+            $lead = $review ? 'Thông tin đặt khám đã thay đổi. Bạn kiểm tra lại nhé.'
+                : ($draft ? 'Mình đã đổi sang ca' : 'Bạn đã chọn ca');
 
-            return $this->prompt($details, $card, $draft['confirmationCode'] ?? null);
+            return $this->prompt($details, $card, $draft['confirmationCode'] ?? null, $lead, showSlot: ! $review);
         }
 
         $confirmed = $draft;
@@ -222,14 +258,16 @@ class BookingService
         ];
     }
 
-    private function prompt(array $draft, array $card, ?string $previousCode = null): array
+    private function prompt(array $draft, array $card, ?string $previousCode = null, string $lead = '', ?string $question = null, bool $showSlot = false): array
     {
         $status = match (true) {
             ! isset($draft['initialSymptoms']) => 'ASK_SYMPTOMS',
             ! isset($draft['visitReason']) => 'ASK_REASON',
             default => 'AWAITING_CONFIRMATION',
         };
-        $message = self::QUESTIONS[$status] ?? '';
+        $date = Carbon::parse($card['scheduleDate'])->format('d/m/Y');
+        $time = "{$card['shiftStartTime']}–{$card['shiftEndTime']} ngày $date";
+        $place = implode(', ', array_filter([$card['branchName'], $card['roomCode'] ? 'phòng '.$card['roomCode'] : null]));
         if ($status === 'AWAITING_CONFIRMATION') {
             if (! isset($draft['confirmationCode'])) {
                 do {
@@ -238,22 +276,32 @@ class BookingService
             }
             $price = number_format($draft['feePrice'], floor($draft['feePrice']) === (float) $draft['feePrice'] ? 0 : 2, ',', '.');
             $message = implode("\n", [
-                "Hồ sơ {$draft['patientName']} · {$card['specialtyName']} · BS. {$card['doctorName']}",
-                "{$card['scheduleDate']} · {$card['shiftStartTime']}–{$card['shiftEndTime']} · {$card['branchName']} · phòng {$card['roomCode']}",
+                "{$card['specialtyName']} · BS. {$card['doctorName']}",
+                $time.($place ? " · $place" : ''),
                 "{$draft['feeName']} · $price đồng",
                 "Triệu chứng — {$draft['initialSymptoms']}",
                 "Lý do khám — {$draft['visitReason']}",
                 "Chưa giữ chỗ. Gõ “Xác nhận {$draft['confirmationCode']}” để đặt lịch, “Sửa triệu chứng”, “Sửa lý do” hoặc “Hủy”.",
             ]);
         } else {
-            $message = "Hồ sơ {$draft['patientName']} · BS. {$card['doctorName']} · {$card['scheduleDate']} lúc {$card['shiftStartTime']}\n"
-                .$message.' Gõ “Hủy” để dừng.';
+            $message = $question ?? self::QUESTIONS[$status];
+            if ($status === 'ASK_SYMPTOMS' && isset($draft['suggestedSymptoms'])) {
+                $message = "Bạn có muốn giữ phần triệu chứng “{$draft['suggestedSymptoms']}” cho lần khám này không? Bạn cũng có thể nhập lại.";
+            }
         }
 
-        if (count($draft['choices'] ?? []) > 1) {
-            $message .= "\nĐể chọn lại, nhập “Đổi ca” kèm số thứ tự trong danh sách ban đầu.";
+        if ($showSlot) {
+            $lead .= " $time với BS. {$card['doctorName']}".($place ? " tại $place" : '').'.';
+        }
+        if ($lead !== '') {
+            $message = $lead."\n".$message;
         }
 
-        return ['status' => $status, 'message' => $message, 'draft' => $draft, 'schedules' => [$card]];
+        $response = ['status' => $status, 'message' => $message, 'draft' => $draft, 'schedules' => [$card]];
+        if ($status === 'AWAITING_CONFIRMATION' && $lead !== '') {
+            $response['previewNote'] = $lead;
+        }
+
+        return $response;
     }
 }

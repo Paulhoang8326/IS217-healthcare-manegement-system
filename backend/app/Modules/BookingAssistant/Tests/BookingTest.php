@@ -67,6 +67,64 @@ class BookingTest extends PersonOneModuleTestCase
         return $preview;
     }
 
+    private function selectAfterRecommendation(): array
+    {
+        $found = $this->getJson(self::BASE.'/schedules?startDate=TOMORROW', $this->auth)->assertOk()->json();
+        $found['message'] = 'Chọn ca';
+        $found['symptomGroups'] = ['ho, sổ mũi', 'đau họng'];
+        $id = $this->postJson(self::BASE.'/turns', [
+            'messageId' => (string) Str::uuid(), 'message' => 'Chọn khoa 1', 'expectedVersion' => 0,
+            'response' => $found,
+        ], $this->auth)->assertOk()->json('conversationId');
+        $this->url = self::BASE.'/sessions/'.$id.'/booking';
+
+        return $this->selectSlot();
+    }
+
+    public function test_suggested_symptoms_require_agreement_and_edits_are_acknowledged_before_cancellation(): void
+    {
+        $this->patient->update(['full_name' => 'Chưa cập nhật']);
+        $selected = $this->selectAfterRecommendation();
+        $this->assertStringNotContainsString('Chưa cập nhật', $selected['message']);
+        $this->assertStringContainsString('18/11/2026', $selected['message']);
+        $this->assertStringContainsString('ho, sổ mũi, đau họng', $selected['message']);
+        $this->assertArrayNotHasKey('initialSymptoms', $selected['draft']);
+        $reason = $this->send(2, 'Giữ triệu chứng');
+        $this->assertSame('ASK_REASON', $reason['status']);
+        $this->assertSame('ho, sổ mũi, đau họng', $reason['draft']['initialSymptoms']);
+        $this->assertStringNotContainsString('BS.', $reason['message']);
+        $preview = $this->send(3, 'Kiểm tra nguyên nhân');
+        $this->assertSame('AWAITING_CONFIRMATION', $preview['status']);
+        $this->assertStringContainsString('đổi phần triệu chứng', $this->send(4, 'Sửa triệu chứng')['message']);
+        $changed = $this->send(5, 'Ho khan năm ngày');
+        $this->assertStringContainsString('đã cập nhật triệu chứng', $changed['previewNote']);
+        $this->assertSame('Kiểm tra nguyên nhân', $changed['draft']['visitReason']);
+        $this->send(6, 'Sửa lý do');
+        $revised = $this->send(7, 'Tái khám');
+        $this->assertStringContainsString('đã cập nhật lý do', $revised['previewNote']);
+        $this->assertSame('Ho khan năm ngày', $revised['draft']['initialSymptoms']);
+        $this->assertSame('Tái khám', $revised['draft']['visitReason']);
+        $closed = $this->send(8, 'Thôi hôm nay tôi chưa muốn đặt nữa, để khi khác nhé', 'CLOSE');
+        $this->assertSame('DRAFT_CANCELLED', $closed['status']);
+        $this->assertStringContainsString('Chưa có lịch khám nào được tạo', $closed['message']);
+        $this->assertArrayNotHasKey('draft', $closed);
+        $this->assertSame(0, Appointment::count());
+        $this->assertSame(0, PaymentRecord::count());
+        $this->assertSame(0, $this->slot->fresh()->current_booking_count);
+    }
+
+    public function test_rejecting_suggested_symptoms_waits_for_new_text(): void
+    {
+        $this->selectAfterRecommendation();
+        $again = $this->send(2, 'Nhập lại');
+        $this->assertSame('ASK_SYMPTOMS', $again['status']);
+        $this->assertArrayNotHasKey('suggestedSymptoms', $again['draft']);
+        $this->assertArrayNotHasKey('initialSymptoms', $again['draft']);
+        $reason = $this->send(3, 'Không có triệu chứng');
+        $this->assertSame('Không có triệu chứng', $reason['draft']['initialSymptoms']);
+        $this->assertSame('ASK_REASON', $reason['status']);
+    }
+
     public function test_confirmation_commits_one_pending_appointment_and_replays_without_booking_again(): void
     {
         $preview = $this->preview();

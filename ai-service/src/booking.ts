@@ -64,6 +64,11 @@ export async function runTurn(model: ChatOpenAI, hms: HmsClient, input: Input, s
   const graph = new StateGraph(workflow)
     .addNode("search", async () => {
       const response = await runAgent(model, hms, { message, filters, history }, signal);
+      const selected = response.filters?.specialtyId;
+      if (selected && previous?.symptomGroups?.length && !response.symptomGroups
+        && (selected === previous.filters?.specialtyId || previous.specialties?.some(item => item.specialtyId === selected))) {
+        response.symptomGroups = previous.symptomGroups;
+      }
       return { turn: await hms.append({
         conversationId, messageId, message, expectedVersion: version, response, replaces: input.replaces,
       }) };

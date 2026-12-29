@@ -1,4 +1,5 @@
 import { specialtySamples } from "./specialty-samples.js";
+import { compactTokenizer } from "./tokenizer.js";
 
 type Specialty = { specialtyId: number; specialtyName: string };
 type Encoder = (texts: string[]) => Promise<number[][]>;
@@ -8,13 +9,23 @@ const minSimilarity = 0.93;
 const minGap = 0.008;
 
 async function loadE5(): Promise<Encoder> {
-  const { pipeline } = await import("@huggingface/transformers");
-  const extractor = await pipeline("feature-extraction", process.env.MODEL_DIR ?? "Xenova/multilingual-e5-small", {
+  const { AutoTokenizer, AutoModel, FeatureExtractionPipeline } = await import("@huggingface/transformers");
+  const source = process.env.MODEL_DIR ?? "Xenova/multilingual-e5-small";
+  const options = {
     local_files_only: Boolean(process.env.MODEL_DIR),
     revision: "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  };
+  const tokenizer = await AutoTokenizer.from_pretrained(source, options);
+  compactTokenizer(tokenizer);
+  // Reclaim the trie's pages before ONNX loads. A regular collection can
+  // leave them resident until idle GC, overlapping with model allocation.
+  global.gc?.({ type: "major", execution: "sync", flavor: "last-resort" });
+  const model = await AutoModel.from_pretrained(source, {
+    ...options,
     dtype: "q8",
     session_options: { intraOpNumThreads: 1, enableCpuMemArena: false, enableMemPattern: false },
   });
+  const extractor = new FeatureExtractionPipeline({ task: "feature-extraction", tokenizer, model });
   return async texts => {
     const result = await extractor(texts.map(text => "query: " + text), { pooling: "mean", normalize: true });
     return result.tolist();

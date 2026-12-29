@@ -4,6 +4,7 @@ import { ChatOpenAI } from "@langchain/openai";
 import { z } from "zod";
 import { sessionCommand } from "./choices.js";
 import { emergencyGuidance, hasEmergencySignal } from "./emergency.js";
+import { warmEmbedding } from "./specialty-matcher.js";
 import { runTurn } from "./booking.js";
 import { filtersSchema, hmsClient, HmsError, type ChatResponse, type Session, type Turn } from "./hms.js";
 
@@ -29,7 +30,7 @@ function presentSession(session: Session) {
   };
 }
 
-function displayResponse(response: ChatResponse): ChatResponse {
+function displayResponse({ symptomGroups: _internal, ...response }: ChatResponse): ChatResponse {
   if (response.emergency) return emergencyGuidance();
   let choices: string[];
   if (response.status === "FOUND") {
@@ -94,6 +95,7 @@ export function createApp(model: ChatOpenAI, hmsBaseUrl: string) {
 
   app.get("/api/assistant/sessions/active", async request => {
     const session = await client(request, AbortSignal.timeout(5000)).active();
+    if (!session || session.status === "SEARCHING") void warmEmbedding();
     return { session: session && presentSession(session) };
   });
 
@@ -107,6 +109,7 @@ export function createApp(model: ChatOpenAI, hmsBaseUrl: string) {
     const input = z.strictObject({ requestId: id.optional() }).safeParse(request.body ?? {});
     if (!input.success) return reply.code(400).send({ message: "Mã yêu cầu không hợp lệ." });
     const session = await client(request, AbortSignal.timeout(5000)).start(input.data.requestId ?? randomUUID());
+    void warmEmbedding();
     return presentSession(session);
   });
 
@@ -184,7 +187,7 @@ export function createApp(model: ChatOpenAI, hmsBaseUrl: string) {
       const expired = session.status === "PAYMENT_EXPIRED";
       const pending = session.status === "PENDING_PAYMENT";
       const retry = (expired && command.yes) || ((expired || pending) && command.retry);
-      const close = command.close || (!pending && command.cancelDraft) || (expired && command.no);
+      const close = command.close || (session.current?.draft && command.declineBooking) || (!pending && command.cancelDraft) || (expired && command.no);
       if (pending || retry || close) {
         const action = close ? "CLOSE" : retry ? "RETRY" : "REPLY";
         return present(await hms.booking(session.conversationId, { ...turn, action }));
