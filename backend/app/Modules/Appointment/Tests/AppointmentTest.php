@@ -3,11 +3,14 @@
 namespace App\Modules\Appointment\Tests;
 
 use App\Models\Appointment;
+use App\Models\ConsultationFee;
 use App\Models\Patient;
 use App\Models\PaymentRecord;
 use App\Models\PaymentTransaction;
 use App\Modules\Appointment\Repositories\PaymentRecordRepository;
 use App\Modules\Payment\Services\PaymentRecordService;
+use Database\Seeders\ConsultationFeeSeeder;
+use Database\Seeders\SpecialtySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Schedule;
@@ -50,6 +53,43 @@ class AppointmentTest extends PersonOneModuleTestCase
         $this->assertSame(1, $schedule->current_booking_count);
         $this->assertSame(1, $schedule->last_queue_number);
         $this->assertSame(1, $schedule->version_number);
+    }
+
+    public function test_general_surgery_booking_is_confirmed_after_a_15000_vnd_transfer(): void
+    {
+        $this->seed([SpecialtySeeder::class, ConsultationFeeSeeder::class]);
+        $fee = ConsultationFee::where('fee_code', 'KB-SUR')->firstOrFail();
+        $this->doctor->update(['specialty_id' => $fee->specialty_id]);
+        $this->getJson('/api/consultation-fees', $this->auth('PATIENT'))->assertOk()
+            ->assertJsonFragment(['feeId' => $fee->fee_id, 'specialtyName' => 'Ngoại tổng quát', 'price' => 15000]);
+
+        $data = $this->createBooking(['feeId' => $fee->fee_id]);
+        $this->assertSame(15000, $data['feePrice']);
+        $this->assertSame(15000, $data['expectedPaymentAmount']);
+        $body = $this->webhook($data, ['transferAmount' => 15000, 'content' => 'DK'.$data['appointmentId']]);
+        $this->postJson('/api/appointments/sepay/webhook', $body, ['X-Secret-Key' => 'webhook-test-secret'])
+            ->assertOk()->assertJsonPath('success', true);
+        $this->getJson('/api/appointments/'.$data['appointmentId'], $this->auth())->assertOk()
+            ->assertJsonPath('status', 'CONFIRMED')->assertJsonPath('paymentStatus', 'PAID')
+            ->assertJsonPath('receivedPaymentAmount', 15000);
+    }
+
+    public function test_general_surgery_price_change_preserves_existing_payment_amounts(): void
+    {
+        $this->seed([SpecialtySeeder::class, ConsultationFeeSeeder::class]);
+        $fee = ConsultationFee::where('fee_code', 'KB-SUR')->firstOrFail();
+        $fee->specialtyRef->update(['specialty_code' => 'NGOAI', 'specialty_name' => 'Ngoại Tổng Quát']);
+        $fee->update(['price' => 200000]);
+        $this->doctor->update(['specialty_id' => $fee->specialty_id]);
+        $existing = $this->createBooking();
+
+        $migration = require database_path('migrations/2026_12_29_000001_set_general_surgery_consultation_fee.php');
+        $migration->up();
+
+        $this->assertSame('15000.00', $fee->refresh()->price);
+        $this->assertDatabaseHas('consultation_fee', ['fee_code' => 'KB-NOI', 'price' => 150000]);
+        $this->getJson('/api/appointments/'.$existing['appointmentId'], $this->auth())->assertOk()
+            ->assertJsonPath('feePrice', 200000)->assertJsonPath('expectedPaymentAmount', 200000);
     }
 
     public function test_duplicate_active_booking_is_rejected_without_consuming_another_slot(): void
