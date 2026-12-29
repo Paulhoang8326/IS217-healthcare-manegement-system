@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
-import { login, loginWithGoogle } from '../services/authService';
+import { login, loginWithGoogle, resendVerificationEmail } from '../services/authService';
 
 const LoginPage: React.FC = () => {
-	const [email, setEmail] = useState('');
+	const location = useLocation();
+	const [email, setEmail] = useState(typeof location.state?.registeredEmail === 'string' ? location.state.registeredEmail : '');
 	const [password, setPassword] = useState('');
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
+	const [resending, setResending] = useState(false);
+	const [resendMessage, setResendMessage] = useState<string | null>(null);
 	const navigate = useNavigate();
 
 	useEffect(() => {
@@ -86,6 +89,7 @@ const LoginPage: React.FC = () => {
 		e.preventDefault();
 		setLoading(true);
 		setError(null);
+		setResendMessage(null);
 		try {
 			const response = await login({ email, password });
 			handleLoginSuccess(response);
@@ -93,6 +97,24 @@ const LoginPage: React.FC = () => {
 			setError(err.response?.data?.message || 'Đăng nhập thất bại. Vui lòng kiểm tra lại thông tin.');
 		} finally {
 			setLoading(false);
+		}
+	};
+
+	const handleResendVerification = async () => {
+		setError(null);
+		setResendMessage(null);
+		if (!email.trim()) {
+			setError('Vui lòng nhập địa chỉ email đã đăng ký.');
+			return;
+		}
+		setResending(true);
+		try {
+			await resendVerificationEmail(email.trim());
+			setResendMessage('Nếu tài khoản đang chờ xác thực, vui lòng kiểm tra hộp thư và thư rác.');
+		} catch (err: any) {
+			setError(err.response?.status === 429 ? 'Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau.' : 'Không thể gửi yêu cầu. Vui lòng kiểm tra email và thử lại.');
+		} finally {
+			setResending(false);
 		}
 	};
 
@@ -153,7 +175,8 @@ const LoginPage: React.FC = () => {
 										<div className="login-header">
 											<h3>Đăng nhập <span>The Clinical Curator</span></h3>
 										</div>
-										{error && <div className="alert alert-danger">{error}</div>}
+										{error && <div className="alert alert-danger" role="alert">{error}</div>}
+										{resendMessage && <div className="alert alert-success" role="status">{resendMessage}</div>}
 										<form onSubmit={handleLogin}>
 											<div className="mb-3">
 												<label className="form-label">Email</label>
@@ -181,8 +204,13 @@ const LoginPage: React.FC = () => {
 												</div>
 											</div>
 											<div className="mb-3">
-												<button className="btn btn-primary-gradient w-100" type="submit" disabled={loading}>
+												<button className="btn btn-primary-gradient w-100" type="submit" disabled={loading || resending}>
 													{loading ? 'Đang xử lý...' : 'Đăng nhập'}
+												</button>
+											</div>
+											<div className="text-center mb-3">
+												<button type="button" className="btn btn-link" onClick={handleResendVerification} disabled={loading || resending}>
+													{resending ? 'Đang gửi...' : 'Gửi lại email xác thực'}
 												</button>
 											</div>
 											{(import.meta.env.VITE_GOOGLE_CLIENT_ID || '').trim() && (

@@ -1,73 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import { formatAppointmentDate } from '../../utils/formatAppointmentDate';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
-import { 
+import {
   Calendar, Clock, User, Building, Trash2, CreditCard, RefreshCw
 } from 'lucide-react';
-import { getPatientMe } from '../../services/profileService';
-import { getAppointments, cancelAppointment } from '../../services/appointmentService';
+import { cancelAppointment } from '../../services/appointmentService';
+import { useAppointmentList } from '../../hooks/useAppointmentList';
 import { showConfirm } from '../../components/common/ConfirmModal';
 
 const MyAppointmentsPage: React.FC = () => {
   const navigate = useNavigate();
-  const [appointments, setAppointments] = useState<any[]>([]);
-  const [profile, setProfile] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const { appointments, loading, failed, refresh, applyAppointment } = useAppointmentList('appointments');
   const [cancellingId, setCancellingId] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<'upcoming' | 'completed' | 'cancelled'>('upcoming');
-
-  useEffect(() => {
-    fetchProfileAndAppointments();
-  }, []);
-
-  // Listen to global WebSocket updates from NotificationContext
-  useEffect(() => {
-    if (!profile) return;
-
-    const handleWsUpdate = (event: any) => {
-      const message = event.detail;
-      if (message && (message.type === 'QUEUE_UPDATE' || message.type === 'APPOINTMENT_UPDATE')) {
-        setAppointments(prev => prev.map(app => {
-          const appId = app.appointmentId || app.id;
-          if (appId === message.appointmentId) {
-            toast.success(`Lịch hẹn mã DK${appId} vừa được cập nhật trạng thái mới!`);
-            return { 
-              ...app, 
-              status: message.status || app.status, 
-              queueNum: message.queueNum !== undefined ? message.queueNum : (message.queueNumber !== undefined ? message.queueNumber : app.queueNum),
-              queueNumber: message.queueNumber !== undefined ? message.queueNumber : app.queueNumber 
-            };
-          }
-          return app;
-        }));
-      }
-    };
-
-    window.addEventListener('ws-update', handleWsUpdate);
-    return () => {
-      window.removeEventListener('ws-update', handleWsUpdate);
-    };
-  }, [profile]);
-
-  const fetchProfileAndAppointments = async () => {
-    try {
-      setLoading(true);
-      const patientMe = await getPatientMe();
-      setProfile(patientMe);
-      
-      if (patientMe && patientMe.patientId) {
-        const data = await getAppointments({ patientId: patientMe.patientId });
-        // Handle unwrapped vs raw API response arrays
-        const list = Array.isArray(data) ? data : (data.data || data.result || []);
-        setAppointments(list);
-      }
-    } catch (err: any) {
-      console.error(err);
-      toast.error('Không thể tải danh sách lịch hẹn.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleCancel = async (id: number) => {
     const confirmCancel = await showConfirm(
@@ -82,19 +28,10 @@ const MyAppointmentsPage: React.FC = () => {
     if (!confirmCancel) return;
     setCancellingId(id);
     try {
-      await cancelAppointment(id);
+      applyAppointment(await cancelAppointment(id));
       toast.success('Hủy lịch hẹn thành công!');
-      
-      // Update local state
-      setAppointments(prev => prev.map(app => {
-        const appId = app.appointmentId || app.id;
-        if (appId === id) {
-          return { ...app, status: 'CANCELLED' };
-        }
-        return app;
-      }));
-    } catch (err: any) {
-      toast.error('Lỗi hủy lịch hẹn: ' + (err.response?.data?.message || err.message));
+    } catch (err) {
+      toast.error('Lỗi hủy lịch hẹn: ' + (err instanceof Error ? err.message : String(err)));
     } finally {
       setCancellingId(null);
     }
@@ -120,6 +57,11 @@ const MyAppointmentsPage: React.FC = () => {
 
   const getStatusBadge = (status: string) => {
     switch (status) {
+      case 'VERIFYING':
+      case 'UNAVAILABLE':
+        return <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-amber-50 text-amber-700">
+          {status === 'VERIFYING' ? 'Đang đối soát' : 'Chưa thể xác minh'}
+        </span>;
       case 'PENDING':
         return <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-amber-50 text-amber-600 border border-amber-150">Chờ Thanh Toán</span>;
       case 'CONFIRMED':
@@ -203,8 +145,13 @@ const MyAppointmentsPage: React.FC = () => {
         </button>
       </div>
 
+      {failed && (
+        <p role="alert" className="mb-4 text-sm text-amber-700">
+          Chưa thể cập nhật lịch hẹn. <button onClick={refresh} className="font-bold">Thử lại</button>
+        </p>
+      )}
       {/* Appointment List */}
-      {displayList.length === 0 ? (
+      {displayList.length === 0 ? !failed && (
         <div className="bg-white rounded-3xl border border-slate-150 p-12 text-center flex flex-col items-center justify-center gap-4">
           <div className="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center text-slate-450">
             <Calendar size={28} />
@@ -217,7 +164,7 @@ const MyAppointmentsPage: React.FC = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {displayList.map(app => {
-            const appId = app.appointmentId || app.id;
+            const appId = app.appointmentId;
             const price = app.consultationFee?.price || 
                           app.fee?.price || 
                           app.consultationFeePrice || 
@@ -286,7 +233,7 @@ const MyAppointmentsPage: React.FC = () => {
                       <p className="text-[9px] font-black tracking-wider text-slate-400 uppercase mb-0.5">Thời gian khám</p>
                       <p className="text-slate-700 font-bold flex items-center gap-1.5 mt-0.5">
                         <Calendar size={13} className="text-slate-400" />
-                        {app.doctorScheduleDate || app.date || 'Hôm nay'} ({app.shift === 'MORNING' ? 'Sáng' : 'Chiều'})
+                        {formatAppointmentDate(app.scheduleDate)} ({app.shift === 'MORNING' ? 'Sáng' : 'Chiều'})
                       </p>
                     </div>
                     <div>

@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('payment-records')->controller(PaymentRecordController::class)->group(function (): void {
     Route::get('/', 'getAll');
+    Route::get('/sepay/config', 'paymentConfig');
     Route::get('/{id}', 'getById');
     Route::post('/medical-records/{medicalRecordId}/cash', 'recordMedicalRecordCashPayment');
     Route::post('/prescriptions/{prescriptionId}/cash', 'recordPrescriptionCashPayment');

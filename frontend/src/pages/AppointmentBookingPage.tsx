@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import { 
@@ -39,6 +39,7 @@ const AppointmentBookingPage: React.FC = () => {
   // Form State
   const [visitReason, setVisitReason] = useState('Khám mới');
   const [showCreatePatient, setShowCreatePatient] = useState(false);
+  const creatingPatient = useRef(false);
   const [newPatient, setNewPatient] = useState({
     fullName: '', phone: '', identityNum: '', gender: 'MALE', dateOfBirth: '', address: ''
   });
@@ -181,13 +182,9 @@ const AppointmentBookingPage: React.FC = () => {
 
   const handleCreatePatient = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Concurrency optimization: pre-check capacity before hitting API
-    if (selectedSchedule.currentBookingCount >= selectedSchedule.maxCapacity) {
-      toast.error('Ca khám này đã vừa mới hết chỗ. Vui lòng chọn ca trực khác.');
-      fetchSchedules(); // instant refresh
-      return;
-    }
+    if (submitting || creatingPatient.current) return;
 
+    creatingPatient.current = true;
     setSubmitting(true);
     try {
       const patient = await createPatient(newPatient);
@@ -201,6 +198,7 @@ const AppointmentBookingPage: React.FC = () => {
     } catch (err: any) {
       toast.error('Lỗi tạo hồ sơ: ' + (err.response?.data?.message || err.message));
     } finally {
+      creatingPatient.current = false;
       setSubmitting(false);
     }
   };

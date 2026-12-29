@@ -306,6 +306,10 @@ class BookingTest extends PersonOneModuleTestCase
         $this->assertStringContainsString('00:25:00 18/11/2026', $pending->json('session.current.message'));
         $this->travel(1)->second();
         $this->getJson(self::BASE.'/sessions/active', $this->auth('PATIENT'))
+            ->assertOk()->assertJsonPath('session.status', 'PENDING_PAYMENT')
+            ->assertJsonPath('session.current.appointment.awaitingDelayedWebhook', true);
+        $this->travel(60)->seconds();
+        $this->getJson(self::BASE.'/sessions/active', $this->auth('PATIENT'))
             ->assertOk()->assertJsonPath('session.status', 'PAYMENT_EXPIRED');
     }
 
@@ -387,6 +391,31 @@ class BookingTest extends PersonOneModuleTestCase
         $this->assertSame(1, Appointment::count());
     }
 
+    public function test_live_booking_hides_payment_instructions_until_delayed_transfer_is_applied(): void
+    {
+        config(['sepay.mode' => 'live', 'sepay.bank' => 'BIDV', 'sepay.account-number' => '123456',
+            'sepay.virtual-account' => '96247EXAMPLE', 'sepay.live-webhook-secret' => 'live-test-only']);
+        $this->preview();
+        $booking = $this->send(4, 'Xác nhận', 'CONFIRM')['appointment'];
+        $url = self::BASE.'/sessions/active';
+        $this->travel(30)->minutes();
+        $this->auth = $this->auth('PATIENT');
+        $this->getJson($url, $this->auth)->assertOk()
+            ->assertJsonPath('session.current.appointment.awaitingDelayedWebhook', true);
+        $this->assertSame('PENDING_PAYMENT', $this->send(5, 'Tìm lại', 'RETRY')['status']);
+        $this->assertDatabaseCount('appointment', 1);
+
+        $this->postJson('/api/appointments/sepay/webhook', [
+            'id' => 999, 'transferType' => 'in', 'transferAmount' => 150000,
+            'gateway' => 'BIDV', 'accountNumber' => '123456', 'subAccount' => '96247EXAMPLE',
+            'content' => strtolower(str_replace('-', '', $booking['appointmentCode'])),
+            'transactionDate' => '2026-11-17 09:29:55',
+        ], ['Authorization' => 'Apikey live-test-only'])->assertOk();
+        $this->getJson($url, $this->auth)->assertOk()
+            ->assertJsonPath('session.status', 'COMPLETED')
+            ->assertJsonPath('session.current.appointment.paymentStatus', 'PAID');
+    }
+
     public function test_expiry_follows_hms_deadline_and_retry_searches_without_rebooking(): void
     {
         $this->preview();
@@ -394,11 +423,13 @@ class BookingTest extends PersonOneModuleTestCase
         $this->travel(30)->minutes();
         $this->auth = $this->auth('PATIENT');
         $url = self::BASE.'/sessions/active';
-        $this->getJson($url, $this->auth)->assertOk()->assertJsonPath('session.status', 'PAYMENT_EXPIRED')
-            ->assertJsonPath('session.version', 6)->assertJsonPath('session.active', true);
+        $this->getJson($url, $this->auth)->assertOk()->assertJsonPath('session.status', 'PENDING_PAYMENT')
+            ->assertJsonPath('session.version', 5)->assertJsonPath('session.active', true)
+            ->assertJsonPath('session.current.appointment.awaitingDelayedWebhook', true);
         $this->assertDatabaseHas('appointment', ['status' => 'PENDING']);
         $this->artisan('appointments:expire-payment-reservations')->assertExitCode(0);
-        $this->getJson($url, $this->auth)->assertOk()->assertJsonPath('session.current.appointment.status', 'PAYMENT_EXPIRED');
+        $this->getJson($url, $this->auth)->assertOk()->assertJsonPath('session.current.appointment.status', 'PAYMENT_EXPIRED')
+            ->assertJsonPath('session.version', 6);
         $again = $this->send(6, 'Tìm lại', 'RETRY');
         $this->assertSame('FOUND', $again['status']);
         $this->assertSame('Test specialty', $again['filters']['specialty']);

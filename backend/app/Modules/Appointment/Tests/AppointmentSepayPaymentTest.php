@@ -2,6 +2,7 @@
 
 namespace App\Modules\Appointment\Tests;
 
+use App\Enums\PaymentStatus;
 use App\Enums\PaymentTransactionStatus;
 use App\Models\Appointment;
 use App\Models\Patient;
@@ -9,6 +10,7 @@ use App\Models\PaymentTransaction;
 use App\Modules\Appointment\Repositories\PaymentRecordRepository;
 use App\Modules\Appointment\Repositories\PaymentTransactionRepository;
 use App\Modules\Appointment\Services\AppointmentService;
+use App\Modules\Payment\Repositories\PaymentRecordRepository as BillingRepository;
 use App\Modules\Report\Repositories\PaymentTransactionRepository as RevenueTransactionRepository;
 use App\Shared\Support\AppointmentPaymentProcessing;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
@@ -22,11 +24,110 @@ class AppointmentSepayPaymentTest extends PersonOneModuleTestCase
 {
     use DatabaseMigrations;
 
+    public function test_cancelled_and_expired_bills_leave_receivables_but_remain_in_history(): void
+    {
+        $service = app(AppointmentService::class);
+        $billing = app(BillingRepository::class);
+        $schedule = $this->schedule();
+        foreach (['cancel', 'expire'] as $action) {
+            $id = $service->create($this->booking($schedule))['appointmentId'];
+            $this->assertCount(1, $billing->findAllByFilters(PaymentStatus::UNPAID, $id, null));
+            if ($action === 'cancel') {
+                $service->cancel($id);
+            } else {
+                Carbon::setTestNow('2026-11-17 09:31:00');
+                $service->expirePendingPaymentReservations();
+            }
+            $this->assertCount(0, $billing->findAllByFilters(PaymentStatus::UNPAID, $id, null));
+            $this->assertCount(1, $billing->findAllByFilters(null, $id, null));
+        }
+    }
+
     private function webhook(array $appointment, array $overrides = []): array
     {
         return $overrides + ['id' => 7001, 'transferType' => 'in', 'transferAmount' => 150000,
             'accountNumber' => '123456', 'content' => 'Payment '.$appointment['appointmentCode'],
             'transactionDate' => '2026-11-17 09:00:00'];
+    }
+
+    public function test_bidv_live_webhook_requires_matching_va_and_separate_secret(): void
+    {
+        config(['sepay.mode' => 'live', 'sepay.bank' => 'BIDV', 'sepay.account-number' => '123456',
+            'sepay.virtual-account' => '96247EXAMPLE', 'sepay.live-webhook-secret' => 'live-test-only']);
+        $appointment = app(AppointmentService::class)->create($this->booking($this->schedule()));
+        $payload = $this->webhook($appointment, ['gateway' => 'BIDV', 'subAccount' => '96247EXAMPLE']);
+        $this->getJson('/api/payment-records/sepay/config', $this->auth('ACCOUNTANT'))->assertOk()
+            ->assertExactJson(['mode' => 'live', 'bank' => 'BIDV', 'account' => '96247EXAMPLE']);
+        $this->send($payload)->assertBadRequest();
+        $headers = ['Authorization' => 'Apikey live-test-only'];
+        $this->postJson('/api/appointments/sepay/webhook', array_replace($payload, ['subAccount' => '96247WRONG']), $headers)->assertBadRequest();
+        $this->assertDatabaseCount('payment_transaction', 0);
+        $this->postJson('/api/appointments/sepay/webhook', $payload, $headers)->assertOk();
+        $this->postJson('/api/appointments/sepay/webhook', $payload, $headers)->assertOk();
+        $this->assertDatabaseCount('payment_transaction', 1);
+        $this->assertSame('96247EXAMPLE', PaymentTransaction::firstOrFail()->getAttribute('account_number'));
+        $this->assertSame('150000.00', Appointment::findOrFail($appointment['appointmentId'])->paymentRecord->getAttribute('received_amount'));
+    }
+
+    public function test_live_webhook_accepts_bank_message_without_appointment_hyphen_once(): void
+    {
+        config(['sepay.mode' => 'live', 'sepay.bank' => 'BIDV', 'sepay.account-number' => '123456',
+            'sepay.virtual-account' => '96247EXAMPLE', 'sepay.live-webhook-secret' => 'live-test-only']);
+        $appointment = app(AppointmentService::class)->create($this->booking($this->schedule()));
+        $compact = str_replace('-', '', $appointment['appointmentCode']);
+        $payload = $this->webhook($appointment, [
+            'gateway' => 'BIDV', 'subAccount' => '96247EXAMPLE', 'content' => $compact,
+        ]);
+        $headers = ['Authorization' => 'Apikey live-test-only'];
+        $this->postJson('/api/appointments/sepay/webhook', array_replace($payload, ['content' => $compact.'A']), $headers)
+            ->assertBadRequest();
+        $this->assertDatabaseCount('payment_transaction', 0);
+        $this->postJson('/api/appointments/sepay/webhook', $payload, $headers)->assertOk();
+        $this->postJson('/api/appointments/sepay/webhook', $payload, $headers)->assertOk();
+        $this->assertDatabaseCount('payment_transaction', 1);
+        $stored = Appointment::findOrFail($appointment['appointmentId']);
+        $this->assertSame('CONFIRMED', $stored->getAttribute('status')->value);
+        $this->assertSame('150000.00', $stored->paymentRecord->getAttribute('received_amount'));
+    }
+
+    public function test_live_webhook_rejects_invalid_or_conflicting_references_before_recording_money(): void
+    {
+        config(['sepay.mode' => 'live', 'sepay.bank' => 'BIDV', 'sepay.account-number' => '123456',
+            'sepay.virtual-account' => '96247EXAMPLE', 'sepay.live-webhook-secret' => 'live-test-only']);
+        $appointment = app(AppointmentService::class)->create($this->booking($this->schedule()));
+        $canonical = $appointment['appointmentCode'];
+        $compact = str_replace('-', '', $canonical);
+        $payload = $this->webhook($appointment, ['gateway' => 'BIDV', 'subAccount' => '96247EXAMPLE']);
+        $headers = ['Authorization' => 'Apikey live-test-only'];
+        foreach ([
+            ['content' => $canonical.'X'],
+            ['content' => 'X'.$canonical],
+            ['content' => 'APT-ABCDEFß'],
+            ['content' => substr($compact, 0, -1)],
+            ['content' => $compact.'A'],
+            ['content' => $compact.' PR-12'],
+            ['content' => $compact, 'description' => 'MR-12'],
+            ['content' => $compact, 'code' => 'DK12'],
+            ['content' => 'DK'.($appointment['appointmentId'] + 1)],
+            ['transferAmount' => 150000.9],
+            ['transferAmount' => '1.5e100'],
+        ] as $invalid) {
+            $this->postJson('/api/appointments/sepay/webhook', $invalid + $payload, $headers)->assertBadRequest();
+        }
+        $this->assertDatabaseCount('payment_transaction', 0);
+        $this->assertDatabaseHas('appointment', ['status' => 'PENDING']);
+
+        $this->postJson('/api/appointments/sepay/webhook', [
+            'content' => ' '.strtolower($compact).' ',
+            'description' => $canonical,
+            'code' => $compact,
+            'transferAmount' => '150000.00',
+        ] + $payload, $headers)->assertOk()->assertJsonPath('appointmentId', $appointment['appointmentId']);
+        $this->postJson('/api/appointments/sepay/webhook', [
+            'content' => 'DK'.($appointment['appointmentId'] + 1),
+        ] + $payload, $headers)->assertBadRequest();
+        $this->assertDatabaseCount('payment_transaction', 1);
+        $this->assertDatabaseHas('payment_record', ['payment_status' => 'PAID', 'received_amount' => '150000.00']);
     }
 
     private function send(array $payload): TestResponse

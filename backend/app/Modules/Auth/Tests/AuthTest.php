@@ -16,6 +16,7 @@ use Illuminate\Database\MySqlConnection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Mockery;
 use Mockery\MockInterface;
@@ -109,6 +110,62 @@ class AuthTest extends TestCase
 
             return $mail->hasTo('new@example.test') && $mail->hasFrom('auth@example.test');
         });
+    }
+
+    public function test_resend_uses_generic_response_and_only_sends_for_inactive_patients(): void
+    {
+        $pending = $this->account(['email' => 'pending@example.test', 'is_active' => 0]);
+        $active = $this->account(['email' => 'active@example.test']);
+        $this->account(['email' => 'staff@example.test', 'is_active' => 0], 'DOCTOR');
+        $endpoint = '/api/auth/register/resend-verification-email';
+        $response = ['message' => 'If the account is awaiting verification, please check your email.'];
+
+        foreach ([$pending->email, 'active@example.test', 'staff@example.test', 'unknown@example.test'] as $email) {
+            $this->postJson($endpoint, ['email' => $email])->assertOk()->assertExactJson($response);
+        }
+        $this->postJson($endpoint, ['email' => $active->email], $this->auth($active))->assertOk()->assertExactJson($response);
+        Mail::assertSent(AuthMail::class, 1);
+        Mail::assertSent(AuthMail::class, function (AuthMail $mail) use ($pending): bool {
+            $this->assertSame('Email verification', $mail->mailSubject);
+            $this->assertSame(1, preg_match('/href="([^"]+)"/', $mail->htmlBody, $match));
+            parse_str((string) parse_url(html_entity_decode($match[1]), PHP_URL_QUERY), $query);
+            $this->assertSame($pending->email, app(JwtServiceImpl::class)->extractEmail($query['token']));
+
+            return $mail->hasTo($pending->email);
+        });
+        $this->assertSame(0, $pending->fresh()->is_active);
+    }
+
+    public function test_resend_validates_email_and_limits_requests(): void
+    {
+        $endpoint = '/api/auth/register/resend-verification-email';
+        $this->postJson($endpoint, ['email' => 'not-an-email'])->assertStatus(400);
+        for ($i = 0; $i < 6; $i++) {
+            $this->postJson($endpoint, ['email' => 'unknown@example.test'])->assertOk();
+        }
+        $this->postJson($endpoint, ['email' => 'unknown@example.test'])->assertStatus(429);
+        Mail::assertNothingSent();
+    }
+
+    public function test_public_brevo_registration_resend_and_demo_protection(): void
+    {
+        config([
+            'services.brevo.enabled' => true,
+            'services.brevo.public_recipients' => true,
+            'services.brevo.key' => 'test-key',
+            'services.brevo.sender_email' => 'sender@personal-mail.dev',
+        ]);
+        Http::fake(['https://api.brevo.com/v3/smtp/email' => Http::response(['messageId' => 'mock-id'], 201)]);
+        Http::preventStrayRequests();
+        $this->account(['email' => 'admin@gmail.com'], 'ADMIN');
+
+        $this->postJson('/api/auth/register', ['email' => 'new@personal-mail.dev', 'password' => self::PASSWORD])->assertOk();
+        $this->postJson('/api/auth/register/resend-verification-email', ['email' => 'new@personal-mail.dev'])->assertOk();
+        $this->postJson('/api/auth/forgot-password', ['email' => 'admin@gmail.com'])->assertOk();
+        $this->postJson('/api/auth/register', ['email' => 'a.d.m.i.n+test@googlemail.com', 'password' => self::PASSWORD])->assertStatus(400);
+        $this->assertDatabaseMissing('account', ['email' => 'a.d.m.i.n+test@googlemail.com']);
+        Http::assertSentCount(2);
+        Mail::assertNothingSent();
     }
 
     public function test_register_preserves_duplicate_missing_role_and_database_case_comparison(): void

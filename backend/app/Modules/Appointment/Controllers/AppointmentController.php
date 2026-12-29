@@ -78,19 +78,25 @@ class AppointmentController
     {
         $payload = $request->validated();
         $secret = Sepay::resolveSecret($request->header('X-Secret-Key'), $request->header('Authorization'));
-        $code = $this->resolveWebhookCode($payload);
+        $liveReference = null;
+        if (config('sepay.mode') === 'live') {
+            Sepay::validateSepaySecret($secret);
+            Sepay::validateIncomingTransfer($payload);
+            $liveReference = Sepay::liveReference($payload);
+        }
+        $code = $liveReference ?? $this->resolveWebhookCode($payload);
         if ($code !== null && (str_starts_with($code, 'MR-') || str_starts_with($code, 'PR-'))) {
             $service = app(PaymentRecordService::class);
             if (str_starts_with($code, 'MR-')) {
-                $response = $service->confirmMedicalRecordPaymentFromSepayWebhook($payload, $secret);
+                $response = $service->confirmMedicalRecordPaymentFromSepayWebhook($payload, $secret, $liveReference);
 
                 return response()->json(['success' => true, 'medicalRecordId' => $response['medicalRecordId'] ?? 0, 'requestCode' => $response['requestCode']]);
             }
-            $response = $service->confirmPrescriptionPaymentFromSepayWebhook($payload, $secret);
+            $response = $service->confirmPrescriptionPaymentFromSepayWebhook($payload, $secret, $liveReference);
 
             return response()->json(['success' => true, 'prescriptionId' => $response['prescriptionId'] ?? 0, 'requestCode' => $response['requestCode']]);
         }
-        $response = $this->appointmentService->confirmPaymentFromSepayWebhook($payload, $secret);
+        $response = $this->appointmentService->confirmPaymentFromSepayWebhook($payload, $secret, $liveReference);
 
         $ack = ['success' => true, 'appointmentId' => $response['appointmentId'], 'appointmentCode' => $response['appointmentCode']];
         if ($response['paymentProcessingStatus'] !== 'APPLIED') {

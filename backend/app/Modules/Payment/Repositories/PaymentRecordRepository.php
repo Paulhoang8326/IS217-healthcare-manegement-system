@@ -2,6 +2,7 @@
 
 namespace App\Modules\Payment\Repositories;
 
+use App\Enums\AppointmentStatus;
 use App\Enums\PaymentStatus;
 use App\Models\PaymentRecord;
 use Illuminate\Database\Eloquent\Collection;
@@ -39,6 +40,13 @@ class PaymentRecordRepository
             ->leftJoin('appointment', 'appointment.appointment_id', '=', 'payment_record.appointment_id')
             ->leftJoin('medical_record', 'medical_record.med_record_id', '=', 'payment_record.med_record_id')
             ->when($paymentStatus !== null, fn ($query) => $query->where('payment_record.payment_status', $paymentStatus->value))
+            // Keep void bookings in history, but never count them as open receivables.
+            ->when($paymentStatus === PaymentStatus::UNPAID, fn ($query) => $query
+                ->where(fn ($q) => $q->whereNull('payment_record.appointment_id')
+                    ->orWhereNotIn('appointment.status', [
+                        AppointmentStatus::CANCELLED->value,
+                        AppointmentStatus::PAYMENT_EXPIRED->value,
+                    ])))
             ->when($appointmentId !== null, fn ($query) => $query->where('appointment.appointment_id', $appointmentId))
             ->when($medicalRecordId !== null, fn ($query) => $query->where('medical_record.med_record_id', $medicalRecordId))
             ->with(['medicalRecord.patient', 'appointment.patient', 'prescription.medicalRecord.patient'])

@@ -14,7 +14,7 @@ import {
   Filter,
   UserCheck
 } from 'lucide-react';
-import { getDoctors, getAccounts } from '../services/staffService';
+import { getDoctors } from '../services/staffService';
 import { getRooms } from '../services/roomService';
 import { getDoctorSchedules, createDoctorSchedule, deleteDoctorSchedule } from '../services/scheduleService';
 import toast from 'react-hot-toast';
@@ -23,16 +23,16 @@ import { showConfirm } from '../components/common/ConfirmModal';
 interface Doctor {
   doctorId: number;
   fullName: string;
-  specialtyName: string;
-  specialtyId: number;
+  specialtyName: string | null;
+  specialtyId: number | null;
 }
 
 interface Room {
   roomId: number;
   roomCode: string;
   roomName: string;
-  specialtyId: number;
-  specialtyName: string;
+  specialtyId: number | null;
+  specialtyName: string | null;
 }
 
 interface Assignment {
@@ -64,7 +64,8 @@ const DoctorSchedulePage: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedSlot, setSelectedSlot] = useState<{ date: string; shift: 'MORNING' | 'AFTERNOON'; roomId: number } | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [specialtyFilter, setSpecialtyFilter] = useState<number | null>(null);
+  const selectedRoom = rooms.find(room => room.roomId === selectedSlot?.roomId);
+  const roomSpecialtyId = selectedRoom?.specialtyId;
 
   const userRole = localStorage.getItem('role') || '';
   const isAdmin = userRole.includes('ADMIN');
@@ -87,11 +88,10 @@ const DoctorSchedulePage: React.FC = () => {
       const endDate = formatLocalISO(endOfWeek);
 
       const canFetchStaffLists = isAdmin || userRole.includes('RECEPTIONIST');
-      const [docsRes, roomsRes, schedRes, accountsRes] = await Promise.allSettled([
+      const [docsRes, roomsRes, schedRes] = await Promise.allSettled([
         canFetchStaffLists ? getDoctors(0, 1000) : Promise.resolve([]),
         getRooms(),
-        getDoctorSchedules({ startDate, endDate }),
-        canFetchStaffLists ? getAccounts(0, 1000) : Promise.resolve([])
+        getDoctorSchedules({ startDate, endDate })
       ]);
 
       let docs: Doctor[] = [];
@@ -100,19 +100,6 @@ const DoctorSchedulePage: React.FC = () => {
         docs = val?.content || val?.data?.content || (Array.isArray(val) ? val : []);
       }
 
-      // Fallback to accounts if doctors list is empty
-      if (docs.length === 0 && accountsRes.status === 'fulfilled') {
-        const val: any = accountsRes.value;
-        const accounts = val?.content || val?.data?.content || (Array.isArray(val) ? val : []);
-        docs = accounts
-          .filter((acc: any) => (acc.roleName || '').includes('DOCTOR') && acc.actorId)
-          .map((acc: any) => ({
-            doctorId: acc.actorId,
-            fullName: acc.fullName,
-            specialtyName: acc.specialtyName || 'Chưa xác định',
-            specialtyId: acc.specialtyId || 0
-          }));
-      }
       setDoctors(docs);
 
       if (roomsRes.status === 'fulfilled') {
@@ -159,28 +146,13 @@ const DoctorSchedulePage: React.FC = () => {
 
   const handleOpenModal = (date: string, shift: 'MORNING' | 'AFTERNOON', roomId: number) => {
     if (isAdmin) return;
+    setSearchQuery('');
     setSelectedSlot({ date, shift, roomId });
     setIsModalOpen(true);
   };
 
-  const handleAssignDoctor = async (doctor: Doctor) => {
+  const handleAssignDoctor = (doctor: Doctor) => {
     if (!selectedSlot) return;
-
-    const room = rooms.find(r => r.roomId === selectedSlot.roomId);
-    const isCompatible = doctor.specialtyId === room?.specialtyId || doctor.specialtyId === 0 || !room?.specialtyId;
-
-    if (!isCompatible) {
-      const confirmAssign = await showConfirm(
-        `Bác sĩ này có chuyên khoa (${doctor.specialtyName}) khác với chuyên khoa của phòng (${room?.specialtyName}). Bạn vẫn muốn phân công?`,
-        {
-          title: 'Khác chuyên khoa',
-          confirmText: 'Vẫn phân công',
-          cancelText: 'Hủy bỏ',
-          type: 'warning',
-        }
-      );
-      if (!confirmAssign) return;
-    }
 
     // Check if doctor already has a shift on this day
     const existing = assignments.find(a => a.scheduleDate === selectedSlot.date && a.shift === selectedSlot.shift && a.doctorId === doctor.doctorId);
@@ -258,10 +230,10 @@ const DoctorSchedulePage: React.FC = () => {
     }
   };
 
-  const filteredDoctors = doctors.filter(d => 
-    (d.fullName.toLowerCase().includes(searchQuery.toLowerCase()) || 
-     d.doctorId.toString() === searchQuery) &&
-    (!specialtyFilter || d.specialtyId === specialtyFilter)
+  const filteredDoctors = doctors.filter(d =>
+    roomSpecialtyId != null && d.specialtyId === roomSpecialtyId &&
+    (d.fullName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+     d.doctorId.toString() === searchQuery)
   );
 
   const [gridSpecialtyFilter, setGridSpecialtyFilter] = useState<string>('ALL');
@@ -284,12 +256,6 @@ const DoctorSchedulePage: React.FC = () => {
     rooms.forEach(r => { if (r.specialtyName) specs.add(r.specialtyName); });
     return Array.from(specs).sort();
   }, [rooms]);
-
-  const doctorSpecialties = useMemo(() => {
-    const map = new Map();
-    doctors.forEach(d => map.set(d.specialtyId, d.specialtyName));
-    return Array.from(map.entries()).map(([id, name]) => ({ id, name }));
-  }, [doctors]);
 
   if (loading && doctors.length === 0) {
     return (
@@ -480,7 +446,7 @@ const DoctorSchedulePage: React.FC = () => {
                 </div>
                 <div>
                   <h2 className="text-2xl font-black text-slate-800">Phân công Bác sĩ</h2>
-                  <p className="text-slate-500 font-medium">Chọn một bác sĩ cho ca {selectedSlot?.shift === 'MORNING' ? 'Sáng' : 'Chiều'} tại {rooms.find(r => r.roomId === selectedSlot?.roomId)?.roomCode}</p>
+                  <p className="text-slate-500 font-medium">Chọn một bác sĩ cho ca {selectedSlot?.shift === 'MORNING' ? 'Sáng' : 'Chiều'} tại {selectedRoom?.roomCode}</p>
                 </div>
               </div>
               <button 
@@ -503,63 +469,32 @@ const DoctorSchedulePage: React.FC = () => {
                   className="w-full pl-12 pr-4 py-4 bg-slate-100 border-none rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-indigo-600/20 focus:bg-white transition-all outline-none"
                 />
               </div>
-              <div className="flex items-center gap-2 overflow-x-auto py-1 scrollbar-hide">
-                <button
-                  onClick={() => setSpecialtyFilter(null)}
-                  className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all ${!specialtyFilter ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
-                >
-                  Tất cả
-                </button>
-                {doctorSpecialties.map(spec => (
-                  <button
-                    key={spec.id}
-                    onClick={() => setSpecialtyFilter(spec.id)}
-                    className={`px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all ${specialtyFilter === spec.id ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
-                  >
-                    {spec.name}
-                  </button>
-                ))}
-              </div>
             </div>
 
             {/* Modal Body - Doctor List */}
             <div className="flex-1 overflow-y-auto p-8 grid grid-cols-2 gap-6 bg-slate-50/30">
               {filteredDoctors.length > 0 ? (
-                filteredDoctors.map(doc => {
-                  const room = rooms.find(r => r.roomId === selectedSlot?.roomId);
-                  const isCompatible = doc.specialtyId === room?.specialtyId || doc.specialtyId === 0 || !room?.specialtyId;
-
-                  return (
-                    <button
-                      key={doc.doctorId}
-                      onClick={() => handleAssignDoctor(doc)}
-                      className={`flex items-center gap-4 p-5 rounded-[28px] border-2 transition-all text-left group relative ${
-                        isCompatible 
-                          ? 'bg-white border-slate-100 hover:border-indigo-600 hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1' 
-                          : 'bg-white border-amber-200 hover:border-amber-500 hover:shadow-xl hover:shadow-amber-500/10 hover:-translate-y-1'
-                      }`}
-                    >
-                      <div className={`p-3 rounded-2xl transition-colors ${
-                        isCompatible 
-                          ? 'bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white' 
-                          : 'bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white'
-                      }`}>
-                        <User size={32} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="font-black text-slate-800 text-lg truncate">{doc.fullName}</div>
-                        <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">{doc.specialtyName}</div>
-                      </div>
-                      {!isCompatible && (
-                        <div className="absolute top-2 right-2 px-2 py-1 bg-amber-100 text-amber-600 text-[10px] font-black rounded-lg uppercase">Sai chuyên khoa</div>
-                      )}
-                    </button>
-                  );
-                })
+                filteredDoctors.map(doc => (
+                  <button
+                    key={doc.doctorId}
+                    onClick={() => handleAssignDoctor(doc)}
+                    className="flex items-center gap-4 p-5 rounded-[28px] border-2 transition-all text-left group relative bg-white border-slate-100 hover:border-indigo-600 hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1"
+                  >
+                    <div className="p-3 rounded-2xl transition-colors bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white">
+                      <User size={32} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-black text-slate-800 text-lg truncate">{doc.fullName}</div>
+                      <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">{doc.specialtyName}</div>
+                    </div>
+                  </button>
+                ))
               ) : (
                 <div className="col-span-2 py-20 text-center">
                   <User size={64} className="mx-auto text-slate-200 mb-4" />
-                  <p className="text-xl font-bold text-slate-400">Không tìm thấy bác sĩ phù hợp</p>
+                  <p className="text-xl font-bold text-slate-400">
+                    {roomSpecialtyId == null ? 'Phòng chưa được gán chuyên khoa' : 'Không tìm thấy bác sĩ phù hợp'}
+                  </p>
                 </div>
               )}
             </div>
