@@ -47,6 +47,7 @@ const result = z.object({
 const draft = z.object({
   patientId: z.int().positive(), patientName: z.string(),
   feeName: z.string(), feePrice: z.number(),
+  suggestedSymptoms: z.string().optional(),
   initialSymptoms: z.string().optional(), visitReason: z.string().optional(),
   confirmationCode: z.string().regex(/^\d{6}$/).optional(),
 });
@@ -71,6 +72,9 @@ const responseSchema = result.extend({
     "PENDING_PAYMENT", "PAYMENT_EXPIRED", "COMPLETED", "CANCELLED"]),
   message: z.string().trim().min(1).max(8000),
   emergency: z.boolean().optional(),
+  symptomGroups: z.array(z.string().min(1).max(300)).max(3).optional(),
+  retryRecommendation: z.boolean().optional(),
+  previewNote: z.string().optional(),
   draft: draft.optional(),
   appointment: appointment.optional(),
   filters: filterStateSchema.optional(),

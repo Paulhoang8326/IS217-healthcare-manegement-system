@@ -2,6 +2,7 @@ import { AIMessage, type BaseMessage, HumanMessage, SystemMessage, ToolMessage }
 import { tool } from "@langchain/core/tools";
 import { choiceNumber, normalizeChoice } from "./choices.js";
 import { emergencyGuidance } from "./emergency.js";
+import { refineChoice, reply } from "./search-replies.js";
 import { specialtyMatcher } from "./specialty-matcher.js";
 import { Annotation, END, START, StateGraph } from "@langchain/langgraph";
 import { ChatOpenAI } from "@langchain/openai";
@@ -18,20 +19,6 @@ const state = Annotation.Root({
 });
 
 const maxSearches = 3;
-
-function reply(result: SearchResult, filters: Filters) {
-  const messages = {
-    FOUND: "Bạn chọn ca nào? Hãy nhập số thứ tự, ví dụ “Chọn ca 1”.",
-    EMPTY: "Chưa có ca còn chỗ theo yêu cầu. Bạn muốn đổi buổi, ngày hay cơ sở?",
-    UNKNOWN_BRANCH: "Tôi chưa tìm thấy cơ sở này. Bạn cho biết tên đầy đủ của cơ sở nhé?",
-    AMBIGUOUS_BRANCH: "Có nhiều cơ sở trùng khớp. Bạn muốn khám ở cơ sở nào?",
-  };
-  return {
-    ...result,
-    filters,
-    message: messages[result.status],
-  };
-}
 
 function calendarDate(value: string, today: string) {
   const offset = ["TODAY", "TOMORROW", "DAY_AFTER_TOMORROW"].indexOf(value);
@@ -70,14 +57,20 @@ async function recommendSpecialties(
     specialties = await specialtyMatcher.match(symptoms, active, signal);
   } catch {
     signal.throwIfAborted();
-    return clarify("Tạm thời chưa thể gợi ý chuyên khoa. Bạn có thể nhập tên khoa, tên bác sĩ hoặc liên hệ lễ tân.", filters);
+    return {
+      ...clarify("Tạm thời chưa thể gợi ý chuyên khoa. Bạn có thể thử lại sau khoảng một phút hoặc chọn khoa trực tiếp.", filters),
+      symptomGroups: symptoms, retryRecommendation: true,
+    };
   }
   signal.throwIfAborted();
   if (!specialties.length) {
-    return clarify("Tôi chưa tìm được chuyên khoa phù hợp trong danh mục bệnh viện. Bạn có thể mô tả rõ hơn triệu chứng chính hoặc liên hệ lễ tân để được hướng dẫn.", filters);
+    return clarify("Mình chưa đủ thông tin để gợi ý khoa. Bạn có thể mô tả rõ hơn triệu chứng chính và thời gian bắt đầu không?", filters);
   }
   return {
-    ...clarify("Tôi gợi ý chuyên khoa dựa trên triệu chứng bạn mô tả. Bạn chọn khoa để xem lịch khám nhé.", filters),
+    ...clarify(specialties.length === 1
+      ? "Dựa trên triệu chứng bạn mô tả, mình gợi ý khoa " + specialties[0]!.specialtyName + ". Bạn muốn xem lịch khám của khoa này không?"
+      : "Mình tìm thấy vài chuyên khoa phù hợp với mô tả của bạn. Bạn muốn xem lịch khoa nào?", filters),
+    symptomGroups: symptoms,
     specialties,
   };
 }
@@ -90,8 +83,7 @@ function askSpecialty(specialties: NonNullable<ChatResponse["specialties"]>, fil
   const question = retry
     ? "Lựa chọn này không còn hợp lệ. Bạn chọn lại chuyên khoa nhé."
     : "Bạn muốn khám chuyên khoa nào hoặc với bác sĩ nào?";
-  const instructions = question + " Hãy nhập số thứ tự, tên khoa hoặc tên bác sĩ.";
-  return { ...clarify(instructions, remaining), specialties };
+  return { ...clarify(question, remaining), specialties };
 }
 
 export async function runAgent(
@@ -99,16 +91,21 @@ export async function runAgent(
   hms: HmsClient,
   input: { message: string; filters?: Filters; history: Turn[] },
   signal: AbortSignal,
-) {
+): Promise<ChatResponse> {
   const { today, timezone, bookingTimezone } = await hms.context();
   const prior = input.filters && fixedDates(input.filters, today);
   if (normalizeChoice(input.message) === "chon chuyen khoa") {
     return askSpecialty(await hms.specialties(), prior);
   }
   const previous = input.history.at(-1)?.response;
+  if (previous?.retryRecommendation && previous.symptomGroups?.length && normalizeChoice(input.message) === "thu goi y lai") {
+    return recommendSpecialties(hms, previous.symptomGroups, prior ?? {}, signal);
+  }
   const options = previous?.specialties;
   if (options?.length) {
-    const number = choiceNumber(input.message, "specialty");
+    const acceptsSuggestion = options.length === 1 && previous?.symptomGroups?.length
+      && /^(?:co|dong y|ok|xem lich)(?: nhe| a)?$/.test(normalizeChoice(input.message));
+    const number = acceptsSuggestion ? 1 : choiceNumber(input.message, "specialty");
     const name = normalizeChoice(input.message).replace(/^chon /, "").replace(/^(?:chuyen )?khoa /, "");
     const names = options.filter(option => normalizeChoice(option.specialtyName).replace(/^(?:chuyen )?khoa /, "") === name);
     const selected = number !== undefined ? options[number - 1] : names.length === 1 ? names[0] : undefined;
@@ -121,7 +118,7 @@ export async function runAgent(
       if (!filters.startDate) return clarify("Bạn muốn khám vào ngày nào?", filters);
       try {
         const result = await hms.search({ ...filters, startDate: filters.startDate });
-        return reply(result, filters);
+        return reply(result, filters, prior);
       } catch (error) {
         if (error instanceof HmsError && error.status === 400) {
           return clarify("Bạn chọn lại ngày khám từ hôm nay, trong khoảng tối đa 31 ngày nhé?", filters);
@@ -129,6 +126,18 @@ export async function runAgent(
         throw error;
       }
     }
+  }
+
+  async function refreshChoices(captured: Filters): Promise<ChatResponse> {
+    const active = await hms.specialties();
+    if (!options?.length) return askSpecialty(active, captured);
+    const valid = options.every(option => active.some(item =>
+      item.specialtyId === option.specialtyId && item.specialtyName === option.specialtyName));
+    if (!valid) return askSpecialty(active, captured, true);
+    return {
+      ...clarify(refineChoice(captured, prior), captured),
+      specialties: options, symptomGroups: previous?.symptomGroups,
+    };
   }
 
   const changes = filtersSchema.partial();
@@ -141,7 +150,11 @@ export async function runAgent(
       branch: branch ?? prior?.branch,
       shift: shift ?? prior?.shift,
     };
-    return recommendSpecialties(hms, symptoms, fixedDates(filters, today), signal);
+    const captured = fixedDates(filters, today);
+    if (options?.length && symptoms.length && previous?.symptomGroups?.join(", ") === symptoms.join(", ")) {
+      return refreshChoices(captured);
+    }
+    return recommendSpecialties(hms, symptoms, captured, signal);
   }, {
     name: "recommend_specialties",
     description: "Gợi ý chuyên khoa có trong HMS từ triệu chứng. Ghi nhận ngày, buổi và cơ sở nếu có.",
@@ -174,6 +187,7 @@ export async function runAgent(
     "Nếu bệnh nhân mô tả dấu hiệu cấp cứu rõ ràng, ưu tiên gọi advise_emergency_care kể cả khi bệnh nhân hỏi tìm lịch.",
     "Tin nhắn chỉ có triệu chứng như 'ho, sổ mũi' cũng là yêu cầu gợi ý khoa. Luôn gọi recommend_specialties nếu người bệnh hỏi nên khám khoa nào hoặc nêu triệu chứng mà chưa chọn khoa hay bác sĩ. Chưa nêu ngày thì startDate=null. Chỉ công cụ mới được đề xuất chuyên khoa.",
     "Trong symptoms, chỉ ghi các triệu chứng người bệnh đang có. Ví dụ 'tôi ho và sổ mũi, không sốt, muốn khám sáng mai' cho một nhóm 'ho, sổ mũi'. Nếu người bệnh bổ sung thông tin, dùng các triệu chứng liên quan từ lượt trước và ưu tiên lời đính chính mới nhất.",
+    "Nếu người bệnh chỉ đổi buổi, ngày hoặc cơ sở, gọi search_available_schedules với thay đổi đó. Không gợi ý lại khoa dựa trên triệu chứng cũ.",
     "Các yêu cầu tìm lịch khác dùng search_available_schedules với điều kiện đã nêu, kể cả khi còn thiếu ngày, chuyên khoa hoặc bác sĩ.",
     "Nếu bệnh nhân chỉ hỏi để bổ sung thông tin cho lượt trước, đọc lịch sử và previousFilters rồi điền các điều kiện còn thiếu.",
     "Giữ nguyên tên cơ sở mơ hồ để tra cứu. Không tự chọn cơ sở, đoán lịch, đặt lịch, tư vấn bệnh hay xác nhận thanh toán.",
@@ -261,16 +275,11 @@ export async function runAgent(
   try {
     const output = await graph.invoke({ messages: [system, message], attempts: 0 }, { signal });
     if (output.guidance) return output.guidance;
-    if (output.result && output.filters) return reply(output.result, fixedDates(output.filters, today));
+    if (output.result && output.filters) return reply(output.result, fixedDates(output.filters, today), prior);
     if (output.filters) {
       const captured = fixedDates(output.filters, today);
       if (!captured.specialty && !captured.doctor) {
-        const active = await hms.specialties();
-        if (!options?.length || !previous) return askSpecialty(active, captured);
-        const valid = options.every(option => active.some(item =>
-          item.specialtyId === option.specialtyId && item.specialtyName === option.specialtyName));
-        if (!valid) return askSpecialty(active, captured, true);
-        return { ...clarify(previous.message, captured), specialties: options };
+        return await refreshChoices(captured);
       }
       return clarify("Bạn muốn khám vào ngày nào?", captured);
     }

@@ -178,7 +178,8 @@ class ConversationService
                         $response['message'] = 'Đã đóng cuộc trò chuyện. Trạng thái lịch khám vẫn do HMS quản lý.';
                     }
                 } elseif ($action === 'CLOSE') {
-                    $response = $this->lifecycle->notice('DRAFT_CANCELLED', 'Đã đóng cuộc trò chuyện.');
+                    $response = $this->lifecycle->notice('DRAFT_CANCELLED', isset($last['draft'])
+                        ? BookingService::CANCELLED_DRAFT_MESSAGE : 'Đã đóng cuộc trò chuyện.');
                 } elseif ($advance !== null) {
                     if ($last === null || $action === 'RETRY') {
                         throw new DuplicateResourceException('Invalid conversation state');

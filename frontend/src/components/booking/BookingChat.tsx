@@ -13,8 +13,8 @@ const suggestions: [LucideIcon, string][] = [
 function Welcome({ send }: { send: (text: string) => void }) {
   return <div className="bc-welcome">
     <div className="bc-art"><CalendarDays size={42} strokeWidth={1.6}/><Plus size={22}/></div>
-    <h3>Bạn muốn khám khi nào?</h3>
-    <p>Cho tôi biết ngày khám, chuyên khoa hoặc bác sĩ bạn muốn gặp để tìm ca phù hợp.</p>
+    <h3>Mình có thể giúp gì cho bạn?</h3>
+    <p>Bạn có thể mô tả triệu chứng để mình gợi ý chuyên khoa, hoặc cho mình biết ngày khám và bác sĩ bạn muốn gặp.</p>
     {suggestions.map(([Icon, text]) => <button key={text} onClick={() => send(text)}>
       <Icon size={18}/>{text}<ChevronRight size={16}/>
     </button>)}

@@ -68,7 +68,12 @@ class SessionService
             }
         }
         if (isset($filters['startDate']) && in_array($last['status'], ['FOUND', 'EMPTY'], true)) {
-            return $this->searchAgain($filters);
+            $fresh = $this->searchAgain($filters) + Arr::only($last, ['symptomGroups']);
+            if (Arr::except($fresh, 'message') == Arr::except($last, 'message')) {
+                return $last;
+            }
+
+            return $fresh;
         }
 
         return $last;
@@ -118,7 +123,7 @@ class SessionService
             return $this->askDate($filters);
         }
         $result['message'] = match ($result['status']) {
-            'FOUND' => 'Bạn chọn ca nào? Hãy nhập số thứ tự, ví dụ “Chọn ca 1”.',
+            'FOUND' => 'Mình vừa kiểm tra lại lịch. Bạn xem các ca còn trống bên dưới nhé.',
             'AMBIGUOUS_BRANCH' => 'Bạn muốn khám tại cơ sở nào?',
             'UNKNOWN_BRANCH' => 'Bạn cho biết lại tên cơ sở nhé?',
             default => 'Chưa có ca còn chỗ theo yêu cầu. Bạn muốn đổi buổi, ngày hay cơ sở?',

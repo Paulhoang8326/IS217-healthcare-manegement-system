@@ -47,14 +47,20 @@ export function ChatAnswer({ answer, current, send, close }: Props) {
   const { status, schedules, specialties, draft, appointment, message } = answer;
   const slot = schedules[0];
   const preview = status === 'AWAITING_CONFIRMATION' && draft && slot;
+  const name = draft?.patientName.trim();
+  const quickReplies = answer.retryRecommendation ? ['Thử gợi ý lại', 'Chọn chuyên khoa']
+    : status === 'ASK_SYMPTOMS' ? (draft?.suggestedSymptoms
+      ? ['Giữ triệu chứng', 'Nhập lại', 'Hủy'] : ['Không có triệu chứng', 'Hủy'])
+    : status === 'ASK_REASON' ? ['Sửa triệu chứng', 'Hủy'] : [];
   const choices = specialties?.map(item => item.specialtyName) ?? answer.branches;
   const cards = status === 'FOUND';
   const prompt = cards || choices.length ? message.split('\n')[0] : message;
   const pending = status === 'PENDING_PAYMENT' || status === 'APPOINTMENT_CREATED';
   return <div className="bc-answer">
+    {preview && answer.previewNote && <p className="bc-bubble">{answer.previewNote}</p>}
     {preview ? <div className="bc-card bc-preview">
       <strong><Stethoscope size={17}/> Kiểm tra lịch khám</strong>
-      <b>{draft.patientName}</b>
+      {name && !/^chưa cập nhật$/i.test(name) && <b>{name}</b>}
       <span>{slot.specialtyName} · BS. {slot.doctorName}</span>
       <span>{date(slot.scheduleDate)} · {slot.shiftStartTime} – {slot.shiftEndTime}</span>
       <span>{[slot.branchName, slot.roomCode && 'Phòng ' + slot.roomCode].filter(Boolean).join(' · ')}</span>
@@ -68,6 +74,9 @@ export function ChatAnswer({ answer, current, send, close }: Props) {
           <button key={label} onClick={() => send(label)}>{label}</button>)}</div>
       </>}
     </div> : <p className="bc-bubble">{prompt}</p>}
+    {current && quickReplies.length > 0 && <div className="bc-options">
+      {quickReplies.map(label => <button key={label} onClick={() => send(label)}>{label}</button>)}
+    </div>}
     {choices.length > 0 && <div className="bc-options">{choices.map((label, i) =>
       <button key={i} disabled={!current} onClick={() => send(specialties ? 'Chọn khoa ' + (i + 1) : label)}>
         <span>{i + 1}</span>{label}
