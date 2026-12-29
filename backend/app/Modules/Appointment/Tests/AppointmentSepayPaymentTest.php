@@ -90,6 +90,46 @@ class AppointmentSepayPaymentTest extends PersonOneModuleTestCase
         $this->assertSame('150000.00', $stored->paymentRecord->getAttribute('received_amount'));
     }
 
+    public function test_live_webhook_rejects_invalid_or_conflicting_references_before_recording_money(): void
+    {
+        config(['sepay.mode' => 'live', 'sepay.bank' => 'BIDV', 'sepay.account-number' => '123456',
+            'sepay.virtual-account' => '96247EXAMPLE', 'sepay.live-webhook-secret' => 'live-test-only']);
+        $appointment = app(AppointmentService::class)->create($this->booking($this->schedule()));
+        $canonical = $appointment['appointmentCode'];
+        $compact = str_replace('-', '', $canonical);
+        $payload = $this->webhook($appointment, ['gateway' => 'BIDV', 'subAccount' => '96247EXAMPLE']);
+        $headers = ['Authorization' => 'Apikey live-test-only'];
+        foreach ([
+            ['content' => $canonical.'X'],
+            ['content' => 'X'.$canonical],
+            ['content' => 'APT-ABCDEFß'],
+            ['content' => substr($compact, 0, -1)],
+            ['content' => $compact.'A'],
+            ['content' => $compact.' PR-12'],
+            ['content' => $compact, 'description' => 'MR-12'],
+            ['content' => $compact, 'code' => 'DK12'],
+            ['content' => 'DK'.($appointment['appointmentId'] + 1)],
+            ['transferAmount' => 150000.9],
+            ['transferAmount' => '1.5e100'],
+        ] as $invalid) {
+            $this->postJson('/api/appointments/sepay/webhook', $invalid + $payload, $headers)->assertBadRequest();
+        }
+        $this->assertDatabaseCount('payment_transaction', 0);
+        $this->assertDatabaseHas('appointment', ['status' => 'PENDING']);
+
+        $this->postJson('/api/appointments/sepay/webhook', [
+            'content' => ' '.strtolower($compact).' ',
+            'description' => $canonical,
+            'code' => $compact,
+            'transferAmount' => '150000.00',
+        ] + $payload, $headers)->assertOk()->assertJsonPath('appointmentId', $appointment['appointmentId']);
+        $this->postJson('/api/appointments/sepay/webhook', [
+            'content' => 'DK'.($appointment['appointmentId'] + 1),
+        ] + $payload, $headers)->assertBadRequest();
+        $this->assertDatabaseCount('payment_transaction', 1);
+        $this->assertDatabaseHas('payment_record', ['payment_status' => 'PAID', 'received_amount' => '150000.00']);
+    }
+
     private function send(array $payload): TestResponse
     {
         return $this->postJson('/api/appointments/sepay/webhook', $payload, ['X-Secret-Key' => 'webhook-test-secret']);

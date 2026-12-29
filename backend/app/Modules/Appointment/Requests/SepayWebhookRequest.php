@@ -10,7 +10,7 @@ class SepayWebhookRequest extends BaseRequest
     {
         return [
             'id' => 'Long', 'gateway' => 'String', 'transactionDate' => 'String', 'accountNumber' => 'String',
-            'code' => 'String', 'content' => 'String', 'transferType' => 'String', 'transferAmount' => 'Long',
+            'code' => 'String', 'content' => 'String', 'transferType' => 'String', 'transferAmount' => config('sepay.mode') === 'live' ? 'BigDecimal' : 'Long',
             'accumulated' => 'Long', 'subAccount' => 'String', 'referenceCode' => 'String', 'description' => 'String',
         ];
     }
