@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { getAppointments } from '../services/appointmentService';
 import { getAppointmentById } from '../services/scheduleService';
 import { getPaymentRecords } from '../services/paymentService';
@@ -49,9 +49,11 @@ async function loadAppointments(view: View, patientId: number | undefined, signa
 
   // The list omits webhook flags. Check the patient's pending booking, and
   // only bookings at their deadline on the multi-patient reception board.
-  return Promise.all(appointments.map(async app => {
-    if (app.status !== 'PENDING') return app;
-    if (view === 'reception' && paymentDeadline(app.paymentExpiresAt) > Date.now()) return app;
+  const recheck = appointments.filter(app => app.status === 'PENDING' &&
+    (view !== 'reception' || !(paymentDeadline(app.paymentExpiresAt) > Date.now())));
+  const details = new Map<number, Appointment>();
+
+  async function loadDetail(app: Appointment): Promise<Appointment> {
     try {
       const detail = await getAppointmentById(app.appointmentId, signal);
       if (detail?.appointmentId === app.appointmentId && detail.status) return { ...app, ...detail } as Appointment;
@@ -59,7 +61,14 @@ async function loadAppointments(view: View, patientId: number | undefined, signa
       // A single unavailable booking should not hide unrelated invoices.
     }
     return { ...app, status: 'UNAVAILABLE' };
-  }));
+  }
+
+  // Limit parallel detail reads on the shared reception board.
+  for (let start = 0; start < recheck.length && !signal.aborted; start += 4) {
+    const batch = await Promise.all(recheck.slice(start, start + 4).map(loadDetail));
+    batch.forEach(app => details.set(app.appointmentId, app));
+  }
+  return appointments.map(app => details.get(app.appointmentId) ?? app);
 }
 
 export function useAppointmentList(view: View) {
@@ -68,18 +77,25 @@ export function useAppointmentList(view: View) {
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [now, setNow] = useState(Date.now);
-  const [revision, refresh] = useReducer(n => n + 1, 0);
+  const [revision, invalidate] = useReducer(n => n + 1, 0);
+  const inFlight = useRef<AbortController | null>(null);
+  const refresh = useCallback(() => {
+    inFlight.current?.abort();
+    invalidate();
+  }, []);
   const patientId = useRef<number | undefined>(undefined);
 
   useEffect(() => {
+    if (document.hidden) return;
     const controller = new AbortController();
+    inFlight.current = controller;
     const { signal } = controller;
     let timer: number;
 
     async function fetchList() {
       if (view !== 'reception' && !patientId.current) {
         const profile = await getPatientMe(signal);
-        if (!profile?.patientId) throw new Error('Missing patient profile');
+        if (signal.aborted || !profile?.patientId) throw new Error('Missing patient profile');
         patientId.current = profile.patientId;
       }
       return loadAppointments(view, patientId.current, signal);
@@ -105,9 +121,10 @@ export function useAppointmentList(view: View) {
     void load();
     return () => {
       controller.abort();
+      if (inFlight.current === controller) inFlight.current = null;
       window.clearTimeout(timer);
     };
-  }, [view, revision]);
+  }, [view, revision, refresh]);
 
   useEffect(() => {
     const resume = () => {
@@ -120,19 +137,23 @@ export function useAppointmentList(view: View) {
       if (['APPOINTMENT_UPDATE', 'PAYMENT_UPDATE', 'QUEUE_UPDATE'].includes(type)) resume();
     };
     const offline = () => setFailed(true);
-    document.addEventListener('visibilitychange', resume);
+    const onVisibility = () => {
+      if (document.hidden) refresh();
+      else resume();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('pageshow', resume);
     window.addEventListener('offline', offline);
     window.addEventListener('online', resume);
     window.addEventListener('ws-update', onUpdate);
     return () => {
-      document.removeEventListener('visibilitychange', resume);
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pageshow', resume);
       window.removeEventListener('offline', offline);
       window.removeEventListener('online', resume);
       window.removeEventListener('ws-update', onUpdate);
     };
-  }, []);
+  }, [refresh]);
 
   useEffect(() => {
     const next = appointments.reduce((earliest, app) => {
@@ -145,7 +166,7 @@ export function useAppointmentList(view: View) {
       refresh();
     }, Math.max(0, next - Date.now()));
     return () => window.clearTimeout(timer);
-  }, [appointments, now]);
+  }, [appointments, now, refresh]);
 
   function applyAppointment(updated: Appointment) {
     if (updated?.appointmentId && updated.status) {
