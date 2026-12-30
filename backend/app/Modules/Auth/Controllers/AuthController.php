@@ -7,6 +7,7 @@ use App\Modules\Auth\Requests\ChangePasswordRequest;
 use App\Modules\Auth\Requests\ForgotPasswordRequest;
 use App\Modules\Auth\Requests\GoogleLoginRequest;
 use App\Modules\Auth\Requests\RegisterRequest;
+use App\Modules\Auth\Requests\ResendVerificationRequest;
 use App\Modules\Auth\Requests\ResetPasswordRequest;
 use App\Modules\Auth\Resources\StringResponse;
 use App\Modules\Auth\Resources\VerificationEmailResponse;
@@ -15,6 +16,7 @@ use App\Shared\Auth\CurrentUser;
 use App\Shared\Exceptions\AccessDeniedException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -25,6 +27,19 @@ class AuthController
     public function register(RegisterRequest $request): JsonResponse
     {
         return response()->json($this->authService->register($request->validated()));
+    }
+
+    public function resendVerificationEmail(ResendVerificationRequest $request): JsonResponse
+    {
+        $ipKey = 'auth:resend-verification:'.hash('sha256', (string) $request->ip());
+        if (RateLimiter::hit($ipKey, 60) > 6) {
+            return response()->json(['message' => 'Too many requests. Please try again later.'], 429);
+        }
+
+        $this->authService->resendVerificationEmail($request->validated()['email']);
+
+        // Do not reveal whether an address belongs to an existing or activated account.
+        return response()->json(['message' => 'If the account is awaiting verification, please check your email.']);
     }
 
     public function verifyEmail(Request $request): Response

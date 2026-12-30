@@ -4,6 +4,10 @@ export const register = async (data: any): Promise<any> => {
   return api.post("/api/auth/register", data);
 };
 
+export const resendVerificationEmail = async (email: string): Promise<void> => {
+  await api.post("/api/auth/register/resend-verification-email", { email });
+};
+
 export const verifyRegisterEmail = async (token: string): Promise<any> => {
   return api.post("/api/auth/register/verification-email", null, {
     params: { token },

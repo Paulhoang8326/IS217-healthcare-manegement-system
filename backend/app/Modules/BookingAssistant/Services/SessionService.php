@@ -68,7 +68,12 @@ class SessionService
             }
         }
         if (isset($filters['startDate']) && in_array($last['status'], ['FOUND', 'EMPTY'], true)) {
-            return $this->searchAgain($filters);
+            $fresh = $this->searchAgain($filters) + Arr::only($last, ['symptomGroups']);
+            if (Arr::except($fresh, 'message') == Arr::except($last, 'message')) {
+                return $last;
+            }
+
+            return $fresh;
         }
 
         return $last;
@@ -86,18 +91,34 @@ class SessionService
 
         $live = $this->appointments->getById($id);
         $code = $live['appointmentCode'];
-        $state = match (true) {
-            $live['status'] === 'CANCELLED' => 'CANCELLED',
-            $live['status'] === 'PAYMENT_EXPIRED' => 'PAYMENT_EXPIRED',
-            $live['paymentStatus'] === 'PAID' || in_array($live['status'], ['CONFIRMED', 'CHECKED_IN', 'IN_PROGRESS', 'COMPLETED'], true) => 'COMPLETED',
-            $appointment->getAttribute('payment_expires_at')?->lessThanOrEqualTo(now()) => 'PAYMENT_EXPIRED',
+        $paymentView = match (true) {
+            ($live['paymentProcessingStatus'] ?? null) === 'REFUNDED' => 'refunded',
+            ($live['paymentProcessingStatus'] ?? null) === 'PENDING_REFUND' => 'refund',
+            $live['status'] === 'CANCELLED' => 'cancelled',
+            $live['status'] === 'PAYMENT_EXPIRED' => 'expired',
+            $live['paymentStatus'] === 'PAID' && in_array($live['status'], ['CONFIRMED', 'CHECKED_IN', 'IN_PROGRESS', 'COMPLETED'], true) => 'success',
+            ($live['paymentProcessingStatus'] ?? null) === 'RECEIVED' => 'processing',
+            $live['awaitingDelayedWebhook'] ?? false => 'verifying',
+            $live['paymentExpired'] ?? false => 'expired',
+            $live['status'] === 'PENDING' && $live['paymentStatus'] === 'UNPAID' => 'waiting',
+            default => 'unavailable',
+        };
+        $state = match ($paymentView) {
+            'success' => 'COMPLETED',
+            'cancelled' => 'CANCELLED',
+            'expired' => 'PAYMENT_EXPIRED',
             default => 'PENDING_PAYMENT',
         };
-        $message = match ($state) {
-            'COMPLETED' => "HMS đã xác nhận lịch $code.",
-            'CANCELLED' => "Lịch $code đã được hủy.",
-            'PAYMENT_EXPIRED' => "Lịch $code đã hết hạn giữ chỗ. Bạn muốn tìm lại ca tương tự không? Nhập “Tìm lại” hoặc “Hủy”.",
-            default => "Lịch $code đang chờ thanh toán.".BookingService::deadline($live),
+        $message = match ($paymentView) {
+            'success' => "HMS đã xác nhận lịch $code.",
+            'cancelled' => "Lịch $code đã được hủy.",
+            'expired' => "Lịch $code đã hết hạn giữ chỗ. Bạn muốn tìm lại ca tương tự không? Nhập “Tìm lại” hoặc “Hủy”.",
+            'waiting' => "Lịch $code đang chờ thanh toán.".BookingService::deadline($live),
+            'processing' => "HMS đã nhận giao dịch cho lịch $code và đang xử lý. Vui lòng chờ cập nhật.",
+            'verifying' => "QR của lịch $code đã hết hạn. HMS đang kiểm tra giao dịch đến trễ. Vui lòng chờ cập nhật.",
+            'refund' => "Giao dịch cho lịch $code đang chờ xử lý hoàn tiền. Vui lòng liên hệ quầy tiếp nhận để đối soát.",
+            'refunded' => "Giao dịch cho lịch $code đã được hoàn tiền.",
+            default => "HMS chưa xác minh được trạng thái thanh toán của lịch $code. Vui lòng chờ cập nhật.",
         };
         $response = $this->notice($state, $message, $last['filters'] ?? []);
         $response['appointment'] = BookingService::appointmentSummary($live);
@@ -118,7 +139,7 @@ class SessionService
             return $this->askDate($filters);
         }
         $result['message'] = match ($result['status']) {
-            'FOUND' => 'Bạn chọn ca nào? Hãy nhập số thứ tự, ví dụ “Chọn ca 1”.',
+            'FOUND' => 'Mình vừa kiểm tra lại lịch. Bạn xem các ca còn trống bên dưới nhé.',
             'AMBIGUOUS_BRANCH' => 'Bạn muốn khám tại cơ sở nào?',
             'UNKNOWN_BRANCH' => 'Bạn cho biết lại tên cơ sở nhé?',
             default => 'Chưa có ca còn chỗ theo yêu cầu. Bạn muốn đổi buổi, ngày hay cơ sở?',

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { getMyAccount } from '../../services/accountService';
+import { useHeaderAccount } from '../../hooks/useHeaderAccount';
 import { useNotification } from './NotificationContext';
 import type { NotificationItem } from './NotificationContext';
 
@@ -13,24 +13,12 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
   const navigate = useNavigate();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isNotifOpen, setIsNotifOpen] = useState(false);
-  const [user, setUser] = useState<any>(null);
+  const user = useHeaderAccount();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const notifRef = useRef<HTMLDivElement>(null);
   
   // Custom hook for notifications
   const { notifications, unreadCount, markAsRead, markAllAsRead, clearAll } = useNotification();
-
-  useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const userData = await getMyAccount();
-        setUser(userData);
-      } catch (error) {
-        console.error('Error fetching user for header:', error);
-      }
-    };
-    fetchUser();
-  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -71,7 +59,7 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
     navigate('/login');
   };
 
-  const getRoleNameInVietnamese = (roleName: string) => {
+  const getRoleNameInVietnamese = (roleName?: string) => {
     if (!roleName) return 'Hệ thống';
     const cleanRole = roleName.replace('ROLE_', '');
     switch (cleanRole) {

@@ -1,101 +1,22 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { toast } from 'react-hot-toast';
-import { 
-  CreditCard, Calendar, FileText, CheckCircle2, 
-  AlertCircle, RefreshCw, ArrowRight, Clock 
+import {
+  CreditCard, Calendar, FileText, CheckCircle2,
+  AlertCircle, RefreshCw, ArrowRight, Clock
 } from 'lucide-react';
-import { getPaymentRecords } from '../../services/paymentService';
-import { getAppointments } from '../../services/appointmentService';
+import { useAppointmentList } from '../../hooks/useAppointmentList';
+import { invoiceStatus, invoiceTab } from '../../utils/appointmentPaymentStatus';
 
 const MyPaymentsPage: React.FC = () => {
   const navigate = useNavigate();
-  const [payments, setPayments] = useState<any[]>([]);
-  const [appointments, setAppointments] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { payments, appointments, loading, failed, refresh } = useAppointmentList('payments');
   const [activeTab, setActiveTab] = useState<'UNPAID' | 'PAID' | 'CANCELLED'>('UNPAID');
 
-  useEffect(() => {
-    fetchPayments();
-  }, []);
-
-  // Listen to global WebSocket updates from NotificationContext
-  useEffect(() => {
-    const handleWsUpdate = (event: any) => {
-      const message = event.detail;
-      if (message && (message.type === 'PAYMENT_UPDATE' || message.type === 'APPOINTMENT_UPDATE')) {
-        if (message.type === 'PAYMENT_UPDATE') {
-          setPayments(prev => prev.map(p => {
-            if (p.paymentRecordId === message.paymentRecordId) {
-              toast.success(`Hóa đơn ${p.requestCode} đã được cập nhật trạng thái mới!`);
-              return {
-                ...p,
-                paymentStatus: message.paymentStatus || p.paymentStatus,
-                receivedAmount: message.receivedAmount !== undefined ? message.receivedAmount : p.receivedAmount
-              };
-            }
-            return p;
-          }));
-        } else if (message.type === 'APPOINTMENT_UPDATE') {
-          // Update corresponding appointment
-          setAppointments(prev => prev.map(app => {
-            const appId = app.appointmentId || app.id;
-            if (appId === message.appointmentId) {
-              return {
-                ...app,
-                status: message.status || app.status
-              };
-            }
-            return app;
-          }));
-          // Also trigger reload to ensure all data is in sync
-          fetchPayments();
-        }
-      }
-    };
-
-    window.addEventListener('ws-update', handleWsUpdate);
-    return () => {
-      window.removeEventListener('ws-update', handleWsUpdate);
-    };
-  }, []);
-
-  const fetchPayments = async () => {
-    try {
-      setLoading(true);
-      const [paymentsData, appointmentsData] = await Promise.all([
-        getPaymentRecords(),
-        getAppointments().catch(() => [])
-      ]);
-      setPayments(paymentsData || []);
-      setAppointments(appointmentsData || []);
-    } catch (err: any) {
-      console.error(err);
-      toast.error('Không thể tải danh sách hóa đơn của bạn.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Filter payments by active tab
-  const filteredPayments = payments.filter(p => {
-    const linkedApp = p.appointmentId ? appointments.find(app => (app.appointmentId || app.id) === p.appointmentId) : null;
-    const isAppCancelledOrExpired = linkedApp && (linkedApp.status === 'CANCELLED' || linkedApp.status === 'PAYMENT_EXPIRED');
-
-    const resolvedStatus = isAppCancelledOrExpired 
-      ? 'CANCELLED' 
-      : (p.paymentStatus === 'EXPIRED' || p.paymentStatus === 'PAYMENT_EXPIRED')
-      ? 'CANCELLED'
-      : p.paymentStatus;
-
-    if (activeTab === 'UNPAID') {
-      return resolvedStatus === 'UNPAID' || resolvedStatus === 'PARTIAL';
-    } else if (activeTab === 'PAID') {
-      return resolvedStatus === 'PAID';
-    } else {
-      return resolvedStatus === 'CANCELLED';
-    }
-  });
+  const byId = new Map(appointments.map(app => [app.appointmentId, app]));
+  const filteredPayments = payments.map(payment => {
+    const app = payment.appointmentId == null ? undefined : byId.get(payment.appointmentId);
+    return { ...payment, displayStatus: invoiceStatus(payment, app) };
+  }).filter(payment => invoiceTab(payment.displayStatus) === activeTab);
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
@@ -125,7 +46,7 @@ const MyPaymentsPage: React.FC = () => {
           </p>
         </div>
         <button 
-          onClick={fetchPayments} 
+          onClick={refresh}
           disabled={loading}
           className="flex items-center justify-center gap-2 self-start md:self-auto px-4 py-2 border border-slate-200 hover:border-indigo-500 rounded-xl text-xs font-bold text-slate-600 hover:text-indigo-650 bg-white shadow-sm active:scale-98 transition-all disabled:opacity-50"
         >
@@ -177,12 +98,17 @@ const MyPaymentsPage: React.FC = () => {
         </button>
       </div>
 
+      {failed && (
+        <p role="alert" className="mb-4 text-sm text-amber-700">
+          Chưa thể cập nhật hóa đơn. Vui lòng làm mới trước khi thanh toán lịch khám.
+        </p>
+      )}
       {loading ? (
         <div className="min-h-[300px] flex flex-col items-center justify-center text-slate-400 gap-3">
           <RefreshCw className="animate-spin text-indigo-650" size={32} />
           <p className="text-xs font-bold uppercase tracking-wider">Đang tải hóa đơn...</p>
         </div>
-      ) : filteredPayments.length === 0 ? (
+      ) : filteredPayments.length === 0 ? !failed && (
         <div className="min-h-[250px] bg-slate-50/50 border border-slate-150 border-dashed rounded-3xl flex flex-col items-center justify-center text-slate-400 p-8 text-center">
           <CreditCard size={40} className="opacity-30 mb-3" />
           <p className="font-bold text-sm text-slate-600">Không tìm thấy hóa đơn nào</p>
@@ -199,16 +125,7 @@ const MyPaymentsPage: React.FC = () => {
           {filteredPayments.map((p) => {
             const isAppointment = p.appointmentId != null;
             
-            const linkedApp = p.appointmentId ? appointments.find(app => (app.appointmentId || app.id) === p.appointmentId) : null;
-            const isAppCancelled = linkedApp && linkedApp.status === 'CANCELLED';
-            const isAppExpired = linkedApp && linkedApp.status === 'PAYMENT_EXPIRED';
-
-            const displayStatus = isAppCancelled 
-              ? 'CANCELLED' 
-              : isAppExpired 
-              ? 'PAYMENT_EXPIRED' 
-              : p.paymentStatus;
-
+            const { displayStatus } = p;
             const isExpired = displayStatus === 'EXPIRED' || displayStatus === 'PAYMENT_EXPIRED';
             
             return (
@@ -264,6 +181,10 @@ const MyPaymentsPage: React.FC = () => {
                       <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 bg-emerald-50 border border-emerald-100 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
                         <CheckCircle2 size={12} />
                         Đã thanh toán
+                      </span>
+                    ) : displayStatus === 'VERIFYING' || displayStatus === 'UNAVAILABLE' ? (
+                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1.5 rounded-xl">
+                        {displayStatus === 'VERIFYING' ? 'Đang đối soát' : 'Chưa thể xác minh'}
                       </span>
                     ) : displayStatus === 'PARTIAL' ? (
                       <span className="text-[10px] font-black uppercase tracking-wider text-amber-600 bg-amber-50 border border-amber-100 px-3 py-1.5 rounded-xl flex items-center gap-1.5">

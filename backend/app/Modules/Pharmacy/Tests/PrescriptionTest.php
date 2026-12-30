@@ -411,6 +411,110 @@ class PrescriptionTest extends PersonOneModuleTestCase
         $this->assertSame('2026-11-17T14:00:00', JavaDate::localDateTime(Prescription::find($id1)->getAttribute('updated_at')));
     }
 
+    public function test_dosing_schedule_controls_quantity_payment_and_dispensing_on_create_and_update(): void
+    {
+        $record = $this->createMedicalRecord();
+        $medicine = $this->createMedicine('Amoxicillin 500mg', '1500.50');
+        $lot = $this->createLot($medicine, 'AMOX', '2030-01-01', 30);
+        $detail = $this->detailPayload($medicine, [
+            'dosage' => '1 viên',
+            'frequency' => 'Ngày 2 lần',
+            'duration' => '7 ngày',
+            'quantity' => 10,
+        ]);
+
+        $id = $this->postJson('/api/prescriptions', $this->payload($record, [$detail]), $this->auth('DOCTOR'))
+            ->assertCreated()->assertJsonPath('details.0.quantity', 14)->json('prescriptionId');
+        $payment = PaymentRecord::where('prescription_id', $id)->firstOrFail();
+        $this->assertSame('21007.00', $payment->total_price);
+        $this->assertDatabaseHas('prescription_detail', ['prescription_id' => $id, 'quantity' => 14]);
+
+        $detail['dosage'] = '0.5 viên';
+        $detail['frequency'] = '2 lần/ngày';
+        $detail['quantity'] = 99;
+        $this->putJson("/api/prescriptions/$id", $this->payload($record, [$detail]), $this->auth('DOCTOR'))
+            ->assertOk()->assertJsonPath('details.0.quantity', 7)->assertJsonPath('totalPrice', 10503.5);
+        $this->assertSame('10503.50', $payment->refresh()->total_price);
+
+        $payment->update(['payment_status' => PaymentStatus::PAID, 'received_amount' => $payment->total_price]);
+        $this->postJson("/api/prescriptions/$id/dispense", [], $this->auth('PHARMACIST'))->assertOk();
+        $this->assertSame(23, $lot->fresh()->quantity);
+    }
+
+    public function test_calculated_quantity_is_checked_against_stock_before_replacing_details(): void
+    {
+        $record = $this->createMedicalRecord();
+        $medicine = $this->createMedicine('Drug');
+        $this->createLot($medicine, 'LOT', '2030-01-01', 12);
+        $detail = $this->detailPayload($medicine, [
+            'dosage' => '1 viên', 'frequency' => 'Ngày 2 lần', 'duration' => '7 ngày', 'quantity' => 1,
+        ]);
+        $error = "Dược phẩm 'Drug' không đủ tồn kho khả dụng. Tồn kho thực tế: 12, Yêu cầu kê đơn: 14";
+        $this->postJson('/api/prescriptions', $this->payload($record, [$detail]), $this->auth('DOCTOR'))
+            ->assertStatus(400)->assertContent($error);
+        $this->assertDatabaseMissing('prescription', ['med_record_id' => $record->med_record_id]);
+
+        $valid = ['duration' => '6 ngày'] + $detail;
+        $id = $this->postJson('/api/prescriptions', $this->payload($record, [$valid]), $this->auth('DOCTOR'))
+            ->assertCreated()->assertJsonPath('details.0.quantity', 12)->json('prescriptionId');
+        $this->putJson("/api/prescriptions/$id", $this->payload($record, [$detail]), $this->auth('DOCTOR'))
+            ->assertStatus(400)->assertContent($error);
+        $this->assertDatabaseHas('prescription_detail', ['prescription_id' => $id, 'quantity' => 12]);
+        $this->assertDatabaseHas('payment_record', ['prescription_id' => $id, 'total_price' => 120000]);
+    }
+
+    public function test_reactivated_prescription_recalculates_each_medicine_in_its_stock_unit(): void
+    {
+        $record = $this->createMedicalRecord();
+        $tablets = $this->createMedicine('Tablets', '1000');
+        $tablets->update(['unit' => 'tablet']);
+        $packets = $this->createMedicine('Packets', '2000');
+        $packets->update(['unit' => 'Gói']);
+        $this->createLot($tablets, 'T', '2030-01-01', 30);
+        $this->createLot($packets, 'P', '2030-01-01', 12);
+        $detail = $this->detailPayload($tablets, [
+            'dosage' => '1', 'frequency' => 'daily', 'duration' => '2 days', 'quantity' => 1,
+        ]);
+        $id = $this->postJson('/api/prescriptions', $this->payload($record, [$detail]), $this->auth('DOCTOR'))
+            ->assertCreated()->assertJsonPath('details.0.quantity', 2)->json('prescriptionId');
+        $this->deleteJson("/api/prescriptions/$id", [], $this->auth('DOCTOR'))->assertOk();
+
+        $this->postJson('/api/prescriptions', $this->payload($record, [
+            $this->detailPayload($tablets, ['dosage' => '2 viên', 'frequency' => 'Ngày 3 lần', 'duration' => '5 ngày']),
+            $this->detailPayload($packets, ['dosage' => '1 gói', 'frequency' => '2 lần/ngày', 'duration' => '3 ngày']),
+        ]), $this->auth('DOCTOR'))->assertCreated()
+            ->assertJsonPath('prescriptionId', $id)
+            ->assertJsonPath('details.0.quantity', 30)
+            ->assertJsonPath('details.1.quantity', 6)
+            ->assertJsonPath('totalPrice', 42000);
+    }
+
+    public function test_invalid_dosing_schedules_cannot_fall_back_to_the_supplied_quantity(): void
+    {
+        $record = $this->createMedicalRecord();
+        $medicine = $this->createMedicine('Drug');
+        $this->createLot($medicine, 'LOT', '2030-01-01', 50);
+        $detail = $this->detailPayload($medicine, [
+            'dosage' => '1 viên', 'frequency' => 'Ngày 2 lần', 'duration' => '7 ngày', 'quantity' => 1,
+        ]);
+        foreach ([
+            ['dosage' => '-1 viên'],
+            ['dosage' => '0 viên'],
+            ['dosage' => '1 gói'],
+            ['dosage' => '0.5 viên', 'frequency' => 'Ngày 1 lần'],
+            ['frequency' => 'Ngày 0 lần'],
+            ['frequency' => 'Ngày 1.5 lần'],
+            ['frequency' => 'khi cần'],
+            ['duration' => '0 ngày'],
+            ['duration' => '7-10 ngày'],
+            ['duration' => '99999999999999999999999 ngày'],
+        ] as $invalid) {
+            $this->postJson('/api/prescriptions', $this->payload($record, [$invalid + $detail]), $this->auth('DOCTOR'))
+                ->assertStatus(400);
+        }
+        $this->assertDatabaseMissing('prescription', ['med_record_id' => $record->med_record_id]);
+    }
+
     public function test_validation_nested_keys_malformed_body_and_path_errors(): void
     {
         // Malformed JSON -> 400 plain text.
@@ -750,6 +854,81 @@ class PrescriptionTest extends PersonOneModuleTestCase
         $this->assertSame(2, $reactivatedAfterDispense['details'][0]['quantity']);
         $this->assertSame('33000.00', PaymentRecord::where('prescription_id', $prescriptionId)->first()->total_price);
         $this->assertSame(PaymentStatus::PAID, PaymentRecord::where('prescription_id', $prescriptionId)->first()->payment_status);
+    }
+
+    public function test_dispensed_history_is_read_only_and_scoped_to_the_patient(): void
+    {
+        [, $patient, $owner] = $this->createPatientWithAuth('owner@test.local', 'Owner');
+        [, , $other] = $this->createPatientWithAuth('other@test.local', 'Other');
+        $record = $this->createMedicalRecord($patient);
+        $medicine = $this->createMedicine('Drug A', '1000.00');
+        $lot = $this->createLot($medicine, 'LOT-HISTORY', '2027-01-01', 20);
+        $body = $this->payload($record, [$this->detailPayload($medicine)]);
+        $id = $this->postJson('/api/prescriptions', $body, $this->auth('DOCTOR'))->assertCreated()->json('prescriptionId');
+        PaymentRecord::where('prescription_id', $id)->update(['payment_status' => PaymentStatus::PAID->value]);
+
+        $this->getJson('/api/prescriptions', $owner)->assertJsonPath('0.active', true)->assertJsonMissingPath('0.historyId');
+        $this->postJson("/api/prescriptions/$id/dispense", [], $this->auth('PHARMACIST'))->assertOk();
+        $record->update(['status' => MedicalRecordStatus::LOCKED]);
+
+        $history = $this->getJson('/api/prescriptions', $owner)->assertOk()->assertJsonCount(1)
+            ->assertJsonPath('0.active', false)->assertJsonPath('0.paymentStatus', 'PAID')
+            ->assertJsonPath('0.dispensedAt', '2026-11-17T09:00:00')
+            ->assertJsonPath('0.details.0.instruction', 'Uống sau ăn')->json('0');
+        $this->assertNotNull($history['historyId']);
+        foreach (["/api/prescriptions/$id", '/api/prescriptions/medical-record/'.$record->med_record_id] as $path) {
+            $this->getJson($path, $owner)->assertOk()->assertExactJson($history);
+            $this->getJson($path, $other)->assertNotFound();
+            $this->getJson($path, $this->auth('PHARMACIST'))->assertNotFound();
+        }
+        $this->getJson('/api/prescriptions', $other)->assertOk()->assertExactJson([]);
+        $this->getJson('/api/prescriptions', $this->auth('PHARMACIST'))->assertOk()->assertExactJson([]);
+        $this->getJson('/api/prescriptions', $this->auth('DOCTOR'))->assertOk()->assertExactJson([]);
+        $this->postJson("/api/prescriptions/$id/dispense", [], $this->auth('PHARMACIST'))->assertNotFound();
+        $this->assertSame(10, $lot->fresh()->quantity);
+        $this->assertDatabaseCount('prescription_history', 1);
+    }
+
+    public function test_represcribing_preserves_each_dispense_but_not_a_paid_cancellation(): void
+    {
+        [, $patient, $owner] = $this->createPatientWithAuth('history@test.local', 'Owner');
+        $record = $this->createMedicalRecord($patient);
+        $medicine = $this->createMedicine('Drug B', '1000.00');
+        $this->createLot($medicine, 'LOT-REISSUE', '2027-01-01', 20);
+        $doctor = $this->auth('DOCTOR');
+        $pharmacist = $this->auth('PHARMACIST');
+        foreach ([2, 3, 4] as $quantity) {
+            $body = $this->payload($record, [$this->detailPayload($medicine, ['quantity' => $quantity])]);
+            $id = $this->postJson('/api/prescriptions', $body, $doctor)->assertCreated()->json('prescriptionId');
+            PaymentRecord::where('prescription_id', $id)->update(['payment_status' => PaymentStatus::PAID->value]);
+            if ($quantity === 4) {
+                $this->deleteJson("/api/prescriptions/$id", [], $doctor)->assertOk();
+            } else {
+                $this->postJson("/api/prescriptions/$id/dispense", [], $pharmacist)->assertOk();
+            }
+        }
+
+        $history = $this->getJson('/api/prescriptions', $owner)->assertOk()->assertJsonCount(2)
+            ->assertJsonPath('0.details.0.quantity', 3)->assertJsonPath('1.details.0.quantity', 2)->json();
+        $this->assertNotSame($history[0]['historyId'], $history[1]['historyId']);
+        $this->getJson('/api/prescriptions/medical-record/'.$record->med_record_id, $owner)
+            ->assertOk()->assertExactJson($history[0]);
+    }
+
+    public function test_failed_dispense_never_creates_a_history_entry(): void
+    {
+        [, $patient, $owner] = $this->createPatientWithAuth('failed@test.local', 'Owner');
+        $record = $this->createMedicalRecord($patient);
+        $medicine = $this->createMedicine('Drug C', '1000.00');
+        $lot = $this->createLot($medicine, 'LOT-FAIL', '2027-01-01', 10);
+        $body = $this->payload($record, [$this->detailPayload($medicine)]);
+        $id = $this->postJson('/api/prescriptions', $body, $this->auth('DOCTOR'))->assertCreated()->json('prescriptionId');
+        $this->postJson("/api/prescriptions/$id/dispense", [], $this->auth('PHARMACIST'))->assertStatus(400);
+        PaymentRecord::where('prescription_id', $id)->update(['payment_status' => PaymentStatus::PAID->value]);
+        $lot->update(['quantity' => 1]);
+        $this->postJson("/api/prescriptions/$id/dispense", [], $this->auth('PHARMACIST'))->assertStatus(400);
+        $this->getJson('/api/prescriptions', $owner)->assertOk()->assertJsonCount(1)->assertJsonPath('0.active', true);
+        $this->assertDatabaseCount('prescription_history', 0);
     }
 
     public function test_null_expiry_date_difference_between_validate_and_dispense(): void

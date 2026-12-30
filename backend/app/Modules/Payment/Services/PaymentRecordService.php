@@ -43,7 +43,7 @@ class PaymentRecordService
         private MedicalServiceRequestRepository $medicalServiceRequestRepository,
     ) {}
 
-    public function getAll(?PaymentStatus $paymentStatus, ?int $appointmentId, ?int $medicalRecordId): array
+    public function getAll(?PaymentStatus $paymentStatus, ?int $appointmentId, ?int $medicalRecordId, bool $includeAppointmentStatus = false): array
     {
         return $this->paymentRecordRepository->findAllByFilters($paymentStatus, $appointmentId, $medicalRecordId)
             ->filter(function (PaymentRecord $paymentRecord): bool {
@@ -66,7 +66,14 @@ class PaymentRecordService
                 return true;
             })
             ->sortByDesc(fn (PaymentRecord $paymentRecord) => $paymentRecord->getAttribute('created_at'))
-            ->map(fn (PaymentRecord $paymentRecord) => $this->toResponseWithTransactions($paymentRecord))
+            ->map(function (PaymentRecord $paymentRecord) use ($includeAppointmentStatus): array {
+                $row = $this->toResponseWithTransactions($paymentRecord);
+                if ($includeAppointmentStatus) {
+                    $row['appointmentStatus'] = $paymentRecord->appointment?->getAttribute('status')?->value;
+                }
+
+                return $row;
+            })
             ->values()
             ->all();
     }
@@ -179,21 +186,32 @@ class PaymentRecordService
         });
     }
 
-    public function confirmMedicalRecordPaymentFromSepayWebhook(?array $request, ?string $secretKeyHeader): array
+    public function confirmMedicalRecordPaymentFromSepayWebhook(?array $request, ?string $secretKeyHeader, ?string $liveReference = null): array
     {
-        return DB::transaction(function () use ($request, $secretKeyHeader): array {
+        return DB::transaction(function () use ($request, $secretKeyHeader, $liveReference): array {
             $this->validateSepaySecret($secretKeyHeader);
             $this->validateIncomingTransfer($request);
+
+            if (config('sepay.mode') === 'live') {
+                $liveReference ??= Sepay::liveReference($request);
+                if (! str_starts_with($liveReference, 'MR-')) {
+                    throw Sepay::reconciliationRequired($request, 'unexpected payment type');
+                }
+            }
 
             if (($request['id'] ?? null) !== null) {
                 $existingTransaction = $this->paymentTransactionRepository->findBySepayTransactionId((string) $request['id']);
                 if ($existingTransaction !== null) {
+                    if ($liveReference !== null && $existingTransaction->paymentRecord->med_record_id !== $this->parsePaymentOwnerId(substr($liveReference, 3))) {
+                        throw Sepay::reconciliationRequired($request, 'transaction belongs to another payment');
+                    }
+
                     // Preserve Java's cross-owner duplicate-ID behavior before parsing the MR code.
                     return $this->toResponseWithTransactions($existingTransaction->paymentRecord);
                 }
             }
 
-            $code = null;
+            $code = $liveReference;
             foreach (['content', 'description', 'code'] as $field) {
                 $value = $request[$field] ?? null;
                 if ($code !== null || Sepay::isBlank($value)) {
@@ -217,11 +235,19 @@ class PaymentRecordService
             $medicalRecordId = $this->parsePaymentOwnerId(substr($code, 3));
             // Locking reads hydrate current Eloquent rows, matching Java's refresh under the locks.
             $medicalRecord = $this->medicalRecordRepository->findByIdForUpdate($medicalRecordId)
-                ?? throw new ResourceNotFoundException('Medical record not found with id: '.$medicalRecordId);
+                ?? throw ($liveReference === null
+                    ? new ResourceNotFoundException('Medical record not found with id: '.$medicalRecordId)
+                    : Sepay::reconciliationRequired($request, 'medical record not found'));
             $paymentRecord = $this->paymentRecordRepository->findByMedicalRecordIdForUpdate($medicalRecordId)
-                ?? throw new ResourceNotFoundException('Medical record payment record not found for id: '.$medicalRecordId);
+                ?? throw ($liveReference === null
+                    ? new ResourceNotFoundException('Medical record payment record not found for id: '.$medicalRecordId)
+                    : Sepay::reconciliationRequired($request, 'medical record invoice not found'));
 
             if ($paymentRecord->getAttribute('payment_status') === PaymentStatus::PAID) {
+                if ($liveReference !== null && ! $this->isRecordedLiveTransfer($paymentRecord, $request['id'])) {
+                    throw Sepay::reconciliationRequired($request, 'payment is already settled');
+                }
+
                 return $this->toResponseWithTransactions($paymentRecord);
             }
             if ($medicalRecord->getAttribute('status') !== MedicalRecordStatus::DRAFT) {
@@ -244,7 +270,7 @@ class PaymentRecordService
                 'transfer_amount' => (string) $transferAmount,
                 'transaction_date' => $paymentRecord->getAttribute('paid_at'),
                 'reference_code' => $request['referenceCode'] ?? null,
-                'account_number' => $request['accountNumber'] ?? null,
+                'account_number' => Sepay::receivingAccount($request),
                 'content' => $request['content'] ?? null,
                 'description' => $request['description'] ?? null,
                 'raw_data' => $request['content'] ?? null,
@@ -275,21 +301,32 @@ class PaymentRecordService
         });
     }
 
-    public function confirmPrescriptionPaymentFromSepayWebhook(?array $request, ?string $secretKeyHeader): array
+    public function confirmPrescriptionPaymentFromSepayWebhook(?array $request, ?string $secretKeyHeader, ?string $liveReference = null): array
     {
-        return DB::transaction(function () use ($request, $secretKeyHeader): array {
+        return DB::transaction(function () use ($request, $secretKeyHeader, $liveReference): array {
             $this->validateSepaySecret($secretKeyHeader);
             $this->validateIncomingTransfer($request);
+
+            if (config('sepay.mode') === 'live') {
+                $liveReference ??= Sepay::liveReference($request);
+                if (! str_starts_with($liveReference, 'PR-')) {
+                    throw Sepay::reconciliationRequired($request, 'unexpected payment type');
+                }
+            }
 
             if (($request['id'] ?? null) !== null) {
                 $existingTransaction = $this->paymentTransactionRepository->findBySepayTransactionId((string) $request['id']);
                 if ($existingTransaction !== null) {
+                    if ($liveReference !== null && $existingTransaction->paymentRecord->prescription_id !== $this->parsePaymentOwnerId(substr($liveReference, 3))) {
+                        throw Sepay::reconciliationRequired($request, 'transaction belongs to another payment');
+                    }
+
                     // Preserve Java's cross-owner duplicate-ID behavior before parsing the PR code.
                     return $this->toResponseWithTransactions($existingTransaction->paymentRecord);
                 }
             }
 
-            $code = null;
+            $code = $liveReference;
             foreach (['content', 'description', 'code'] as $field) {
                 $value = $request[$field] ?? null;
                 if ($code !== null || Sepay::isBlank($value)) {
@@ -312,9 +349,15 @@ class PaymentRecordService
 
             $prescriptionId = $this->parsePaymentOwnerId(substr($code, 3));
             $paymentRecord = $this->paymentRecordRepository->findByPrescriptionIdForUpdate($prescriptionId)
-                ?? throw new ResourceNotFoundException('Prescription payment record not found for id: '.$prescriptionId);
+                ?? throw ($liveReference === null
+                    ? new ResourceNotFoundException('Prescription payment record not found for id: '.$prescriptionId)
+                    : Sepay::reconciliationRequired($request, 'prescription invoice not found'));
 
             if ($paymentRecord->getAttribute('payment_status') === PaymentStatus::PAID) {
+                if ($liveReference !== null && ! $this->isRecordedLiveTransfer($paymentRecord, $request['id'])) {
+                    throw Sepay::reconciliationRequired($request, 'payment is already settled');
+                }
+
                 return $this->toResponseWithTransactions($paymentRecord);
             }
 
@@ -335,7 +378,7 @@ class PaymentRecordService
                 'transfer_amount' => (string) $transferAmount,
                 'transaction_date' => $paymentRecord->getAttribute('paid_at'),
                 'reference_code' => $request['referenceCode'] ?? null,
-                'account_number' => $request['accountNumber'] ?? null,
+                'account_number' => Sepay::receivingAccount($request),
                 'content' => $request['content'] ?? null,
                 'description' => $request['description'] ?? null,
                 'raw_data' => $request['content'] ?? null,
@@ -360,6 +403,14 @@ class PaymentRecordService
                 throw $exception;
             }
         });
+    }
+
+    private function isRecordedLiveTransfer(PaymentRecord $paymentRecord, int $transactionId): bool
+    {
+        // A locking read sees a delivery committed while this webhook waited for the invoice lock.
+        return PaymentTransaction::where('payment_record_id', $paymentRecord->payment_record_id)
+            ->where('sepay_transaction_id', (string) $transactionId)
+            ->lockForUpdate()->first() !== null;
     }
 
     private function validateSepaySecret(?string $secretKeyHeader): void

@@ -2,7 +2,11 @@
 
 return [
     'webhook-secret' => env('SEPAY_WEBHOOK_SECRET'),
+    'live-webhook-secret' => env('SEPAY_LIVE_WEBHOOK_SECRET'),
     'account-number' => env('SEPAY_ACCOUNT_NUMBER'),
+    'mode' => env('SEPAY_MODE'),
+    'bank' => env('SEPAY_BANK'),
+    'virtual-account' => env('SEPAY_VIRTUAL_ACCOUNT'),
     'refund' => [
         // Off by default. Tests use Http::fake and never enable live transfers.
         'enabled' => (bool) env('SEPAY_REFUND_ENABLED', false),

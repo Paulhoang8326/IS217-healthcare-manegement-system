@@ -155,6 +155,76 @@ class PaymentApiTest extends PersonOneModuleTestCase
         $this->assertSame('UNPAID', $pr->fresh()->getAttribute('payment_status')->value);
     }
 
+    public function test_live_webhooks_dispatch_once_and_keep_the_original_invoice_on_replay(): void
+    {
+        config(['sepay.mode' => 'live', 'sepay.bank' => 'BIDV', 'sepay.account-number' => '123456',
+            'sepay.virtual-account' => '96247EXAMPLE', 'sepay.live-webhook-secret' => 'live-test-only']);
+        $mr = $this->invoice();
+        $pr = $this->invoice('pr');
+        $live = ['gateway' => 'BIDV', 'subAccount' => '96247EXAMPLE'];
+        $headers = ['Authorization' => 'Apikey live-test-only'];
+        $dispatch = '/api/appointments/sepay/webhook';
+
+        $this->postJson($dispatch, $this->payload($mr, $live + ['description' => $pr->request_code]), $headers)
+            ->assertBadRequest();
+        $this->postJson($this->webhookUrl('mr'), $this->payload($mr, $live + ['transferAmount' => 50.9]), $headers)
+            ->assertBadRequest();
+        $this->postJson($this->webhookUrl('pr'), $this->payload($mr, $live), $headers)->assertBadRequest();
+        $this->assertDatabaseCount('payment_transaction', 0);
+
+        $this->postJson($dispatch, $this->payload($mr, $live + ['code' => $mr->request_code]), $headers)
+            ->assertOk()->assertJsonPath('medicalRecordId', $mr->med_record_id);
+        $this->postJson($this->webhookUrl('mr'), $this->payload($mr, $live + ['transferAmount' => 1]), $headers)
+            ->assertOk()->assertJsonPath('medicalRecordId', $mr->med_record_id);
+        $this->postJson($dispatch, $this->payload($pr, $live), $headers)->assertBadRequest();
+        $this->postJson($dispatch, $this->payload($mr, $live + ['id' => 44002]), $headers)->assertBadRequest();
+        $this->assertDatabaseCount('payment_transaction', 1);
+        $this->assertSame('UNPAID', $pr->refresh()->getAttribute('payment_status')->value);
+        $this->postJson($dispatch, $this->payload($pr, $live + ['id' => 44003]), $headers)
+            ->assertOk()->assertJsonPath('prescriptionId', $pr->prescription_id);
+        $this->assertDatabaseCount('payment_transaction', 2);
+    }
+
+    #[DataProvider('liveCompactOwners')]
+    public function test_live_compact_reference_confirms_once_with_canonical_replay(string $owner): void
+    {
+        config(['sepay.mode' => 'live', 'sepay.bank' => 'BIDV', 'sepay.account-number' => '123456',
+            'sepay.virtual-account' => '96247EXAMPLE', 'sepay.live-webhook-secret' => 'live-test-only']);
+        $invoice = $this->invoice($owner);
+        $other = $this->invoice($owner);
+        $compact = str_replace('-', '', $invoice->request_code);
+        $headers = ['Authorization' => 'Apikey live-test-only'];
+        $live = ['gateway' => 'BIDV', 'subAccount' => '96247EXAMPLE'];
+        $dispatch = '/api/appointments/sepay/webhook';
+        $ownerKey = $owner === 'mr' ? 'medicalRecordId' : 'prescriptionId';
+        $ownerId = $owner === 'mr' ? $invoice->med_record_id : $invoice->prescription_id;
+
+        $this->postJson($dispatch, $this->payload($invoice, $live + ['content' => $compact.'X']), $headers)->assertBadRequest();
+        $this->postJson($dispatch, $this->payload($invoice, $live + ['content' => $compact, 'code' => $other->request_code]), $headers)->assertBadRequest();
+        $this->postJson($dispatch, $this->payload($invoice, $live + ['content' => $compact, 'transferAmount' => 49]), $headers)->assertBadRequest();
+        $this->assertDatabaseCount('payment_transaction', 0);
+        $this->postJson($dispatch, $this->payload($invoice, $live + ['content' => $compact]), $headers)
+            ->assertOk()->assertJsonPath($ownerKey, $ownerId);
+        $this->postJson($this->webhookUrl($owner), $this->payload($invoice, $live + ['description' => $compact]), $headers)
+            ->assertOk()->assertJsonPath($ownerKey, $ownerId);
+        $this->postJson($dispatch, $this->payload($other, $live), $headers)->assertBadRequest();
+        $this->postJson($dispatch, $this->payload($invoice, $live + ['id' => 44002, 'content' => $compact]), $headers)->assertBadRequest();
+        $this->assertDatabaseCount('payment_transaction', 1);
+        $this->assertSame('PAID', $invoice->refresh()->getAttribute('payment_status')->value);
+        $this->assertSame('UNPAID', $other->refresh()->getAttribute('payment_status')->value);
+        if ($owner === 'mr') {
+            $this->assertSame('IN_PROGRESS', MedicalRecord::findOrFail($ownerId)->getAttribute('status')->value);
+            $this->assertDatabaseHas('lab_test_request', ['med_record_id' => $ownerId, 'payment_status' => 'PAID']);
+            $this->assertDatabaseHas('medical_service_request', ['med_record_id' => $ownerId, 'payment_status' => 'PAID']);
+        }
+    }
+
+    public static function liveCompactOwners(): iterable
+    {
+        yield 'medical record' => ['mr'];
+        yield 'prescription' => ['pr'];
+    }
+
     #[DataProvider('owners')]
     public function test_real_database_constraint_rolls_back_webhook(string $owner): void
     {

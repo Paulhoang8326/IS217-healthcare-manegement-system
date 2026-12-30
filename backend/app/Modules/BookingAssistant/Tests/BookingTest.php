@@ -67,6 +67,88 @@ class BookingTest extends PersonOneModuleTestCase
         return $preview;
     }
 
+    private function selectAfterRecommendation(): array
+    {
+        $found = $this->getJson(self::BASE.'/schedules?startDate=TOMORROW', $this->auth)->assertOk()->json();
+        $found['message'] = 'Chọn ca';
+        $found['symptomGroups'] = ['ho, sổ mũi', 'đau họng'];
+        $id = $this->postJson(self::BASE.'/turns', [
+            'messageId' => (string) Str::uuid(), 'message' => 'Chọn khoa 1', 'expectedVersion' => 0,
+            'response' => $found,
+        ], $this->auth)->assertOk()->json('conversationId');
+        $this->url = self::BASE.'/sessions/'.$id.'/booking';
+
+        return $this->selectSlot();
+    }
+
+    public function test_reported_symptoms_go_straight_to_reason_and_remain_editable_before_confirmation(): void
+    {
+        $found = $this->getJson(self::BASE.'/schedules?startDate=TOMORROW', $this->auth)->assertOk()->json();
+        $found['message'] = 'Chọn ca';
+        $found['symptomGroups'] = ['sưng cả hai chân 3 ngày', 'mỏi chân'];
+        $id = $this->postJson(self::BASE.'/turns', [
+            'messageId' => (string) Str::uuid(), 'message' => 'Ngày mốt', 'expectedVersion' => 0,
+            'response' => $found,
+        ], $this->auth)->assertOk()->json('conversationId');
+        $this->url = self::BASE.'/sessions/'.$id.'/booking';
+        $selected = $this->send(1, 'Chọn ca 1', 'SELECT', ['selection' => 1, 'useReportedSymptoms' => true]);
+        $this->assertSame('ASK_REASON', $selected['status']);
+        $this->assertSame('sưng cả hai chân 3 ngày, mỏi chân', $selected['draft']['initialSymptoms']);
+        $this->assertArrayNotHasKey('suggestedSymptoms', $selected['draft']);
+        $this->assertStringNotContainsString('giữ phần triệu chứng', $selected['message']);
+        $preview = $this->send(2, 'Kiểm tra nguyên nhân');
+        $this->assertSame('AWAITING_CONFIRMATION', $preview['status']);
+        $this->assertSame('ASK_SYMPTOMS', $this->send(3, 'Sửa triệu chứng')['status']);
+        $updated = $this->send(4, 'Sưng hai chân 4 ngày');
+        $this->assertSame('Sưng hai chân 4 ngày', $updated['draft']['initialSymptoms']);
+        $this->assertSame('Kiểm tra nguyên nhân', $updated['draft']['visitReason']);
+        $this->assertSame(0, Appointment::count());
+    }
+
+    public function test_suggested_symptoms_require_agreement_and_edits_are_acknowledged_before_cancellation(): void
+    {
+        $this->patient->update(['full_name' => 'Chưa cập nhật']);
+        $selected = $this->selectAfterRecommendation();
+        $this->assertStringNotContainsString('Chưa cập nhật', $selected['message']);
+        $this->assertStringContainsString('18/11/2026', $selected['message']);
+        $this->assertStringContainsString('ho, sổ mũi, đau họng', $selected['message']);
+        $this->assertArrayNotHasKey('initialSymptoms', $selected['draft']);
+        $reason = $this->send(2, 'Giữ triệu chứng');
+        $this->assertSame('ASK_REASON', $reason['status']);
+        $this->assertSame('ho, sổ mũi, đau họng', $reason['draft']['initialSymptoms']);
+        $this->assertStringNotContainsString('BS.', $reason['message']);
+        $preview = $this->send(3, 'Kiểm tra nguyên nhân');
+        $this->assertSame('AWAITING_CONFIRMATION', $preview['status']);
+        $this->assertStringContainsString('đổi phần triệu chứng', $this->send(4, 'Sửa triệu chứng')['message']);
+        $changed = $this->send(5, 'Ho khan năm ngày');
+        $this->assertStringContainsString('đã cập nhật triệu chứng', $changed['previewNote']);
+        $this->assertSame('Kiểm tra nguyên nhân', $changed['draft']['visitReason']);
+        $this->send(6, 'Sửa lý do');
+        $revised = $this->send(7, 'Tái khám');
+        $this->assertStringContainsString('đã cập nhật lý do', $revised['previewNote']);
+        $this->assertSame('Ho khan năm ngày', $revised['draft']['initialSymptoms']);
+        $this->assertSame('Tái khám', $revised['draft']['visitReason']);
+        $closed = $this->send(8, 'Thôi hôm nay tôi chưa muốn đặt nữa, để khi khác nhé', 'CLOSE');
+        $this->assertSame('DRAFT_CANCELLED', $closed['status']);
+        $this->assertStringContainsString('Chưa có lịch khám nào được tạo', $closed['message']);
+        $this->assertArrayNotHasKey('draft', $closed);
+        $this->assertSame(0, Appointment::count());
+        $this->assertSame(0, PaymentRecord::count());
+        $this->assertSame(0, $this->slot->fresh()->current_booking_count);
+    }
+
+    public function test_rejecting_suggested_symptoms_waits_for_new_text(): void
+    {
+        $this->selectAfterRecommendation();
+        $again = $this->send(2, 'Nhập lại');
+        $this->assertSame('ASK_SYMPTOMS', $again['status']);
+        $this->assertArrayNotHasKey('suggestedSymptoms', $again['draft']);
+        $this->assertArrayNotHasKey('initialSymptoms', $again['draft']);
+        $reason = $this->send(3, 'Không có triệu chứng');
+        $this->assertSame('Không có triệu chứng', $reason['draft']['initialSymptoms']);
+        $this->assertSame('ASK_REASON', $reason['status']);
+    }
+
     public function test_confirmation_commits_one_pending_appointment_and_replays_without_booking_again(): void
     {
         $preview = $this->preview();
@@ -306,6 +388,10 @@ class BookingTest extends PersonOneModuleTestCase
         $this->assertStringContainsString('00:25:00 18/11/2026', $pending->json('session.current.message'));
         $this->travel(1)->second();
         $this->getJson(self::BASE.'/sessions/active', $this->auth('PATIENT'))
+            ->assertOk()->assertJsonPath('session.status', 'PENDING_PAYMENT')
+            ->assertJsonPath('session.current.appointment.awaitingDelayedWebhook', true);
+        $this->travel(60)->seconds();
+        $this->getJson(self::BASE.'/sessions/active', $this->auth('PATIENT'))
             ->assertOk()->assertJsonPath('session.status', 'PAYMENT_EXPIRED');
     }
 
@@ -387,6 +473,31 @@ class BookingTest extends PersonOneModuleTestCase
         $this->assertSame(1, Appointment::count());
     }
 
+    public function test_live_booking_hides_payment_instructions_until_delayed_transfer_is_applied(): void
+    {
+        config(['sepay.mode' => 'live', 'sepay.bank' => 'BIDV', 'sepay.account-number' => '123456',
+            'sepay.virtual-account' => '96247EXAMPLE', 'sepay.live-webhook-secret' => 'live-test-only']);
+        $this->preview();
+        $booking = $this->send(4, 'Xác nhận', 'CONFIRM')['appointment'];
+        $url = self::BASE.'/sessions/active';
+        $this->travel(30)->minutes();
+        $this->auth = $this->auth('PATIENT');
+        $this->getJson($url, $this->auth)->assertOk()
+            ->assertJsonPath('session.current.appointment.awaitingDelayedWebhook', true);
+        $this->assertSame('PENDING_PAYMENT', $this->send(5, 'Tìm lại', 'RETRY')['status']);
+        $this->assertDatabaseCount('appointment', 1);
+
+        $this->postJson('/api/appointments/sepay/webhook', [
+            'id' => 999, 'transferType' => 'in', 'transferAmount' => 150000,
+            'gateway' => 'BIDV', 'accountNumber' => '123456', 'subAccount' => '96247EXAMPLE',
+            'content' => strtolower(str_replace('-', '', $booking['appointmentCode'])),
+            'transactionDate' => '2026-11-17 09:29:55',
+        ], ['Authorization' => 'Apikey live-test-only'])->assertOk();
+        $this->getJson($url, $this->auth)->assertOk()
+            ->assertJsonPath('session.status', 'COMPLETED')
+            ->assertJsonPath('session.current.appointment.paymentStatus', 'PAID');
+    }
+
     public function test_expiry_follows_hms_deadline_and_retry_searches_without_rebooking(): void
     {
         $this->preview();
@@ -394,11 +505,13 @@ class BookingTest extends PersonOneModuleTestCase
         $this->travel(30)->minutes();
         $this->auth = $this->auth('PATIENT');
         $url = self::BASE.'/sessions/active';
-        $this->getJson($url, $this->auth)->assertOk()->assertJsonPath('session.status', 'PAYMENT_EXPIRED')
-            ->assertJsonPath('session.version', 6)->assertJsonPath('session.active', true);
+        $this->getJson($url, $this->auth)->assertOk()->assertJsonPath('session.status', 'PENDING_PAYMENT')
+            ->assertJsonPath('session.version', 5)->assertJsonPath('session.active', true)
+            ->assertJsonPath('session.current.appointment.awaitingDelayedWebhook', true);
         $this->assertDatabaseHas('appointment', ['status' => 'PENDING']);
         $this->artisan('appointments:expire-payment-reservations')->assertExitCode(0);
-        $this->getJson($url, $this->auth)->assertOk()->assertJsonPath('session.current.appointment.status', 'PAYMENT_EXPIRED');
+        $this->getJson($url, $this->auth)->assertOk()->assertJsonPath('session.current.appointment.status', 'PAYMENT_EXPIRED')
+            ->assertJsonPath('session.version', 6);
         $again = $this->send(6, 'Tìm lại', 'RETRY');
         $this->assertSame('FOUND', $again['status']);
         $this->assertSame('Test specialty', $again['filters']['specialty']);

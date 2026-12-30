@@ -47,6 +47,7 @@ const result = z.object({
 const draft = z.object({
   patientId: z.int().positive(), patientName: z.string(),
   feeName: z.string(), feePrice: z.number(),
+  suggestedSymptoms: z.string().optional(),
   initialSymptoms: z.string().optional(), visitReason: z.string().optional(),
   confirmationCode: z.string().regex(/^\d{6}$/).optional(),
 });
@@ -71,6 +72,10 @@ const responseSchema = result.extend({
     "PENDING_PAYMENT", "PAYMENT_EXPIRED", "COMPLETED", "CANCELLED"]),
   message: z.string().trim().min(1).max(8000),
   emergency: z.boolean().optional(),
+  symptomGroups: z.array(z.string().min(1).max(300)).max(3).optional(),
+  awaitingSymptoms: z.boolean().optional(),
+  retryRecommendation: z.boolean().optional(),
+  previewNote: z.string().optional(),
   draft: draft.optional(),
   appointment: appointment.optional(),
   filters: filterStateSchema.optional(),
@@ -162,6 +167,7 @@ export function hmsClient(baseUrl: string, authorization: string, signal: AbortS
     async booking(conversationId: string, input: {
       messageId: string; message: string; expectedVersion: number;
       action: "SELECT" | "REPLY" | "CONFIRM" | "RETRY" | "CLOSE"; selection?: number;
+      useReportedSymptoms?: boolean;
     }) {
       return turn.parse(await request("sessions/" + conversationId + "/booking", input));
     },

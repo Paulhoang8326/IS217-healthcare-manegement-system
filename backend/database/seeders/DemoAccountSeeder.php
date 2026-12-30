@@ -26,7 +26,7 @@ class DemoAccountSeeder extends Seeder
         $admin = $this->account('admin.demo@healthcare.test', 'ADMIN');
         Administrator::create([
             'account_id' => $admin->account_id,
-            'full_name' => 'Demo Administrator',
+            'full_name' => 'Đặng Quang Huy',
             'identity_num' => '000000000001',
             'gender' => 'MALE',
             'date_of_birth' => '1985-01-01',
@@ -36,7 +36,7 @@ class DemoAccountSeeder extends Seeder
         $doctor = $this->account('doctor.demo@healthcare.test', 'DOCTOR');
         Doctor::create([
             'account_id' => $doctor->account_id,
-            'full_name' => 'Demo Doctor',
+            'full_name' => 'Phan Đức Thành',
             'qualification' => 'MD',
             'license_num' => 'DEMO-DOC-0001',
             'identity_num' => '000000000002',
@@ -49,7 +49,7 @@ class DemoAccountSeeder extends Seeder
         $patient = $this->account('patient.demo@healthcare.test', 'PATIENT');
         Patient::create([
             'account_id' => $patient->account_id,
-            'full_name' => 'Demo Patient',
+            'full_name' => 'Nguyễn Hải Đăng',
             'gender' => 'MALE',
             'date_of_birth' => '1995-09-20',
             'identity_num' => '000000000003',
@@ -58,7 +58,7 @@ class DemoAccountSeeder extends Seeder
         $receptionist = $this->account('receptionist.demo@healthcare.test', 'RECEPTIONIST');
         Receptionist::create([
             'account_id' => $receptionist->account_id,
-            'full_name' => 'Demo Receptionist',
+            'full_name' => 'Phạm Ngọc Hân',
             'identity_num' => '000000000004',
             'gender' => 'FEMALE',
             'hire_date' => '2021-06-01',
@@ -68,7 +68,7 @@ class DemoAccountSeeder extends Seeder
         $technician = $this->account('technician.demo@healthcare.test', 'TECHNICIAN');
         Technician::create([
             'account_id' => $technician->account_id,
-            'full_name' => 'Demo Technician',
+            'full_name' => 'Đỗ Tuấn Anh',
             'specialty_area' => 'Laboratory',
             'license_num' => 'DEMO-TEC-0001',
             'identity_num' => '000000000005',
@@ -80,7 +80,7 @@ class DemoAccountSeeder extends Seeder
         $pharmacist = $this->account('pharmacist.demo@healthcare.test', 'PHARMACIST');
         Pharmacist::create([
             'account_id' => $pharmacist->account_id,
-            'full_name' => 'Demo Pharmacist',
+            'full_name' => 'Bùi Thu Trang',
             'license_num' => 'DEMO-PHA-0001',
             'identity_num' => '000000000006',
             'gender' => 'FEMALE',
@@ -91,7 +91,7 @@ class DemoAccountSeeder extends Seeder
         $accountant = $this->account('accountant.demo@healthcare.test', 'ACCOUNTANT');
         Accountant::create([
             'account_id' => $accountant->account_id,
-            'full_name' => 'Demo Accountant',
+            'full_name' => 'Đặng Hải Yến',
             'identity_num' => '000000000007',
             'gender' => 'MALE',
             'hire_date' => '2020-11-01',

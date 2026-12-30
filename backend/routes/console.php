@@ -40,3 +40,7 @@ Artisan::command('appointments:retry-sepay', function (AppointmentService $servi
 Schedule::command('appointments:retry-sepay')->everyMinute()->withoutOverlapping(5);
 Schedule::command('appointments:expire-payment-reservations')->everyMinute()->withoutOverlapping();
 Schedule::command('payments:dispatch-pending-refunds')->everyMinute()->withoutOverlapping();
+
+if (is_file('/app/render/init-demo.php') && getenv('HMS_RENDER_DEMO') === '1') {
+    Schedule::exec('php /app/render/init-demo.php shifts')->hourly()->withoutOverlapping(10);
+}

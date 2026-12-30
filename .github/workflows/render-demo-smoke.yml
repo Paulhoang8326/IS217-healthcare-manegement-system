@@ -1,0 +1,88 @@
+name: Render demo smoke
+on:
+  push:
+    branches: [chore/render-demo]
+  pull_request:
+    branches: [chore/render-demo]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build image
+        run: docker build -f deploy/render/Dockerfile -t hms-render-test .
+      - name: Start isolated TLS MySQL and exercise container
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mysql-certs"
+          cd "$RUNNER_TEMP/mysql-certs"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=SmokeTestCA -keyout ca-key.pem -out ca.pem
+          openssl req -newkey rsa:2048 -nodes -subj /CN=mysql -keyout server-key.pem -out server.csr
+          printf 'subjectAltName=DNS:mysql\nextendedKeyUsage=serverAuth\n' > ext.cnf
+          openssl x509 -req -in server.csr -CA ca.pem -CAkey ca-key.pem -CAcreateserial -days 1 -out server-cert.pem -extfile ext.cnf
+          chmod 644 server-key.pem server-cert.pem ca.pem
+          docker network create hms-smoke
+          docker run -d --name mysql --network hms-smoke \
+            -e MYSQL_ROOT_PASSWORD=local-test-root -e MYSQL_DATABASE=hms_test \
+            -e MYSQL_USER=hms -e MYSQL_PASSWORD=local-test-db \
+            -v "$PWD:/certs:ro" mysql:8.0 --ssl-ca=/certs/ca.pem \
+            --ssl-cert=/certs/server-cert.pem --ssl-key=/certs/server-key.pem --require-secure-transport=ON
+          for i in {1..90}; do
+            if docker exec mysql mysqladmin ping -h 127.0.0.1 --silent; then break; fi
+            sleep 2
+          done
+          app_key=$(openssl rand -base64 32)
+          docker run -d --name hms --network hms-smoke -p 127.0.0.1:10000:10000 --memory=512m \
+            -v "$PWD/ca.pem:/run/test-ca.pem:ro" \
+            -e MYSQL_ATTR_SSL_CA=/run/test-ca.pem -e HMS_RENDER_DEMO=1 \
+            -e HMS_DEMO_DB_TOKEN=smoke-test-token-00000000000000000000 \
+            -e HMS_DEMO_PASSWORD=smoke-test-password-0001 \
+            -e APP_KEY="$app_key" -e APP_ENV=production -e APP_DEBUG=false \
+            -e APP_URL=https://demo.invalid -e JWT_SECRET=smoke-jwt-secret-000000000000000000000 \
+            -e JWT_ACCESS_TOKEN_EXPIRATION_MS=86400000 -e JWT_VERIFICATION_TOKEN_EXPIRATION_MS=86400000 \
+            -e SEPAY_WEBHOOK_SECRET=smoke-webhook-secret -e SEPAY_REFUND_ENABLED=false \
+            -e DB_CONNECTION=mysql -e DB_HOST=mysql -e DB_PORT=3306 -e DB_DATABASE=hms_test \
+            -e DB_USERNAME=hms -e DB_PASSWORD=local-test-db -e CACHE_STORE=database \
+            -e SESSION_DRIVER=database -e QUEUE_CONNECTION=sync -e MAIL_MAILER=array \
+            -e LOG_CHANNEL=stderr -e LOG_LEVEL=warning \
+            -e LLM_BASE_URL=http://127.0.0.1:9/v1 -e LLM_MODEL=disabled -e LLM_API_KEY=disabled hms-render-test
+          check() {
+            for i in {1..90}; do
+              if curl -fsS http://127.0.0.1:10000/up >/dev/null; then break; fi
+              sleep 2
+            done
+            curl -fsS http://127.0.0.1:10000/up >/dev/null
+            curl -fsS http://127.0.0.1:10000/login | grep -q '<script'
+            curl -fsS -H 'Content-Type: application/json' -d '{"email":"admin.demo@healthcare.test","password":"smoke-test-password-0001"}' http://127.0.0.1:10000/api/auth/login >/dev/null
+            token=$(curl -fsS -H 'Content-Type: application/json' -d '{"email":"admin.demo@healthcare.test","password":"smoke-test-password-0001"}' http://127.0.0.1:10000/api/auth/login | jq -er '.accessToken')
+            curl -fsS -H "Authorization: Bearer $token" http://127.0.0.1:10000/api/payment-records/sepay/config | jq -e '.mode == "sandbox" and .bank == "MB" and .account == "0000000001"' >/dev/null
+            for role in ADMIN DOCTOR RECEPTIONIST TECHNICIAN PHARMACIST ACCOUNTANT; do
+              email="$(printf '%s' "$role" | tr '[:upper:]' '[:lower:]')@gmail.com"
+              payload=$(jq -cn --arg email "$email" --arg password "smoke-test-password-0001" '{email:$email,password:$password}')
+              curl -fsS -H 'Content-Type: application/json' -d "$payload" http://127.0.0.1:10000/api/auth/login \
+                | jq -e --arg role "$role" '.role == $role and (.accessToken | type == "string" and length > 0)' >/dev/null
+              printf 'Login %s: PASS (%s)\n' "$email" "$role"
+            done
+            for i in {1..20}; do
+              status=$(curl -s -D headers -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/api/assistant/sessions/active || true)
+              if [[ "$status" == 401 ]] && grep -qi '^cache-control:.*no-store' headers; then return 0; fi
+              sleep 1
+            done
+            return 1
+          }
+          check
+          if output=$(docker exec -e HMS_RENDER_DEMO=0 hms php /app/render/init-demo.php guard 2>&1); then echo "Guard unexpectedly succeeded" >&2; exit 1; fi
+          [[ "$output" == *"Render demo initialization failed: RuntimeException"* ]]
+          docker restart hms
+          check
+      - name: Diagnostics
+        if: failure()
+        run: |
+          docker logs --tail 80 mysql || true
+          docker logs --tail 80 hms || true

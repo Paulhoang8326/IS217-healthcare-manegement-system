@@ -195,6 +195,52 @@ class AccountTest extends TestCase
         $this->assertDatabaseCount('account', 1);
     }
 
+    #[DataProvider('actorRoles')]
+    public function test_staff_name_persists_in_the_matching_profile_and_list(string $role, string $model): void
+    {
+        $payload = $this->payload($role, ['email' => 'staff@account.test', 'fullName' => 'Tên cũ']);
+        $id = $this->postJson('/api/accounts', $payload, $this->auth())->assertCreated()->json('accountId');
+        $profile = $model::where('account_id', $id)->firstOrFail();
+        $hash = Account::findOrFail($id)->password_hash;
+        unset($payload['password']);
+        $payload['fullName'] = 'Đặng Thùy An';
+        $this->putJson('/api/accounts/staff/'.$id, $payload, $this->auth())
+            ->assertOk()->assertJsonPath('fullName', 'Đặng Thùy An')->assertJsonMissingPath('password_hash');
+        $this->assertSame('Đặng Thùy An', $profile->fresh()->full_name);
+        $this->assertSame($hash, Account::findOrFail($id)->password_hash);
+        $this->getJson('/api/accounts/staff', $this->auth())->assertOk()
+            ->assertJsonFragment(['accountId' => $id, 'fullName' => 'Đặng Thùy An', 'roleName' => $role]);
+    }
+
+    public function test_staff_updates_require_admin_and_exclude_patients_and_inactive_accounts(): void
+    {
+        $patient = Account::create(['email' => 'patient@account.test', 'role_id' => $this->roles['PATIENT']]);
+        $inactive = Account::create(['email' => 'inactive@account.test', 'role_id' => $this->roles['DOCTOR'], 'is_active' => 0]);
+        $payload = $this->payload('DOCTOR', ['fullName' => 'Doctor']);
+        $this->getJson('/api/accounts/staff', $this->auth())->assertOk()->assertJsonCount(1);
+        $this->getJson('/api/accounts/staff', $this->auth($patient))->assertForbidden();
+        $this->putJson('/api/accounts/staff/'.$this->admin->account_id, $payload, $this->auth($patient))->assertForbidden();
+        foreach ([$patient, $inactive] as $account) {
+            $this->putJson('/api/accounts/staff/'.$account->account_id, $payload, $this->auth())->assertNotFound();
+        }
+    }
+
+    public function test_staff_role_change_creates_missing_profile_and_rolls_back_invalid_update(): void
+    {
+        $account = Account::create(['email' => 'old@account.test', 'role_id' => $this->roles['TECHNICIAN']]);
+        $url = '/api/accounts/staff/'.$account->account_id;
+        $payload = $this->payload('DOCTOR', ['fullName' => 'New Doctor', 'isActive' => 1]);
+        $this->putJson($url, ['fullName' => str_repeat('đ', 101)] + $payload, $this->auth())->assertBadRequest();
+        $this->assertSame('old@account.test', $account->fresh()->email);
+        $this->assertSame($this->roles['TECHNICIAN'], $account->fresh()->role_id);
+        $this->putJson($url, $payload, $this->auth())->assertOk()->assertJsonPath('roleName', 'DOCTOR');
+        $this->assertTrue(password_verify('Password1', $account->fresh()->password_hash));
+        $this->assertDatabaseHas('doctor', ['account_id' => $account->account_id, 'full_name' => 'New Doctor',
+            'license_num' => 'PENDING-'.$account->account_id]);
+        $this->putJson($url, ['isActive' => 0] + $payload, $this->auth())->assertOk()->assertJsonPath('isActive', 0);
+        $this->getJson('/api/accounts/staff', $this->auth())->assertJsonMissing(['accountId' => $account->account_id]);
+    }
+
     public function test_update_only_changes_email_and_role_and_retains_old_actor(): void
     {
         $created = $this->postJson('/api/accounts', $this->payload('DOCTOR', ['fullName' => 'Original']), $this->auth())->assertCreated();

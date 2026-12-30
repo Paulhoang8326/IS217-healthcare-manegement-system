@@ -5,6 +5,8 @@ import { getMedicines, getMedicineLots, createPrescription, getPrescriptionByMed
 import { toast } from 'react-hot-toast';
 import { toLocalDateString } from '../../utils/date';
 
+const defaultSchedule = { dose: '1', timesPerDay: '2', days: '7' };
+
 const formatLocalISO = (date: Date) => {
     const yyyy = date.getFullYear();
     const mm = String(date.getMonth() + 1).padStart(2, '0');
@@ -28,11 +30,18 @@ const PrescriptionPage: React.FC = () => {
 
     // Form inputs for adding a medicine
     const [selectedMedicineId, setSelectedMedicineId] = useState('');
-    const [dosage, setDosage] = useState('1 viên');
-    const [frequency, setFrequency] = useState('Ngày 2 lần');
-    const [duration, setDuration] = useState('7 ngày');
-    const [quantity, setQuantity] = useState<number>(10);
+    const [schedule, setSchedule] = useState(defaultSchedule);
     const [instruction, setInstruction] = useState('Uống sau khi ăn no');
+
+    const selectedMedicine = medicines.find(m => m.medicineId === Number(selectedMedicineId));
+    const unit = selectedMedicine?.unit?.trim().toLowerCase() || 'viên';
+    const dose = Number(schedule.dose);
+    const timesPerDay = Number(schedule.timesPerDay);
+    const days = Number(schedule.days);
+    const quantity = dose * (timesPerDay * days);
+    const validSchedule = dose > 0 && Number.isInteger(timesPerDay) && timesPerDay > 0
+        && Number.isInteger(days) && days > 0;
+    const validQuantity = validSchedule && Number.isSafeInteger(quantity) && quantity > 0;
     
     // Inventory states
     const [selectedMedStock, setSelectedMedStock] = useState<number>(0);
@@ -147,8 +156,7 @@ const PrescriptionPage: React.FC = () => {
             return;
         }
 
-        const med = medicines.find(m => m.medicineId === Number(selectedMedicineId));
-        if (!med) return;
+        if (!selectedMedicine || !validQuantity) return;
 
         if (loadingStock || stockMedicineId !== selectedMedicineId) {
             toast.error("Đang kiểm tra tồn kho, vui lòng thử lại sau giây lát");
@@ -161,17 +169,17 @@ const PrescriptionPage: React.FC = () => {
         }
 
         // Check if already added
-        if (prescriptionDetails.some(d => d.medicineId === med.medicineId)) {
+        if (prescriptionDetails.some(d => d.medicineId === selectedMedicine.medicineId)) {
             toast.error("Thuốc này đã được thêm vào đơn");
             return;
         }
 
         const newItem = {
-            medicineId: med.medicineId,
-            medicineName: med.medicineName,
-            dosage,
-            frequency,
-            duration,
+            medicineId: selectedMedicine.medicineId,
+            medicineName: selectedMedicine.medicineName,
+            dosage: `${dose} ${unit}`,
+            frequency: `Ngày ${timesPerDay} lần`,
+            duration: `${days} ngày`,
             quantity,
             instruction,
             stock: selectedMedStock
@@ -180,12 +188,9 @@ const PrescriptionPage: React.FC = () => {
         setPrescriptionDetails([...prescriptionDetails, newItem]);
         // Reset form
         setSelectedMedicineId('');
-        setDosage('1 viên');
-        setFrequency('Ngày 2 lần');
-        setDuration('7 ngày');
-        setQuantity(10);
+        setSchedule(defaultSchedule);
         setInstruction('Uống sau khi ăn no');
-        toast.success(`Đã thêm thuốc ${med.medicineName}`);
+        toast.success(`Đã thêm thuốc ${selectedMedicine.medicineName}`);
     };
 
     const handleRemoveMedicine = (medicineId: number) => {
@@ -343,8 +348,9 @@ const PrescriptionPage: React.FC = () => {
                                         <h4 className="text-sm font-black text-slate-700">Thêm thuốc vào đơn</h4>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <div>
-                                                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Chọn biệt dược</label>
+                                                <label htmlFor="prescription-medicine" className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Chọn biệt dược</label>
                                                 <select
+                                                    id="prescription-medicine"
                                                     value={selectedMedicineId}
                                                     onChange={(e) => setSelectedMedicineId(e.target.value)}
                                                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white font-bold text-sm text-slate-800"
@@ -363,48 +369,43 @@ const PrescriptionPage: React.FC = () => {
                                                 )}
                                             </div>
                                             <div>
-                                                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Số lượng phát</label>
-                                                <input 
+                                                <label htmlFor="prescription-quantity" className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Số lượng phát ({unit})</label>
+                                                <input
+                                                    id="prescription-quantity"
                                                     type="number"
-                                                    value={quantity}
-                                                    onChange={(e) => setQuantity(Number(e.target.value))}
-                                                    min="1"
-                                                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white font-bold text-sm text-slate-800"
+                                                    readOnly
+                                                    value={validQuantity ? quantity : ''}
+                                                    className="w-full px-4 py-2.5 rounded-xl border border-indigo-100 bg-indigo-50 font-bold text-sm text-indigo-700"
                                                 />
+                                                <p aria-live="polite" className={`mt-1 text-xs font-semibold ${validQuantity ? 'text-slate-500' : 'text-rose-600'}`}>
+                                                    {validQuantity
+                                                        ? `${dose} ${unit}/lần × ${timesPerDay} lần/ngày × ${days} ngày`
+                                                        : validSchedule
+                                                            ? 'Số lượng phát phải là số nguyên dương.'
+                                                            : 'Nhập liều lớn hơn 0, số lần và số ngày là số nguyên dương.'}
+                                                </p>
                                             </div>
                                         </div>
 
                                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                            <div>
-                                                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Liều dùng</label>
-                                                <input 
-                                                    type="text"
-                                                    value={dosage}
-                                                    onChange={(e) => setDosage(e.target.value)}
-                                                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold text-xs text-slate-800"
-                                                    placeholder="Ví dụ: 1 viên, 5ml"
-                                                />
-                                            </div>
-                                            <div>
-                                                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Tần suất</label>
-                                                <input 
-                                                    type="text"
-                                                    value={frequency}
-                                                    onChange={(e) => setFrequency(e.target.value)}
-                                                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold text-xs text-slate-800"
-                                                    placeholder="Ví dụ: Sáng 1, Tối 1"
-                                                />
-                                            </div>
-                                            <div>
-                                                <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Thời gian uống</label>
-                                                <input 
-                                                    type="text"
-                                                    value={duration}
-                                                    onChange={(e) => setDuration(e.target.value)}
-                                                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold text-xs text-slate-800"
-                                                    placeholder="Ví dụ: 7 ngày"
-                                                />
-                                            </div>
+                                            {([
+                                                ['dose', `Liều dùng (${unit}/lần)`],
+                                                ['timesPerDay', 'Tần suất (lần/ngày)'],
+                                                ['days', 'Thời gian uống (ngày)'],
+                                            ] as const).map(([field, label]) => (
+                                                <div key={field}>
+                                                    <label htmlFor={`prescription-${field}`} className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">{label}</label>
+                                                    <input
+                                                        id={`prescription-${field}`}
+                                                        type="number"
+                                                        min={field === 'dose' ? 0 : 1}
+                                                        step={field === 'dose' ? 'any' : 1}
+                                                        value={schedule[field]}
+                                                        onChange={(e) => setSchedule({ ...schedule, [field]: e.target.value })}
+                                                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold text-xs text-slate-800"
+                                                    />
+                                                </div>
+                                            ))}
                                         </div>
 
                                         <div>
@@ -422,7 +423,7 @@ const PrescriptionPage: React.FC = () => {
                                             <button
                                                 type="button"
                                                 onClick={handleAddMedicine}
-                                                disabled={loadingStock}
+                                                disabled={loadingStock || !validQuantity}
                                                 className="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 active:scale-95 transition-all shadow-md shadow-indigo-600/10 disabled:opacity-50 disabled:cursor-not-allowed"
                                             >
                                                 Thêm vào toa

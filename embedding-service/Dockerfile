@@ -25,4 +25,4 @@ RUN node dist/src/build-index.js
 ENV SAMPLE_INDEX=/app/vectors.json
 USER node
 EXPOSE 10000
-CMD ["node","--max-old-space-size=192","--expose-gc","dist/src/server.js"]
+CMD ["node","--max-old-space-size=256","--expose-gc","dist/src/server.js"]

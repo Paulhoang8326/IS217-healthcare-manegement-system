@@ -1,4 +1,5 @@
 import api from '../../services/api';
+import type { AppointmentPayment } from '../../utils/appointmentPaymentStatus';
 
 export const labels = {
   SEARCHING: 'Tìm lịch khám',
@@ -15,6 +16,8 @@ export type Answer = {
   message: string;
   status: string;
   branches: string[];
+  previewNote?: string;
+  retryRecommendation?: boolean;
   specialties?: { specialtyId: number; specialtyName: string }[];
   schedules: {
     doctorScheduleId: number; doctorName: string; branchName: string | null;
@@ -23,9 +26,9 @@ export type Answer = {
   }[];
   draft?: {
     patientName: string; feeName: string; feePrice: number;
-    initialSymptoms?: string; visitReason?: string; confirmationCode?: string;
+    suggestedSymptoms?: string; initialSymptoms?: string; visitReason?: string; confirmationCode?: string;
   };
-  appointment?: {
+  appointment?: AppointmentPayment & {
     appointmentId: number; appointmentCode: string; expectedPaymentAmount: number;
     paymentExpiresAt: string | null; queueNum: number | null;
     paymentExpiresAtIso?: string | null; paymentAccountNumber?: string | null;

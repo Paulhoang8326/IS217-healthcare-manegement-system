@@ -3,7 +3,9 @@
 namespace App\Modules\Account\Controllers;
 
 use App\Modules\Account\Requests\AccountRequest;
+use App\Modules\Account\Requests\StaffAccountRequest;
 use App\Modules\Account\Services\AccountService;
+use App\Modules\Account\Services\StaffAccountService;
 use App\Shared\Auth\CurrentUser;
 use App\Shared\Http\Requests\SpringParameters as Parameters;
 use App\Shared\Support\SpringPage as Pagination;
@@ -14,6 +16,16 @@ use Symfony\Component\HttpFoundation\Response;
 class AccountController
 {
     public function __construct(private AccountService $accountService) {}
+
+    public function getStaff(StaffAccountService $staff): JsonResponse
+    {
+        return response()->json($staff->getAll());
+    }
+
+    public function updateStaff(string $id, StaffAccountRequest $request, StaffAccountService $staff): JsonResponse
+    {
+        return response()->json($staff->update(Parameters::pathLong($id), $request->validated()));
+    }
 
     public function getAll(Request $request): JsonResponse
     {
