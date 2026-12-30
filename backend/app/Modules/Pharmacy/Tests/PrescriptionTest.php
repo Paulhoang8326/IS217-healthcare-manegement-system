@@ -856,6 +856,81 @@ class PrescriptionTest extends PersonOneModuleTestCase
         $this->assertSame(PaymentStatus::PAID, PaymentRecord::where('prescription_id', $prescriptionId)->first()->payment_status);
     }
 
+    public function test_dispensed_history_is_read_only_and_scoped_to_the_patient(): void
+    {
+        [, $patient, $owner] = $this->createPatientWithAuth('owner@test.local', 'Owner');
+        [, , $other] = $this->createPatientWithAuth('other@test.local', 'Other');
+        $record = $this->createMedicalRecord($patient);
+        $medicine = $this->createMedicine('Drug A', '1000.00');
+        $lot = $this->createLot($medicine, 'LOT-HISTORY', '2027-01-01', 20);
+        $body = $this->payload($record, [$this->detailPayload($medicine)]);
+        $id = $this->postJson('/api/prescriptions', $body, $this->auth('DOCTOR'))->assertCreated()->json('prescriptionId');
+        PaymentRecord::where('prescription_id', $id)->update(['payment_status' => PaymentStatus::PAID->value]);
+
+        $this->getJson('/api/prescriptions', $owner)->assertJsonPath('0.active', true)->assertJsonMissingPath('0.historyId');
+        $this->postJson("/api/prescriptions/$id/dispense", [], $this->auth('PHARMACIST'))->assertOk();
+        $record->update(['status' => MedicalRecordStatus::LOCKED]);
+
+        $history = $this->getJson('/api/prescriptions', $owner)->assertOk()->assertJsonCount(1)
+            ->assertJsonPath('0.active', false)->assertJsonPath('0.paymentStatus', 'PAID')
+            ->assertJsonPath('0.dispensedAt', '2026-11-17T09:00:00')
+            ->assertJsonPath('0.details.0.instruction', 'Uống sau ăn')->json('0');
+        $this->assertNotNull($history['historyId']);
+        foreach (["/api/prescriptions/$id", '/api/prescriptions/medical-record/'.$record->med_record_id] as $path) {
+            $this->getJson($path, $owner)->assertOk()->assertExactJson($history);
+            $this->getJson($path, $other)->assertNotFound();
+            $this->getJson($path, $this->auth('PHARMACIST'))->assertNotFound();
+        }
+        $this->getJson('/api/prescriptions', $other)->assertOk()->assertExactJson([]);
+        $this->getJson('/api/prescriptions', $this->auth('PHARMACIST'))->assertOk()->assertExactJson([]);
+        $this->getJson('/api/prescriptions', $this->auth('DOCTOR'))->assertOk()->assertExactJson([]);
+        $this->postJson("/api/prescriptions/$id/dispense", [], $this->auth('PHARMACIST'))->assertNotFound();
+        $this->assertSame(10, $lot->fresh()->quantity);
+        $this->assertDatabaseCount('prescription_history', 1);
+    }
+
+    public function test_represcribing_preserves_each_dispense_but_not_a_paid_cancellation(): void
+    {
+        [, $patient, $owner] = $this->createPatientWithAuth('history@test.local', 'Owner');
+        $record = $this->createMedicalRecord($patient);
+        $medicine = $this->createMedicine('Drug B', '1000.00');
+        $this->createLot($medicine, 'LOT-REISSUE', '2027-01-01', 20);
+        $doctor = $this->auth('DOCTOR');
+        $pharmacist = $this->auth('PHARMACIST');
+        foreach ([2, 3, 4] as $quantity) {
+            $body = $this->payload($record, [$this->detailPayload($medicine, ['quantity' => $quantity])]);
+            $id = $this->postJson('/api/prescriptions', $body, $doctor)->assertCreated()->json('prescriptionId');
+            PaymentRecord::where('prescription_id', $id)->update(['payment_status' => PaymentStatus::PAID->value]);
+            if ($quantity === 4) {
+                $this->deleteJson("/api/prescriptions/$id", [], $doctor)->assertOk();
+            } else {
+                $this->postJson("/api/prescriptions/$id/dispense", [], $pharmacist)->assertOk();
+            }
+        }
+
+        $history = $this->getJson('/api/prescriptions', $owner)->assertOk()->assertJsonCount(2)
+            ->assertJsonPath('0.details.0.quantity', 3)->assertJsonPath('1.details.0.quantity', 2)->json();
+        $this->assertNotSame($history[0]['historyId'], $history[1]['historyId']);
+        $this->getJson('/api/prescriptions/medical-record/'.$record->med_record_id, $owner)
+            ->assertOk()->assertExactJson($history[0]);
+    }
+
+    public function test_failed_dispense_never_creates_a_history_entry(): void
+    {
+        [, $patient, $owner] = $this->createPatientWithAuth('failed@test.local', 'Owner');
+        $record = $this->createMedicalRecord($patient);
+        $medicine = $this->createMedicine('Drug C', '1000.00');
+        $lot = $this->createLot($medicine, 'LOT-FAIL', '2027-01-01', 10);
+        $body = $this->payload($record, [$this->detailPayload($medicine)]);
+        $id = $this->postJson('/api/prescriptions', $body, $this->auth('DOCTOR'))->assertCreated()->json('prescriptionId');
+        $this->postJson("/api/prescriptions/$id/dispense", [], $this->auth('PHARMACIST'))->assertStatus(400);
+        PaymentRecord::where('prescription_id', $id)->update(['payment_status' => PaymentStatus::PAID->value]);
+        $lot->update(['quantity' => 1]);
+        $this->postJson("/api/prescriptions/$id/dispense", [], $this->auth('PHARMACIST'))->assertStatus(400);
+        $this->getJson('/api/prescriptions', $owner)->assertOk()->assertJsonCount(1)->assertJsonPath('0.active', true);
+        $this->assertDatabaseCount('prescription_history', 0);
+    }
+
     public function test_null_expiry_date_difference_between_validate_and_dispense(): void
     {
         // Schema declares medicine_lot.expiry_date NOT NULL, so verify the Java null-expiry difference in service logic

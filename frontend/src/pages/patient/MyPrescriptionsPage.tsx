@@ -1,192 +1,283 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useId, useState } from 'react';
+import { ChevronDown, CircleCheck, ClipboardPlus, Clock3, Pill, X } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { getMedicalRecords } from '../../services/medicalRecordService';
-import { getPrescriptionByMedicalRecordId } from '../../services/prescriptionService';
-import toast from 'react-hot-toast';
+import { getPrescriptions } from '../../services/prescriptionService';
 
-const MyPrescriptionsPage: React.FC = () => {
+interface MedicalRecord {
+  medicalRecordId: number;
+  doctorName: string | null;
+  initialDiagnosis: string | null;
+  appointmentDate: string | null;
+}
+
+interface Prescription {
+  prescriptionId: number;
+  active: boolean;
+  note: string | null;
+  historyId?: number;
+  dispensedAt?: string | null;
+  medicalRecordId: number;
+  createdAt: string | null;
+  details: {
+    prescriptionDetailId: number;
+    medicineName: string;
+    dosage: string;
+    frequency: string;
+    duration: string;
+    instruction: string | null;
+    quantity: number;
+  }[];
+}
+
+type PatientPrescription = Prescription & { record?: MedicalRecord };
+
+function formatDate(date?: string | null) {
+  return date ? date.slice(0, 10).split('-').reverse().join('/') : 'N/A';
+}
+
+export default function MyPrescriptionsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const recordIdParam = searchParams.get('recordId');
 
-  const [loading, setLoading] = useState(true);
-  const [prescriptions, setPrescriptions] = useState<any[]>([]);
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error' | 'recordsError'>('loading');
+  const [prescriptions, setPrescriptions] = useState<PatientPrescription[]>([]);
 
   useEffect(() => {
-    fetchPrescriptions();
-  }, []);
+    if (status !== 'loading') return;
+    let cancelled = false;
 
-  const fetchPrescriptions = async () => {
-    try {
-      setLoading(true);
-      const recordsResponse = await getMedicalRecords();
-      const records = recordsResponse.data || recordsResponse;
-      
-      if (!Array.isArray(records)) {
-        setPrescriptions([]);
+    async function load() {
+      const [orders, visits] = await Promise.allSettled([getPrescriptions(), getMedicalRecords()]);
+      if (cancelled) return;
+
+      if (
+        orders.status === 'rejected' || !Array.isArray(orders.value) ||
+        orders.value.some(order => !Array.isArray(order?.details) || typeof order.active !== 'boolean')
+      ) {
+        setStatus('error');
         return;
       }
 
-      // Loop through records to fetch their prescription details
-      const listData: any[] = [];
-      for (const record of records) {
-        if (record.status !== 'COMPLETED') continue;
-
-        const d = record.appointmentDate ? new Date(record.appointmentDate) : null;
-        const dateStr = d ? `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}` : 'N/A';
-
-        let meds: any[] = [];
-        try {
-          const presRes = await getPrescriptionByMedicalRecordId(record.medicalRecordId);
-          const presData = presRes.data || presRes;
-          
-          if (presData && presData.prescriptionDetails) {
-            meds = presData.prescriptionDetails.map((detail: any) => ({
-              name: detail.medicineName,
-              usage: detail.instructions || `${detail.quantity} ${detail.unit}`,
-              quantity: detail.quantity,
-              unit: detail.unit
-            }));
-          }
-        } catch (err) {
-          console.warn('No prescription or error for record', record.medicalRecordId, err);
-        }
-
-        // Only add if there are medicines prescribed
-        if (meds.length > 0) {
-          listData.push({
-            recordId: record.medicalRecordId,
-            date: dateStr,
-            doctor: record.doctorName || 'Bác sĩ phụ trách',
-            diagnosis: record.initialDiagnosis || 'Chẩn đoán lâm sàng',
-            medicines: meds
-          });
-        }
-      }
-
-      setPrescriptions(listData);
-    } catch (error) {
-      console.error('Error fetching prescriptions:', error);
-      toast.error('Không thể tải danh sách đơn thuốc.');
-    } finally {
-      setLoading(false);
+      const records: MedicalRecord[] | null = visits.status === 'fulfilled' && Array.isArray(visits.value)
+        ? visits.value : null;
+      const byId = new Map(records?.map(record => [record.medicalRecordId, record]));
+      const list: Prescription[] = orders.value;
+      setPrescriptions(list
+        .filter(order => order.active || order.dispensedAt)
+        .map(order => ({ ...order, record: byId.get(order.medicalRecordId) })));
+      setStatus(records ? 'ready' : 'recordsError');
     }
-  };
 
-  const handleClearFilter = () => {
-    setSearchParams({});
-  };
+    void load();
+    return () => { cancelled = true; };
+  }, [status]);
 
-  const filteredPrescriptions = recordIdParam 
-    ? prescriptions.filter(p => p.recordId.toString() === recordIdParam)
+  const visible = recordIdParam
+    ? prescriptions.filter(p => String(p.medicalRecordId) === recordIdParam)
     : prescriptions;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 text-slate-800 animate-fade-in">
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h2 className="text-2xl font-black text-slate-900 tracking-tight">Đơn thuốc của tôi</h2>
-          <p className="text-xs text-slate-450 font-medium mt-1">Danh sách chi tiết thuốc và liều lượng từ bác sĩ phụ trách</p>
-        </div>
-        {recordIdParam && (
-          <button 
-            onClick={handleClearFilter}
-            className="px-3.5 py-2 text-xs font-bold bg-indigo-50 text-indigo-650 rounded-xl hover:bg-indigo-100 transition-colors shadow-sm"
+    <div className="mx-auto max-w-4xl space-y-6 pb-20 text-slate-800">
+      {recordIdParam && (
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <span className="font-semibold break-all">Hồ sơ y tế #{recordIdParam}</span>
+          <button
+            type="button"
+            onClick={() => setSearchParams({})}
+            className="flex min-h-11 items-center gap-1 rounded-xl px-3 font-semibold text-primary hover:bg-blue-50"
           >
-            Tất cả đơn thuốc
+            <X size={16} aria-hidden="true" /> Bỏ lọc
           </button>
-        )}
-      </div>
-
-      {loading ? (
-        <div className="flex justify-center p-12">
-          <div className="w-8 h-8 rounded-full border-4 border-indigo-650 border-t-transparent animate-spin"></div>
         </div>
-      ) : filteredPrescriptions.length === 0 ? (
-        <div className="text-center p-12 bg-slate-50/50 rounded-3xl border border-dashed border-slate-200 flex flex-col items-center justify-center gap-3">
-          <p className="text-slate-400 font-bold text-sm">
-            {recordIdParam 
-              ? `Không tìm thấy đơn thuốc nào cho hồ sơ y tế ${recordIdParam}.`
-              : 'Bạn chưa được kê đơn thuốc nào.'}
+      )}
+
+      {(status === 'error' || status === 'recordsError') && (
+        <div role="alert" className="flex items-center justify-between gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
+          <span>{status === 'error' ? 'Không thể tải danh sách đơn thuốc.' : 'Không thể tải thông tin hồ sơ y tế.'}</span>
+          <button type="button" onClick={() => setStatus('loading')} className="shrink-0 font-bold underline">Thử lại</button>
+        </div>
+      )}
+
+      {status === 'loading' && (
+        <div role="status" className="flex justify-center p-12">
+          <span className="sr-only">Đang tải đơn thuốc</span>
+          <span className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+        </div>
+      )}
+
+      {(status === 'ready' || status === 'recordsError') && (
+        visible.length > 0 ? (
+          <PrescriptionList key={recordIdParam} prescriptions={visible} />
+        ) : (
+          <p className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 px-4 py-10 text-center text-sm text-slate-600">
+            {recordIdParam
+              ? `Hồ sơ y tế ${recordIdParam} chưa có đơn thuốc để hiển thị.`
+              : 'Chưa có đơn thuốc để hiển thị.'}
           </p>
-          {recordIdParam && (
-            <button 
-              onClick={handleClearFilter}
-              className="text-xs font-black text-indigo-600 hover:underline"
-            >
-              Xem tất cả đơn thuốc
-            </button>
-          )}
-        </div>
-      ) : (
-        <div className="space-y-6">
-          {filteredPrescriptions.map((pres) => (
-            <div 
-              key={pres.recordId}
-              className={`bg-white rounded-3xl border transition-all overflow-hidden ${
-                recordIdParam 
-                  ? 'border-indigo-400 ring-2 ring-indigo-50 shadow-md' 
-                  : 'border-slate-150 shadow-sm hover:border-slate-200 hover:shadow-md'
-              }`}
-            >
-              {/* Header card info */}
-              <div className="bg-slate-50/50 p-5 border-b border-slate-100 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0">
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" /></svg>
-                  </div>
-                  <div>
-                    <h3 className="font-black text-slate-800 text-sm">Đơn Thuốc {pres.recordId}</h3>
-                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">Ngày kê: {pres.date}</p>
-                  </div>
-                </div>
-
-                <div className="text-right sm:text-right">
-                  <span className="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Bác sĩ kê toa</span>
-                  <span className="text-xs font-black text-indigo-650">BS. {pres.doctor}</span>
-                </div>
-              </div>
-
-              {/* Main Content info */}
-              <div className="p-6 space-y-5">
-                <div className="bg-slate-50/30 rounded-2xl p-4 border border-slate-100 shadow-inner">
-                  <p className="text-[10px] font-black text-indigo-650 uppercase tracking-widest mb-1">Chẩn đoán lâm sàng</p>
-                  <p className="text-sm font-semibold text-slate-700 leading-relaxed">{pres.diagnosis}</p>
-                </div>
-
-                <div>
-                  <h4 className="text-xs font-black text-slate-450 uppercase tracking-wider mb-3 border-b border-slate-100 pb-2">Danh sách thuốc chỉ định</h4>
-                  <ul className="space-y-3">
-                    {pres.medicines.map((med: any, idx: number) => (
-                      <li 
-                        key={idx}
-                        className="flex justify-between items-start bg-white p-4 rounded-2xl border border-slate-150 shadow-sm hover:border-slate-200 transition-colors"
-                      >
-                        <div className="flex gap-3">
-                          <div className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-450 shrink-0 mt-0.5 font-bold text-xs border border-slate-200">
-                            {idx + 1}
-                          </div>
-                          <div>
-                            <span className="font-bold text-sm text-slate-800 block mb-0.5">{med.name}</span>
-                            <span className="text-xs text-slate-500 font-medium">Hướng dẫn: {med.usage}</span>
-                          </div>
-                        </div>
-
-                        <div className="text-right shrink-0">
-                          <span className="text-xs font-black text-slate-800 bg-slate-100 px-3 py-1 rounded-xl">
-                            {med.quantity} {med.unit}
-                          </span>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        )
       )}
     </div>
   );
+}
+
+const statusLabels = {
+  pending: 'Chờ cấp phát',
+  dispensed: 'Đã cấp phát',
 };
 
-export default MyPrescriptionsPage;
+function PrescriptionList({ prescriptions }: { prescriptions: PatientPrescription[] }) {
+  const [filter, setFilter] = useState<keyof typeof statusLabels>('pending');
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const orders = {
+    pending: prescriptions.filter(p => p.active),
+    dispensed: prescriptions.filter(p => !p.active),
+  };
+
+  return (
+    <div className="space-y-4 sm:space-y-5">
+      <div
+        role="group"
+        aria-label="Lọc đơn thuốc theo trạng thái"
+        className="grid grid-cols-2 gap-1.5 sm:flex sm:gap-7 sm:border-b sm:border-slate-200"
+      >
+        {(['pending', 'dispensed'] as const).map(status => {
+          const selected = filter === status;
+          return (
+            <button
+              type="button"
+              key={status}
+              aria-pressed={selected}
+              onClick={() => {
+                if (!selected) {
+                  setFilter(status);
+                  setExpanded(null);
+                }
+              }}
+              className={`flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-1 py-1 text-xs sm:-mb-px sm:gap-2 sm:rounded-none sm:border-x-0 sm:border-t-0 sm:border-b-[3px] sm:bg-transparent sm:pt-0 sm:pb-3 sm:text-sm ${
+                selected
+                  ? 'border-primary bg-blue-50 font-bold text-primary'
+                  : 'border-slate-200 bg-white font-medium text-slate-600 hover:text-primary sm:border-transparent'
+              }`}
+            >
+              {statusLabels[status]}
+              <span className={`rounded-lg px-1.5 py-0.5 text-[11px] font-bold tabular-nums ${selected ? 'bg-primary text-white' : 'bg-slate-100'}`}>
+                {orders[status].length}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <section aria-label={statusLabels[filter]} className="space-y-3">
+        {orders[filter].length === 0 && (
+          <p className="rounded-2xl border border-slate-200 bg-white px-5 py-6 text-center text-sm text-slate-600">
+            {filter === 'pending' ? 'Hiện không có đơn thuốc chờ cấp phát.' : 'Chưa có đơn thuốc đã cấp phát.'}
+          </p>
+        )}
+        {orders[filter].map(pres => {
+          const id = pres.active ? `pending-${pres.prescriptionId}` : `history-${pres.historyId}`;
+          return (
+            <PrescriptionRow
+              key={id}
+              pres={pres}
+              open={expanded === id}
+              onToggle={() => setExpanded(expanded === id ? null : id)}
+            />
+          );
+        })}
+      </section>
+    </div>
+  );
+}
+
+function PrescriptionRow({ pres, open, onToggle }: {
+  pres: PatientPrescription;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const panelId = useId();
+  const issued = formatDate(pres.createdAt || pres.record?.appointmentDate);
+  const filled = pres.dispensedAt;
+  const StatusIcon = pres.active ? Clock3 : CircleCheck;
+
+  return (
+    <article className={`overflow-hidden rounded-2xl border bg-white shadow-sm ${open ? 'border-blue-400' : 'border-slate-200'}`}>
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={onToggle}
+          className={`grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-2 p-3.5 text-left transition-colors hover:bg-slate-50 focus-visible:outline-offset-[-3px] lg:grid-cols-[auto_minmax(0,1fr)_auto_auto_auto] lg:gap-x-4 lg:px-5 lg:py-4 ${open ? 'bg-blue-50/30' : ''}`}
+        >
+          <span className="hidden rounded-xl bg-blue-50 p-2.5 text-primary lg:block">
+            <ClipboardPlus size={19} aria-hidden="true" />
+          </span>
+          <span className="min-w-0 max-lg:col-span-2">
+            <span className={`block text-[15px] font-bold ${open ? 'text-primary' : 'text-slate-900'}`}>
+              Đơn thuốc #{pres.prescriptionId}
+            </span>
+            <span className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 text-xs font-normal text-slate-600 lg:text-[13px]">
+              <span className="tabular-nums">
+                {filled ? `Cấp lúc ${filled.slice(11, 16)} · ${formatDate(filled)}` : `Ngày kê: ${issued}`}
+              </span>
+              {pres.record?.doctorName && (
+                <span className="break-words"><span aria-hidden="true" className="mr-2 hidden text-slate-400 lg:inline">·</span>BS. {pres.record.doctorName}</span>
+              )}
+            </span>
+          </span>
+          <span className="justify-self-end text-xs font-medium text-slate-600 max-lg:order-last max-lg:col-span-2 lg:mr-4 lg:text-[13px]">
+            {pres.details.length} loại thuốc
+          </span>
+          <span className={`flex items-center gap-1.5 justify-self-start rounded-full px-2 py-1 text-xs font-semibold lg:px-2.5 ${
+            pres.active ? 'bg-amber-100/70 text-amber-800' : 'bg-emerald-100/70 text-emerald-800'
+          }`}>
+            <StatusIcon size={14} aria-hidden="true" className="hidden lg:block" />
+            {pres.active ? statusLabels.pending : statusLabels.dispensed}
+          </span>
+          <ChevronDown size={18} aria-hidden="true" className={`justify-self-end motion-safe:transition-transform max-lg:col-start-3 max-lg:row-start-1 ${open ? 'rotate-180 text-primary' : 'text-slate-500'}`} />
+        </button>
+      </h3>
+      <div
+        id={panelId}
+        aria-hidden={!open}
+        className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-200 ${open ? 'grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'}`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="mx-3 border-t border-slate-200 pt-4 pb-1 sm:mx-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+              <h4 className="font-bold">Danh sách thuốc</h4>
+              {filled && <span className="text-xs text-slate-600">Ngày kê: {issued}</span>}
+            </div>
+            {pres.record?.initialDiagnosis && (
+              <p className="mt-1 break-words text-xs text-slate-600">Chẩn đoán: {pres.record.initialDiagnosis}</p>
+            )}
+            <ul className="mt-1 divide-y divide-dashed divide-slate-200">
+              {pres.details.map(med => (
+                <li key={med.prescriptionDetailId} className="flex items-start gap-3 py-3.5">
+                  <span className="hidden rounded-lg bg-blue-50 p-2 text-primary sm:block">
+                    <Pill size={16} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1 space-y-1 break-words">
+                    <p className="text-sm font-semibold text-slate-900">{med.medicineName}</p>
+                    <p className="text-[13px] text-slate-600">
+                      {[med.dosage, med.frequency, med.duration].filter(Boolean).join(' · ')}
+                    </p>
+                    {med.instruction && <p className="text-[13px] text-slate-600">Hướng dẫn: {med.instruction}</p>}
+                  </div>
+                  <span className="shrink-0 text-xs font-semibold tabular-nums sm:text-[13px]">Số lượng: {med.quantity}</span>
+                </li>
+              ))}
+            </ul>
+            {pres.note && (
+              <p className="mb-3 break-words rounded-xl bg-slate-50 p-3 text-[13px] text-slate-700">
+                <strong>Lời dặn của bác sĩ: </strong>{pres.note}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
