@@ -152,13 +152,17 @@ DB::transaction(function () use ($marker, $identity, $app) {
     $app->make(\Database\Seeders\RoomSeeder::class)->run();
     $roles = DB::table('role')->pluck('role_id', 'role_name');
     $names = ['Minh An','Hoài Anh','Gia Bảo','Ngọc Chi','Quốc Dũng','Thu Hà','Đức Huy','Lan Hương','Tuấn Kiệt','Thảo Linh'];
+    $patientNames = [
+        'Nguyễn Hoàng Minh', 'Trần Ngọc Anh', 'Lê Tuấn Bảo', 'Vũ Khánh Chi', 'Đỗ Quốc Dũng',
+        'Phạm Thanh Hà', 'Hoàng Đức Huy', 'Võ Lan Hương', 'Đặng Tuấn Kiệt', 'Phan Thảo Linh',
+    ];
     $today = now('Asia/Ho_Chi_Minh')->startOfDay();
     $rows = [];
     for ($i = 0; $i < 40; $i++) {
         $patient = $i >= 30;
         $email = sprintf('%s%02d.demo@healthcare.test', $patient ? 'patient' : 'doctor', $patient ? $i-29 : $i+1);
         $profile = [
-            'full_name' => ['Nguyễn','Trần','Lê','Phạm'][intdiv($i,10)].' '.$names[$i%10],
+            'full_name' => $patient ? $patientNames[$i-30] : ['Nguyễn','Trần','Lê'][intdiv($i,10)].' '.$names[$i%10],
             'gender' => $i%2 ? 'FEMALE' : 'MALE',
             'identity_num' => sprintf('000099%06d', $i+1),
             'date_of_birth' => sprintf('%d-%02d-10', 1978+$i%14, 1+$i%12),
