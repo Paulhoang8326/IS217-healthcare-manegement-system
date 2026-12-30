@@ -1,229 +1,229 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { getMedicalRecords } from '../../services/medicalRecordService';
-import { getLabTestRequestsByMedicalRecordId, getLabTestResultByRequestId } from '../../services/labService';
-import { getMedicalServiceRequests, getMedicalServiceResultByRequestId } from '../../services/medicalServiceService';
+import { getLabTestResultByRequestId } from '../../services/labService';
+import { getMedicalServiceResultByRequestId } from '../../services/medicalServiceService';
 import toast from 'react-hot-toast';
 import api from '../../services/api';
-import { DownloadCloud, Activity, FileText } from 'lucide-react';
+import { DownloadCloud, Activity, FileText, Check, ChevronDown, ClipboardList } from 'lucide-react';
+import { usePatientRequests, type PatientRequest } from './usePatientRequests';
+
+function hasResult(req: PatientRequest) {
+  return req.status === 'RESULT_AVAILABLE' || req.status === 'COMPLETED';
+}
+
+function requestStage(req: PatientRequest) {
+  const lab = req.type === 'lab';
+  if (hasResult(req)) {
+    return { label: 'Đã có kết quả', current: null, color: 'bg-emerald-100 text-emerald-700 border-emerald-200' };
+  }
+  if (req.status === 'SAMPLE_COLLECTED' || req.status === 'PROCESSING') {
+    return {
+      label: lab ? 'Đã lấy mẫu' : 'Đang thực hiện',
+      current: lab ? 3 : 2,
+      color: 'bg-sky-100 text-sky-700 border-sky-200',
+    };
+  }
+  const unpaid = req.paymentStatus === 'UNPAID' || req.paymentStatus === 'PARTIAL';
+  return {
+    label: unpaid ? 'Chờ thanh toán' : lab ? 'Chờ lấy mẫu' : 'Chờ thực hiện',
+    current: unpaid ? 1 : 2,
+    color: 'bg-orange-100 text-orange-700 border-orange-200',
+  };
+}
+
+function RequestProgress({ req, current }: { req: PatientRequest; current: number }) {
+  const steps = ['Chỉ định', 'Thanh toán', req.type === 'lab' ? 'Lấy mẫu' : 'Thực hiện', 'Trả kết quả'];
+
+  return (
+    <ol aria-label={`Tiến độ ${req.testName}`} className="grid grid-cols-4 text-center text-[11px] sm:text-xs font-semibold">
+      {steps.map((name, index) => (
+        <li key={name} aria-current={index === current ? 'step' : undefined}
+          className={`relative flex flex-col items-center gap-2 ${index <= current ? 'text-sky-800' : 'text-slate-500'}`}
+        >
+          {index > 0 && (
+            <span aria-hidden="true" className={`absolute top-3 right-1/2 w-full h-0.5 ${index <= current ? 'bg-sky-500' : 'bg-slate-200'}`} />
+          )}
+          <span aria-hidden="true" className={`relative z-10 grid place-items-center h-6 w-6 rounded-full border-2 ${
+            index < current ? 'border-sky-600 bg-sky-600 text-white' : index === current ? 'border-sky-600 bg-white' : 'border-slate-200 bg-white'
+          }`}>
+            {index < current ? <Check size={14} strokeWidth={3} /> : index === current && <span className="w-2 h-2 rounded-full bg-sky-600" />}
+          </span>
+          <span className="px-0.5">{name}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function RequestResult({ req, revision }: { req: PatientRequest; revision: number }) {
+  const { type, requestId, testName } = req;
+  const [results, setResults] = useState<string[] | null>(null);
+  const [retry, setRetry] = useState(0);
+
+  useEffect(() => {
+    let disposed = false;
+    const fetchResult = type === 'lab' ? getLabTestResultByRequestId : getMedicalServiceResultByRequestId;
+    fetchResult(requestId).then(data => {
+      const rows = Array.isArray(data) ? data : [data];
+      if (!disposed) setResults(rows.map(row => row?.conclusion || row?.resultData).filter(Boolean));
+    }).catch(() => {
+      if (!disposed) setResults([]);
+    });
+    return () => { disposed = true; };
+  }, [type, requestId, retry, revision]);
+
+  if (!results) return <p role="status" className="text-sm text-slate-500">Đang tải kết quả…</p>;
+  if (!results.length) return (
+    <p role="alert" className="text-sm text-amber-800">
+      Chưa tải được nội dung kết quả.{' '}
+      <button className="font-bold underline" onClick={() => setRetry(n => n + 1)}>Thử lại</button>
+    </p>
+  );
+  if (type === 'service') return (
+    <div className="bg-slate-50/80 rounded-2xl p-5 border border-slate-100">
+      <span className="block text-[10px] font-black text-emerald-700 uppercase tracking-widest mb-2">Kết luận chẩn đoán</span>
+      <p className="text-sm font-semibold text-slate-800 whitespace-pre-line leading-relaxed">{results[0]}</p>
+    </div>
+  );
+
+  return (
+    <div className="border border-slate-200 rounded-2xl overflow-x-auto shadow-sm">
+      <table className="w-full text-left">
+        <thead className="bg-slate-50 border-b border-slate-200">
+          <tr>
+            <th className="py-3 px-4 text-[10px] font-black text-slate-500 uppercase tracking-widest">Chỉ số xét nghiệm</th>
+            <th className="py-3 px-4 text-[10px] font-black text-slate-500 uppercase tracking-widest">Kết quả</th>
+            <th className="py-3 px-4 text-[10px] font-black text-slate-500 uppercase tracking-widest">CSBT</th>
+            <th className="py-3 px-4 text-[10px] font-black text-slate-500 uppercase tracking-widest text-right">Đánh giá</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-100 bg-white">
+          {results.map((result, index) => (
+            <tr key={index} className="hover:bg-slate-50/50 transition-colors">
+              <td className="py-4 px-4 text-sm font-bold text-slate-800">{testName}</td>
+              <td className="py-4 px-4 text-sm font-black text-slate-800">{result}</td>
+              <td className="py-4 px-4 text-xs text-slate-500 font-semibold">—</td>
+              <td className="py-4 px-4 text-right">
+                <span className="inline-flex px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border bg-emerald-50 text-emerald-600 border-emerald-100">
+                  Đã có kết quả
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+async function handleDownloadPdf({ requestId: reqId, type, testName }: PatientRequest) {
+  try {
+    const endpoint = type === 'lab'
+      ? `/api/lab-test-requests/${reqId}/download-pdf`
+      : `/api/medical-service-requests/${reqId}/download-pdf`;
+
+    // The api interceptor already unwraps response.data, so this is the Blob itself.
+    const blob = await api.get<Blob, Blob>(endpoint, { responseType: 'blob' });
+    const url = window.URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Ket_Qua_${type === 'lab' ? 'XetNghiem' : 'DichVu'}_${reqId}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    window.URL.revokeObjectURL(url);
+    document.body.removeChild(a);
+
+    toast.success(`Đã tải xuống kết quả ${testName}`);
+  } catch (error) {
+    console.error('Error downloading PDF:', error);
+    toast.error('File PDF chưa có sẵn hoặc không thể tải xuống lúc này.');
+  }
+}
+
+interface RequestRowProps {
+  req: PatientRequest;
+  diagnosis: string | null;
+  resultRevision: number;
+}
+
+function RequestRow({ req, diagnosis, resultRevision }: RequestRowProps) {
+  const [expanded, setExpanded] = useState(false);
+  const detailsId = useId();
+  const stage = requestStage(req);
+  const isLab = req.type === 'lab';
+
+  return (
+    <div>
+      <h4>
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={detailsId}
+          onClick={() => setExpanded(open => !open)}
+          className="group flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-slate-50 aria-expanded:bg-sky-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600 sm:px-5"
+        >
+          <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${isLab ? 'bg-sky-50 text-sky-700' : 'bg-emerald-50 text-emerald-700'}`}>
+            {isLab ? <Activity size={17} aria-hidden="true" /> : <FileText size={17} aria-hidden="true" />}
+          </span>
+          <span className="flex min-w-0 flex-1 flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+            <span className="min-w-0 break-words text-sm font-bold text-slate-900">{req.testName}</span>
+            <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${stage.color}`}>
+              {stage.label}
+            </span>
+          </span>
+          <ChevronDown size={18} aria-hidden="true" className="shrink-0 text-slate-500 group-aria-expanded:rotate-180 motion-safe:transition-transform" />
+        </button>
+      </h4>
+      <div id={detailsId} hidden={!expanded}>
+        {expanded && (
+          <div className="space-y-4 px-4 py-4 sm:px-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0 break-words">
+                <p className="text-xs font-semibold text-slate-600">
+                  {isLab ? 'Xét nghiệm phân tích' : 'Chẩn đoán hình ảnh / Thủ thuật'}
+                </p>
+                {diagnosis && <p className="mt-1 text-sm text-slate-700">Chẩn đoán lâm sàng: {diagnosis}</p>}
+              </div>
+              {stage.current === null && (
+                <button
+                  type="button"
+                  onClick={() => handleDownloadPdf(req)}
+                  className="flex items-center gap-2 rounded-xl bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 transition-colors hover:bg-indigo-600 hover:text-white"
+                >
+                  <DownloadCloud size={16} aria-hidden="true" /> Tải PDF
+                </button>
+              )}
+            </div>
+            {stage.current === null
+              ? <RequestResult req={req} revision={resultRevision} />
+              : <RequestProgress req={req} current={stage.current} />}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 const MyLabTestsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const recordIdParam = searchParams.get('recordId');
-
-  const [loading, setLoading] = useState(true);
-  const [labTests, setLabTests] = useState<any[]>([]);
-
-  useEffect(() => {
-    fetchLabTests();
-  }, []);
-
-  // Listen to global WebSocket updates from NotificationContext
-  useEffect(() => {
-    const handleWsUpdate = (event: any) => {
-      const message = event.detail;
-      if (message && (
-        message.type === 'LAB_TEST_UPDATE' || 
-        message.type === 'SERVICE_UPDATE' || 
-        message.type === 'RESULT_UPDATE' || 
-        message.type === 'MEDICAL_RECORD_UPDATE'
-      )) {
-        toast.success("Dịch vụ hoặc kết quả xét nghiệm của bạn vừa được cập nhật!");
-        fetchLabTests(); // Refresh the list
-      }
-    };
-
-    window.addEventListener('ws-update', handleWsUpdate);
-    return () => {
-      window.removeEventListener('ws-update', handleWsUpdate);
-    };
-  }, []);
-
-  const fetchLabTests = async () => {
-    try {
-      setLoading(true);
-      const recordsResponse = await getMedicalRecords();
-      const records = recordsResponse.data || recordsResponse;
-      
-      if (!Array.isArray(records)) {
-        setLabTests([]);
-        return;
-      }
-
-      const listData: any[] = [];
-      for (const record of records) {
-        if (record.status !== 'COMPLETED' && record.status !== 'LOCKED') continue;
-
-        const d = record.appointmentDate ? new Date(record.appointmentDate) : null;
-        const dateStr = d ? `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}` : 'N/A';
-
-        const requests: any[] = [];
-        
-        // 1. Fetch Lab Test Requests
-        try {
-          const reqRes = await getLabTestRequestsByMedicalRecordId(record.medicalRecordId);
-          const reqData = reqRes.data || reqRes;
-          
-          if (Array.isArray(reqData)) {
-            for (const req of reqData) {
-              let results: any[] = [];
-              const labTestNames = req.items?.map((it: any) => it.labTestName).filter(Boolean).join(', ');
-              if (req.status === 'COMPLETED' || req.status === 'RESULT_AVAILABLE') {
-                try {
-                  const resRes = await getLabTestResultByRequestId(req.labTestRequestId);
-                  const resData = resRes.data || resRes;
-                  if (Array.isArray(resData)) {
-                    results = resData.map((r: any) => ({
-                      indicator: labTestNames || 'Kết quả xét nghiệm',
-                      result: r.resultData || 'N/A',
-                      range: '—',
-                      status: 'ĐÃ CÓ KẾT QUẢ'
-                    }));
-                  } else if (resData && typeof resData === 'object') {
-                    results = [{
-                      indicator: labTestNames || 'Kết quả xét nghiệm',
-                      result: resData.resultData || 'N/A',
-                      range: '—',
-                      status: 'ĐÃ CÓ KẾT QUẢ'
-                    }];
-                  }
-                } catch (err) {
-                  console.warn('Error fetching results for request', req.labTestRequestId, err);
-                }
-              }
-
-              requests.push({
-                requestId: req.labTestRequestId,
-                testName: labTestNames || 'Dịch vụ xét nghiệm',
-                status: req.status === 'RESULT_AVAILABLE' ? 'COMPLETED' : req.status || 'PENDING',
-                results: results,
-                type: 'lab'
-              });
-            }
-          }
-        } catch (err) {
-          console.warn('Error fetching lab tests for record', record.medicalRecordId, err);
-        }
-
-        // 2. Fetch Medical Service Requests
-        try {
-          const serviceRes = await getMedicalServiceRequests({ medRecordId: record.medicalRecordId });
-          const serviceData = serviceRes.data?.content || serviceRes.content || (Array.isArray(serviceRes) ? serviceRes : []);
-          
-          if (Array.isArray(serviceData)) {
-            for (const req of serviceData) {
-              let results: any[] = [];
-              if (req.status === 'RESULT_AVAILABLE' || req.status === 'COMPLETED') {
-                try {
-                  const resRes = await getMedicalServiceResultByRequestId(req.medServiceRequestId);
-                  const resData = resRes.data || resRes;
-                  if (resData) {
-                    results = [{
-                      indicator: 'Kết luận chẩn đoán',
-                      result: resData.conclusion || resData.resultData || 'Có kết quả',
-                      range: '-',
-                      status: 'HOÀN THÀNH'
-                    }];
-                  }
-                } catch (err) {
-                  console.warn('Error fetching results for service request', req.medServiceRequestId, err);
-                }
-              }
-
-              requests.push({
-                requestId: req.medServiceRequestId,
-                testName: req.items?.map((it: any) => it.medicalServiceName).join(', ') || req.serviceName || 'Dịch vụ kỹ thuật',
-                status: req.status === 'RESULT_AVAILABLE' ? 'COMPLETED' : req.status || 'PENDING',
-                results: results,
-                type: 'service'
-              });
-            }
-          }
-        } catch (err) {
-          console.warn('Error fetching medical services for record', record.medicalRecordId, err);
-        }
-
-        if (requests.length > 0) {
-          listData.push({
-            recordId: record.medicalRecordId,
-            date: dateStr,
-            doctor: record.doctorName || 'Bác sĩ chỉ định',
-            diagnosis: record.initialDiagnosis || 'Chẩn đoán lâm sàng',
-            requests: requests
-          });
-        }
-      }
-
-      setLabTests(listData);
-    } catch (error) {
-      console.error('Error fetching lab tests:', error);
-      toast.error('Không thể tải danh sách kết quả xét nghiệm.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDownloadPdf = async (reqId: number, type: 'lab' | 'service', testName: string) => {
-    try {
-      const endpoint = type === 'lab' 
-        ? `/api/lab-test-requests/${reqId}/download-pdf`
-        : `/api/medical-service-requests/${reqId}/download-pdf`;
-
-      // The api interceptor already unwraps response.data, so this is the Blob itself.
-      const response: unknown = await api.get(endpoint, { responseType: 'blob' });
-      const blob = response instanceof Blob
-        ? response
-        : new Blob([(response as any)?.data], { type: 'application/pdf' });
-      const url = window.URL.createObjectURL(blob);
-      
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Ket_Qua_${type === 'lab' ? 'XetNghiem' : 'DichVu'}_${reqId}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
-
-      toast.success(`Đã tải xuống kết quả ${testName}`);
-    } catch (error) {
-      console.error('Error downloading PDF:', error);
-      toast.error('File PDF chưa có sẵn hoặc không thể tải xuống lúc này.');
-    }
-  };
+  const { visits, loading, failed, refresh, resultRevision } = usePatientRequests(recordIdParam);
+  const [expandedRecordId, setExpandedRecordId] = useState<number | null>(null);
 
   const handleClearFilter = () => {
     setSearchParams({});
   };
 
-  const filteredLabTests = recordIdParam 
-    ? labTests.filter(t => t.recordId.toString() === recordIdParam)
-    : labTests;
-
-  const getStatusBadge = (status: string) => {
-    switch (status) {
-      case 'COMPLETED':
-      case 'RESULT_AVAILABLE':
-        return <span className="px-2 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-700 border border-emerald-200 shadow-sm">Đã Hoàn Thành</span>;
-      case 'PENDING':
-      case 'NOT_COLLECTED':
-        return <span className="px-2 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-orange-100 text-orange-700 border border-orange-200 shadow-sm">Chờ Lấy Mẫu / Thực Hiện</span>;
-      case 'PROCESSING':
-      case 'SAMPLE_COLLECTED':
-        return <span className="px-2 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-100 text-purple-700 border border-purple-200 shadow-sm">Đã Lấy Mẫu / Đang Thực Hiện</span>;
-      default:
-        return <span className="px-2 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-650 shadow-sm">{status}</span>;
-    }
-  };
-
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 text-slate-800 animate-fade-in pb-[100px]">
-      <div className="flex justify-between items-center mb-8">
+    <div className="max-w-4xl mx-auto px-2 sm:px-4 py-4 text-slate-800 animate-fade-in pb-[100px]">
+      <div className="flex flex-wrap justify-between items-center mb-4 gap-3">
         <div>
-          <h2 className="text-3xl font-black text-slate-900 tracking-tight leading-tight">Dịch vụ & Xét nghiệm</h2>
-          <p className="text-sm text-slate-500 font-medium mt-2">Theo dõi kết quả các chỉ định cận lâm sàng của bạn</p>
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-tight">Chỉ định của bác sĩ</h2>
+          <p className="text-sm text-slate-500 mt-1">Chọn hồ sơ để xem các dịch vụ và xét nghiệm được chỉ định.</p>
         </div>
         {recordIdParam && (
-          <button 
+          <button
             onClick={handleClearFilter}
             className="px-4 py-2.5 text-xs font-bold bg-indigo-50 text-indigo-700 rounded-xl hover:bg-indigo-100 transition-colors shadow-sm flex items-center gap-2"
           >
@@ -232,153 +232,88 @@ const MyLabTestsPage: React.FC = () => {
         )}
       </div>
 
+      {failed && (
+        <div role="alert" className="mb-5 rounded-2xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900">
+          Chưa tải được đầy đủ chỉ định.{' '}
+          <button onClick={refresh} className="font-bold underline">Thử lại</button>
+        </div>
+      )}
+
       {loading ? (
         <div className="flex justify-center p-12">
           <div className="w-10 h-10 rounded-full border-4 border-indigo-600 border-t-transparent animate-spin"></div>
         </div>
-      ) : filteredLabTests.length === 0 ? (
+      ) : !failed && visits.length === 0 ? (
         <div className="text-center p-16 bg-white rounded-[32px] border border-slate-200 shadow-ambient flex flex-col items-center justify-center gap-4">
           <div className="w-20 h-20 rounded-full bg-slate-50 flex items-center justify-center text-slate-300">
              <Activity size={40} />
           </div>
           <p className="text-slate-500 font-bold text-base">
-            {recordIdParam 
-              ? `Không tìm thấy xét nghiệm hay chỉ định nào cho hồ sơ y tế ${recordIdParam}.`
+            {recordIdParam
+              ? 'Không tìm thấy chỉ định nào cho hồ sơ này.'
               : 'Bạn chưa có chỉ định xét nghiệm hay dịch vụ y tế nào.'}
           </p>
           {recordIdParam && (
-            <button 
+            <button
               onClick={handleClearFilter}
               className="text-sm font-black text-indigo-600 hover:text-indigo-700 underline underline-offset-4"
             >
-              Xem tất cả kết quả
+              Xem tất cả chỉ định
             </button>
           )}
         </div>
       ) : (
-        <div className="space-y-8">
-          {filteredLabTests.map((lab) => (
-            <div 
-              key={lab.recordId}
-              className={`bg-white rounded-[32px] border transition-all overflow-hidden ${
-                recordIdParam 
-                  ? 'border-indigo-400 ring-4 ring-indigo-50 shadow-lg' 
-                  : 'border-slate-200 shadow-ambient hover:shadow-lg hover:border-slate-300'
-              }`}
-            >
-              {/* Header card info */}
-              <div className="bg-gradient-to-r from-slate-50 to-white p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between sm:items-center gap-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-100 flex items-center justify-center text-indigo-600 shrink-0 shadow-inner">
-                    <Activity size={24} strokeWidth={2.5} />
-                  </div>
-                  <div>
-                    <h3 className="font-black text-slate-900 text-base">Hồ Sơ Cận Lâm Sàng {lab.recordId}</h3>
-                    <p className="text-xs text-slate-500 font-bold uppercase tracking-wider mt-1">Ngày YC: {lab.date}</p>
-                  </div>
-                </div>
-
-                <div className="text-left sm:text-right">
-                  <span className="text-[10px] text-slate-400 font-black block uppercase tracking-wider">Bác sĩ chỉ định</span>
-                  <span className="text-sm font-black text-indigo-700">BS. {lab.doctor}</span>
-                </div>
-              </div>
-
-              {/* Main Content info */}
-              <div className="p-8 space-y-8">
-                <div className="bg-slate-50 rounded-2xl p-5 border border-slate-100">
-                  <p className="text-[10px] font-black text-indigo-700 uppercase tracking-widest mb-2 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> Chẩn đoán lâm sàng
-                  </p>
-                  <p className="text-sm font-semibold text-slate-700 leading-relaxed">{lab.diagnosis}</p>
-                </div>
-
-                <div className="space-y-6">
-                  {lab.requests.map((req: any) => (
-                    <div 
-                      key={req.requestId}
-                      className="bg-white rounded-[24px] border border-slate-200 p-6 shadow-sm space-y-5 transition-colors"
-                    >
-                      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100 pb-4">
-                        <div className="flex items-center gap-3">
-                           <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${req.type === 'lab' ? 'bg-sky-50 text-sky-600' : 'bg-emerald-50 text-emerald-600'}`}>
-                              {req.type === 'lab' ? <Activity size={20} /> : <FileText size={20} />}
-                           </div>
-                           <div>
-                             <h4 className="font-bold text-slate-900 text-base">{req.testName}</h4>
-                             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">
-                               {req.type === 'lab' ? 'Xét nghiệm phân tích' : 'Chẩn đoán hình ảnh / Thủ thuật'}
-                             </p>
-                           </div>
-                        </div>
-                        <div className="flex items-center gap-3 w-full sm:w-auto">
-                          {getStatusBadge(req.status)}
-                          {req.status === 'COMPLETED' && (
-                            <button 
-                              onClick={() => handleDownloadPdf(req.requestId, req.type, req.testName)}
-                              className="px-4 py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded-xl font-bold text-xs transition-colors flex items-center gap-2 shadow-sm"
-                            >
-                              <DownloadCloud size={16} /> Tải PDF
-                            </button>
-                          )}
-                        </div>
-                      </div>
-
-                      {req.results && req.results.length > 0 ? (
-                        req.type === 'service' ? (
-                          <div className="bg-slate-50/80 rounded-2xl p-5 border border-slate-100">
-                            <span className="block text-[10px] font-black text-emerald-700 uppercase tracking-widest mb-2">Kết luận chẩn đoán</span>
-                            <p className="text-sm font-semibold text-slate-800 whitespace-pre-line leading-relaxed">
-                              {req.results[0].result}
-                            </p>
-                          </div>
-                        ) : (
-                          <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-                            <table className="w-full text-left">
-                              <thead className="bg-slate-50 border-b border-slate-200">
-                                <tr>
-                                  <th className="py-3 px-4 text-[10px] font-black text-slate-500 uppercase tracking-widest">Chỉ số xét nghiệm</th>
-                                  <th className="py-3 px-4 text-[10px] font-black text-slate-500 uppercase tracking-widest">Kết quả</th>
-                                  <th className="py-3 px-4 text-[10px] font-black text-slate-500 uppercase tracking-widest">CSBT</th>
-                                  <th className="py-3 px-4 text-[10px] font-black text-slate-500 uppercase tracking-widest text-right">Đánh giá</th>
-                                </tr>
-                              </thead>
-                              <tbody className="divide-y divide-slate-100 bg-white">
-                                {req.results.map((r: any, i: number) => (
-                                  <tr key={i} className="hover:bg-slate-50/50 transition-colors">
-                                    <td className="py-4 px-4 text-sm font-bold text-slate-800">{r.indicator}</td>
-                                    <td className={`py-4 px-4 text-sm font-black ${r.status === 'BẤT THƯỜNG' ? 'text-rose-600' : 'text-slate-800'}`}>{r.result}</td>
-                                    <td className="py-4 px-4 text-xs text-slate-500 font-semibold">{r.range}</td>
-                                    <td className="py-4 px-4 text-right">
-                                      <span className={`inline-flex px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${
-                                        r.status === 'BẤT THƯỜNG' ? 'bg-rose-50 text-rose-600 border-rose-100' : 'bg-emerald-50 text-emerald-600 border-emerald-100'
-                                      }`}>
-                                        {r.status}
-                                      </span>
-                                    </td>
-                                  </tr>
-                                ))}
-                              </tbody>
-                            </table>
-                          </div>
-                        )
-                      ) : (
-                        <div className="flex items-center gap-3 p-4 bg-orange-50/50 border border-orange-100 rounded-2xl">
-                           <div className="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></div>
-                           <p className="text-xs text-orange-700 font-semibold">
-                             {req.status === 'SAMPLE_COLLECTED' || req.status === 'PROCESSING'
-                               ? (req.type === 'service' ? 'Đang thực hiện dịch vụ kỹ thuật. Đang chờ cập nhật kết quả.' : 'Mẫu đã được thu thập. Đang chờ phòng xét nghiệm phân tích và trả kết quả.')
-                               : (req.type === 'service' ? 'Đang chờ phòng kỹ thuật thực hiện và cập nhật kết quả.' : 'Đang chờ phòng xét nghiệm lấy mẫu và phân tích.')
-                             }
-                           </p>
-                        </div>
-                      )}
-                    </div>
+        <div className="space-y-3">
+          {visits.map(visit => {
+            const id = visit.medicalRecordId;
+            const expanded = expandedRecordId === id;
+            const panelId = `visit-requests-${id}`;
+            const ready = visit.requests.filter(hasResult).length;
+            return (
+              <section key={id} className={`overflow-hidden rounded-2xl border bg-white shadow-sm ${expanded ? 'border-indigo-300' : 'border-slate-200'}`}>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={expanded}
+                    aria-controls={panelId}
+                    onClick={() => setExpandedRecordId(expanded ? null : id)}
+                    className="group flex w-full items-center gap-2 px-4 py-3 text-left transition-colors hover:bg-slate-50 aria-expanded:bg-indigo-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600 sm:gap-3 sm:px-5"
+                  >
+                    <span className="hidden h-9 w-9 shrink-0 place-items-center rounded-xl bg-indigo-50 text-indigo-700 sm:grid">
+                      <ClipboardList size={18} aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[13px] font-bold text-slate-900 sm:text-sm">
+                        {visit.appointmentDate ? (
+                          <time dateTime={visit.appointmentDate}>
+                            Hồ sơ khám ngày {visit.appointmentDate.split('-').reverse().join('/')}
+                          </time>
+                        ) : 'Hồ sơ khám'}
+                      </span>
+                      {visit.doctorName && <span className="block break-words text-xs text-slate-600">BS. {visit.doctorName}</span>}
+                    </span>
+                    <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold sm:text-xs ${
+                      visit.failed ? 'bg-amber-50 text-amber-800'
+                        : ready === visit.requests.length ? 'bg-emerald-50 text-emerald-700' : 'bg-sky-50 text-sky-700'
+                    }`}>
+                      {visit.failed ? 'Chưa tải đủ' : `${ready}/${visit.requests.length} có kết quả`}
+                    </span>
+                    <ChevronDown size={18} aria-hidden="true" className="shrink-0 text-slate-500 group-aria-expanded:rotate-180 motion-safe:transition-transform" />
+                  </button>
+                </h3>
+                <div id={panelId} hidden={!expanded} className="divide-y divide-slate-100 border-t border-slate-200">
+                  {expanded && visit.requests.map(req => (
+                    <RequestRow
+                      key={`${req.type}-${req.requestId}`}
+                      req={req}
+                      diagnosis={visit.initialDiagnosis}
+                      resultRevision={resultRevision}
+                    />
                   ))}
                 </div>
-              </div>
-            </div>
-          ))}
+              </section>
+            );
+          })}
         </div>
       )}
     </div>
