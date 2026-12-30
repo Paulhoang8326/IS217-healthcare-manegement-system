@@ -41,22 +41,17 @@ class PrescriptionService
      */
     public function getAllPrescriptions(): array
     {
-        if ($this->isCurrentUserPatient()) {
-            $currentPatient = $this->findCurrentPatientOrThrow();
-
-            return $this->prescriptionRepository->findAllByIsActiveOrderByCreatedAtDesc(1)
-                ->filter(static fn (Prescription $prescription): bool => $prescription->medicalRecord !== null
-                    && $prescription->medicalRecord->patient !== null
-                    && $prescription->medicalRecord->patient->patient_id === $currentPatient->patient_id)
-                ->map(static fn (Prescription $prescription): array => PrescriptionResponse::toResponse($prescription))
-                ->values()
-                ->all();
-        }
-
-        return $this->prescriptionRepository->findAllByIsActiveOrderByCreatedAtDesc(1)
+        $patientId = $this->isCurrentUserPatient() ? $this->findCurrentPatientOrThrow()->patient_id : null;
+        $active = $this->prescriptionRepository->findAllByIsActiveOrderByCreatedAtDesc(1, $patientId)
             ->map(static fn (Prescription $prescription): array => PrescriptionResponse::toResponse($prescription))
             ->values()
             ->all();
+
+        if ($patientId === null || ! $this->isPatientAccount()) {
+            return $active;
+        }
+
+        return array_merge($active, $this->prescriptionRepository->patientHistory($patientId));
     }
 
     /**
@@ -64,7 +59,11 @@ class PrescriptionService
      */
     public function getPrescriptionById(int $id): array
     {
-        $prescription = $this->findActivePrescriptionById($id);
+        $prescription = $this->prescriptionRepository->findByPrescriptionIdAndIsActive($id, 1);
+        if ($prescription === null) {
+            return $this->latestPatientHistory(prescriptionId: $id)
+                ?? throw new ResourceNotFoundException('Prescription not found with id: '.$id);
+        }
         $this->validatePrescriptionAccess($prescription);
 
         return PrescriptionResponse::toResponse($prescription);
@@ -76,8 +75,11 @@ class PrescriptionService
     public function getPrescriptionByMedicalRecordId(int $medicalRecordId): array
     {
         $prescription = $this->prescriptionRepository
-            ->findByMedicalRecord_MedicalRecordIdAndIsActive($medicalRecordId, 1)
-            ?? throw new ResourceNotFoundException('Prescription not found with medical record id: '.$medicalRecordId);
+            ->findByMedicalRecord_MedicalRecordIdAndIsActive($medicalRecordId, 1);
+        if ($prescription === null) {
+            return $this->latestPatientHistory(medicalRecordId: $medicalRecordId)
+                ?? throw new ResourceNotFoundException('Prescription not found with medical record id: '.$medicalRecordId);
+        }
 
         $this->validatePrescriptionAccess($prescription);
 
@@ -192,7 +194,8 @@ class PrescriptionService
     public function dispensePrescription(int $id): array
     {
         return DB::transaction(function () use ($id): array {
-            $prescription = $this->findActivePrescriptionById($id);
+            $prescription = $this->prescriptionRepository->findActiveForUpdate($id)
+                ?? throw new ResourceNotFoundException('Prescription not found with id: '.$id);
             $responseUpdatedAt = JavaDate::localDateTime($prescription->getAttribute('updated_at'));
 
             $paymentRecord = $this->paymentRecordRepository->findByPrescription_PrescriptionId($id)
@@ -275,6 +278,8 @@ class PrescriptionService
             $savedPrescription = $this->prescriptionRepository->save($prescription);
 
             $response = PrescriptionResponse::toResponse($savedPrescription);
+            // A later prescription on this visit can replace every detail on the original row.
+            $this->prescriptionRepository->recordHistory($response, now());
             // QUIRK-NEW: Java maps response before commit flush triggers @PreUpdate, so updatedAt returns the previous value while DB stores now().
             $response['updatedAt'] = $responseUpdatedAt;
 
@@ -410,6 +415,24 @@ class PrescriptionService
         }
 
         return BigDecimal::of((string) $currentAmount)->compareTo($newAmount) !== 0;
+    }
+
+    private function isPatientAccount(): bool
+    {
+        // QUIRK-01: The inherited PATIENT authority on ADMIN does not grant access to patient history.
+        return in_array(CurrentUser::fromRequest()?->role, ['PATIENT', 'ROLE_PATIENT'], true);
+    }
+
+    /** @return array<string, mixed>|null */
+    private function latestPatientHistory(?int $prescriptionId = null, ?int $medicalRecordId = null): ?array
+    {
+        if (! $this->isPatientAccount()) {
+            return null;
+        }
+
+        $patientId = $this->findCurrentPatientOrThrow()->patient_id;
+
+        return $this->prescriptionRepository->patientHistory($patientId, $prescriptionId, $medicalRecordId)[0] ?? null;
     }
 
     private function isCurrentUserPatient(): bool
