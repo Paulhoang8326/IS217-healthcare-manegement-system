@@ -95,7 +95,7 @@ class PrescriptionService
 
             $this->validateMedicalRecordCompleted($medicalRecord);
             $this->validatePrescriptionNotExists($request['medicalRecordId']);
-            $this->validatePrescriptionDetails($request['details']);
+            $details = $this->validatePrescriptionDetails($request['details']);
 
             $deactivated = $this->prescriptionRepository
                 ->findByMedicalRecord_MedicalRecordIdAndIsActive($request['medicalRecordId'], 0);
@@ -108,7 +108,7 @@ class PrescriptionService
                 $deactivated->is_active = 1;
                 $deactivated->note = PrescriptionResponse::normalize($request['note']);
                 $savedPrescription = $this->prescriptionRepository->save($deactivated);
-                $this->addPrescriptionDetails($savedPrescription, $request['details']);
+                $this->addPrescriptionDetails($savedPrescription, $details);
                 $this->createOrUpdatePrescriptionPayment($savedPrescription, $hadPaymentRecord);
 
                 $response = PrescriptionResponse::toResponse($savedPrescription);
@@ -120,7 +120,7 @@ class PrescriptionService
 
             $prescription = PrescriptionResponse::toEntity($request, $medicalRecord);
             $savedPrescription = $this->prescriptionRepository->save($prescription);
-            $this->addPrescriptionDetails($savedPrescription, $request['details']);
+            $this->addPrescriptionDetails($savedPrescription, $details);
 
             // QUIRK-NEW: Java creates PaymentRecord without syncing the inverse @OneToOne(mappedBy = "prescription") on a brand-new Prescription, so 201 returns null paymentStatus/totalPrice while DB persists UNPAID.
             $savedPrescription->setRelation('paymentRecord', null);
@@ -144,7 +144,7 @@ class PrescriptionService
             $medicalRecord = $this->findMedicalRecordForUpdateOrThrow($request['medicalRecordId']);
 
             $this->validateMedicalRecordCompleted($medicalRecord);
-            $this->validatePrescriptionDetails($request['details']);
+            $details = $this->validatePrescriptionDetails($request['details']);
 
             if ($prescription->med_record_id !== $request['medicalRecordId']
                 && $this->prescriptionRepository->existsByMedicalRecord_MedicalRecordIdAndIsActive($request['medicalRecordId'], 1)) {
@@ -155,7 +155,7 @@ class PrescriptionService
             PrescriptionResponse::updateEntityFromRequest($request, $prescription);
 
             $updatedPrescription = $this->prescriptionRepository->save($prescription);
-            $this->addPrescriptionDetails($updatedPrescription, $request['details']);
+            $this->addPrescriptionDetails($updatedPrescription, $details);
             $this->createOrUpdatePrescriptionPayment($updatedPrescription, $hadPaymentRecord);
 
             $response = PrescriptionResponse::toResponse($updatedPrescription);
@@ -316,8 +316,9 @@ class PrescriptionService
 
     /**
      * @param  ?list<array<string, mixed>>  $details
+     * @return list<array<string, mixed>>
      */
-    private function validatePrescriptionDetails(?array $details): void
+    private function validatePrescriptionDetails(?array $details): array
     {
         if ($details === null || $details === []) {
             throw new BusinessException('Prescription details must not be empty');
@@ -326,13 +327,14 @@ class PrescriptionService
         $today = today()->toDateString();
 
         // QUIRK-NEW: Duplicate medicines across detail rows are validated individually without summing requested quantities.
-        foreach ($details as $detail) {
+        foreach ($details as $index => $detail) {
             if (($detail['quantity'] ?? null) === null || $detail['quantity'] < 1) {
                 throw new BusinessException('Prescription detail quantity must be greater than or equal to 1');
             }
 
             $medicineId = $detail['medicineId'];
             $medicine = $this->findActiveMedicineById($medicineId);
+            $quantity = $this->calculateQuantity($detail, $medicine);
 
             $lots = $this->medicineLotRepository->findAllByMedicineIdAndIsActiveForUpdate($medicineId, 1);
 
@@ -345,12 +347,72 @@ class PrescriptionService
                 }
             }
 
-            if ($detail['quantity'] > $totalStock) {
+            if ($quantity > $totalStock) {
                 throw new BusinessException(
-                    "Dược phẩm '{$medicine->medicine_name}' không đủ tồn kho khả dụng. Tồn kho thực tế: {$totalStock}, Yêu cầu kê đơn: {$detail['quantity']}"
+                    "Dược phẩm '{$medicine->medicine_name}' không đủ tồn kho khả dụng. Tồn kho thực tế: {$totalStock}, Yêu cầu kê đơn: {$quantity}"
                 );
             }
+
+            $details[$index]['quantity'] = $quantity;
         }
+
+        return $details;
+    }
+
+    /** @param array<string, mixed> $detail */
+    private function calculateQuantity(array $detail, Medicine $medicine): int
+    {
+        if (! preg_match('/^([0-9]+(?:[.,][0-9]+)?)\s*(.*)$/uD', trim($detail['dosage']), $dosage)) {
+            throw new BusinessException('Liều dùng phải là số đơn vị thuốc mỗi lần dùng.');
+        }
+
+        $dose = BigDecimal::of(str_replace(',', '.', $dosage[1]));
+        if (! $dose->isPositive()) {
+            throw new BusinessException('Liều dùng phải lớn hơn 0.');
+        }
+
+        $frequency = mb_strtolower(trim($detail['frequency']));
+        if ($frequency === 'daily') {
+            $timesPerDay = '1';
+        } elseif (preg_match('/^ngày\s+([0-9]+)\s*lần$/uD', $frequency, $times)
+            || preg_match('~^([0-9]+)(?:\s*lần(?:\s*/\s*ngày)?|\s*x)?$~uD', $frequency, $times)) {
+            $timesPerDay = $times[1];
+        } else {
+            throw new BusinessException('Tần suất phải là số lần dùng mỗi ngày.');
+        }
+
+        if (! preg_match('/^([0-9]+)\s*(?:ngày|days?|d)?$/iuD', trim($detail['duration']), $days)) {
+            throw new BusinessException('Thời gian uống phải là số ngày.');
+        }
+
+        $doses = BigDecimal::of($timesPerDay)->multipliedBy($days[1]);
+        if (! $doses->isPositive()) {
+            throw new BusinessException('Số lần dùng mỗi ngày và số ngày phải lớn hơn 0.');
+        }
+
+        $doseUnit = $this->normalizeUnit($dosage[2]);
+        $stockUnit = $this->normalizeUnit($medicine->unit);
+        // Legacy mg prescriptions contain no conversion from mass to tablet count.
+        if ($doseUnit === 'mg' && $stockUnit === 'viên') {
+            return $detail['quantity'];
+        }
+        if ($doseUnit !== '' && $doseUnit !== $stockUnit) {
+            throw new BusinessException('Đơn vị liều dùng phải khớp với đơn vị thuốc trong kho.');
+        }
+
+        $quantity = $dose->multipliedBy($doses)->strippedOfTrailingZeros();
+        if ($quantity->getScale() !== 0 || $quantity->isGreaterThan(2_147_483_647)) {
+            throw new BusinessException('Số lượng phát phải là số nguyên dương hợp lệ.');
+        }
+
+        return $quantity->toInt();
+    }
+
+    private function normalizeUnit(string $unit): string
+    {
+        $unit = mb_strtolower(trim($unit));
+
+        return $unit === 'tablet' ? 'viên' : $unit;
     }
 
     /**
