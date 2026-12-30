@@ -131,7 +131,7 @@ DB::transaction(function () use ($marker, $identity) {
     ]);
     \App\Models\Patient::create([
         'account_id' => $account->account_id,
-        'full_name' => 'Demo Chatbot',
+        'full_name' => 'Trần Mai Phương',
         'gender' => 'FEMALE',
         'date_of_birth' => '1995-01-01',
         'identity_num' => '000000000008',

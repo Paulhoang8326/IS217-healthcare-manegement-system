@@ -49,7 +49,7 @@ class DemoAccountSeeder extends Seeder
         $patient = $this->account('patient.demo@healthcare.test', 'PATIENT');
         Patient::create([
             'account_id' => $patient->account_id,
-            'full_name' => 'Demo Patient',
+            'full_name' => 'Nguyễn Hải Đăng',
             'gender' => 'MALE',
             'date_of_birth' => '1995-09-20',
             'identity_num' => '000000000003',
