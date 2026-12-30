@@ -3,7 +3,6 @@ import { getAppointments } from '../services/appointmentService';
 import { getAppointmentById } from '../services/scheduleService';
 import { getPaymentRecords } from '../services/paymentService';
 import { getPatientMe } from '../services/profileService';
-import { toLocalDateString } from '../utils/date';
 import { appointmentStatus, paymentDeadline, type AppointmentPayment, type Invoice } from '../utils/appointmentPaymentStatus';
 
 type View = 'reception' | 'appointments' | 'payments';
@@ -13,6 +12,7 @@ export interface Appointment extends AppointmentPayment {
   appointmentCode: string;
   patientName: string;
   scheduleDate: string;
+  checkedInAt?: string | null;
   doctorName: string;
   roomCode: string;
   appointmentTime: string;
@@ -43,14 +43,13 @@ interface PaymentRecord extends Invoice {
 }
 
 async function loadAppointments(view: View, patientId: number | undefined, signal: AbortSignal) {
-  const list: Appointment[] = await getAppointments(patientId ? { patientId } : undefined, signal);
-  const today = toLocalDateString();
-  const appointments = view === 'reception' ? list.filter(app => app.scheduleDate === today) : list;
+  const appointments: Appointment[] = await getAppointments(
+    view === 'reception' ? { status: 'CONFIRMED' } : { patientId }, signal,
+  );
+  if (view === 'reception') return appointments;
 
-  // The list omits webhook flags. Check the patient's pending booking, and
-  // only bookings at their deadline on the multi-patient reception board.
-  const recheck = appointments.filter(app => app.status === 'PENDING' &&
-    (view !== 'reception' || !(paymentDeadline(app.paymentExpiresAt) > Date.now())));
+  // The list omits webhook flags for pending bookings.
+  const recheck = appointments.filter(app => app.status === 'PENDING');
   const details = new Map<number, Appointment>();
 
   async function loadDetail(app: Appointment): Promise<Appointment> {
@@ -63,7 +62,7 @@ async function loadAppointments(view: View, patientId: number | undefined, signa
     return { ...app, status: 'UNAVAILABLE' };
   }
 
-  // Limit parallel detail reads on the shared reception board.
+  // Limit parallel detail reads.
   for (let start = 0; start < recheck.length && !signal.aborted; start += 4) {
     const batch = await Promise.all(recheck.slice(start, start + 4).map(loadDetail));
     batch.forEach(app => details.set(app.appointmentId, app));

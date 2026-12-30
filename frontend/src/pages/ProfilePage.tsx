@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { getProfileByRole, updateProfileByRole } from '../services/profileService';
 import api from '../services/api';
 import { getMyAccount } from '../services/accountService';
+import { notifyAccountNameSaved } from '../hooks/useHeaderAccount';
 import { changePassword } from '../services/authService';
 import { getSpecialties } from '../services/specialtyService';
 import toast from 'react-hot-toast';
@@ -124,12 +125,10 @@ const ProfilePage: React.FC = () => {
     });
 
     try {
-      if (role === 'ROLE_ADMIN' && !profile.administratorId) {
-        // Initial creation for admin profile if it doesn't exist
-        await api.post("/api/administrators", { ...cleanData, accountId: account.accountId });
-      } else {
-        await updateProfileByRole(role, cleanData);
-      }
+      const saved = role === 'ROLE_ADMIN' && !profile.administratorId
+        ? await api.post("/api/administrators", { ...cleanData, accountId: account.accountId })
+        : await updateProfileByRole(role, cleanData);
+      if (role === 'ROLE_ADMIN' && saved?.fullName) notifyAccountNameSaved(saved);
       toast.success('Cập nhật hồ sơ thành công');
       fetchData();
     } catch (error: any) {

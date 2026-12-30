@@ -4,19 +4,70 @@ namespace App\Modules\Pharmacy\Repositories;
 
 use App\Models\Prescription;
 use App\Models\PrescriptionDetail;
+use App\Shared\Support\JavaDate;
+use DateTimeImmutable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 class PrescriptionRepository
 {
     /** @return Collection<int, Prescription> */
-    public function findAllByIsActiveOrderByCreatedAtDesc(int $isActive): Collection
+    public function findAllByIsActiveOrderByCreatedAtDesc(int $isActive, ?int $patientId = null): Collection
     {
         return $this->withRelations()
             ->where('is_active', $isActive)
+            ->when($patientId !== null, fn ($query) => $query->whereHas(
+                'medicalRecord', fn ($record) => $record->where('patient_id', $patientId)
+            ))
             ->orderBy('created_at', 'desc')
             ->get();
+    }
+
+    /** @param array<string, mixed> $snapshot */
+    public function recordHistory(array $snapshot, ?DateTimeInterface $dispensedAt): void
+    {
+        DB::table('prescription_history')->insert([
+            'prescription_id' => $snapshot['prescriptionId'],
+            'med_record_id' => $snapshot['medicalRecordId'],
+            'dispensed_at' => $dispensedAt,
+            'snapshot' => json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
+        ]);
+    }
+
+    /** @return list<array<string, mixed>> */
+    public function patientHistory(int $patientId, ?int $prescriptionId = null, ?int $medicalRecordId = null): array
+    {
+        // Match the original visit even if the prescription ID has since been reused.
+        $query = DB::table('prescription_history as h')
+            ->join('medical_record as mr', 'mr.med_record_id', '=', 'h.med_record_id')
+            ->where('mr.patient_id', $patientId)
+            ->orderByDesc('h.dispensed_at')
+            ->orderByDesc('h.history_id');
+
+        if ($prescriptionId !== null) {
+            $query->where('h.prescription_id', $prescriptionId)->limit(1);
+        }
+        if ($medicalRecordId !== null) {
+            $query->where('h.med_record_id', $medicalRecordId)->limit(1);
+        }
+
+        return $query->get(['h.history_id', 'h.dispensed_at', 'h.snapshot'])
+            ->map(static function (object $row): array {
+                $snapshot = json_decode($row->snapshot, true, flags: JSON_THROW_ON_ERROR);
+                $snapshot['historyId'] = (int) $row->history_id;
+                $snapshot['dispensedAt'] = $row->dispensed_at === null
+                    ? null : JavaDate::localDateTime(new DateTimeImmutable($row->dispensed_at));
+
+                return $snapshot;
+            })->all();
+    }
+
+    public function findActiveForUpdate(int $id): ?Prescription
+    {
+        return $this->withRelations()->whereKey($id)->where('is_active', 1)->lockForUpdate()->first();
     }
 
     public function findByPrescriptionIdAndIsActive(int $prescriptionId, int $isActive): ?Prescription

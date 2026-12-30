@@ -1,4 +1,4 @@
-import { formatAppointmentDate } from '../../utils/formatAppointmentDate';
+import { estimateAppointmentTime, formatAppointmentDate } from '../../utils/formatAppointmentDate';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
@@ -174,6 +174,8 @@ const MyAppointmentsPage: React.FC = () => {
             const isPending = app.status === 'PENDING';
             const canCancel = app.status === 'PENDING' || app.status === 'CONFIRMED' || app.status === 'PAID';
             const queueNo = app.queueNum || app.queueNumber || app.number || app.queueNo || app.sequenceNumber;
+            const estimatedTime = estimateAppointmentTime(app.appointmentTime, queueNo);
+            const shiftLabel = app.shift === 'MORNING' ? 'Sáng' : app.shift === 'AFTERNOON' ? 'Chiều' : null;
 
             return (
               <div 
@@ -227,13 +229,15 @@ const MyAppointmentsPage: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Date, Shift, and price */}
-                  <div className="grid grid-cols-2 gap-4 text-xs font-semibold text-slate-500 pt-1">
+                  <div className="grid grid-cols-[1fr_auto] lg:grid-cols-2 gap-4 text-xs font-semibold text-slate-500 pt-1">
                     <div>
-                      <p className="text-[9px] font-black tracking-wider text-slate-400 uppercase mb-0.5">Thời gian khám</p>
+                      <p className="text-[9px] font-black tracking-wider text-slate-400 uppercase mb-0.5">
+                        {estimatedTime ? 'Thời gian khám dự kiến' : 'Thời gian khám'}
+                      </p>
                       <p className="text-slate-700 font-bold flex items-center gap-1.5 mt-0.5">
-                        <Calendar size={13} className="text-slate-400" />
-                        {formatAppointmentDate(app.scheduleDate)} ({app.shift === 'MORNING' ? 'Sáng' : 'Chiều'})
+                        <Calendar size={13} className="shrink-0 text-slate-400" />
+                        {formatAppointmentDate(app.scheduleDate)}
+                        {estimatedTime ? ` · ${estimatedTime}` : shiftLabel && ` (${shiftLabel})`}
                       </p>
                     </div>
                     <div>

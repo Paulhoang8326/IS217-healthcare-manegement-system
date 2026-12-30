@@ -19,7 +19,7 @@
 .bc-panel button:focus-visible,.bc-launch:focus-visible { outline:2px solid #3680d9; outline-offset:2px }
 .bc-panel svg,.bc-panel header,.bc-panel footer { flex-shrink:0 }
 .bc-panel header,.bc-panel header button,.bc-options,.bc-options button,.bc-slot span,.bc-card strong,
-.bc-panel form,.bc-error,.bc-error button,.bc-close,.bc-record,.bc-welcome button,.bc-divider,.bc-payment span {
+.bc-panel form,.bc-error,.bc-error button,.bc-close,.bc-record,.bc-divider,.bc-payment span {
   display:flex; align-items:center; gap:8px;
 }
 .bc-panel header { padding:16px 15px 16px 19px; border-bottom:1px solid var(--line); gap:4px }
@@ -31,18 +31,8 @@
 .bc-panel header button svg { width:18px; stroke-width:1.8 }
 .bc-feed { flex:1; min-height:0; overflow-y:auto; padding:18px; overscroll-behavior:contain; scrollbar-width:thin; overflow-wrap:anywhere }
 .bc-feed fieldset { min-width:0 }
-.bc-welcome { text-align:center; max-width:318px; margin:auto; padding:clamp(6px,7dvh,64px) 0 12px }
-.bc-art {
-  position:relative; display:grid; place-items:center; margin:0 auto 24px; height:82px; width:82px;
-  color:var(--blue); border-radius:27px; background:linear-gradient(150deg,#eef7ff,#dcecff);
-  box-shadow:0 0 0 9px #f6faff;
-}
-.bc-art svg + svg { position:absolute; right:-2px; bottom:2px; border-radius:50%; background:#098273; color:white; padding:3px; outline:3px solid white }
-.bc-welcome h3 { font-weight:700; font-size:21px; letter-spacing:-.6px }
-.bc-welcome p { color:var(--gray); line-height:1.65; margin:8px 3px 26px }
-.bc-welcome button,.bc-record { text-align:left; width:100%; border-radius:15px; padding:14px; margin:10px 0; border:1px solid var(--line); gap:12px; font-weight:500 }
-.bc-welcome button svg:first-child,.bc-record>svg:first-child,.bc-slot svg,.bc-preview svg { color:var(--blue) }
-.bc-welcome button svg:last-child { margin-left:auto; color:var(--gray) }
+.bc-record { text-align:left; width:100%; border-radius:15px; padding:14px; margin:10px 0; border:1px solid var(--line); gap:12px; font-weight:500 }
+.bc-record>svg:first-child,.bc-slot svg,.bc-preview svg { color:var(--blue) }
 .bc-record em { font-size:11px; color:#067666; font-style:normal }
 .bc-record small { margin-top:3px }
 .bc-panel .bc-more,.bc-panel .bc-close { margin:0 auto 12px; color:var(--gray); font-size:12px; display:flex }
@@ -60,7 +50,7 @@
 .bc-panel .bc-card { border:1px solid #d9e4ef; border-radius:16px; padding:14px 16px; width:100%; font-size:13px; text-align:left; gap:6px; color:#465e75 }
 .bc-card strong { font-size:14px; font-weight:650; color:var(--ink); width:100% }
 .bc-slot strong svg,.bc-preview strong b { margin-left:auto }
-.bc-panel header button:hover,.bc-welcome button:hover,.bc-record:hover,.bc-panel .bc-slot:enabled:hover,.bc-options button:enabled:hover {
+.bc-panel header button:hover,.bc-record:hover,.bc-panel .bc-slot:enabled:hover,.bc-options button:enabled:hover {
   background:#f0f7ff; border-color:#8ab9eb; color:var(--blue);
 }
 .bc-slot:disabled,.bc-options button:disabled { color:#59697d; border-color:var(--line) }

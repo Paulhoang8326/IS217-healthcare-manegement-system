@@ -101,13 +101,13 @@ final class Sepay
     {
         $references = [];
         // code is derived by SePay. The bank memo and description can repeat it.
-        $pattern = '/(?<![\p{L}\p{N}\p{M}_])(?:APT-[A-Z0-9]{8}|APT([A-F0-9]{8})|(DK|MR-|PR-)([0-9]+))(?![\p{L}\p{N}\p{M}_])/u';
+        $pattern = '/(?<![\p{L}\p{N}\p{M}_])(?:APT-[A-Z0-9]{8}|APT([A-F0-9]{8})|(DK|MR-?|PR-?)([0-9]+))(?![\p{L}\p{N}\p{M}_])/u';
         foreach (['content', 'description', 'code'] as $field) {
             preg_match_all($pattern, strtoupper($request[$field] ?? ''), $matches, PREG_SET_ORDER | PREG_UNMATCHED_AS_NULL);
             foreach ($matches as [$token, $compact, $prefix, $digits]) {
                 $reference = match (true) {
                     $compact !== null => 'APT-'.$compact,
-                    $prefix !== null => $prefix.ltrim($digits, '0'),
+                    $prefix !== null => ($prefix === 'DK' ? 'DK' : rtrim($prefix, '-').'-').ltrim($digits, '0'),
                     default => $token,
                 };
                 if ($digits !== null && ! self::validReferenceId(ltrim($digits, '0'))) {

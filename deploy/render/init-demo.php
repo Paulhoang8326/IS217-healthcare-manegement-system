@@ -131,7 +131,7 @@ DB::transaction(function () use ($marker, $identity) {
     ]);
     \App\Models\Patient::create([
         'account_id' => $account->account_id,
-        'full_name' => 'Demo Chatbot',
+        'full_name' => 'Trần Mai Phương',
         'gender' => 'FEMALE',
         'date_of_birth' => '1995-01-01',
         'identity_num' => '000000000008',
@@ -152,13 +152,17 @@ DB::transaction(function () use ($marker, $identity, $app) {
     $app->make(\Database\Seeders\RoomSeeder::class)->run();
     $roles = DB::table('role')->pluck('role_id', 'role_name');
     $names = ['Minh An','Hoài Anh','Gia Bảo','Ngọc Chi','Quốc Dũng','Thu Hà','Đức Huy','Lan Hương','Tuấn Kiệt','Thảo Linh'];
+    $patientNames = [
+        'Nguyễn Hoàng Minh', 'Trần Ngọc Anh', 'Lê Tuấn Bảo', 'Vũ Khánh Chi', 'Đỗ Quốc Dũng',
+        'Phạm Thanh Hà', 'Hoàng Đức Huy', 'Võ Lan Hương', 'Đặng Tuấn Kiệt', 'Phan Thảo Linh',
+    ];
     $today = now('Asia/Ho_Chi_Minh')->startOfDay();
     $rows = [];
     for ($i = 0; $i < 40; $i++) {
         $patient = $i >= 30;
         $email = sprintf('%s%02d.demo@healthcare.test', $patient ? 'patient' : 'doctor', $patient ? $i-29 : $i+1);
         $profile = [
-            'full_name' => ['Nguyễn','Trần','Lê','Phạm'][intdiv($i,10)].' '.$names[$i%10],
+            'full_name' => $patient ? $patientNames[$i-30] : ['Nguyễn','Trần','Lê'][intdiv($i,10)].' '.$names[$i%10],
             'gender' => $i%2 ? 'FEMALE' : 'MALE',
             'identity_num' => sprintf('000099%06d', $i+1),
             'date_of_birth' => sprintf('%d-%02d-10', 1978+$i%14, 1+$i%12),
@@ -210,20 +214,20 @@ DB::transaction(function () use ($marker, $identity, $app) {
 // Requested staff aliases are demo-only. Gmail addresses are not verified
 // identities; never provision them with Google sign-in or real mail enabled.
 $staffAliases = [
-    'admin' => ['ADMIN', 'administrator', 'Demo Administrator (Gmail)', []],
-    'doctor' => ['DOCTOR', 'doctor', 'Demo Doctor (Gmail)', [
+    'admin' => ['ADMIN', 'administrator', 'Trần Quốc Bảo', []],
+    'doctor' => ['DOCTOR', 'doctor', 'Nguyễn Minh Khang', [
         'qualification' => 'MD', 'license_num' => 'DEMO-DOC-GMAIL',
         'specialty_id' => DB::table('room')->where('room_code', 'TD-101')->value('specialty_id'),
         'experience' => '10 years',
     ]],
-    'receptionist' => ['RECEPTIONIST', 'receptionist', 'Demo Receptionist (Gmail)', ['shift' => 'Morning']],
-    'technician' => ['TECHNICIAN', 'technician', 'Demo Technician (Gmail)', [
+    'receptionist' => ['RECEPTIONIST', 'receptionist', 'Nguyễn Ngọc An', ['shift' => 'Morning']],
+    'technician' => ['TECHNICIAN', 'technician', 'Lê Hoàng Nam', [
         'specialty_area' => 'Laboratory', 'license_num' => 'DEMO-TEC-GMAIL', 'experience' => 3,
     ]],
-    'pharmacist' => ['PHARMACIST', 'pharmacist', 'Demo Pharmacist (Gmail)', [
+    'pharmacist' => ['PHARMACIST', 'pharmacist', 'Võ Thanh Trúc', [
         'license_num' => 'DEMO-PHA-GMAIL', 'experience' => 6,
     ]],
-    'accountant' => ['ACCOUNTANT', 'accountant', 'Demo Accountant (Gmail)', ['experience' => 5]],
+    'accountant' => ['ACCOUNTANT', 'accountant', 'Nguyễn Minh Anh', ['experience' => 5]],
 ];
 
 $staffResults = DB::transaction(function () use ($marker, $identity, $app, $staffAliases) {
