@@ -1,0 +1,90 @@
+.history { width: 100%; table-layout: fixed; font-size: 13px; text-align: left; }
+.history th {
+  background: #f6f8fc;
+  color: #526680;
+  font-weight: 600;
+  border-block: 1px solid var(--line);
+  padding: 12px 9px;
+}
+.history th:first-child, .history td:first-child { padding-left: 21px; }
+.history th:first-child { width: 24%; }
+.history th:nth-child(2) { width: 19%; }
+.history th:nth-child(3) { width: 16%; }
+.history th:nth-child(4) { width: 12%; }
+.history th:nth-child(5) { width: 12%; }
+.history th:last-child { width: 60px; }
+.history th button { display: inline-flex; align-items: center; text-align: left; gap: 5px; }
+.history th svg { color: #8899b1; }
+.history th[aria-sort] :is(button, svg), .history th button:hover { color: var(--blue); }
+.history tr { border-bottom: 1px solid #eaf0f6; }
+.history tbody tr:hover { background: #fafcff; }
+.history td { vertical-align: middle; padding: 13px 9px; overflow-wrap: anywhere; }
+.history small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.name strong { font-size: 14px; letter-spacing: -.012em; }
+.name strong, .qty b, .total { font-weight: 600; }
+.name small { font-size: 12.5px; }
+.code span { font-weight: 500; }
+.total { color: var(--blue); font-size: 14px; }
+.qty, .price { color: #364d68; }
+.history td.remove { text-align: center; padding-right: 16px; }
+
+@container inventory (max-width: 1040px) {
+  .history th, .history td { padding-inline: 6px; }
+  .history th { font-size: 12px; }
+  .history th:first-child, .history td:first-child { padding-left: 14px; }
+  .history th:nth-child(2) { width: 18%; }
+  .history th:nth-child(3) { width: 145px; }
+  .history th:last-child { width: 50px; }
+  .history td.remove { padding-right: 10px; }
+  .code span { font-size: 12px; }
+}
+
+@container inventory (max-width: 870px) {
+  .history, .history tbody { display: block; }
+  .history thead { display: none; }
+  .history tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(130px, auto) minmax(130px, auto) 35px;
+    grid-template-areas: "name code date remove" "qty price total total";
+    align-items: start;
+    gap: 12px 14px;
+    padding: 16px;
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+  }
+  .history td, .history td:first-child, .history td.remove { padding: 0; }
+  .name { grid-area: name; }
+  .code { grid-area: code; }
+  .code span { color: var(--blue); }
+  .date { grid-area: date; }
+  .remove { grid-area: remove; }
+  .price { grid-area: price; }
+  .qty { grid-area: qty; }
+  .total { grid-area: total; }
+  .qty::before, .price::before, .total::before {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+  .price::before { content: 'Giá nhập'; }
+  .qty::before { content: 'Tồn kho'; }
+  .total::before { content: 'Giá trị tồn'; }
+}
+
+@container inventory (max-width: 570px) {
+  .history tr {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
+    grid-template-areas: "name name remove" "code code date" "qty price total";
+    gap: 12px 4px;
+    padding: 14px;
+  }
+  .history td.name { grid-area: 1 / 1 / 2 / -1; padding-right: 38px; }
+  .history td.remove { justify-self: end; position: relative; }
+  .date, .total { text-align: right; }
+  .date { min-width: 117px; justify-self: end; }
+  .name strong { font-size: 15px; }
+  .total { font-size: 13px; }
+  .code { padding-right: 12px; }
+}

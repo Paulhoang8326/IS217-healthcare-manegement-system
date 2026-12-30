@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 104" fill="none">
+  <defs>
+    <linearGradient id="body"><stop stop-color="#9bbef8"/><stop offset=".18" stop-color="#f5faff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#9dbef3"/></linearGradient>
+    <linearGradient id="blue" x2="1" y2=".35"><stop stop-color="#3075ef"/><stop offset=".32" stop-color="#60a8ff"/><stop offset=".78" stop-color="#3b81f1"/><stop offset="1" stop-color="#2164db"/></linearGradient>
+    <linearGradient id="cap" x2=".2" y2="1"><stop stop-color="#96cbff"/><stop offset=".55" stop-color="#478ef6"/><stop offset="1" stop-color="#2359c4"/></linearGradient>
+    <linearGradient id="white" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f7faff"/><stop offset="1" stop-color="#a9c4f4"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#4271c8" stop-opacity=".32"/><stop offset="1" stop-color="#4271c8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="68" cy="89" rx="60" ry="10" fill="url(#shadow)"/>
+  <g transform="rotate(10 79 51)">
+    <rect x="60" y="19" width="38" height="18" rx="3" fill="url(#body)"/>
+    <path d="M60 26h38c0 6 9 7 9 16v37c0 12-56 12-56 0V42c0-9 9-10 9-16Z" fill="url(#body)" stroke="#acc9f3" stroke-width=".7"/>
+    <path d="M51 43q28 8 56 0v30q-28 8-56 0z" fill="url(#blue)"/>
+    <path d="M74 52h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="white"/>
+    <path d="M55 13q24 6 48 0v12q-24 8-48 0z" fill="url(#blue)"/>
+    <ellipse cx="79" cy="13" rx="24" ry="5" fill="#82baff" stroke="#b3dcff"/>
+    <path d="M59 17v7m5-6v7m6-6v7m6-6v7m6-7v7m6-8v7m6-8v7m5-8v7" stroke="#175dc7" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+  </g>
+  <g transform="rotate(-40 39 78)">
+    <rect x="16" y="67" width="48" height="21" rx="10.5" fill="url(#white)" stroke="#aac8f3" stroke-width=".7"/>
+    <path d="M40 67H26.5a10.5 10.5 0 1 0 0 21H40Z" fill="url(#cap)"/>
+    <path d="M22 72q2-2 6-2h6" stroke="white" opacity=".7" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(21 95 83)">
+    <rect x="77" y="75" width="37" height="16" rx="8" fill="url(#white)" stroke="#c2d7f4"/>
+    <path d="M96 75h11a8 8 0 1 1 0 16H96z" fill="url(#cap)"/>
+  </g>
+</svg>
