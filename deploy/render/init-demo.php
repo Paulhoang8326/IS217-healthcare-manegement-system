@@ -210,20 +210,20 @@ DB::transaction(function () use ($marker, $identity, $app) {
 // Requested staff aliases are demo-only. Gmail addresses are not verified
 // identities; never provision them with Google sign-in or real mail enabled.
 $staffAliases = [
-    'admin' => ['ADMIN', 'administrator', 'Demo Administrator (Gmail)', []],
-    'doctor' => ['DOCTOR', 'doctor', 'Demo Doctor (Gmail)', [
+    'admin' => ['ADMIN', 'administrator', 'Trần Quốc Bảo', []],
+    'doctor' => ['DOCTOR', 'doctor', 'Nguyễn Minh Khang', [
         'qualification' => 'MD', 'license_num' => 'DEMO-DOC-GMAIL',
         'specialty_id' => DB::table('room')->where('room_code', 'TD-101')->value('specialty_id'),
         'experience' => '10 years',
     ]],
-    'receptionist' => ['RECEPTIONIST', 'receptionist', 'Demo Receptionist (Gmail)', ['shift' => 'Morning']],
-    'technician' => ['TECHNICIAN', 'technician', 'Demo Technician (Gmail)', [
+    'receptionist' => ['RECEPTIONIST', 'receptionist', 'Nguyễn Ngọc An', ['shift' => 'Morning']],
+    'technician' => ['TECHNICIAN', 'technician', 'Lê Hoàng Nam', [
         'specialty_area' => 'Laboratory', 'license_num' => 'DEMO-TEC-GMAIL', 'experience' => 3,
     ]],
-    'pharmacist' => ['PHARMACIST', 'pharmacist', 'Demo Pharmacist (Gmail)', [
+    'pharmacist' => ['PHARMACIST', 'pharmacist', 'Võ Thanh Trúc', [
         'license_num' => 'DEMO-PHA-GMAIL', 'experience' => 6,
     ]],
-    'accountant' => ['ACCOUNTANT', 'accountant', 'Demo Accountant (Gmail)', ['experience' => 5]],
+    'accountant' => ['ACCOUNTANT', 'accountant', 'Nguyễn Minh Anh', ['experience' => 5]],
 ];
 
 $staffResults = DB::transaction(function () use ($marker, $identity, $app, $staffAliases) {
