@@ -26,7 +26,7 @@ const dispensed = {
 };
 const legacy = {
   ...prescriptions[1], active: false, historyId: 9, dispensedAt: null, paymentStatus: 'PAID',
-  prescriptionId: 33, details: [{ ...detail, medicineName: 'Thuốc đơn cũ' }],
+  prescriptionId: 33, details: [{ ...detail, medicineName: 'Thuốc D' }],
 };
 
 test.beforeEach(async ({ page }) => {
@@ -144,22 +144,22 @@ test('the status filters separate previous dispenses from the reissued prescript
   }));
   await page.goto('/patient/prescriptions?recordId=11');
   const active = page.getByRole('region', { name: 'Chờ cấp phát' });
-  const history = page.getByRole('region', { name: 'Đã cấp phát' });
+  const history = page.getByRole('region', { name: 'Lịch sử' });
   const filters = page.getByRole('group', { name: 'Lọc đơn thuốc theo trạng thái' });
   const pendingFilter = filters.getByRole('button', { name: /Chờ cấp phát/ });
-  const dispensedFilter = filters.getByRole('button', { name: /Đã cấp phát/ });
+  const historyFilter = filters.getByRole('button', { name: /Lịch sử/ });
   await expect(filters.getByRole('button')).toHaveCount(2);
   await expect(pendingFilter).toHaveAttribute('aria-pressed', 'true');
   await expect(pendingFilter).toContainText('1');
-  await expect(dispensedFilter).toHaveAttribute('aria-pressed', 'false');
-  await expect(dispensedFilter).toContainText('2');
+  await expect(historyFilter).toHaveAttribute('aria-pressed', 'false');
+  await expect(historyFilter).toContainText('2');
   await expect(active.getByRole('article')).toHaveCount(1);
   await expect(history).toHaveCount(0);
   await active.getByRole('button', { name: /Đơn thuốc #31/ }).click();
   await expect(active.getByText('Thuốc A')).toBeVisible();
 
-  await dispensedFilter.click();
-  await expect(dispensedFilter).toHaveAttribute('aria-pressed', 'true');
+  await historyFilter.click();
+  await expect(historyFilter).toHaveAttribute('aria-pressed', 'true');
   await expect(pendingFilter).toHaveAttribute('aria-pressed', 'false');
   await expect(active).toHaveCount(0);
   await expect(history.getByRole('article')).toHaveCount(2);
@@ -179,52 +179,92 @@ test('the status filters separate previous dispenses from the reissued prescript
   await pendingFilter.click();
   await expect(history).toHaveCount(0);
   await expect(active.getByRole('button', { name: /Đơn thuốc #31/ })).toHaveAttribute('aria-expanded', 'false');
-  await dispensedFilter.press('Enter');
+  await historyFilter.press('Enter');
   await expect(history.getByRole('article')).toHaveCount(2);
   await expect(history.getByText('Số lượng: 2')).toBeHidden();
 });
 
-test('payment without a dispense timestamp does not create a patient-visible group or warning', async ({ page }) => {
+test('paid history without a dispense timestamp opens by default and retains its medicines', async ({ page }) => {
   await page.route('**/api/prescriptions', route => route.fulfill({ json: [legacy] }));
-  await page.goto('/patient/prescriptions?recordId=12');
-  await expect(page.getByText('Hồ sơ y tế 12 chưa có đơn thuốc để hiển thị.')).toBeVisible();
-  await expect(page.getByText(/Đơn cũ đã thanh toán|Chưa xác minh|Thuốc đơn cũ/i)).toHaveCount(0);
-  await expect(page.getByRole('region', { name: 'Đã cấp phát' })).toHaveCount(0);
-  await expect(page.getByRole('region', { name: 'Chờ cấp phát' })).toHaveCount(0);
+  await page.goto('/patient/prescriptions');
+  const filters = page.getByRole('group', { name: 'Lọc đơn thuốc theo trạng thái' });
+  const history = page.getByRole('region', { name: 'Lịch sử' });
+  await expect(filters.getByRole('button')).toHaveCount(2);
+  await expect(filters.getByRole('button', { name: /Lịch sử/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText(/chưa có đơn thuốc để hiển thị|Đơn cũ|Chưa xác minh/i)).toHaveCount(0);
+  const row = history.getByRole('button', { name: /Đơn thuốc #33/ });
+  await expect(row).toContainText('Ngày kê: 15/12/2026');
+  await expect(row).not.toContainText(/Chờ cấp phát|Đã cấp phát|Cấp lúc/);
+  await expect(row).toHaveAttribute('aria-expanded', 'false');
+  await expect(history.getByText('Thuốc D', { exact: true })).toBeHidden();
+  await row.click();
+  await expect(history.getByText('Thuốc D', { exact: true })).toBeVisible();
+  await expect(history.getByText('Số lượng: 6')).toBeVisible();
+  await expect(history.getByText('Hướng dẫn: Sau ăn')).toBeVisible();
   await expect(page.getByRole('alert')).toHaveCount(0);
+  await filters.getByRole('button', { name: /Chờ cấp phát/ }).click();
+  await expect(page.getByText('Hiện không có đơn thuốc chờ cấp phát.')).toBeVisible();
+  await expect(page.getByRole('article')).toHaveCount(0);
 });
 
-test('on mobile only confirmed dispenses appear in history when there are no pending orders', async ({ page }) => {
+test('the initial tab follows the selected visit and is recalculated after clearing the filter', async ({ page }) => {
+  await page.route('**/api/prescriptions', route => route.fulfill({ json: [prescriptions[0], legacy] }));
+  await page.goto('/patient/prescriptions?recordId=12');
+  const filters = page.getByRole('group', { name: 'Lọc đơn thuốc theo trạng thái' });
+  await expect(filters.getByRole('button', { name: /Lịch sử/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('article')).toHaveCount(1);
+  await page.getByRole('button', { name: /Đơn thuốc #33/ }).click();
+  await expect(page.getByText('Thuốc D', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Bỏ lọc' }).click();
+  await expect(filters.getByRole('button', { name: /Chờ cấp phát/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: /Đơn thuốc #31/ })).toBeVisible();
+  await expect(page.getByText('Thuốc D', { exact: true })).toHaveCount(0);
+});
+
+test('inactive orders without a paid history entry or a dispense timestamp stay hidden', async ({ page }) => {
+  await page.route('**/api/prescriptions', route => route.fulfill({
+    json: [
+      { ...legacy, paymentStatus: 'UNPAID' },
+      { ...legacy, historyId: 10, paymentStatus: 'PARTIAL' },
+      { ...legacy, historyId: undefined },
+    ],
+  }));
+  await page.goto('/patient/prescriptions');
+  await expect(page.getByText('Chưa có đơn thuốc để hiển thị.')).toBeVisible();
+  await expect(page.getByRole('article')).toHaveCount(0);
+});
+
+test('mobile history labels only confirmed dispenses and counts each saved order', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.route('**/api/prescriptions', route => route.fulfill({ json: [legacy, dispensed] }));
   await page.goto('/patient/prescriptions');
-  await expect(page.getByText('Hiện không có đơn thuốc chờ cấp phát.')).toBeVisible();
-  const history = page.getByRole('region', { name: 'Đã cấp phát' });
+  const history = page.getByRole('region', { name: 'Lịch sử' });
   const filters = page.getByRole('group', { name: 'Lọc đơn thuốc theo trạng thái' });
-  const dispensedFilter = filters.getByRole('button', { name: /Đã cấp phát/ });
   await expect(filters.getByRole('button', { name: /Chờ cấp phát/ })).toContainText('0');
-  await expect(dispensedFilter).toContainText('1');
+  await expect(filters.getByRole('button', { name: /Lịch sử/ })).toContainText('2');
   expect(await filters.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-  await dispensedFilter.click();
-  await expect(history.getByRole('article')).toHaveCount(1);
-  await history.getByRole('button', { name: /Đơn thuốc #31/ }).click();
+  await expect(history.getByRole('article')).toHaveCount(2);
+  const confirmed = history.getByRole('button', { name: /Đơn thuốc #31/ });
+  await expect(confirmed).toContainText('Đã cấp phát');
+  await expect(history.getByRole('button', { name: /Đơn thuốc #33/ })).not.toContainText('Đã cấp phát');
+  await confirmed.click();
   await expect(history.getByText('Thuốc lần trước')).toBeVisible();
-  await expect(page.getByText(/Đơn cũ đã thanh toán|Chưa xác minh|Thuốc đơn cũ|Đơn thuốc #33/i)).toHaveCount(0);
+  await expect(page.getByText(/Đơn cũ|Chưa xác minh/i)).toHaveCount(0);
   await expect(page.getByRole('button', { name: /^Cấp phát/i })).toHaveCount(0);
   expect(await history.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 });
 
-test('the empty dispense filter never shows pending orders and switching back restores them', async ({ page }) => {
+test('the empty history filter never shows pending orders and switching back restores them', async ({ page }) => {
   await page.goto('/patient/prescriptions');
   const filters = page.getByRole('group', { name: 'Lọc đơn thuốc theo trạng thái' });
-  const history = filters.getByRole('button', { name: /Đã cấp phát/ });
+  const history = filters.getByRole('button', { name: /Lịch sử/ });
   await expect(history).toContainText('0');
   await history.click();
-  await expect(page.getByText('Chưa có đơn thuốc đã cấp phát.')).toBeVisible();
+  await expect(page.getByText('Chưa có đơn thuốc trong lịch sử.')).toBeVisible();
   await expect(page.getByRole('article')).toHaveCount(0);
   await filters.getByRole('button', { name: /Chờ cấp phát/ }).click();
   await expect(page.getByRole('article')).toHaveCount(2);
-  await expect(page.getByText('Chưa có đơn thuốc đã cấp phát.')).toHaveCount(0);
+  await expect(page.getByText('Chưa có đơn thuốc trong lịch sử.')).toHaveCount(0);
 });
 
 test('prescription dates and medicine counts do not overlap with the tablet sidebar open', async ({ page }) => {
@@ -232,7 +272,7 @@ test('prescription dates and medicine counts do not overlap with the tablet side
   await page.route('**/api/prescriptions', route => route.fulfill({ json: [...prescriptions, dispensed] }));
   await page.goto('/patient/prescriptions');
   const filters = page.getByRole('group', { name: 'Lọc đơn thuốc theo trạng thái' });
-  for (const status of ['Chờ cấp phát', 'Đã cấp phát']) {
+  for (const status of ['Chờ cấp phát', 'Lịch sử']) {
     await filters.getByRole('button', { name: new RegExp(status) }).click();
     await page.getByRole('complementary').hover();
     const row = page.getByRole('button', { name: /Đơn thuốc #31/ });
