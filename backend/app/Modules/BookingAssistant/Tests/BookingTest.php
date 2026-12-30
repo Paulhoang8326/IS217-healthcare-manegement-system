@@ -81,6 +81,30 @@ class BookingTest extends PersonOneModuleTestCase
         return $this->selectSlot();
     }
 
+    public function test_reported_symptoms_go_straight_to_reason_and_remain_editable_before_confirmation(): void
+    {
+        $found = $this->getJson(self::BASE.'/schedules?startDate=TOMORROW', $this->auth)->assertOk()->json();
+        $found['message'] = 'Chọn ca';
+        $found['symptomGroups'] = ['sưng cả hai chân 3 ngày', 'mỏi chân'];
+        $id = $this->postJson(self::BASE.'/turns', [
+            'messageId' => (string) Str::uuid(), 'message' => 'Ngày mốt', 'expectedVersion' => 0,
+            'response' => $found,
+        ], $this->auth)->assertOk()->json('conversationId');
+        $this->url = self::BASE.'/sessions/'.$id.'/booking';
+        $selected = $this->send(1, 'Chọn ca 1', 'SELECT', ['selection' => 1, 'useReportedSymptoms' => true]);
+        $this->assertSame('ASK_REASON', $selected['status']);
+        $this->assertSame('sưng cả hai chân 3 ngày, mỏi chân', $selected['draft']['initialSymptoms']);
+        $this->assertArrayNotHasKey('suggestedSymptoms', $selected['draft']);
+        $this->assertStringNotContainsString('giữ phần triệu chứng', $selected['message']);
+        $preview = $this->send(2, 'Kiểm tra nguyên nhân');
+        $this->assertSame('AWAITING_CONFIRMATION', $preview['status']);
+        $this->assertSame('ASK_SYMPTOMS', $this->send(3, 'Sửa triệu chứng')['status']);
+        $updated = $this->send(4, 'Sưng hai chân 4 ngày');
+        $this->assertSame('Sưng hai chân 4 ngày', $updated['draft']['initialSymptoms']);
+        $this->assertSame('Kiểm tra nguyên nhân', $updated['draft']['visitReason']);
+        $this->assertSame(0, Appointment::count());
+    }
+
     public function test_suggested_symptoms_require_agreement_and_edits_are_acknowledged_before_cancellation(): void
     {
         $this->patient->update(['full_name' => 'Chưa cập nhật']);
