@@ -73,6 +73,7 @@ const responseSchema = result.extend({
   message: z.string().trim().min(1).max(8000),
   emergency: z.boolean().optional(),
   symptomGroups: z.array(z.string().min(1).max(300)).max(3).optional(),
+  awaitingSymptoms: z.boolean().optional(),
   retryRecommendation: z.boolean().optional(),
   previewNote: z.string().optional(),
   draft: draft.optional(),
@@ -166,6 +167,7 @@ export function hmsClient(baseUrl: string, authorization: string, signal: AbortS
     async booking(conversationId: string, input: {
       messageId: string; message: string; expectedVersion: number;
       action: "SELECT" | "REPLY" | "CONFIRM" | "RETRY" | "CLOSE"; selection?: number;
+      useReportedSymptoms?: boolean;
     }) {
       return turn.parse(await request("sessions/" + conversationId + "/booking", input));
     },

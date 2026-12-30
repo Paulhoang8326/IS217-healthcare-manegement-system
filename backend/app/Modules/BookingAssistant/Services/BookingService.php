@@ -57,7 +57,7 @@ class BookingService
                 return ['message' => $help, 'previewNote' => $help] + $last;
             }
 
-            return $this->prepare($accountId, $card, $last);
+            return $this->prepare($accountId, $card, $last, useReportedSymptoms: $input['useReportedSymptoms'] ?? false);
         }
         if ($draft === null) {
             if ($status === 'FOUND') {
@@ -142,7 +142,7 @@ class BookingService
         return $result + ['branches' => [], 'schedules' => []];
     }
 
-    private function prepare(int $accountId, array $card, array $last, bool $confirm = false, bool $review = false): array
+    private function prepare(int $accountId, array $card, array $last, bool $confirm = false, bool $review = false, bool $useReportedSymptoms = false): array
     {
         $patient = Patient::where('account_id', $accountId)->where('is_active', 1)->lockForUpdate()->first();
         if ($patient === null) {
@@ -199,7 +199,8 @@ class BookingService
             $details['choices'] = $draft['choices'] ?? $last['schedules'];
             $details += Arr::only($draft, ['initialSymptoms', 'visitReason', 'suggestedSymptoms', 'editing']);
             if (! $draft && ! empty($last['symptomGroups'])) {
-                $details['suggestedSymptoms'] = implode(', ', $last['symptomGroups']);
+                $field = $useReportedSymptoms ? 'initialSymptoms' : 'suggestedSymptoms';
+                $details[$field] = implode(', ', $last['symptomGroups']);
             }
             $lead = $review ? 'Thông tin đặt khám đã thay đổi. Bạn kiểm tra lại nhé.'
                 : ($draft ? 'Mình đã đổi sang ca' : 'Bạn đã chọn ca');

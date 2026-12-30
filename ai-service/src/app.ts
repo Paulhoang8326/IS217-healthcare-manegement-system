@@ -30,7 +30,7 @@ function presentSession(session: Session) {
   };
 }
 
-function displayResponse({ symptomGroups: _internal, ...response }: ChatResponse): ChatResponse {
+function displayResponse({ symptomGroups: _internal, awaitingSymptoms: _pending, ...response }: ChatResponse): ChatResponse {
   if (response.emergency) return emergencyGuidance();
   let choices: string[];
   if (response.status === "FOUND") {
@@ -187,7 +187,8 @@ export function createApp(model: ChatOpenAI, hmsBaseUrl: string) {
       const expired = session.status === "PAYMENT_EXPIRED";
       const pending = session.status === "PENDING_PAYMENT";
       const retry = (expired && command.yes) || ((expired || pending) && command.retry);
-      const close = command.close || (session.current?.draft && command.declineBooking) || (!pending && command.cancelDraft) || (expired && command.no);
+      const close = command.close || (session.current?.draft && command.intent === "CANCEL_BOOKING")
+        || (!pending && command.cancelDraft) || (expired && command.no);
       if (pending || retry || close) {
         const action = close ? "CLOSE" : retry ? "RETRY" : "REPLY";
         return present(await hms.booking(session.conversationId, { ...turn, action }));
