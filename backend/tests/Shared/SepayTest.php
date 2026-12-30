@@ -9,6 +9,34 @@ use Tests\TestCase;
 
 class SepayTest extends TestCase
 {
+    #[DataProvider('liveReferenceCases')]
+    public function test_live_reference_normalizes_only_supported_complete_tokens(array $payload, ?string $expected): void
+    {
+        if ($expected === null) {
+            $this->expectException(BusinessException::class);
+        }
+        $this->assertSame($expected, Sepay::liveReference(['id' => 44001] + $payload));
+    }
+
+    public static function liveReferenceCases(): iterable
+    {
+        yield 'appointment original' => [['content' => 'APT-AB12CD34'], 'APT-AB12CD34'];
+        yield 'appointment compact' => [['content' => 'APTAB12CD34'], 'APT-AB12CD34'];
+        yield 'legacy appointment' => [['content' => 'DK0012'], 'DK12'];
+        yield 'medical record original' => [['content' => 'MR-123'], 'MR-123'];
+        yield 'medical record compact' => [['content' => 'MR123'], 'MR-123'];
+        yield 'medical record repeated' => [['content' => 'MR123', 'description' => 'MR-00123'], 'MR-123'];
+        yield 'prescription original' => [['content' => 'PR-789'], 'PR-789'];
+        yield 'prescription compact' => [['content' => 'PR789'], 'PR-789'];
+        yield 'prescription repeated' => [['content' => 'PR789', 'code' => 'PR-789'], 'PR-789'];
+        yield 'cross-type ambiguity' => [['content' => 'MR123 PR-789'], null];
+        yield 'same-type ambiguity' => [['content' => 'MR123', 'code' => 'MR-124'], null];
+        yield 'embedded token' => [['content' => 'XMR123'], null];
+        yield 'invalid suffix' => [['content' => 'PR789X'], null];
+        yield 'zero ID' => [['content' => 'MR000'], null];
+        yield 'overflow ID' => [['content' => 'PR9223372036854775808'], null];
+    }
+
     #[DataProvider('headers')]
     public function test_header_resolution_matches_all_three_java_webhooks(?string $header, ?string $authorization, ?string $expected): void
     {
