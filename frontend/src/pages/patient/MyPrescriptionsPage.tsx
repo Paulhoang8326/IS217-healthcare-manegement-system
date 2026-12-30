@@ -15,6 +15,7 @@ interface Prescription {
   prescriptionId: number;
   active: boolean;
   note: string | null;
+  paymentStatus?: 'UNPAID' | 'PARTIAL' | 'PAID' | null;
   historyId?: number;
   dispensedAt?: string | null;
   medicalRecordId: number;
@@ -64,7 +65,8 @@ export default function MyPrescriptionsPage() {
       const byId = new Map(records?.map(record => [record.medicalRecordId, record]));
       const list: Prescription[] = orders.value;
       setPrescriptions(list
-        .filter(order => order.active || order.dispensedAt)
+        .filter(order => order.active || order.dispensedAt ||
+          (order.historyId != null && order.paymentStatus === 'PAID'))
         .map(order => ({ ...order, record: byId.get(order.medicalRecordId) })));
       setStatus(records ? 'ready' : 'recordsError');
     }
@@ -121,18 +123,18 @@ export default function MyPrescriptionsPage() {
   );
 }
 
-const statusLabels = {
+const filterLabels = {
   pending: 'Chờ cấp phát',
-  dispensed: 'Đã cấp phát',
+  history: 'Lịch sử',
 };
 
 function PrescriptionList({ prescriptions }: { prescriptions: PatientPrescription[] }) {
-  const [filter, setFilter] = useState<keyof typeof statusLabels>('pending');
-  const [expanded, setExpanded] = useState<string | null>(null);
   const orders = {
     pending: prescriptions.filter(p => p.active),
-    dispensed: prescriptions.filter(p => !p.active),
+    history: prescriptions.filter(p => !p.active),
   };
+  const [filter, setFilter] = useState<keyof typeof filterLabels>(orders.pending.length ? 'pending' : 'history');
+  const [expanded, setExpanded] = useState<string | null>(null);
 
   return (
     <div className="space-y-4 sm:space-y-5">
@@ -141,7 +143,7 @@ function PrescriptionList({ prescriptions }: { prescriptions: PatientPrescriptio
         aria-label="Lọc đơn thuốc theo trạng thái"
         className="grid grid-cols-2 gap-1.5 sm:flex sm:gap-7 sm:border-b sm:border-slate-200"
       >
-        {(['pending', 'dispensed'] as const).map(status => {
+        {(['pending', 'history'] as const).map(status => {
           const selected = filter === status;
           return (
             <button
@@ -160,7 +162,7 @@ function PrescriptionList({ prescriptions }: { prescriptions: PatientPrescriptio
                   : 'border-slate-200 bg-white font-medium text-slate-600 hover:text-primary sm:border-transparent'
               }`}
             >
-              {statusLabels[status]}
+              {filterLabels[status]}
               <span className={`rounded-lg px-1.5 py-0.5 text-[11px] font-bold tabular-nums ${selected ? 'bg-primary text-white' : 'bg-slate-100'}`}>
                 {orders[status].length}
               </span>
@@ -169,10 +171,10 @@ function PrescriptionList({ prescriptions }: { prescriptions: PatientPrescriptio
         })}
       </div>
 
-      <section aria-label={statusLabels[filter]} className="space-y-3">
+      <section aria-label={filterLabels[filter]} className="space-y-3">
         {orders[filter].length === 0 && (
           <p className="rounded-2xl border border-slate-200 bg-white px-5 py-6 text-center text-sm text-slate-600">
-            {filter === 'pending' ? 'Hiện không có đơn thuốc chờ cấp phát.' : 'Chưa có đơn thuốc đã cấp phát.'}
+            {filter === 'pending' ? 'Hiện không có đơn thuốc chờ cấp phát.' : 'Chưa có đơn thuốc trong lịch sử.'}
           </p>
         )}
         {orders[filter].map(pres => {
@@ -199,6 +201,7 @@ function PrescriptionRow({ pres, open, onToggle }: {
   const panelId = useId();
   const issued = formatDate(pres.createdAt || pres.record?.appointmentDate);
   const filled = pres.dispensedAt;
+  const hasStatus = pres.active || Boolean(filled);
   const StatusIcon = pres.active ? Clock3 : CircleCheck;
 
   return (
@@ -227,15 +230,19 @@ function PrescriptionRow({ pres, open, onToggle }: {
               )}
             </span>
           </span>
-          <span className="justify-self-end text-xs font-medium text-slate-600 max-lg:order-last max-lg:col-span-2 lg:mr-4 lg:text-[13px]">
+          <span className={`text-xs font-medium text-slate-600 lg:justify-self-end lg:text-[13px] ${
+            hasStatus ? 'justify-self-end max-lg:order-last max-lg:col-span-2 lg:mr-4' : 'col-span-3 lg:col-span-2'
+          }`}>
             {pres.details.length} loại thuốc
           </span>
-          <span className={`flex items-center gap-1.5 justify-self-start rounded-full px-2 py-1 text-xs font-semibold lg:px-2.5 ${
-            pres.active ? 'bg-amber-100/70 text-amber-800' : 'bg-emerald-100/70 text-emerald-800'
-          }`}>
-            <StatusIcon size={14} aria-hidden="true" className="hidden lg:block" />
-            {pres.active ? statusLabels.pending : statusLabels.dispensed}
-          </span>
+          {hasStatus && (
+            <span className={`flex items-center gap-1.5 justify-self-start rounded-full px-2 py-1 text-xs font-semibold lg:px-2.5 ${
+              pres.active ? 'bg-amber-100/70 text-amber-800' : 'bg-emerald-100/70 text-emerald-800'
+            }`}>
+              <StatusIcon size={14} aria-hidden="true" className="hidden lg:block" />
+              {pres.active ? filterLabels.pending : 'Đã cấp phát'}
+            </span>
+          )}
           <ChevronDown size={18} aria-hidden="true" className={`justify-self-end motion-safe:transition-transform max-lg:col-start-3 max-lg:row-start-1 ${open ? 'rotate-180 text-primary' : 'text-slate-500'}`} />
         </button>
       </h3>
